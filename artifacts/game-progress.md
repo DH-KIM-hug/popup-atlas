@@ -2673,3 +2673,31 @@ User: "탑에 있는 라푼젤...뭔가 이상한디", "탑 위에서 만나는�
   3:07, the shore 5:20); as the tiger runs out of the kitchen (4:25) the camera passes the door frame edges for ~1 s;
   each helper is under the caption for its first ~0.4 s on entering; the swimming tiger is small and the jige stands in
   front of him for a moment as the swim line starts; mp4 29.5 MB is just under the 30 MB cap. Nobody has listened to the mix.
+
+## 2026-12-08 — three.js player plays straight through (no taps); papercraft skill installed, trial tale started
+- User: "아예 톡톡 없애고 그냥 쭉 이어지는 동화로 만들자" → asked which: "누르기(탭) 없애기", scope "three.js 플레이어만".
+  The Godot tales, their recordings and gate records are unchanged.
+- Player (52fe711a, live at /three/): after the book is picked on the shelf nothing has to be tapped. The cover opens
+  by itself, every tap / hold step goes on at the recorded autoplay moment, no ring, no touch ripple. The 43 lines
+  that only tell the child to tap or hold (`threejs/src/straight.js`, 4-8 a tale) are not spoken or captioned, and
+  the music does not duck in their slots. `?taps=1` brings the live taps back.
+- Check (`tools/threejs/check_straight.mjs`, Playwright WebKit, iPad viewport, from the shelf, one tap on the book):
+  all 8 tales reach the end with 0 user taps, ring never shown, no prompt spoken or captioned, every other line
+  started on time, 0 stalls, 0 page errors. The final build (with the music hold) was replayed on sun_wind,
+  three_pigs and patjuk (music held in 4 / 4 prompt slots each); the hold logic was replayed offline on all 43 slots.
+- Still off: where a prompt was there is now a quiet beat of 3.5-6.5 s (music and idle motion only), 3-7 a tale,
+  186 s over the 8 tales. Removing them needs a re-export from Godot without the prompts (the exporter can strip
+  `prompt` / `hint` and shorten `auto_tap_delay` on the runner instance; nothing in game/ would change), then a look
+  at each of the 43 moments. Mixed lines that also carry story still say "톡톡톡" (three_pigs tp_019 / tp_021,
+  sunmoon sm_074).
+- User the same day: installed https://github.com/xikhar/papercraft (`~/.claude/skills/papercraft`) and asked for the
+  remaining tales to be made with it ("나머지 동화도 다 만들어줘. 식카르의 스킬 잘 써서"), and whether code alone can
+  do it or GPT images are needed.
+- Found in 톡톡 (read only): 39 tales, 8 done here, 31 left; 30 of them have a read-aloud script with recordings
+  (`tales/<id>/read_script_el.json`, clips in `audio/el/<id>/`, no taps or quizzes), about 204 min in all, 3.0 to
+  11.7 min a tale, about 180 speaking characters. `christmas` has no read script. 11 lines in three tales
+  (elves_shoemaker 2, gingerbread 2, red_hen 7) did not resolve to a clip by text and need a look.
+- Trial started (background): 사자와 생쥐 (lion_mouse) scenes R01-R04 built natively in three.js with the papercraft
+  kit, code only, straight through, from the read-aloud script; output to `threejs/public/native/`,
+  `tools/native/`, `docs/NATIVE_TALES.md`, review files in `artifacts/native/lion_mouse/`. The user chooses
+  code-built or GPT-drawn characters from its result before the other tales start.
