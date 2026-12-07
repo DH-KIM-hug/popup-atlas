@@ -1,0 +1,11 @@
+{
+  "_note": "Per-tale adaptation table for tools/native/import_read.py. The book tells the tale, it does not teach: scenes and lines listed here are left out of the native script (quizzes, counting, morals). 'lines' are matched by exact text. Everything else is kept word for word with its recording. 'build' lists the scenes the native tale has staged so far (the rest are imported with staged: false).",
+  "lion_mouse": {
+    "scenes": ["R05_bigsmall"],
+    "lines": [
+      "하나, 둘, 셋… 열! 그물 줄 열 개를 다 끊었어요!",
+      "작아도 큰 친구를 도울 수 있답니다."
+    ],
+    "build": ["R01_nap", "R02_walk", "R03_caught", "R04_laugh"]
+  }
+}

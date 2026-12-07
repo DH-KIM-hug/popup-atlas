@@ -2701,3 +2701,20 @@ User: "탑에 있는 라푼젤...뭔가 이상한디", "탑 위에서 만나는�
   kit, code only, straight through, from the read-aloud script; output to `threejs/public/native/`,
   `tools/native/`, `docs/NATIVE_TALES.md`, review files in `artifacts/native/lion_mouse/`. The user chooses
   code-built or GPT-drawn characters from its result before the other tales start.
+
+### 2026-12-08 (later) — lion_mouse native trial, Phase A
+- **Result:** 「사자와 생쥐」 R01–R04 built in code only (threejs/public/native, tools/native, docs/NATIVE_TALES.md).
+  - 154.4 s; 31 voice segs in order; WebKit iPad viewport median 58.8 fps; no page errors.
+  - Sets read well as paper miniature. Characters read as simple paper toys (box-fold lion, round-piece mouse), with
+    expressions done as replacement face cards.
+- **Interruption:** the trial agent stopped twice on the Fable usage limit (resets 14:00 KST). The main session
+  finished the rest.
+  - Fix: the printed cut edge was sized for the far view (harness default 0.08) and printed wide cream bands and
+    notch blobs in the macro grass shots (sticker-rim look). Now `edge` is set per set: savanna 0.05, grass 0.025.
+  - Before/after checked at 8 s, 44 s and 70 s, then phaseA.mp4 re-rendered (26 MB).
+- **Sent to the user:**
+  - compare_existing.jpg (existing GPT-drawn characters vs the code trial)
+  - phaseA.mp4
+  - the edge before/after
+- **Open:** the user chooses (1) code sets + GPT-drawn characters (recommended: matches the 8 tales; slower) or
+  (2) all code. No R06–R08 or other tales until then.
