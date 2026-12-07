@@ -3,8 +3,13 @@
 Decision (user, 2026-11-25: "Three js가 괜찮아보임"): the web / app version plays the tales in three.js. Godot stays
 the authoring tool and its gate stays the quality check; three.js does **not** re-implement the story engine. It plays
 back an export of the real StoryRunner: the exporter runs the tale in Godot (autoplay, the gate's settings) and records
-everything the screen shows, frame by frame; the browser rebuilds the scenes from that and replays them. Every tap
-step is a live wait point.
+everything the screen shows, frame by frame; the browser rebuilds the scenes from that and replays them.
+
+Decision (user, 2026-12-08: "톡톡 없애고 그냥 쭉 이어지는 동화로 만들자", asked which: "누르기(탭) 없애기", "three.js
+플레이어만"): a tale plays **straight through**. After the book is picked on the shelf nobody has to tap: the cover
+opens by itself, every tap / hold step goes on at the moment the recorded autoplay tap landed, no ring shows, and the
+lines that only tell the child to tap are neither spoken nor captioned. `?taps=1` brings the live wait points back
+(what the player did until 2026-12-08). The Godot tales and their gate records are unchanged.
 
 Live: https://dh-kim-hug.github.io/popup-atlas/three/ (the Godot web build stays at the root).
 
@@ -55,12 +60,19 @@ the gate recordings: turnip STORY_DONE 281.7 s vs 281.6 s in the gate log). Ever
   (`navigator.audioSession.type = 'playback'`, AudioContext resume + a one-sample buffer inside the gesture).
 - `player.js` — streams chunks, rebuilds nodes per view (three scenes: main / next / book), replays frames with the
   camera, node transforms and MultiMesh keys interpolated for 60 / 120 Hz, warms new meshes / textures on the GPU a
-  few per frame before they appear, and handles waits:
+  few per frame before they appear, and handles waits. By default (straight play) every wait resolves itself, as
+  with `?auto=1`; with `?taps=1` they are live:
   - **tap**: the timeline holds one frame before the recorded tap; the ring sits on the target (world point
     projected with the live camera); only a tap inside the ring goes on; after 9 s the last prompt replays;
   - **cover**: a tap anywhere opens the book;
   - **hold** (sun_wind blow): the story runs only while the finger is down.
   `?auto=1` resolves waits at once (the recording already holds autoplay's pause), `?beat=<id>` starts at a beat.
+- `straight.js` — the lines that only tell the child to tap or hold, per tale (4-8 a tale, 43 in all, made from
+  `game/stories/*/script.json`). In straight play their voice clips and captions are skipped and the music does not
+  duck in their slots (`duckHoldFor`: the buses hold the level the recorded duck returns to); mixed lines that also
+  carry story (three_pigs tp_019 / tp_021, sunmoon sm_074) stay. What is left where a prompt was is a quiet beat of
+  3.5-6.5 s (the clip's length + autoplay's pause, music and idle motion only; 186 s over the 8 tales, 2.6 s of it
+  on each cover before the book opens by itself). Removing those beats needs a re-export without the prompts.
 - `turn.js` — PageTurn (`game/story/page_turn.gd`) as one full-screen pass: old page (snapshot or live), back of the
   sheet with the print showing through, the new page (the `next` view rendered with its own grade), shadows.
 - `materials.js` — ports of the paper shaders (paper_print / cast_print, paper_edge / cast_edge, house_body,
@@ -89,7 +101,10 @@ Data (`threejs/public/data/`) is generated and not committed.
 ```sh
 node tools/threejs/check_tale.mjs <url> <tale> <outdir> webkit ipad   # whole tale in autoplay: end reached, lines,
                                                                        # audio meter, fps, GPU memory, bytes
-node tools/threejs/verify_tap.mjs <url> <outdir> webkit                # real taps from the shelf: cover, rings
+node tools/threejs/check_straight.mjs <url> <tale> <outdir>            # straight play from the shelf: one tap on the
+                                                                       # book, then none; end reached, no ring, no
+                                                                       # tap prompt spoken or captioned, lines on time
+node tools/threejs/verify_tap.mjs "<url>?taps=1" <outdir> webkit       # real taps from the shelf: cover, rings
 node tools/threejs/fps_probe.mjs "<url>?tale=X&beat=Y&auto=1" webkit 20
 tools/threejs/compare_gate.sh artifacts/video/turnip_v6.mp4 "<url>?tale=turnip" out.jpg 3,12,22,...
 ```

@@ -1,4 +1,5 @@
 // 팝업 동화 in three.js: the bookshelf, then a tale played back from its Godot export (player.js).
+// A tale plays straight through, with no taps (docs/THREEJS.md); &taps=1 brings the live tap / hold waits back.
 // URL: ?tale=<id> opens a tale straight away, &beat=<id> starts at that beat, &auto=1 plays unattended (taps simulated
 // after 1 s, like Godot autoplay), &hud=1 shows draw calls / memory.
 import * as THREE from 'three';
@@ -8,6 +9,7 @@ import { playTale } from './player.js';
 const Q = new URLSearchParams(location.search);
 const DATA = './data/';
 const $ = (id) => document.getElementById(id);
+const TAPS = Q.has('taps') && Q.get('taps') !== '0'; // off by default: tales play straight through (player.js)
 const errors = [];
 window.addEventListener('error', (e) => errors.push(String(e.message)));
 window.addEventListener('unhandledrejection', (e) => errors.push(String(e.reason)));
@@ -61,7 +63,7 @@ async function showShelf() {
     name.className = 'name';
     name.textContent = t.name;
     b.append(board, name);
-    if (t.ready) b.addEventListener('click', () => { audio.unlock(); openTale(t.id, {}); });
+    if (t.ready) b.addEventListener('click', () => { audio.unlock(); openTale(t.id, { taps: TAPS }); });
     grid.appendChild(b);
   });
   window.__app.shelf = shelfData.tales.map((t) => [t.id, t.ready]);
@@ -90,7 +92,7 @@ function backToShelf() {
   showShelf();
 }
 $('back').addEventListener('click', (e) => { e.stopPropagation(); backToShelf(); });
-$('again').addEventListener('click', (e) => { e.stopPropagation(); const t = window.__pilot && window.__pilot.tale; audio.unlock(); openTale(t, {}); });
+$('again').addEventListener('click', (e) => { e.stopPropagation(); const t = window.__pilot && window.__pilot.tale; audio.unlock(); openTale(t, { taps: TAPS }); });
 $('other').addEventListener('click', (e) => { e.stopPropagation(); backToShelf(); });
 $('subs').addEventListener('click', (e) => {
   e.stopPropagation();
@@ -99,5 +101,5 @@ $('subs').addEventListener('click', (e) => {
 });
 document.addEventListener('pointerdown', () => audio.unlock(), { capture: true });
 
-if (Q.get('tale')) openTale(Q.get('tale'), { beat: Q.get('beat') || '', auto: Q.has('auto') && Q.get('auto') !== '0' });
+if (Q.get('tale')) openTale(Q.get('tale'), { beat: Q.get('beat') || '', auto: Q.has('auto') && Q.get('auto') !== '0', taps: TAPS });
 else showShelf();

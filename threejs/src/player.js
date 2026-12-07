@@ -10,6 +10,8 @@ import { makePost } from './post.js';
 import * as M from './materials.js';
 import { makeTurn } from './turn.js';
 
+import { TAP_LINES, TAP_TEXTS } from './straight.js';
+
 const VIEW_NAMES = ['main', 'next', 'book'];
 const FPS = 30;
 
@@ -17,7 +19,10 @@ export async function playTale(app, tale, opt = {}) {
   const { renderer, audio, Q } = app;
   const DATA = app.data;
   const TDIR = DATA + 'tales/' + tale + '/';
-  const AUTO = !!opt.auto;
+  // The tale plays straight through (user 2026-12-08: "톡톡 없애고 그냥 쭉 이어지는 동화"): every tap / hold / cover
+  // wait resolves itself at the recorded autoplay moment and no ring shows. `?taps=1` brings the live waits back.
+  const TAPS = !!opt.taps;
+  const AUTO = !!opt.auto || !TAPS;
   const TUNE = { dof: Number(Q.get('dof') || 64), fog: Number(Q.get('fog') ?? 1), amb: Number(Q.get('amb') ?? 0.75),
     key: Number(Q.get('key') ?? 0.65), glow: Number(Q.get('glow') ?? 1), agx: Number(Q.get('agx') ?? 1.4), omni: Number(Q.get('omni') ?? 1) };
   const SHADOW = Number(Q.get('shadow') || 2048);
@@ -27,7 +32,7 @@ export async function playTale(app, tale, opt = {}) {
   const $ = (id) => document.getElementById(id);
   const metrics = window.__pilot = {
     tale, ready: false, firstFrameMs: 0, loadMs: 0, bytes: {}, frames: [], info: null, gpuMB: 0, errors: app.errors, t: 0, state: 'loading',
-    chunks: 0, chunksTotal: 0, waits: 0, tapped: [], lines: [], beat: '', stalls: 0, stallMs: 0,
+    chunks: 0, chunksTotal: 0, waits: 0, tapped: [], lines: [], beat: '', stalls: 0, stallMs: 0, duckHolds: [],
   };
   const disposables = new Set();
   const track = (o) => { disposables.add(o); return o; };
@@ -38,6 +43,7 @@ export async function playTale(app, tale, opt = {}) {
   const BINS = [];
   const frames = [];
   let idx;
+  const mutedLines = new Set(), mutedClips = new Set(); // tap prompts, filled once the index is in (straight play)
   async function fetchBuf(url, kind) {
     const r = await fetch(url);
     if (!(r.ok || r.status === 0)) throw new Error(url + ' ' + r.status);
@@ -645,6 +651,18 @@ export async function playTale(app, tale, opt = {}) {
   let holdProg = -1;
   let curBeat = '';
   let lastVoicePath = null;
+  let duckHold = null;
+  function duckHoldFor(f, a) {
+    const t1 = f.t + (a.dur || 0);
+    let buses = null, until = 0;
+    for (let k = frames.indexOf(f) + 1; k > 0 && k < frames.length && frames[k].t <= t1 + 0.9; k++) {
+      const g = frames[k];
+      if (g.audio && g.audio.some((x) => x.ev === 'start' && x.voice)) break; // the next line ducks for itself
+      if (g.buses && g.t > f.t + 0.2) { buses = g.buses; until = g.t; } // past the duck itself: the release, wherever it comes
+    }
+    if (buses) metrics.duckHolds.push([+f.t.toFixed(2), +until.toFixed(2), ...buses.filter((b) => b[0] === 'Music' || b[0] === 'Ambience').map((b) => b[1])]);
+    return buses ? { buses, until } : null;
+  }
   function applyFrame(f, silent) {
     if (f.views) { /* views shown this frame: their scenes render on demand */ }
     if ('base' in f) baseView = f.base || baseView;
@@ -664,9 +682,17 @@ export async function playTale(app, tale, opt = {}) {
     if (f.lights || f.lights_on) applyLights();
     if (f.env) for (const vn in f.env) { Object.assign(viewBy[vn].env, f.env[vn]); applyEnv(viewBy[vn]); }
     if (f.rig) for (const vn in f.rig) { Object.assign(viewBy[vn].rig, f.rig[vn]); applyRig(viewBy[vn]); }
-    if (f.buses && !silent) audio.setBuses(f.buses);
-    else if (f.buses) audio._busList = f.buses;
+    // straight play: a muted tap prompt must not duck the music either. While it would have played, the buses hold
+    // the level the recorded duck returns to afterwards.
+    if (mutedClips.size && f.audio) for (const a of f.audio) {
+      if (a.ev === 'start' && a.voice) duckHold = mutedClips.has(a.path) ? duckHoldFor(f, a) : null;
+    }
+    if (duckHold && f.t > duckHold.until) duckHold = null;
+    const buses = f.buses && duckHold ? duckHold.buses : f.buses;
+    if (buses && !silent) audio.setBuses(buses);
+    else if (buses) audio._busList = buses;
     if (f.audio) for (const a of f.audio) {
+      if (a.ev === 'start' && a.voice && mutedClips.has(a.path)) continue; // a tap prompt: not spoken in straight play
       if (a.ev === 'start' && a.voice) {
         lastVoicePath = a.path;
         const ln = idx.clip_line[a.path];
@@ -822,6 +848,7 @@ export async function playTale(app, tale, opt = {}) {
 
   // ------------------------------------------------------------------ UI
   function showCaption(txt) {
+    if (txt && !TAPS && TAP_TEXTS.has(txt.split('|').pop().replace(/\[[^\]]*\]/g, '').replace(/[\s\u2060]+/g, ''))) txt = '';
     if (txt === lastCaption) return;
     lastCaption = txt;
     const el = $('cap');
@@ -878,7 +905,7 @@ export async function playTale(app, tale, opt = {}) {
     return null;
   }
   function updateRing() {
-    const w = ringTarget();
+    const w = TAPS ? ringTarget() : null;
     const info = w && w.info;
     if (!info || w.offscreen) { ring.style.display = 'none'; ring.dataset.r = 0; return; }
     const cam = viewBy.main.camera;
@@ -956,7 +983,7 @@ export async function playTale(app, tale, opt = {}) {
     let n = 0, unvoiced = 0;
     for (const [id, t] of idx.lines) {
       const clips = (idx.line_clips || {})[id];
-      if (!clips) { unvoiced++; continue; }
+      if (!clips || mutedLines.has(id)) { unvoiced++; continue; }
       n++;
       const hit = voiced.find((v) => !v.used && clips.includes(v.path) && Math.abs(v.t - t) < 0.5);
       if (!hit) { missing.push(id + '@' + t); continue; }
@@ -1030,7 +1057,7 @@ export async function playTale(app, tale, opt = {}) {
   function onDown(e) {
     audio.unlock();
     pressed = true;
-    ripple(e.clientX, e.clientY);
+    if (TAPS) ripple(e.clientX, e.clientY);
     const w = holding;
     if (!w) return;
     if (w.kind === 'cover') { resolveWait(w, 'tap'); return; }
@@ -1071,6 +1098,7 @@ export async function playTale(app, tale, opt = {}) {
   }
 
   idx = JSON.parse(new TextDecoder().decode(await fetchBuf(TDIR + 'index.json', 'json')));
+  if (!TAPS) for (const id of TAP_LINES[tale] || []) { mutedLines.add(id); for (const c of (idx.line_clips || {})[id] || []) mutedClips.add(c); }
   metrics.chunksTotal = idx.chunks.length;
   tEnd = Math.min((idx.done_at ?? idx.chunks[idx.chunks.length - 1].t1) + 0.8, idx.chunks[idx.chunks.length - 1].t1);
   metrics.timeline = { tEnd, chunks: idx.chunks.map((c) => [c.id, c.t0]) };
