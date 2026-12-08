@@ -160,7 +160,7 @@ export function stageTale({ D, H, stage, world, cast, props }) {
   key('belle', ln('R08_mirror:2', 0, 0), { face: 'surprised' }); key('belle', ln('R08_mirror:4', 0, 0), { face: 'worried' });
   key('belle', ln('R08_mirror:6', 0, 0.2), { yaw: 60, face: 'sad' });
   key('beast', ln('R08_mirror:9', 0, 0.4), { offer: true }); key('beast', ln('R08_mirror:11', 1, 0.3), { offer: false });
-  key('belle', ln('R08_mirror:12', 0, 0), { face: 'happy' });
+  key('belle', ln('R08_mirror:12', 0, -0.6), { face: 'happy', yaw: 15 });
 
   // ---- R09 집에서 ---------------------------------------------------------------------------------------------------------------
   const r9 = S.R09;
@@ -405,8 +405,10 @@ export function stageTale({ D, H, stage, world, cast, props }) {
   sh('R08_mirror:2', { at: [hx + 3.6, 2.0, hz - 2.0], yaw: 8, pitch: 16, dist: 9.5, exposure: 0.66, focus: [hx + 3.2, 2.2, hz - 2.4] });
   sh('R08_mirror:3', { at: [hx + 3.2, 2.2, hz - 2.4], yaw: -12, pitch: 10, dist: 7.0, exposure: 0.68 });
   sh('R08_mirror:4', { at: [hx + 3.2, 2.2, hz - 2.4], yaw: -8, pitch: 8, dist: 5.6, exposure: 0.68 });
+  sh('R08_mirror:5', { at: [hx + 4.9, 1.75, hz - 1.4], yaw: -20, pitch: 8, dist: 6.0, exposure: 0.66, band: 0.45 });
+  sh('R08_mirror:12', { at: [hx + 4.9, 1.75, hz - 1.4], yaw: -8, pitch: 8, dist: 6.0, exposure: 0.66, band: 0.45 });
   sh('R08_mirror:6', { at: [hx + 6.2, 1.8, hz - 0.2], yaw: -10, pitch: 22, dist: 14, exposure: 0.66 });
-  sh('R08_mirror:11', { at: [hx + 6.0, 1.4, hz + 0.6], yaw: -14, pitch: 26, dist: 6.5, exposure: 0.68 });
+  sh('R08_mirror:11', { at: [hx + 6.45, 1.05, hz + 1.15], yaw: -10, pitch: 24, dist: 4.6, exposure: 0.7, band: 0.5 });
   sh('R09_home:1', { at: [cx + 0.6, 1.5, 1.2], yaw: 0, pitch: 28, dist: 22 });
   sh('R09_home:4', { at: [cx + 1.6, 1.5, 1.2], yaw: 0, pitch: 24, dist: 15 });
   sh('R09_home:7', { at: [cx - 1.5, 2.0, -1.5], yaw: -4, pitch: 30, dist: 26, exposure: 0.52 });
@@ -436,7 +438,7 @@ export function stageTale({ D, H, stage, world, cast, props }) {
         if (who === prevWho) continue;
         prevWho = who;
         const p = where(who, mid); if (!p) continue;
-        const s = stateOf(who, mid), fy = clamp(s.yawNow ?? 0, -60, 60) * 0.55;
+        const s = stateOf(who, mid), fy = clamp((((s.yawNow ?? 0) + 540) % 360) - 180, -55, 55) * 0.55;   // the body's own cheat (wrapped, then clamped)
         const hh = HEAD[who] * (s.sit ? 0.82 : 1) * (s.kneel ? 0.84 : 1) + (p[1] || 0);
         flip = -flip;
         const multi = Ln.segs.length > 1 && Ln.segs[1].who !== who && cast[Ln.segs[1].who];

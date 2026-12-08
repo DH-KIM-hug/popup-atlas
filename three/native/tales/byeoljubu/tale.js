@@ -118,6 +118,12 @@ props.gourdJara = gourdProp(cast.jara, handOf(cast.jara, 0));
   const splashAt = new THREE.Group(); splashAt.position.set(-3.0, 0, 4.2); H.scene.add(splashAt);
   props.splash = pivot(splashAt, 0, 0, 0, 'splash hinge');
   card((c, ink) => { c.fillStyle = ink('#bfe2ea'); blob(c, [[-0.9, 0.04], [-0.78, 0.5], [-0.58, 0.32], [-0.42, 0.98], [-0.22, 0.46], [0, 1.2], [0.22, 0.46], [0.42, 0.98], [0.58, 0.32], [0.78, 0.5], [0.9, 0.04]], 0.5); c.fillStyle = ink('#f4f8f4'); D2.ell(c, 0, 0.16, 0.86, 0.16); c.fillStyle = ink('#e6f4f4', 'print'); for (const [x, y] of [[-0.42, 0.7], [0.42, 0.7], [0, 0.9]]) D2.ell(c, x, y, 0.06, 0.06); }, 2.2, 1.6, 'splash', props.splash, {}, '#9fcfd6');
+  // a school of paper fish that crosses in front of the two when the narrator says so (R06 line 5)
+  props.fish = ['#f2a24a', '#f2d24a', '#f08a6a', '#f6c25a', '#7fc0d8', '#f2a24a', '#f2d24a'].map((col, i) => {
+    const f = new THREE.Group(); f.name = `fish ${i}`; H.scene.add(f); f.visible = false;
+    card((c, ink) => { c.fillStyle = ink(col); D2.ell(c, 0, 0.2, 0.26, 0.15); D2.poly(c, [[0.18, 0.2], [0.42, 0.36], [0.42, 0.04]]); c.fillStyle = ink(P2.shade(col, -0.18), 'print'); D2.rect(c, -0.02, 0.07, 0.04, 0.26, 0.02); c.fillStyle = ink('#2b1a12', 'print'); D2.ell(c, -0.15, 0.24, 0.035, 0.035); c.fillStyle = ink('#ffffff', 'print'); D2.ell(c, -0.16, 0.25, 0.012, 0.012); }, 0.95, 0.44, `fish ${i}`, f, {}, P2.shade(col, -0.1));
+    return f;
+  });
   // the sage's cloud, behind him as he rises (R11 line 3)
   const cloudAt = new THREE.Group(); cloudAt.position.set(6.6, 0, 2.2); H.scene.add(cloudAt);
   props.cloud = pivot(cloudAt, 0, 0, 0, 'cloud hinge');

@@ -1,6 +1,15 @@
 {
  "tales": [
   {
+   "id": "ant_grasshopper",
+   "name": "개미와 베짱이",
+   "cloth": "#807726",
+   "cloth_dark": "#57511a",
+   "art_img": "native/tales/ant_grasshopper/cover.webp",
+   "t": 15.58,
+   "bytes": 4719763
+  },
+  {
    "id": "goldilocks",
    "name": "골디락스와 곰 세 마리",
    "cloth": "#805226",
@@ -8,6 +17,15 @@
    "art_img": "native/tales/goldilocks/cover.webp",
    "t": 19.64,
    "bytes": 5430639
+  },
+  {
+   "id": "kkultteok",
+   "name": "구름 공장",
+   "cloth": "#806c33",
+   "cloth_dark": "#574a22",
+   "art_img": "native/tales/kkultteok/cover.webp",
+   "t": 34.2,
+   "bytes": 7581085
   },
   {
    "id": "red_car",
@@ -28,6 +46,15 @@
    "bytes": 9679146
   },
   {
+   "id": "byeoljubu",
+   "name": "별주부전",
+   "cloth": "#80734a",
+   "cloth_dark": "#574e32",
+   "art_img": "native/tales/byeoljubu/cover.webp",
+   "t": 18.82,
+   "bytes": 5159268
+  },
+  {
    "id": "bremen",
    "name": "브레멘 음악대",
    "cloth": "#806827",
@@ -46,6 +73,24 @@
    "bytes": 5200789
   },
   {
+   "id": "lion_mouse",
+   "name": "사자와 생쥐",
+   "cloth": "#805a26",
+   "cloth_dark": "#573d1a",
+   "art_img": "native/tales/lion_mouse/cover.webp",
+   "t": 20.0,
+   "bytes": 4032833
+  },
+  {
+   "id": "cinderella",
+   "name": "신데렐라",
+   "cloth": "#804e26",
+   "cloth_dark": "#57351a",
+   "art_img": "native/tales/cinderella/cover.webp",
+   "t": 20.82,
+   "bytes": 5144638
+  },
+  {
    "id": "princess_pea",
    "name": "완두콩 공주",
    "cloth": "#79804a",
@@ -53,6 +98,24 @@
    "art_img": "native/tales/princess_pea/cover.webp",
    "t": 18.26,
    "bytes": 3836330
+  },
+  {
+   "id": "magic_jar",
+   "name": "요술 항아리",
+   "cloth": "#805826",
+   "cloth_dark": "#573c1a",
+   "art_img": "native/tales/magic_jar/cover.webp",
+   "t": 21.21,
+   "bytes": 5821340
+  },
+  {
+   "id": "unicorn",
+   "name": "유니콘을 찾아서",
+   "cloth": "#807b26",
+   "cloth_dark": "#57541a",
+   "art_img": "native/tales/unicorn/cover.webp",
+   "t": 24.09,
+   "bytes": 5045802
   },
   {
    "id": "little_mermaid",
@@ -73,6 +136,24 @@
    "bytes": 5336459
   },
   {
+   "id": "gingerbread",
+   "name": "진저브레드맨",
+   "cloth": "#805126",
+   "cloth_dark": "#57371a",
+   "art_img": "native/tales/gingerbread/cover.webp",
+   "t": 21.09,
+   "bytes": 4478421
+  },
+  {
+   "id": "kongjwi",
+   "name": "콩쥐팥쥐",
+   "cloth": "#805d26",
+   "cloth_dark": "#573f1a",
+   "art_img": "native/tales/kongjwi/cover.webp",
+   "t": 19.61,
+   "bytes": 4418089
+  },
+  {
    "id": "night_before",
    "name": "크리스마스 전날 밤",
    "cloth": "#804326",
@@ -80,6 +161,15 @@
    "art_img": "native/tales/night_before/cover.webp",
    "t": 17.71,
    "bytes": 3190776
+  },
+  {
+   "id": "rabbit",
+   "name": "토끼와 거북이",
+   "cloth": "#806f2b",
+   "cloth_dark": "#574b1d",
+   "art_img": "native/tales/rabbit/cover.webp",
+   "t": 16.14,
+   "bytes": 5805007
   },
   {
    "id": "nutcracker",

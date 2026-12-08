@@ -115,7 +115,7 @@ life.flock({ size: 5, every: 50, cross: 14, height: 5, span: 34, wing: 0.3, colo
 
 const film = stageTale({ D, H, stage, cast, world, chorusLines });
 // steam: only from the hot loaf (an emitter staging.js stands up while the bread is fresh and lays down otherwise)
-life.puffs({ at: [{ object: film.steamSrc, offset: [0, 0, 0] }], perEmitter: 3, life: 2.4, rise: 0.17, size: [0.05, 0.13], drift: 0.04, wobble: 0.03, spin: 0.6, colors: ['#fbf3e4', '#f3e8d6'] });
+life.puffs({ at: [{ object: film.steamSrc, offset: [0, 0, 0] }], perEmitter: 2, life: 2.2, rise: 0.17, size: [0.03, 0.08], drift: 0.04, wobble: 0.03, spin: 0.6, colors: ['#fbf3e4', '#f3e8d6'] });
 const cam = filmCamera(film.shots, { base: film.base });
 if (!TEST) H.setCameraController(cam);
 

@@ -393,7 +393,7 @@ export function stageTale({ D, H, world, cast }) {
   };
 
   // ---- the lens --------------------------------------------------------------------------------------------------------------
-  const kidHead = (w, dy = 0) => (t) => { const pl = P[w].at(t); return inBed(t) ? [pl.p[0], bed.TOP + 0.5, PILLOW + 0.3] : [pl.p[0], KH[w] * KIDS[w].scale + dy, pl.p[1]]; };
+  const kidHead = (w, dy = 0) => (t) => { const pl = P[w].at(t); if (inBed(t)) { const h = KIDS[w].headPoint(0, 0.36, 0.16); return [h.x, h.y, h.z]; } return [pl.p[0], KH[w] * KIDS[w].scale + dy, pl.p[1]]; };
   const mid = (ws, dy = 1.0) => (t) => { const o = [0, 0, 0]; for (const w of ws) { const pl = P[w].at(t); o[0] += pl.p[0] / ws.length; o[2] += pl.p[1] / ws.length; } o[1] = dy; return o; };
   const ALL = ['nuna', 'oppa', 'agi', 'dog'], KD = ['nuna', 'oppa', 'agi'];
   const base = { band: 0.4, ramp: 0.3, blur: 14, exposure: 0.82, near: 1 };
@@ -403,7 +403,7 @@ export function stageTale({ D, H, world, cast }) {
   // R01
   sh('wide: the meadow and the factory', 0, [-20, 1.5, 2], 8, 40, 52, { move: 0, drift: { dist: -0.25, yaw: 0.15 } });
   sh('the children walk in', t0('R01_walk:1') - 0.6, mid(ALL, 1.0), 30, 30, 20, { band: 0.45 });
-  sh('clouds over the meadow', t0('R01_walk:2') - 0.3, [-28, 7.5, -4], 20, 24, 26, { band: 0.6 });
+  sh('clouds over the meadow', t0('R01_walk:2') - 0.3, [-25, 10.5, -6], 16, 22, 24, { band: 0.65 });
   sh('a fine day', t0('R01_walk:3') - 0.3, mid(ALL, 1.2), 34, 32, 17, { band: 0.45 });
   sh('the dog sniffs', t0('R01_walk:5') - 0.3, (t) => { const p = P.dog.at(t).p; return [p[0], 0.7, p[1]]; }, 40, 26, 8.5, { band: 0.5 });
   sh('to the foot of the hill', t0('R01_walk:6') - 0.4, mid(ALL, 1.0), 26, 34, 22, { band: 0.45 });
@@ -414,11 +414,11 @@ export function stageTale({ D, H, world, cast }) {
   // R02
   const TOPM = mid(KD, 1.0);
   sh('at the top', s2.tIn + 0.3, TOPM, 50, 28, 15, { band: 0.45 });
-  sh('the chimney beyond', t0('R02_chimney:2') - 0.3, [-7, 5.5, -4], -52, 22, 34, { band: 0.5, focus: [CH[0], 7, CH[2]] });
-  sh('steam from the chimney', t0('R02_chimney:3') - 0.3, [CH[0], CH[1] + 0.8, CH[2]], 10, 30, 17, { band: 0.55 });
+  sh('the chimney beyond', t0('R02_chimney:2') - 0.3, [-6, 5, -6], 4, 26, 32, { band: 0.55, focus: [CH[0], 7, CH[2]] });
+  sh('steam from the chimney', t0('R02_chimney:3') - 0.3, [CH[0], CH[1] + 0.8, CH[2]], 30, 30, 17, { band: 0.55 });
   sh('eyes round', t0('R02_chimney:4') - 0.3, TOPM, 62, 20, 11, { band: 0.5 });
-  sh('the steam gathers: pop!', t0('R02_chimney:5') - 0.3, [CH[0], CH[1] + 1.6, CH[2]], 4, 28, 15, { band: 0.6 });
-  sh('rabbit, fish, car', t0('R02_chimney:8') - 0.4, [CH[0] - 0.4, CH[1] + 2.4, CH[2] + 0.4], 18, 26, 13, { band: 0.6 });
+  sh('the steam gathers: pop!', t0('R02_chimney:5') - 0.3, [CH[0], CH[1] + 1.6, CH[2]], 26, 28, 15, { band: 0.6 });
+  sh('rabbit, fish, car', t0('R02_chimney:8') - 0.4, [CH[0] - 0.4, CH[1] + 2.4, CH[2] + 0.4], 30, 26, 13, { band: 0.6 });
   sh('the dog barks', t0('R02_chimney:9') - 0.3, (t) => { const p = P.dog.at(t).p; return [p[0], 0.8, p[1]]; }, 50, 22, 9, { band: 0.5 });
   // R03
   sh('down to the factory', s3.tIn + 0.2, [-8, 2.2, 0], 18, 30, 24, { band: 0.45 });
@@ -476,7 +476,7 @@ export function stageTale({ D, H, world, cast }) {
   sh('they laugh', t0('R09_storm:13') - 0.3, [-7.8, 1.4, 2.6], 14, 24, 13, { band: 0.5 });
   // R10
   sh('raindrops', s10.tIn + 0.3, [-8, 2.6, 1.5], 10, 24, 20, { band: 0.5 });
-  sh('tok', t0('R10_rain:2') - 0.2, [-7.6, 0.4, 3.8], 18, 30, 7, { band: 0.55 });
+  sh('tok', t0('R10_rain:2') - 0.2, [-7.6, 1.0, 3.8], 18, 26, 10, { band: 0.55 });
   sh('it rains', t0('R10_rain:5') - 0.3, [-8, 3.0, 1.5], 6, 24, 24, { band: 0.5 });
   sh('splash splash', t0('R10_rain:6') - 0.3, [-7.6, 1.2, 3.0], 12, 24, 13, { band: 0.5 });
   sh('sprouts!', t0('R10_rain:9') - 0.4, [-7.5, 0.8, 6.4], 8, 26, 12, { band: 0.55 });
@@ -506,7 +506,7 @@ export function stageTale({ D, H, world, cast }) {
     if (!['nuna', 'oppa', 'agi', 'dark'].includes(g.who)) continue;
     const cur = shotAt(g.t0), yaw = cur.yaw, bedNow = inBed(g.t0), dim = cur.exposure;
     const head = g.who === 'dark' ? babyHead : kidHead(g.who);
-    const close = g.who === 'dark' ? { dist: bedNow ? 7 : 9, pitch: bedNow ? 14 : 18 } : bedNow ? { dist: 6.5, pitch: 58 } : { dist: g.who === 'agi' ? 6.5 : 7.5, pitch: 18 };
+    const close = g.who === 'dark' ? { dist: bedNow ? 7 : 9, pitch: bedNow ? 14 : 18 } : bedNow ? { dist: 9.5, pitch: 50 } : { dist: g.who === 'agi' ? 6.5 : 7.5, pitch: 18 };
     shots.push({ name: `${g.who} speaks: ${g.text.slice(0, 12)}`, t: g.t0 - 0.55, move: 0.8, at: (t) => { const h = head(t); return [h[0], h[1] - (bedNow ? 0 : 0.25), h[2]]; }, focus: head, yaw: bedNow ? 6 : yaw, pitch: close.pitch, dist: close.dist, band: 0.6, ...(dim ? { exposure: dim } : {}), drift: { dist: -0.05, yaw: 0.1 } });
     const next = authored.find((x) => x.t > g.t0);
     const nextSeg = tl.segs.find((x) => x.t0 > g.t1 && ['nuna', 'oppa', 'agi', 'dark'].includes(x.who));

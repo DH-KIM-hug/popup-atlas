@@ -214,8 +214,8 @@ export function stageTale({ D, H, stage, fox, crane, duck, fly, world, props }) 
   Cr.at(S7.tIn + 0.5, (t) => ({ p: P.cFeast, yaw: -40, face: 'happy', pose: { headYaw: 12, neck: 3 * Math.sin(t * 0.9) } }));
   F.at(l75.t0, (t) => ({ p: [P.fFeast[0], 0.04 * Math.abs(Math.sin(t * 6)), P.fFeast[2]], yaw: 30, face: 'eager', pose: { armL: [60, 0], armR: [60, 0], tail: 28 * Math.sin(t * 4), headYaw: -10 } }));
   Cr.at(l75.t0, (t) => ({ p: P.cFeast, yaw: -30, face: 'joy', pose: { wingL: [40, 20], wingR: [40, 20], neck: 3 * Math.sin(t * 3), y: 0.04 * Math.abs(Math.sin(t * 5)) } }));
-  const dw = path([[-11, 0, 5.8], [-6, 0, 4.4], P.dFeast], l73.t0 - 0.2, at('R07_guests:3', 0.55), 0.3, 'lin');
-  Du.at(0, () => ({ p: [-11, 0, 5.8], yaw: 90, hide: true, face: 'happy', pose: {} }));
+  const dw = path([[-13.5, 0, -3.5], [-5, 0, 1.0], P.dFeast], l73.t0 - 0.2, at('R07_guests:3', 0.55), 0.3, 'lin');
+  Du.at(0, () => ({ p: [-13.5, 0, -3.5], yaw: 60, hide: true, face: 'happy', pose: {} }));
   Du.at(l73.t0 - 0.2, (t) => { const w = dw(t); return { p: w.p, yaw: w.done ? lerp(w.yaw, 30, ease.io(clamp((t - at('R07_guests:3', 0.55)) / 0.6))) : w.yaw, face: t < at('R07_guests:3', 0.2) ? 'quack' : 'happy', pose: { sway: 12 * w.mv * Math.sin(Math.PI * w.s), step: w.mv * Math.sin(Math.PI * w.s), flap: w.mv ? 10 : 0 } }; });
   // the butterfly: in along a curve, then to the flower
   const flowerTop = () => { props.fTable.updateMatrixWorld(true); return v3(props.flower.localToWorld(_w.set(0, props.flower.userData.top + 0.12, 0.02))); };
@@ -227,7 +227,7 @@ export function stageTale({ D, H, stage, fox, crane, duck, fly, world, props }) 
   const l83 = L('R08_together:3'), l84 = L('R08_together:4'), l85 = L('R08_together:5'), l86 = L('R08_together:6'), l87 = L('R08_together:7');
   const tOk1 = at('R08_together:5', 's0', 0.2), tOk2 = at('R08_together:5', 's1', 0.2);
   F.at(S8.tIn + 0.4, (t) => ({ p: P.fFeast, yaw: 40, face: 'happy', pose: { headYaw: -14, tail: 16 * Math.sin(t * 2) } }));
-  F.at(l83.t0, (t) => { const k = ease.io(clamp((t - l83.t0) / 0.8)); return { p: P.fFeast, yaw: lerp(40, 80, k), face: t >= at('R08_together:3', 's1', -0.1) ? 'sorry' : 'happy', pose: { headPitch: 14 * k, ear: -18 * k, armL: [30 * k, 40 * k], armR: [30 * k, 40 * k], tail: 6 * Math.sin(t * 1.5) } }; });
+  F.at(l83.t0, (t) => { const k = ease.io(clamp((t - l83.t0) / 0.8)); return { p: P.fFeast, yaw: lerp(40, 52, k), face: t >= at('R08_together:3', 's1', -0.1) ? 'sorry' : 'happy', pose: { headPitch: 14 * k, ear: -18 * k, armL: [30 * k, 40 * k], armR: [30 * k, 40 * k], tail: 6 * Math.sin(t * 1.5) } }; });
   F.at(l85.t0, (t) => { const y = hopY(t, tOk1, 0.6, 0.5) + hopY(t, tOk2 + 0.6, 0.6, 0.4), air = y > 0.01 ? 1 : 0; return { p: [P.fFeast[0], y, P.fFeast[2]], yaw: 70, face: 'eager', pose: { tuck: air, armL: [air ? 140 : 40, 0], armR: [air ? 140 : 40, 0], tail: 30 * Math.sin(t * 5), headYaw: -20 } }; });
   F.at(l86.t0, (t) => { const k = pulse(t, at('R08_together:6', 0.1), l86.t1 + 0.6, 0.5, 0.6), bob = Math.max(0, Math.sin(t * 13)); const po = mixPose({ headYaw: -20 }, lickX.pose, k); po.headPitch = (po.headPitch ?? 0) + 6 * bob * k; po.tail = 24 * Math.sin(t * 3); return { p: P.fFeast, yaw: yawTo(P.fFeast, plateXw), face: k > 0.4 ? 'lick' : 'eager', open: k > 0.4 && bob > 0.5, pose: po }; });
   F.at(l87.t0, (t) => ({ p: P.fFeast, yaw: lerp(yawTo(P.fFeast, plateXw), 30, ease.io(clamp((t - l87.t0) / 1.0))), face: 'eager', pose: { armL: [40, 0], armR: [40, 0], tail: 26 * Math.sin(t * 3), headYaw: -10, y: 0.03 * Math.abs(Math.sin(t * 4)) } }));
@@ -333,7 +333,7 @@ export function stageTale({ D, H, stage, fox, crane, duck, fly, world, props }) 
     { name: 'the beak in the jar', t: at('R05_bottle:7', 0.15), move: 1.6, at: [P.jarC[0] - 0.4, 2.3, P.jarC[2]], yaw: 30, pitch: 14, dist: 8.0, band: 0.48, drift: { dist: -0.03, yaw: 0.2 } },
     { name: 'his empty tummy', t: at('R05_bottle:7', 0.55), move: 1.6, at: up(fJar, 1.1, -0.4, 0.5), yaw: 22, pitch: 18, dist: 7.6, band: 0.48, drift: { dist: -0.03, yaw: 0.15 } },
     { name: 'the plate and the jar', t: S6.tIn + 0.4, move: 2.2, at: [CX + 0.6, 1.6, -0.2], yaw: 0, pitch: 24, dist: 14, band: 0.42, drift: { dist: -0.06, yaw: 0.1 } },
-    { name: 'a long beak, a flat plate', t: L('R06_why:2').t0 - 0.4, move: 1.8, at: [plateRw[0] + 0.3, 1.3, plateRw[2]], yaw: -30, pitch: 20, dist: 7.2, band: 0.46, drift: { dist: -0.03, yaw: 0.2 } },
+    { name: 'a long beak, a flat plate', t: L('R06_why:2').t0 - 0.4, move: 1.8, at: [plateRw[0] + 0.6, 1.25, plateRw[2] + 0.2], yaw: -8, pitch: 34, dist: 8.4, band: 0.46, drift: { dist: -0.03, yaw: 0.2 } },
     { name: 'a short snout, a narrow neck', t: L('R06_why:3').t0 - 0.4, move: 1.8, at: [P.jarF[0] - 0.4, 2.2, P.jarF[2] - 0.25], yaw: 20, pitch: 10, dist: 7.4, band: 0.48, drift: { dist: -0.03, yaw: 0.2 } },
     { name: 'they look at each other', t: L('R06_why:4').t0 - 0.3, move: 1.8, at: midOf(fJar, P.cRoom, 2.0), yaw: 2, pitch: 20, dist: 11, band: 0.46, drift: { dist: -0.05, yaw: 0.1 } },
     { name: 'across the page: the feast rises', t: S7.tIn + 0.3, move: 3.6, at: [0, 2.0, 0.4], yaw: 0, pitch: 34, dist: 26, band: 0.4, drift: { dist: -0.12, yaw: 0.1 } },
@@ -341,7 +341,7 @@ export function stageTale({ D, H, stage, fox, crane, duck, fly, world, props }) 
     { name: 'a dish for each', t: L('R07_guests:4').t0 - 0.3, move: 2.0, at: [0.6, 1.4, 0.2], yaw: 0, pitch: 28, dist: 13, band: 0.44, drift: { dist: -0.06, yaw: 0.1 } },
     { name: 'everyone smiles', t: L('R07_guests:5').t0 - 0.3, move: 2.0, at: [0.2, 1.8, 0.6], yaw: -4, pitch: 30, dist: 18, band: 0.42, drift: { dist: -0.06, yaw: 0.1 } },
     { name: 'night falls on the feast', t: S8.tIn + 0.2, move: 3.0, at: [0, 2.2, -0.2], yaw: 2, pitch: 32, dist: 24, band: 0.4, drift: { dist: -0.1, yaw: 0.1 } },
-    { name: 'sorry', t: L('R08_together:3').t0 - 0.3, move: 1.8, at: up(P.fFeast, 1.7, 0.8), yaw: 26, pitch: 18, dist: 9.5, band: 0.46, drift: { dist: -0.03, yaw: 0.2 } },
+    { name: 'sorry', t: L('R08_together:3').t0 - 0.3, move: 1.8, at: up(P.fFeast, 1.7, 0.6), yaw: 50, pitch: 16, dist: 9.0, band: 0.46, drift: { dist: -0.03, yaw: 0.2 } },
     { name: 'sorry too', t: L('R08_together:4').t0 - 0.3, move: 1.8, at: up(P.cFeast, 2.5, -0.6), yaw: -26, pitch: 18, dist: 10, band: 0.46, drift: { dist: -0.03, yaw: -0.2 } },
     { name: 'it is all right', t: L('R08_together:4').t1 - 0.5, move: 1.2, at: midOf(P.fFeast, P.cFeast, 1.9), yaw: 0, pitch: 22, dist: 13, band: 0.46, drift: { dist: -0.05, yaw: 0.1 } },
     { name: 'everyone eats', t: L('R08_together:6').t0 - 0.2, move: 2.0, at: [0.6, 1.4, 0.6], yaw: 6, pitch: 26, dist: 14, band: 0.44, drift: { dist: -0.05, yaw: 0.12 } },

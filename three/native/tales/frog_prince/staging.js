@@ -209,7 +209,7 @@ export function stageTale({ D, H, stage, cast, props, world }) {
   F.add(at('R09_pillow:1', 1, 0.05), (t) => {
     if (t < tPillow0) return { p: F_ROOM, yaw: 50, face: 'calm', pose: { headYaw: -24, headPitch: -12 - talkNod('frog', t, 4) } };
     const h = frogHop([F_ROOM, [BED.x - 1.2, BED.h, BED.z + 1.6], F_PILLOW], tPillow0, tPillow1, [1.6, 0.7])(t), sink = t > tPillow1 ? pulse(t, tPillow1 + 0.3, tPillow1 + 1.6, 0.2, 0.6) : 0;
-    return { p: [h.p[0], h.p[1] - 0.06 * sink, h.p[2]], yaw: t > tPillow1 ? 10 : lerp(78, 10, clamp((t - tPillow1 + 0.45) / 0.45)),   // side-on up the bed, then to us face: t > tPillow1 + 0.4 ? 'blink' : 'happy', pose: { kick: h.air, squash: sink }, hide: t > tPang + 0.05 };
+    return { p: [h.p[0], h.p[1] - 0.06 * sink, h.p[2]], yaw: t > tPillow1 ? 10 : lerp(78, 10, clamp((t - tPillow1 + 0.45) / 0.45)), face: t > tPillow1 + 0.4 ? 'blink' : 'happy', pose: { kick: h.air, squash: sink }, hide: t > tPang + 0.05 };
   });
 
   // ---- the king, the prince ----------------------------------------------------------------------------------------------

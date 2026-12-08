@@ -228,7 +228,7 @@ export function stageTale({ D, H, stage, cast, world, props, life }) {
   key('heroY', 0, hide);
   key('heroY', swap6, (t) => {
     const o = shoreWalk(t), look = ease.io(clamp((t - tUpLook) / 1.0));
-    o.pose.headPitch = -34 * look; o.pose.neckPitch = -12 * look; o.pose.headYaw = look * (t < t66.t0 ? 14 * Math.sin((t - tUpLook) * 0.5) : 0);
+    o.pose.headPitch = -52 * look; o.pose.neckPitch = -24 * look; o.pose.lean = -8 * look; o.pose.headYaw = look * (t < t66.t0 ? 14 * Math.sin((t - tUpLook) * 0.5) : 0);
     o.face = t > t66.segs[1].t0 - 0.2 ? 'sad' : t > at('R06_autumn:5', 0, 0) ? 'wonder' : look > 0.5 ? 'happy' : 'calm';
     return o;
   });
@@ -305,8 +305,8 @@ export function stageTale({ D, H, stage, cast, world, props, life }) {
   // =====================================================================================================================
   // R09 spring: he stretches, flaps and flies
   const R9 = SC.R09_spring, swap9 = mid('R09_spring'), t92 = L('R09_spring:2'), t93 = L('R09_spring:3'), t94 = L('R09_spring:4'), t95 = L('R09_spring:5'), t96 = L('R09_spring:6');
-  const SPOT9 = [-3.2, 6.7], tFlyUp = at('R09_spring:6', 0, 0.2);
-  const outWalk = route('heroY', [[-10.5, 8.2], [-6.8, 7.5], SPOT9], t92.t0 - 0.4, t92.t1 + 0.4, { face: 'happy', endYaw: 14 });
+  const SPOT9 = [-1.4, 6.2], tFlyUp = at('R09_spring:6', 0, 0.2);
+  const outWalk = route('heroY', [[-9.6, 5.9], [-6.0, 6.5], SPOT9], t92.t0 - 0.4, t92.t1 + 0.4, { face: 'happy', endYaw: 14 });
   key('heroY', swap9, (t) => {
     if (t < t93.t0) return outWalk(t);
     const stretch = ease.io(clamp((t - t93.t0 - 0.4) / 1.4)), wide = ease.io(clamp((t - t93.t0 - 1.6) / 1.2)), flap = t > t95.t0 + 0.2 ? 1 : 0, rise = ease.io(clamp((t - t95.t0 - 1.6) / 2.4));
@@ -494,7 +494,7 @@ export function stageTale({ D, H, stage, cast, world, props, life }) {
     { name: 'wide: winter comes', t: SC.R07_winter.tIn + 0.2, move: 3.6, at: [0.5, 1.2, 1.0], yaw: 4, pitch: 40, dist: 32, drift: { dist: -0.25, yaw: 0.15 } },
     { name: 'on the ice', t: at('R07_winter:1', 0, 1.4), move: 2.4, at: [ICE[0], 0.7, ICE[1] + 1.0], yaw: 8, pitch: 28, dist: 10, band: 0.42, drift: { dist: -0.06, yaw: 0.2 } },
     { name: 'stuck', t: at('R07_winter:2', 0, 1.6), move: 1.8, at: [ICE[0], 0.5, ICE[1]], yaw: -6, pitch: 26, dist: 6.0, band: 0.46, drift: { dist: -0.04, yaw: 0.2 } },
-    { name: 'the farmer', t: at('R07_winter:5', 0, 0.6), move: 2.2, at: [2.4, 1.4, 2.4], yaw: 22, pitch: 22, dist: 10.5, band: 0.44, drift: { dist: -0.05, yaw: 0.15 } },
+    { name: 'the farmer', t: at('R07_winter:5', 0, 0.6), move: 2.2, at: [2.3, 1.3, 2.2], yaw: -20, pitch: 20, dist: 10.5, band: 0.44, drift: { dist: -0.05, yaw: 0.15 } },
     { name: 'tap tap: crack', t: at('R07_winter:6', 0, -0.3), move: 1.6, at: [2.2, 0.7, 2.3], yaw: 30, pitch: 26, dist: 7.6, band: 0.46, drift: { dist: -0.04, yaw: 0.15 } },
     { name: 'in his arms', t: at('R07_winter:8', 0, 0.2), move: 1.8, at: aAt('farmer', 2.1, 0, 1.0), yaw: 14, pitch: 20, dist: 8.5, band: 0.46, drift: { dist: -0.04, yaw: 0.15 } },
     { name: 'asleep, home', t: at('R07_winter:9', 0, 0.4), move: 2.6, at: aAt('farmer', 1.8, -1.0, 1.4), yaw: 18, pitch: 26, dist: 12, band: 0.44, drift: { dist: 0.05, yaw: 0.1 } },
@@ -514,9 +514,9 @@ export function stageTale({ D, H, stage, cast, world, props, life }) {
     { name: 'lift off', t: at('R09_spring:5', 0, -0.2), move: 1.8, at: [SPOT9[0], 1.1, SPOT9[1]], yaw: 8, pitch: 18, dist: 8.6, band: 0.46, drift: { dist: -0.04, yaw: 0.15 } },
     { name: 'he flies', t: at('R09_spring:6', 0, -0.1), move: 2.6, at: (t) => { const p = smooth('heroY', t, 0.8); return [lerp(p[0], 2, 0.4), lerp(p[1], 2.5, 0.5) + 0.6, lerp(p[2], 1, 0.4)]; }, yaw: 6, pitch: 16, dist: 18, band: 0.46, focus: aAt('heroY', 0.5, 0, 0.8), drift: { dist: 0.15, yaw: 0.1 } },
     { name: 'he comes down to the water', t: SC.R10_reflect.tIn + 0.2, move: 2.6, at: [-2.5, 1.6, 0.2], yaw: 10, pitch: 26, dist: 15, band: 0.44, focus: aAt('heroS', 0.6, 0, 0.6), drift: { dist: -0.1, yaw: 0.15 } },
-    { name: 'who is in the water?', t: at('R10_reflect:1', 0, 3.0), move: 2.2, at: [SWAN[0], 0.7, SWAN[1] + 1.2], yaw: 10, pitch: 34, dist: 7.6, band: 0.5, drift: { dist: -0.06, yaw: 0.15 } },
+    { name: 'who is in the water?', t: at('R10_reflect:1', 0, 3.0), move: 2.2, at: [SWAN[0], 0.5, SWAN[1] + 1.3], yaw: 64, pitch: 30, dist: 8.2, band: 0.5, drift: { dist: -0.06, yaw: 0.15 } },
     { name: 'long white neck', t: at('R10_reflect:3', 0, -0.3), move: 1.8, at: [SWAN[0], 1.6, SWAN[1]], yaw: 14, pitch: 20, dist: 6.8, band: 0.48, drift: { dist: -0.05, yaw: 0.2 } },
-    { name: 'is this me?', t: at('R10_reflect:4', 0, -0.3), move: 1.6, at: [SWAN[0], 1.7, SWAN[1]], yaw: 4, pitch: 22, dist: 5.6, band: 0.48, drift: { dist: -0.03, yaw: 0.15 } },
+    { name: 'is this me?', t: at('R10_reflect:4', 0, -0.3), move: 1.6, at: [SWAN[0], 0.9, SWAN[1] + 0.8], yaw: 56, pitch: 26, dist: 7.2, band: 0.48, drift: { dist: -0.03, yaw: 0.15 } },
     { name: 'the swans come', t: at('R11_family:1', 0, 0.4), move: 2.4, at: [2.2, 1.2, 0.4], yaw: 6, pitch: 28, dist: 15, band: 0.42, drift: { dist: -0.08, yaw: 0.15 } },
     { name: 'be our friend', t: at('R11_family:2', 's1', -0.4), move: 1.8, at: between('heroS', 'swanA', 1.4), yaw: 10, pitch: 22, dist: 9.0, band: 0.46, drift: { dist: -0.04, yaw: 0.15 } },
     { name: 'he flaps for joy', t: at('R11_family:3', 0, -0.2), move: 1.6, at: aAt('heroS', 1.5, 0, 0.6), yaw: 4, pitch: 20, dist: 7.0, band: 0.46, drift: { dist: -0.04, yaw: 0.2 } },

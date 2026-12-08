@@ -252,7 +252,8 @@ export function buildWorld(H, stage) {
         const x0 = Math.cos(a0) * NRX, z0 = Math.sin(a0) * NRZ, x1 = Math.cos(a1) * NRX, z1 = Math.sin(a1) * NRZ;
         const half = Math.hypot(x1 - x0, z1 - z0) / 2 + 0.05, tall = 0.5 - 0.15 * Math.sin(am);
         const sg = rim(half, tall, i % 2 ? C.straw : P2.shade(C.straw, -0.07), `nest rim ${i}`);
-        sg.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); sg.rotation.y = -Math.atan2(z1 - z0, x1 - x0); node.add(sg);
+        let ry = -Math.atan2(z1 - z0, x1 - x0); if (Math.cos(ry) < 0) ry += Math.PI;   // the printed side to the lens
+        sg.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); sg.rotation.y = ry; node.add(sg);
       }
       nest = H.popup(null, null, { node, height: 0.7, x: NEST[0], z: NEST[1], yaw: 0, sway: 0 });
     }

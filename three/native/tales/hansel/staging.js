@@ -190,7 +190,7 @@ export function stageTale({ D, H, stage, world, cast, setMood }) {
   key('hans', l6(4).t0, HR6, { look: 'bird' }); key('gret', l6(4).t0, GR6, { look: 'bird' });
   vis('bird', l6(4).t0 - 1.6, true); key('bird', 0, [23, 10]);
   walk('bird', [[21.5, 8.0], BR6], l6(4).t0 - 1.6, l6(4).t0 + 0.2, { gait: 'hop', y: 0 });
-  key('bird', l6(4).t0 + 0.4, BR6, { look: -100 });
+  key('bird', l6(4).t0 + 0.4, BR6, { look: -45 });
   mood('hans', r6.tIn, 'calm'); mood('gret', r6.tIn, 'calm'); mood('hans', l6(2).t0 + 1.4, 'surprised'); mood('gret', l6(2).t0 + 1.4, 'surprised'); mood('hans', l6(3).t0, 'worried'); mood('gret', l6(3).t0, 'worried');
   mood('hans', l6(5).t0 + 1.0, 'sad'); mood('gret', l6(5).t0 + 1.0, 'sad'); mood('hans', l6(6).t0, 'cry'); mood('gret', l6(6).t0 + 1.6, 'brave');
   walk('bird', [BR6, [22, 9.5], [30, 12]], l6(6).t0 + 0.4, l6(6).t0 + 3.0, { gait: 'fly', y0: 0, y: 3.0 }); vis('bird', l6(6).t0 + 3.0, false);
@@ -272,8 +272,8 @@ export function stageTale({ D, H, stage, world, cast, setMood }) {
   act('witch', tFly, END, (t) => ({ broom: true, hat: 1, pose: { lean: 18, armL: [60, -20], armR: [60, -20], step: 0.6 } }));
   key('witch', tFly - 0.1, W9, { look: 90 });
   const CT = out.chimneyTop;
-  walk('witch', [W9, [W9[0] + 1.4, W9[1] - 0.6], [CT[0] + 1.6, CT[2] + 0.8], [CT[0] + 9, CT[2] - 3]], tFly, tGone, { gait: 'fly', y: 0 });
-  const WY = track([[tFly, 0], [tFly + 1.2, 2.0], [at('R09_oven:6', 's1', 0), 4.2], [tGone, 7.5]], 'io');
+  walk('witch', [W9, [W9[0] + 1.4, W9[1] - 0.6], [CT[0] + 1.4, CT[2] + 0.9], [CT[0] - 6, CT[2] - 2]], tFly, tGone, { gait: 'fly', y: 0 });
+  const WY = track([[tFly, 0], [tFly + 1.2, 2.2], [at('R09_oven:6', 's1', 0), 5.4], [tGone, 8.6]], 'io');
   flyY = (t) => (t > tFly ? WY(t) : 0);
   vis('witch', tGone, false);
   mood('witch', l9(2).t0 + 0.6, 'grumpy'); mood('witch', l9(3).t0 + 2.6, 'sly'); mood('witch', tBang, 'panic');
@@ -361,7 +361,7 @@ export function stageTale({ D, H, stage, world, cast, setMood }) {
     out.props.cage.doorPv.rotation.y = DOOR8(t);
     if (cast.ovenDoor) cast.ovenDoor.rotation.y = ODOOR(t);
     // smoke from the oven chimney (the oven is lit from R07 on); a puff climbs, drifts, and the next one follows
-    out.puffs.forEach((m, i) => { const per = 3.6, ph = ((t / per + i / out.puffs.length) % 1), on = t > r7.tIn - 2; m.visible = on && ph < 0.92; m.position.set(CT[0] + ph * 2.2 + 0.2 * Math.sin(t + i), CT[1] + 0.3 + ph * 4.2, CT[2] - ph * 1.2); m.rotation.y = 0.4 * Math.sin(t * 0.3 + i); m.scale.setScalar(0.55 + 0.0 * ph); });
+    out.puffs.forEach((m, i) => { const per = 3.6, ph = ((t / per + i / out.puffs.length) % 1), on = t > r7.tIn - 2; m.visible = on && ph < 0.92; m.position.set(CT[0] + ph * 2.2 + 0.2 * Math.sin(t + i), CT[1] + 0.3 + ph * 4.2, CT[2] - ph * 1.2); m.rotation.y = 0.4 * Math.sin(t * 0.3 + i); m.scale.setScalar(0.85); });
     // the owl blinks in the dark wood
     const owlOn = t > l5(7).t0 - 1 && t < r5.tOut + 1; A.owl.group.visible = owlOn; A.owl.blink(((t * 0.8) % 1) > 0.1);
   };
@@ -483,7 +483,7 @@ export function stageTale({ D, H, stage, world, cast, setMood }) {
   shot('wide: the candy house', r7.tIn + 0.2, [33.5, 2.2, -4.6], { move: 3.2, yaw: 0, pitch: 28, dist: 22, band: 0.42 });
   shot('a sweet smell', l7(2).t0 - 0.2, [33.8, 1.5, -3.2], { yaw: 14, pitch: 24, dist: 13, band: 0.46 });
   shot('cookie walls, candy roof', l7(3).t0 - 0.4, [34, 2.6, -5.0], { yaw: 4, pitch: 22, dist: 14, band: 0.46 });
-  shot('crunch', l7(4).t0 + 0.4, [34.0, 1.0, -3.8], { yaw: 8, pitch: 20, dist: 10.5, band: 0.46 });
+  shot('crunch', l7(4).t0 + 0.4, [33.8, 1.0, -3.2], { yaw: 34, pitch: 20, dist: 10.5, band: 0.46 });
   shot('full bellies', l7(5).t0 - 0.2, mid('hans', 'gret', -0.4), { yaw: 4, pitch: 26, dist: 10.5, band: 0.46 });
   shot('candies back on the roof', l7(6).t0 + 0.6, [33.4, 2.0, -4.0], { yaw: 8, pitch: 20, dist: 8.5, band: 0.48 });
   // R08

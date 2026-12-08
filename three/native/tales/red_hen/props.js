@@ -4,7 +4,7 @@
 // A prop is a group with one frontal card and, for the round ones, a T card behind it (they read from the side too).
 import * as THREE from 'three';
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
-import { makeCard, prismFold } from 'papercraft/lib/paperkit-3d.js';
+import { makeCard } from 'papercraft/lib/paperkit-3d.js';
 import { actorKit, blob, sym, line, ribbon, D2, PROFILE } from '../../lib/actor.js';
 
 const P = {
@@ -59,21 +59,28 @@ export function buildProps(H) {
     egg: mk((c, ink) => { c.fillStyle = ink(P.egg); blob(c, [[-0.24, 0.02], [0.24, 0.02], [0.28, 0.1], [0.12, 0.16], [-0.12, 0.16], [-0.28, 0.1]]); c.fillStyle = ink(P.yolk); D2.ell(c, 0, 0.11, 0.09, 0.06); }, 0.7, 0.24, 'fried egg', { ppu: 1.8 }),
     cup: mk((c, ink) => { c.fillStyle = ink(P.cup); D2.poly(c, [[-0.13, 0.0], [0.13, 0.0], [0.16, 0.34], [-0.16, 0.34]]); ribbon(c, [[0.14, 0.26], [0.24, 0.2], [0.15, 0.1]], 0.04, 0.04); c.fillStyle = ink(P.milk); D2.ell(c, 0, 0.33, 0.15, 0.04); }, 0.6, 0.42, 'milk cup', { ppu: 1.8 }),
   };
-  // the loaf and the half loaf: solid folded volumes (prismFold: an oval drum of crust under a low faceted dome), so the
-  // bread is bread from every side, in her hands and on the table, never two crossed cards
-  const crust = (Pp) => { Pp.gradient(P.breadDeep, P.bread, 0.7); Pp.innerShade('#5a3414', { alpha: 0.25, blurPx: 6 }); };
-  const dome = (Pp) => { Pp.gradient(P.bread, P.breadLit, 0.8); Pp.layer((g) => { const b = Pp.box; for (let k = 0; k < 3; k++) D2.ell(g, b.x0 + b.w * (0.3 + k * 0.2), b.y0 + b.h * 0.35, b.w * 0.06, b.h * 0.08, -0.6); }, P.crumb, { depth: 0.3 }); };
-  const crumbFace = (Pp) => { Pp.fill(P.crumb); Pp.layer((g) => { const b = Pp.box; for (let k = 0; k < 7; k++) D2.ell(g, b.x0 + b.w * ((k * 0.37) % 1), b.y0 + b.h * ((k * 0.61) % 1), b.w * 0.03, b.h * 0.04); }, P2.shade(P.crumb, -0.12), { depth: 0.2 }); };
-  const fold = (name, fp, { h, roofH, wall, roof }) => {
-    const g = new THREE.Group(); g.name = name;
-    const m = prismFold(fp, { h, roof: 'pyramid', roofH, paper: H.paper, seed: 9100 + name.length, thickness: 0.025, edgeWidth: 0.012, center: true, print: { pxPerUnit: 160, effects: 1 }, paints: { wall, roof } });
-    m.name = name; g.add(m); g.visible = false; H.scene.add(g); return g;
+  // the loaf and the half loaf: solid folded volumes, a strip of crust wrapped over a domed cross-section (its long edges
+  // are folds, no rim) and closed by two end caps: bread from every side, in her hands and on the table, never crossed cards
+  const PROF = [[0.3, 0], [0.33, 0.13], [0.29, 0.28], [0.18, 0.4], [0, 0.45], [-0.18, 0.4], [-0.29, 0.28], [-0.33, 0.13], [-0.3, 0]];   // [z, y]
+  const crust = (Pp) => { Pp.fill(P.bread); Pp.innerShade('#6a3c16', { alpha: 0.18, blurPx: 4 }); };
+  const scored = (Pp) => { Pp.fill(P.bread); Pp.layer((g) => { const b = Pp.box; for (let k = -1; k <= 1; k++) D2.ell(g, b.x0 + b.w * (0.5 + k * 0.27), b.y0 + b.h * 0.5, b.w * 0.07, b.h * 0.28, 0.5); }, P.breadLit, { depth: 0.35 }); };
+  const capCrust = (Pp) => { Pp.fill(P.breadDeep); Pp.innerShade('#4a2a10', { alpha: 0.2, blurPx: 5 }); };
+  const crumbFace = (Pp) => { Pp.fill(P.crumb); Pp.layer((g) => { const b = Pp.box; for (let k = 0; k < 9; k++) D2.ell(g, b.x0 + b.w * (0.15 + ((k * 0.37) % 0.7)), b.y0 + b.h * (0.15 + ((k * 0.61) % 0.6)), b.w * 0.025, b.h * 0.035); }, P2.shade(P.crumb, -0.14), { depth: 0.2 }); Pp.innerShade(P.breadDeep, { alpha: 0.95, blurPx: 3 }); };
+  const solidLoaf = (name, L, { cut = false } = {}) => {
+    const g = new THREE.Group(), body = new THREE.Group(); g.name = name; g.add(body);
+    const o = (paint, seed, extra = {}) => ({ paint, paper: H.paper, thickness: 0.022, edgeWidth: 0.008, pxPerUnit: 170, seed, contact: null, back: 'kraft', ...extra });
+    for (let i = 0; i < PROF.length; i++) {
+      const a = PROF[i], b = PROF[(i + 1) % PROF.length], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const m = makeCard([[-L / 2, 0], [L / 2, 0], [L / 2, len], [-L / 2, len]], o(i === 3 || i === 4 ? scored : crust, 9200 + i, { folds: ['bottom', 'top'] }));
+      m.position.set(0, a[1], a[0]); m.rotation.x = Math.atan2(b[0] - a[0], b[1] - a[1]); m.name = `${name} crust ${i}`; body.add(m);
+    }
+    const capR = makeCard(PROF.map(([z, y]) => [-z, y]), o(cut ? crumbFace : capCrust, 9230)); capR.position.x = L / 2; capR.rotation.y = Math.PI / 2; capR.name = `${name} end`; body.add(capR);
+    const capL = makeCard(PROF.map(([z, y]) => [z, y]), o(capCrust, 9231)); capL.position.x = -L / 2; capL.rotation.y = -Math.PI / 2; capL.name = `${name} end 2`; body.add(capL);
+    if (cut) { body.rotation.y = -Math.PI / 2; body.position.z = -L / 2; }        // the cut end toward the lens
+    g.visible = false; H.scene.add(g); return g;
   };
-  const oval = (rx, rz, n) => Array.from({ length: n }, (_, i) => { const a = Math.PI / 2 + Math.PI / n - i * 2 * Math.PI / n; return [Math.cos(a) * rx, Math.sin(a) * rz]; });
-  out.loaf = fold('loaf', oval(0.58, 0.32, 12), { h: 0.22, roofH: 0.3, wall: crust, roof: dome });
-  // the half: the cut face toward the lens (its first wall and the roof facet above it are crumb), the crust behind
-  const halfFp = [[-0.32, 0], [0.32, 0], ...Array.from({ length: 5 }, (_, i) => { const a = -Math.PI * (i + 1) / 6; return [Math.cos(a) * 0.32, Math.sin(a) * 0.5]; })];
-  out.half = fold('half loaf', halfFp, { h: 0.22, roofH: 0.28, wall: [crumbFace, crust, crust, crust, crust, crust, crust], roof: [crumbFace, dome, dome, dome, dome, dome, dome] });
+  out.loaf = solidLoaf('loaf', 1.05);
+  out.half = solidLoaf('half loaf', 0.5, { cut: true });
   // sandwich layers: flat-ish slices stacked on the bale (each its own card, so each lands when its line comes)
   const slice = (col, deep, h, name, wave = 0) => mk((c, ink) => { c.fillStyle = ink(deep); blob(c, [[-0.5, 0], [0.5, 0], [0.52, h * 0.7], [0.3 + wave, h], [-0.3, h], [-0.52, h * 0.7]]); c.fillStyle = ink(col); blob(c, [[-0.46, h * 0.18], [0.46, h * 0.18], [0.47, h * 0.7], [0.28, h * 0.92], [-0.28, h * 0.92], [-0.47, h * 0.7]]); }, 1.3, h + 0.08, name);
   out.layers = {

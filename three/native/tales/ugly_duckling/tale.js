@@ -117,6 +117,7 @@ const cast = {
 };
 for (const a of Object.values(cast)) { a.group.visible = false; H.scene.add(a.group); }
 cast.heroY.sc = cast.heroY.group.children[0];
+const SIBS = ['d1', 'd2', 'd3', 'd4']; for (const n of SIBS) cast[n].sc = cast[n].group.children[0];   // a year on, the brothers have grown (R11)
 
 // ---- the props and the world ------------------------------------------------------------------------------------------------
 const props = {
@@ -143,6 +144,7 @@ if (!TEST) H.setCameraController(cam);
 
 // the young bird grows over the winter (he is out of sight while it happens)
 const growAt = (t) => (t > D.timeline.byId.R09_spring.tIn ? 1.3 : 1.1);
+const sibAt = (t) => (t > D.timeline.byId.R11_family.tIn ? 0.9 : 0.7);
 
 let still = null, lastT = 0;
 const applyStill = () => {
@@ -160,7 +162,7 @@ D.attach(H, {
     lastT = t;
     if (still) applyStill();
     else if (TEST) { const m = cast.mom; m.group.visible = true; m.group.position.set(-4.4, 0, 5.6); m.group.rotation.y = rad(-30); m.setFace('happy'); m.pose({}); }
-    else { cast.heroY.sc.scale.setScalar(growAt(t)); cast.heroY.s = growAt(t); film.update(t, dt); }
+    else { cast.heroY.sc.scale.setScalar(growAt(t)); cast.heroY.s = growAt(t); for (const n of SIBS) { cast[n].sc.scale.setScalar(sibAt(t)); cast[n].s = sibAt(t); } film.update(t, dt); }
     for (const l of Object.values(life)) l.update(dt, H.target);
   },
   restart() { for (const l of Object.values(life)) l.reset(H.target); if (still || TEST) openAll(still && still.sets); },

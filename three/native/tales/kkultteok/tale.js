@@ -48,6 +48,9 @@
 //           under the voice; pops, paper flaps on every rise, the door creak, the press thud, the thunder flop.
 // BANNED    felt, sticker rims, steam from cold things (the chimney's puffs are the factory's own clouds: the story's),
 //           taps, counting, a moral (cut: "비 오는 날도, 해 뜨는 날도 모두 소중하답니다.").
+// STATUS    2026-12-08: all 12 scenes staged, 122 lines / 130 segs, 596 s; 541 cards; GPU ~490 MB (gpu_mem.py);
+//           check_lines PASS (files, script, order, overlap, speaker). Next: richer actions (the hill climb is a
+//           walk past the hill sails, the hug is a huddle), the dog's walk gait, more life in the hall and dark room.
 import * as THREE from 'three';
 import { createHarness } from 'papercraft/templates/popup-3d/harness.js';
 import { setPrintScale } from 'papercraft/lib/paperkit-3d.js';

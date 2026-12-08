@@ -158,7 +158,7 @@ export function buildWorld(H, stage) {
     // a little hill behind the road's rise, nested sails
     H.stack(-24, -3.5, [0, 1, 2].map((k) => { const [pts, paint] = K.hill(k, 18 - k * 3); return { pts, paint, d: k * 1.6, dx: (k % 2 ? 1 : -1) * 1.5 }; }), { yaw: 0, res: 0.7, edge: EDGE });
     // trees, bushes, flowers, fences: around the road and the yard
-    const trees = [[-41, 4], [-35, -4], [-31, 15.5], [-44, -6], [-15, -10], [-21, -12], [-12, 12], [-3, 11], [5, 6], [-36, 20], [-48, 10], [5.5, -14], [-29, -14], [-46, 22]];
+    const trees = [[-41, 4], [-35, -4], [-35, 1.5], [-44, -6], [-15, -10], [-21, -12], [-12, 12], [-3, 11], [5, 6], [-51, 2], [-48, 10], [5.5, -14], [-29, -14], [-50, 21]];
     for (const [x, z] of trees) put(K.tree(), x, z, { cross: true, sway: 0.12, res: 0.8 });
     for (let i = 0; i < 34; i++) {
       const x = rr(-50, 5), z = rr(-14, 22);

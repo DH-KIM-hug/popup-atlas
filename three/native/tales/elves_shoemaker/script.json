@@ -1354,6 +1354,7 @@
     {
      "id": "R10:9",
      "text": "우리는 멋쟁이, 반짝반짝 새 옷! 이제 구두는 안 만들래!",
+     "simultaneous": true,
      "before": [],
      "after": [],
      "segs": [
@@ -1412,6 +1413,7 @@
     {
      "id": "R11:2",
      "text": "야호!",
+     "simultaneous": true,
      "before": [],
      "after": [],
      "segs": [

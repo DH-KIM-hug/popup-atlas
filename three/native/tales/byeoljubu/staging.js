@@ -287,6 +287,10 @@ export function stageTale({ D, H, stage, cast, props, world }) {
     }
     // the gate's middle door: its leaves stand with the gate and swing in when the crab bids them enter
     { const lv = world.handles.leaves, gh = world.handles.gate; lv.group.visible = (gh.p ?? 0) > 0.98 && t < S10.tIn; const a = ease.io(clamp((t - tDoor) / 0.9)) * rad(84); lv.left.rotation.y = a; lv.right.rotation.y = -a; }
+    // the school of fish (R06 line 5): seven fish cross from right to left in front of the two, wiggling
+    { const L5 = L('R06_dive:5'), f0 = L5.t0 - 0.6, f1 = L5.t1 + 1.6;
+      props.fish.forEach((f, i) => { const on = t > f0 && t < f1; f.visible = on; if (!on) return; const u = (t - f0) / (f1 - f0), row = i % 3, col = Math.floor(i / 3);
+        f.position.set(lerp(-9.5, -25.5, u) + col * 0.9 + row * 0.35, 1.7 + row * 0.42 + 0.08 * Math.sin(t * 3 + i), 7.0 + row * 0.5 - col * 0.3); f.rotation.set(0, 0.25 * Math.sin(t * 9 + i * 1.3), 0.06 * Math.sin(t * 5 + i)); }); }
     // props
     props.scroll.visible = t > tScroll && t < S6.tIn;
     props.gourdSage.visible = t > tGourd && t < tGive;

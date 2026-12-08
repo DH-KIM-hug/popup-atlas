@@ -258,7 +258,9 @@ export function stageTale({ D, H, stage, rabbit, turtle, crit, owl, raccoon, pro
 
   // ---- one moment ---------------------------------------------------------------------------------------------------------------
   let moodKey = '';
+  const LATE = ['drum', 'dream', 'podium', 'party'].map((n) => stage.sets[n]).flat();   // sets that wait folded: off the page until they rise
   const update = (t) => {
+    for (const h of LATE) h.group.visible = (h.p ?? 0) > 0.002;
     const r = rabbitAt(t);
     rabbit.group.visible = r.vis;
     rabbit.group.position.set(r.x, r.y, r.z);
