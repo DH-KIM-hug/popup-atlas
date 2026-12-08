@@ -106,7 +106,10 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 async def run(a):
     from playwright.async_api import async_playwright
     src = os.path.expanduser(a.src)
-    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=src))
+    class Server(http.server.ThreadingHTTPServer):
+        request_queue_size = 512      # 톡톡 preloads ~100 files at once; the default backlog (5) reset most of them,
+        daemon_threads = True         # so its read button stayed hidden or the read script failed to load
+    srv = Server(('127.0.0.1', 0), functools.partial(Quiet, directory=src))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     port = srv.server_address[1]
     errors = []
@@ -125,14 +128,18 @@ async def run(a):
         done, t = False, 0
         while t < a.limit:
             await pg.wait_for_timeout(2000); t += 2
-            st = await pg.evaluate('(() => { const r = window.__READ; return r ? { done: !!r.done, said: r.said, lines: r.lines } : null; })()')
+            # the end: readPlay's window.__READ.done, or the engine's end screen (a tale that reads with its own scene code,
+            # elves_shoemaker, never makes window.__READ)
+            st = await pg.evaluate('''(() => { const r = window.__READ, es = document.querySelector('#endScreen');
+              return { done: !!(r && r.done), end: !!(es && !es.hidden), said: r ? r.said : null, lines: r ? r.lines : null }; })()''')
             if t % 60 == 0: print(f'  {a.tale} {t:4d} s', st, flush=True)
-            if st and st['done']: done = True; break
+            if st['done'] or st['end']: done = True; break
         await pg.wait_for_timeout(4000 if done else 0)        # the closing music and the last stops
         out = await pg.evaluate('''(() => { const r = window.__READ || {}; return { events: window.__TT.ev, seconds: Math.round(performance.now() - window.__TT.t0) / 1000,
           read: { done: !!r.done, lines: r.lines, said: r.said, scenes: r.scenes, missing: r.missing, unknown: r.unknown, timeouts: r.timeouts, chosen: r.chosen } }; })()''')
         await b.close()
     srv.shutdown()
+    out['read']['done'] = out['read']['done'] or done
     out = {'tale': a.tale, 'captured': datetime.datetime.now().isoformat(timespec='seconds'), 'clicked': t_click, **out, 'pageErrors': errors[:10]}
     path = a.out or os.path.join(REPO, 'artifacts', 'native', a.tale, 'tt_trace.json')
     os.makedirs(os.path.dirname(path), exist_ok=True)

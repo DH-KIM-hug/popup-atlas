@@ -27,7 +27,7 @@ import argparse, collections, datetime, json, os, re, shutil, subprocess, sys
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 NATIVE = os.path.join(REPO, 'threejs', 'public', 'native')
 NEAR = 1.0          # a sound this close to a line's start or end stays pinned to it
-VOICE_FNS = {'playUrl', 'voice', 'stopNarration', 'narStopped', 'voiceIdle', 'mediaNarration', 'prefetchClips', 'narHold'}
+VOICE_FNS = {'playUrl', 'playTogether', 'voice', 'stopNarration', 'narStopped', 'voiceIdle', 'mediaNarration', 'prefetchClips', 'narHold'}
 SKIP_FNS = {'preloadSfx', 'preloadMusic', 'preloadAll', 'unlock', 'hasSting', 'countBeat', 'countPop', 'stopBgm', 'stopAmbient',
             'bgmNow', 'narInfo', 'stingKinds', 'ready', 'muted', 'isMuted', 'setMuted', 'mute'}
 
@@ -50,6 +50,16 @@ def probe(path):
     return round(float(out), 3) if out else None
 
 
+PEAKS = {}
+def peak_of(path):
+    """A file's sample peak, linear (ffmpeg volumedetect), for the director's pile check."""
+    if path not in PEAKS:
+        err = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True).stderr
+        m = re.search(r'max_volume:\s*(-?[\d.]+) dB', err)
+        PEAKS[path] = round(10 ** (float(m.group(1)) / 20), 3) if m else 1.0
+    return PEAKS[path]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('tale'); ap.add_argument('--src', default='~/projects/2026/patjuk-game'); ap.add_argument('--trace', default='')
@@ -68,12 +78,18 @@ def main():
         if e['k'] == 'media' and e['e'] == 'ended': ends[e['src']].append(e['t'])
     used, tt = set(), []
     for e in ev:
-        if e['k'] != 'fx' or e['fn'] != 'playUrl' or not e['a'] or not isinstance(e['a'][0], str): continue
-        p = next((i for i, m in enumerate(plays) if i not in used and m['t'] >= e['t'] - 0.05 and m['t'] - e['t'] < 3), None)
-        if p is None: continue
-        used.add(p); m = plays[p]
-        end = next((x for x in ends[m['src']] if x >= m['t']), m['t'] + (m.get('dur') or 0))
-        tt.append({'name': os.path.basename(e['a'][0].split('?')[0]), 't0': m['t'], 't1': end})
+        if e['k'] != 'fx' or not e['a']: continue
+        if e['fn'] == 'playUrl' and isinstance(e['a'][0], str): urls = [e['a'][0]]
+        elif e['fn'] == 'playTogether' and isinstance(e['a'][0], list): urls = [u for u in e['a'][0] if isinstance(u, str)]   # a chorus
+        else: continue
+        got = []
+        for _ in urls:
+            p = next((i for i, m in enumerate(plays) if i not in used and m['t'] >= e['t'] - 0.05 and m['t'] - e['t'] < 3), None)
+            if p is None: break
+            used.add(p); got.append(plays[p])
+        if not urls or not got: continue
+        end = max(next((x for x in ends[m['src']] if x >= m['t']), m['t'] + (m.get('dur') or 0)) for m in got)
+        tt.append({'name': os.path.basename(urls[0].split('?')[0]), 't0': min(m['t'] for m in got), 't1': end})   # a chorus: its first voice
 
     # ---- this tale's segs, and the knots ----------------------------------------------------------------------------------
     segs = [(os.path.basename(g['clip']), L['id'], k, sc['key'], si) for si, sc in enumerate(script['scenes']) if sc.get('staged', True)
@@ -133,7 +149,7 @@ def main():
         if not f: unplayed['missing file ' + rel] += 1; return
         at = pin(t)
         if at is None: dropped[why or rel] += 1; return
-        it = {'file': f, 'bus': bus, 'gain': round(gain, 4), 'at': at, 'len': ln}
+        it = {'file': f, 'bus': bus, 'gain': round(gain, 4), 'at': at, 'len': ln, 'pk': peak_of(os.path.join(src, 'sounds', f[3:]))}
         if rate != 1: it['rate'] = rate
         if dur: it['dur'] = round(dur, 3)
         if off: it['off'] = round(off, 3)
@@ -197,27 +213,34 @@ def main():
             fade_in = opt.get('fadeIn', 0.8) if fn == 'ambient' else 0.3
             st, sf = life(e, 0.8 if fn == 'ambient' else 0.4)
             dur = opt.get('dur')
+            if fn == 'music':                                # 톡톡: plays min(dur, file - offset) s, the last `fade` s fading,
+                off = opt.get('offset', 0)                   # unless its handle is stopped first (fade f)
+                ln_play = min(dur or ln, ln - off)
+                if st is not None and st < t + ln_play - 0.05:
+                    play, fade_out = min(ln_play, st - t + sf), sf
+                else:
+                    play, fade_out = ln_play, min(opt.get('fade', 1.2), max(0.0, ln_play - 0.3))
+                it = {'file': f, 'bus': 'Music', 'gain': round(vol, 4), 'at': pin(t, oneshot=False), 'len': ln, 'dur': round(play, 3),
+                      'fadeIn': fade_in, 'fadeOut': round(fade_out, 3), 'tt': round(t - t_click, 2), 'why': f'music {name}'}
+                if off: it['off'] = off
+                items.append(it)
+                continue
             stops = [x for x in [st, (t + max(0, dur - 1.2)) if dur else None] if x is not None]
             stop_at = min(stops) if stops else None
             fade_out = sf if (st is not None and stop_at == st) else (min(1.2, dur / 2) if dur else 0.8)
-            if fn == 'music':
-                off = opt.get('offset', 0)
-                ln_play = min(dur or ln, ln - off)
-                fade_out = opt.get('fade', 1.2) if stop_at is None or stop_at >= t + ln_play - 0.05 else sf
-                stop_at = min(stop_at, t + ln_play) if stop_at is not None else t + ln_play
             at = pin(t, oneshot=False)
             if not loop:
-                play = min(ln - (opt.get('offset', 0) if fn == 'music' else 0), (stop_at - t + fade_out) if stop_at is not None else ln)
-                it = {'file': f, 'bus': 'Ambience' if fn == 'ambient' else 'Music', 'gain': round(vol, 4), 'at': at, 'len': ln, 'dur': round(play, 3),
-                      'fadeIn': fade_in, 'fadeOut': round(fade_out, 3), 'tt': round(t - t_click, 2), 'why': f'{fn} {name}'}
-                if fn == 'music' and opt.get('offset'): it['off'] = opt['offset']
-                items.append(it)
+                play = min(ln, (stop_at - t + fade_out) if stop_at is not None else ln)
+                items.append({'file': f, 'bus': 'Ambience', 'gain': round(vol, 4), 'at': at, 'len': ln, 'dur': round(play, 3),
+                              'fadeIn': fade_in, 'fadeOut': round(fade_out, 3), 'tt': round(t - t_click, 2), 'why': f'{fn} {name}'})
             else:
                 items.append({'file': f, 'bus': 'Ambience', 'gain': round(vol, 4), 'loop': True, 'src': ln, 'from': at,
                               'to': pin(stop_at, oneshot=False) if stop_at is not None else None, 'fadeIn': fade_in, 'fadeOut': round(fade_out, 3),
                               'tt': round(t - t_click, 2), 'why': f'ambient {name}'})
         elif fn == 'bgm' and name:
             if e.get('same'): continue                       # the same music asked again: its setVol is in the handle's calls
+            if e.get('ret') in (None, False) and any(x['k'] == 'fx' and x['fn'] == 'bgm' and x['t'] > t and x.get('a') and x['a'][0] == name for x in ev):
+                unplayed['bgm not loaded yet, asked again later'] += 1; continue   # 톡톡 asks again until the file is in
             f, ln = file_of('music/' + name, False)
             if not f: unplayed['missing file music/' + name] += 1; continue
             vol = opt.get('vol', 0.2)
@@ -239,6 +262,15 @@ def main():
         else:
             unplayed[fn] += 1
 
+    # ---- the same file twice at one instant (two code paths in 톡톡 asking for one thud) is one sound, not twice as loud --
+    kept, merged = [], 0
+    for it in items:
+        if not it.get('loop') and any(not o.get('loop') and o['file'] == it['file'] and abs(o['tt'] - it['tt']) < 0.03
+                                      and o.get('off') == it.get('off') and o.get('rate') == it.get('rate') for o in kept[-12:]):
+            merged += 1; continue
+        kept.append(it)
+    items = kept
+
     # ---- copy the files, write sound.json --------------------------------------------------------------------------------
     dst = os.path.join(NATIVE, 'sound', 'tt')
     for rel in files:
@@ -257,12 +289,13 @@ def main():
     idx = os.path.join(dst, 'tales.json')
     have = set(json.load(open(idx))) if os.path.isfile(idx) else set()
     json.dump(sorted(have | {a.tale}), open(idx, 'w'))
-    rep = {'tale': a.tale, 'voiceClips': {'tt': len(tt), 'tale': len(segs), 'matched': found},
+    lines = {g[1] for g in segs}; lines_hit = {c['seg'][1] for c in tt if c['seg']}
+    rep = {'tale': a.tale, 'voiceClips': {'tt': len(tt), 'tale': len(segs), 'matched': found}, 'lines': {'tale': len(lines), 'matched': len(lines_hit)},
            'items': collections.Counter(it['why'].split(' ')[0] for it in items), 'files': len(files),
            'kb': round(sum(os.path.getsize(os.path.join(src, 'sounds', r)) for r in files) / 1024),
-           'dropped (in cut lines)': dict(dropped), 'unplayed': dict(unplayed), 'notLoadedIn톡톡': dict(notloaded), 'out': path}
+           'dropped (in cut lines)': dict(dropped), 'merged (one sound twice at once)': merged, 'unplayed': dict(unplayed), 'notLoadedIn톡톡': dict(notloaded), 'out': path}
     print(json.dumps(rep, ensure_ascii=False))
-    return 0 if segs and found >= 0.9 * len(segs) else 1
+    return 0 if lines and len(lines_hit) >= 0.9 * len(lines) else 1   # a chorus line is one 톡톡 play but a seg per voice here
 
 
 if __name__ == '__main__':

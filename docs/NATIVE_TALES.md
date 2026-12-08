@@ -111,8 +111,22 @@ The user expects every tale's lines, music and effects to be 톡톡 동화극장
   against the manifest; `?ownsound` plays them instead). One-shots can carry a start offset, a cut and fades; music
   loops carry 톡톡's dips and volume changes; the duck is 톡톡's (-6.9 dB). `tools/native/mix_audio.py` mixes the same.
 - `tools/native/tt_sync.py [tale ...] --jobs 5` does both for many tales and runs `check_lines.py --source`, which
-  shows a line 톡톡 rewrote. Re-import it with `import_read.py <tale>`: a reworded line keeps its id (safe); an added
-  or removed line shifts the ids the staging uses, so look first. Tales that pick a round at random in 톡톡
+  shows a line 톡톡 rewrote and a line whose recording 톡톡 re-trimmed (`_t1` clips) or re-recorded (`newClips`).
+  Re-import it with `import_read.py <tale>`: a reworded line or a new clip keeps its id (safe); an added or removed
+  line shifts the ids the staging uses, so look first. Then run `tt_sound.py <tale>` again (the pins name clips).
+- The capture serves the 톡톡 repo itself; the page preloads about a hundred files at once, so the server's backlog is
+  raised (Python's default of 5 reset most requests: the read button stayed hidden, sounds were not loaded when
+  called, and 톡톡 asked for its music again every second). `tt_sound.py` reports calls that found no loaded file
+  (`notLoadedIn톡톡`); if music or a bed is among them, capture that tale again.
+- A chorus (`playTogether`, every voice at once) counts as one voice event on its first voice's seg; the report's
+  `lines` (matched / this tale's lines) is what passes or fails (90 %).
+- The capture ends on `window.__READ.done` or on 톡톡's end screen (`#endScreen` shown): elves_shoemaker reads with its
+  own scene code and never makes `window.__READ`.
+- In the player (`lib/director.js`): a run of one-shots that came at most 1.5 s apart in one gap keeps 톡톡's rhythm
+  instead of being squeezed with the gap (three thuds 0.3 s apart stay 0.3 s apart), going on under the next line for
+  at most 2.5 s (the rest is left out); the same file twice at one instant is played once (`tt_sound.py` merges it);
+  effects starting within 0.12 s of each other whose file peaks (`pk`) times gains sum past 1 are turned down
+  together, so no tale clips (`mix_audio.py` peak, 2026-12-09: highest -0.3 dBFS, 30 tales). Tales that pick a round at random in 톡톡
   (byeoljubu, red_hen, witch_candy) are captured with the round the tale stages (`--mix`).
 
 ## On the shelf

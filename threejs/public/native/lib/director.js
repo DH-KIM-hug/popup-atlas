@@ -147,6 +147,11 @@ export async function createDirector({ base, staging = {}, speakers = {} }) {
       return t == null ? null : Math.max(0, t);
     };
     const end = tl.duration - 0.3; let lost = 0;
+    // a quick run of sounds (쿵, 쿵, 쿵 as the animals land) keeps its rhythm: a one-shot that came at most RUN s after the
+    // one before it in 톡톡, in the same gap between lines, follows it by the same time here, however much the gap shrank;
+    // a run longer than its gap goes on under the next line, but no more than SPILL s into it (the rest is left out)
+    const RUN = 1.5, SPILL = 2.5, sameGap = (a, b) => !!(a && b && a.lo && b.lo && a.hi && b.hi && a.lo.join() === b.lo.join() && a.hi.join() === b.hi.join());
+    let prev = null, spilled = 0;
     for (const it of tt.items) {
       const u = new URL('sound/' + it.file, lib).href, key = 'sound/' + it.file;
       if (it.loop) {
@@ -155,12 +160,27 @@ export async function createDirector({ base, staging = {}, speakers = {} }) {
         const env = (it.env || []).map(([a, g, r]) => [when(a), g, r]).filter((e) => e[0] != null && e[0] > t0 && e[0] < t1).sort((x, y) => x[0] - y[0]);
         plan.push({ url: u, key, t: t0, dur: t1 - t0, src: it.src, gain: it.gain, bus: it.bus, loop: true, stop: t1, fadeIn: it.fadeIn ?? 1.5, fadeOut: it.fadeOut ?? 1.5, env, tt: it.why });
       } else {
-        const t = when(it.at); if (t == null) { lost++; continue; }
+        let t = when(it.at); if (t == null) { lost++; continue; }
+        const inRun = prev && it.tt != null && prev.tt != null && it.tt >= prev.tt && it.tt - prev.tt <= RUN && sameGap(it.at, prev.at);
+        if (inRun) t = prev.t + (it.tt - prev.tt);
+        prev = { tt: it.tt, at: it.at, t };                // the run goes on from here even when this one is left out
+        if (inRun) { const hi = segT(...it.at.hi); if (hi != null && t > hi + SPILL) { spilled++; continue; } }
         const rate = it.rate || 1, dur = it.dur ?? (it.len - (it.off || 0)) / rate;
-        plan.push({ url: u, key, t, dur, gain: it.gain, bus: it.bus, rate, off: it.off || 0, fadeIn: it.fadeIn || 0, fadeOut: it.fadeOut || 0, cut: it.dur != null, tt: it.why });
+        plan.push({ url: u, key, t, dur, gain: it.gain, bus: it.bus, rate, off: it.off || 0, fadeIn: it.fadeIn || 0, fadeOut: it.fadeOut || 0, cut: it.dur != null, tt: it.why, pk: it.pk });
       }
     }
+    // a pile of effects at one instant (a door and a thud, four animals at once) must not add up past full scale: the
+    // file peaks (pk, tools/native/tt_sound.py) times the gains of effects starting within PILE s of each other may sum
+    // to 1 at most, else the whole pile is turned down together (a few dB, only there)
+    const PILE = 0.12, fx = plan.filter((p) => p.pk && !p.loop && p.bus === 'SFX').sort((a, b) => a.t - b.t);
+    for (let i = 0; i < fx.length;) {
+      let j = i + 1; while (j < fx.length && fx[j].t - fx[j - 1].t <= PILE) j++;
+      const sum = fx.slice(i, j).reduce((v, p) => v + p.gain * p.pk, 0);
+      if (j - i > 1 && sum > 1) for (let k = i; k < j; k++) fx[k].gain /= sum;
+      i = j;
+    }
     if (lost) console.warn(`director: ${lost} 톡톡 sounds lost their line (script changed since tools/native/tt_sound.py)`);
+    if (spilled) console.info(`director: ${spilled} 톡톡 sounds left out at the end of runs longer than their gap`);
   }
 
   // ---- the page: captions, the scene tab, the two chip buttons, the start card --------------------------------------
