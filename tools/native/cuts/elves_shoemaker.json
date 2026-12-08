@@ -1,0 +1,8 @@
+{
+ "scenes": [],
+ "lines": [],
+ "clips": {
+  "우리는 멋쟁이, 반짝반짝 새 옷! 이제 구두는 안 만들래!": ["audio/el/elves_shoemaker/elfa_21c77d2cea.mp3", "audio/el/elves_shoemaker/elfb_784968577b.mp3"],
+  "야호!": ["audio/el/elves_shoemaker/elfa_761b7a1da2.mp3", "audio/el/elves_shoemaker/elfb_2397678ec5.mp3"]
+ }
+}
