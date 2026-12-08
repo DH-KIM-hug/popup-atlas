@@ -7,7 +7,7 @@ Reads (never writes) the 톡톡 repo:
     tales/<tale>/read_script_el.json     scenes -> lines -> segs [speaker, text, emotion, direction], before / after verbs
     tales/<tale>/read_narration_el.js    line text -> clip path, or a list of clip paths (one per seg, in order)
     tales/<tale>/narration_el.js         VOICE_LINES: the extra shouts the script calls with vo:<id>
-Applies tools/native/tale_cuts.json (scenes and lines the book leaves out: quizzes, counting, morals), measures every
+Applies tools/native/tale_cuts.json and tools/native/cuts/<tale>.json (its keys win) (scenes and lines the book leaves out: quizzes, counting, morals), measures every
 clip with ffprobe / ffmpeg (length, the voiced span, a 30 Hz loudness envelope for the mouth), copies the clips to
 <out>/<tale>/voice/ and writes <out>/<tale>/script.json:
 
@@ -70,13 +70,17 @@ def main():
     ap.add_argument('tale')
     ap.add_argument('--src', default=os.path.expanduser('~/projects/2026/patjuk-game'))
     ap.add_argument('--out', default=os.path.join(REPO, 'threejs', 'public', 'native', 'tales'))
+    ap.add_argument('--allow-missing', action='store_true', help='drop a line that has no recording (listed as SKIPPED) instead of failing')
     a = ap.parse_args()
     src_tale = os.path.join(a.src, 'tales', a.tale)
     script = json.load(open(os.path.join(src_tale, 'read_script_el.json'), encoding='utf-8'))
     clips = js_objects(os.path.join(src_tale, 'read_narration_el.js')).get('NARRATION_CLIPS', {})
     shouts = js_objects(os.path.join(src_tale, 'narration_el.js')).get('VOICE_LINES', {})
     cuts = json.load(open(os.path.join(HERE, 'tale_cuts.json'), encoding='utf-8')).get(a.tale, {})
+    own = os.path.join(HERE, 'cuts', a.tale + '.json')   # one file per tale: tales made in parallel never edit one table
+    if os.path.exists(own): cuts = {**cuts, **json.load(open(own, encoding='utf-8'))}
     cut_scenes, cut_lines, build = set(cuts.get('scenes', [])), set(cuts.get('lines', [])), cuts.get('build')
+    clips.update(cuts.get('clips', {}))   # line text -> a 톡톡 clip path (or a list, one per seg) the narration table lacks
     out_dir = os.path.join(a.out, a.tale); voice_dir = os.path.join(out_dir, 'voice')
     os.makedirs(voice_dir, exist_ok=True)
     seen, problems, used_cut_lines = {}, [], set()
@@ -101,16 +105,18 @@ def main():
             if ln['text'] in cut_lines: used_cut_lines.add(ln['text']); continue
             rec = clips.get(ln['text'])
             if rec is None:
+                if a.allow_missing: print(f'SKIPPED {sc["key"]} line {k + 1} (no recording): {ln["text"]}'); continue
                 problems.append(f'{sc["key"]} line {k + 1} has no recording: {ln["text"]}'); continue
             rec = rec if isinstance(rec, list) else [rec]
             if len(rec) != len(ln['segs']):
                 problems.append(f'{sc["key"]} line {k + 1}: {len(ln["segs"])} segs but {len(rec)} clips'); continue
             segs = []
-            for (who, text, emotion, direction), rel in zip(ln['segs'], rec):
+            for seg, rel in zip(ln['segs'], rec):
+                who, text, emotion, direction = (list(seg) + [None] * 4)[:4]   # some scripts leave out the direction
                 c = take(rel)
                 if c: segs.append({'who': who, 'text': text, 'emotion': emotion, 'direction': direction, **c})
             lines.append({'id': f'{sc["key"]}:{len(lines) + 1}', 'text': ln['text'], 'before': ln.get('before', []), 'after': ln.get('after', []), 'segs': segs})
-        scenes.append({'key': sc['key'], 'card': sc['card'], 'set': sc['set'], 'enter': sc.get('enter', []),
+        scenes.append({'key': sc['key'], 'card': sc.get('card') or sc['key'], 'set': sc.get('set'), 'enter': sc.get('enter', []),
                        'staged': (sc['key'] in build) if build is not None else True, 'lines': lines})
     for t in cut_lines - used_cut_lines: problems.append(f'cut line not found in the script (text changed?): {t}')
     for k in cut_scenes - {s['key'] for s in script['scenes']}: problems.append(f'cut scene not found in the script: {k}')
@@ -134,7 +140,7 @@ def main():
     print(f'{a.tale}: {len(scenes)} scenes, {n_lines} lines, {n_segs} segs, {len(seen)} clips copied to {os.path.relpath(voice_dir, REPO)}')
     for s in scenes:
         t = sum(sg['dur'] for l in s['lines'] for sg in l['segs'])
-        print(f'  {s["key"]:14s} {s["card"]:10s} set={s["set"]:10s} lines={len(s["lines"]):2d} voice={t:6.2f} s staged={s["staged"]}')
+        print(f'  {s["key"]:14s} {str(s["card"]):10s} set={str(s["set"]):10s} lines={len(s["lines"]):2d} voice={t:6.2f} s staged={s["staged"]}')
     print('  cut:', sorted(cut_scenes), [t[:18] + '…' for t in sorted(cut_lines)])
 
 

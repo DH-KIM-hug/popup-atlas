@@ -43,6 +43,8 @@ def check_files(tale_dir, script):
 
 def check_source(tale, script, src):
     cuts = json.load(open(os.path.join(REPO, 'tools', 'native', 'tale_cuts.json'), encoding='utf-8')).get(tale, {})
+    own = os.path.join(REPO, 'tools', 'native', 'cuts', tale + '.json')   # the per-tale cuts file, as import_read.py reads it
+    if os.path.exists(own): cuts = {**cuts, **json.load(open(own, encoding='utf-8'))}
     source = json.load(open(os.path.join(os.path.expanduser(src), 'tales', tale, 'read_script_el.json'), encoding='utf-8'))
     cut_scenes, cut_lines = set(cuts.get('scenes', [])), set(cuts.get('lines', []))       # scene keys; lines by their exact text
     bad, kept, dropped = [], 0, []
