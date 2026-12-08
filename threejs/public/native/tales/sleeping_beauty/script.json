@@ -1,0 +1,1892 @@
+{
+ "tale": "sleeping_beauty",
+ "title": "잠자는 숲속의 공주",
+ "source": "톡톡 동화극장 tales/sleeping_beauty/read_script_el.json (voices: audio/el/sleeping_beauty/)",
+ "gaps": {
+  "line": 0.7,
+  "scene": 1.5,
+  "seg": 0.12
+ },
+ "envHz": 30,
+ "scenes": [
+  {
+   "key": "R01_baby",
+   "card": "기다리던 아기",
+   "set": "sb_bg_room",
+   "enter": [
+    "king:at:360,505:joy",
+    "queen:at:640,505:joy",
+    "cradle:set",
+    "baby:look:sleep",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R01_baby:1",
+     "text": "왕과 왕비는 오래오래 아기를 기다렸어요. 드디어 예쁜 공주님이 태어났어요!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕과 왕비는 오래오래 아기를 기다렸어요. 드디어 예쁜 공주님이 태어났어요!",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, brightening at the end]",
+       "clip": "voice/nar_51a1b0db00.mp3",
+       "dur": 6.4,
+       "lead": 0.066,
+       "tail": 0.052,
+       "env": "006997699699999745652786688776785410365677758888889957888875344116648512331662542100023332222211000000000011111002982388699985421121977400039557479984275656558304667756841100888887665553211000"
+      }
+     ]
+    },
+    {
+     "id": "R01_baby:2",
+     "text": "성 안에서 왕이 기쁜 목소리로 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "성 안에서 왕이 기쁜 목소리로 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_36bf4904e2.mp3",
+       "dur": 3.12,
+       "lead": 0.051,
+       "tail": 0.106,
+       "env": "000159989997887611677777543339974589720227610005778898212158548546445442431000333222211110000"
+      }
+     ]
+    },
+    {
+     "id": "R01_baby:3",
+     "text": "온 나라 사람들을 불러 잔치를 열자!",
+     "before": [
+      "king:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "king",
+       "text": "온 나라 사람들을 불러 잔치를 열자!",
+       "emotion": "happy",
+       "direction": "[proud happy father, warm, hearty, not shouting]",
+       "clip": "voice/king_40b4ec8360.mp3",
+       "dur": 2.88,
+       "lead": 0.057,
+       "tail": 0.261,
+       "env": "01477988999886887453877678566494996237876988531000556778347576876899953676232100000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_baby:4",
+     "text": "요람이 흔들흔들, 방울이 딸랑딸랑 울렸어요.",
+     "before": [
+      "fx:creak",
+      "cradle:rock",
+      "pop:560,245,딸랑"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "요람이 흔들흔들, 방울이 딸랑딸랑 울렸어요.",
+       "emotion": null,
+       "direction": "[light, warm]",
+       "clip": "voice/nar_8b17c2569b.mp3",
+       "dur": 4.48,
+       "lead": 0.058,
+       "tail": 0.124,
+       "env": "00599949987999974447777626777777533686541232211000000000000000155655565378740006665556655553008887766555652577767631100444322221110000"
+      }
+     ]
+    },
+    {
+     "id": "R01_baby:5",
+     "text": "아기는 까르르 웃었어요.",
+     "before": [
+      "baby:look:giggle",
+      "fx:giggle",
+      "pop:500,275,까르르"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아기는 까르르 웃었어요.",
+       "emotion": "happy",
+       "direction": "[light, smiling, short]",
+       "clip": "voice/nar_fda6f76300.mp3",
+       "dur": 2.16,
+       "lead": 0.09,
+       "tail": 0.081,
+       "env": "0004765237767987766300387746994298997566417971000576654432221000"
+      }
+     ]
+    },
+    {
+     "id": "R01_baby:6",
+     "text": "왕비는 아기의 볼을 살살 쓰다듬으며 방긋 웃었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕비는 아기의 볼을 살살 쓰다듬으며 방긋 웃었어요.",
+       "emotion": null,
+       "direction": "[soft, tender]",
+       "clip": "voice/nar_9b887e47aa.mp3",
+       "dur": 4.48,
+       "lead": 0.064,
+       "tail": 0.103,
+       "env": "00586577479889999998432104566423999941287469976311343345631478611121677415655544334444452000013454331003740145313631000033222111110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R02_plates",
+   "card": "접시 일곱, 요정 여덟",
+   "set": "sb_bg_hall",
+   "enter": [
+    "plates:7",
+    "fairies:row",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R02_plates:1",
+     "text": "잔칫날, 성 안 식탁에 손님 맞을 준비가 한창이었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "잔칫날, 성 안 식탁에 손님 맞을 준비가 한창이었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_058e2f0ffa.mp3",
+       "dur": 4.32,
+       "lead": 0.037,
+       "tail": 0.068,
+       "env": "002576741339997555432210000000000001798899773461002578227778777622148777678899417761266641740573466632346789742100023333222221000"
+      }
+     ]
+    },
+    {
+     "id": "R02_plates:2",
+     "text": "요정 일곱 명을 아기의 대모로 모셨어요. 금 접시도 일곱 개 놓았지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "요정 일곱 명을 아기의 대모로 모셨어요. 금 접시도 일곱 개 놓았지요.",
+       "emotion": null,
+       "direction": "[calm, clear, slow]",
+       "clip": "voice/nar_b69b584ccf.mp3",
+       "dur": 5.68,
+       "lead": 0.064,
+       "tail": 0.092,
+       "env": "00699921999862898845977799776666777774540436641168895013467789985795445323411000433222222110000000000000034989873981122248414777888620889736930027755445430001113211110000"
+      }
+     ]
+    },
+    {
+     "id": "R02_plates:3",
+     "text": "요정들은 알록달록 고운 옷을 입고 나란히 서 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "요정들은 알록달록 고운 옷을 입고 나란히 서 있었어요.",
+       "emotion": null,
+       "direction": "[calm, bright]",
+       "clip": "voice/nar_584491e972.mp3",
+       "dur": 4.4,
+       "lead": 0.09,
+       "tail": 0.058,
+       "env": "001897179999559559887888330356678777630002977778851012258988767898313834410000126664210002246553779789721366641155110004432221111000"
+      }
+     ]
+    },
+    {
+     "id": "R02_plates:4",
+     "text": "그런데 저기, 요정이 한 명 더 왔어요!",
+     "before": [
+      "fx:door"
+     ],
+     "after": [
+      "old:enter"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그런데 저기, 요정이 한 명 더 왔어요!",
+       "emotion": "toneup",
+       "direction": "[lightly surprised, pointing]",
+       "clip": "voice/nar_4876eeedfd.mp3",
+       "dur": 3.28,
+       "lead": 0.118,
+       "tail": 0.222,
+       "env": "00014438978589877777402446952499886953100000000697639668786367855123378983111198777655564110000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_plates:5",
+     "text": "접시 하나에 요정 한 명씩 서자, 요정 한 명이 남았어요.",
+     "before": [
+      "match:strips"
+     ],
+     "after": [
+      "glow:old",
+      "old:hop",
+      "match:clear"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "접시 하나에 요정 한 명씩 서자, 요정 한 명이 남았어요.",
+       "emotion": null,
+       "direction": "[gentle, a small pause]",
+       "clip": "voice/nar_ccbf27e2aa.mp3",
+       "dur": 4.4,
+       "lead": 0.036,
+       "tail": 0.116,
+       "env": "013760132278889899887888888535998329877443566677621154111144101456631000000000000038982599894544666676799955445211103433333221100000"
+      }
+     ]
+    },
+    {
+     "id": "R02_plates:6",
+     "text": "접시가 없는 요정은 누구일까요?",
+     "before": [
+      "glow:old"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "접시가 없는 요정은 누구일까요?",
+       "emotion": null,
+       "direction": "[soft, wondering, slow]",
+       "clip": "voice/nar_d5b8aae644.mp3",
+       "dur": 2.56,
+       "lead": 0.052,
+       "tail": 0.057,
+       "env": "0123740332486399985678998789984267766665665434343244117875400243343566321100"
+      }
+     ]
+    },
+    {
+     "id": "R02_plates:7",
+     "text": "탑에 너무 오래 살아서 모두가 잊어버린 요정이었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "탑에 너무 오래 살아서 모두가 잊어버린 요정이었어요.",
+       "emotion": null,
+       "direction": "[gentle, a little sad, slow]",
+       "clip": "voice/nar_14e03720d1.mp3",
+       "dur": 4.0,
+       "lead": 0.052,
+       "tail": 0.061,
+       "env": "013668249986675668999665667996127847653112444444423210034878605745988555217983198758776356513766655431110023222221111000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R03_forgotten",
+   "card": "잊힌 요정",
+   "set": "sb_bg_hall",
+   "enter": [
+    "plates:7",
+    "queen:at:300,505:surprise:right",
+    "king:at:420,505:surprise:right",
+    "young:at:580,505:stand",
+    "old:at:870,505:sulk:left",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R03_forgotten:1",
+     "text": "잔치 자리에 선 늙은 요정은 마음이 상했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "잔치 자리에 선 늙은 요정은 마음이 상했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_309e68afaa.mp3",
+       "dur": 3.68,
+       "lead": 0.03,
+       "tail": 0.091,
+       "env": "00147796147638998389799511688899975997833988766541155443356665411110025556557599721355879712111443322211111000"
+      }
+     ]
+    },
+    {
+     "id": "R03_forgotten:2",
+     "text": "늙은 요정은 입을 삐죽 내밀고 접시를 두리번두리번 찾았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "늙은 요정은 입을 삐죽 내밀고 접시를 두리번두리번 찾았어요.",
+       "emotion": null,
+       "direction": "[gentle, a little sad]",
+       "clip": "voice/nar_69d043e301.mp3",
+       "dur": 5.04,
+       "lead": 0.062,
+       "tail": 0.092,
+       "env": "0067999369999997149846788989865301575178820001630000125469966544555411266652100000013352132366477510222358217788566326346135530342035211113432221110000"
+      }
+     ]
+    },
+    {
+     "id": "R03_forgotten:3",
+     "text": "내 접시는 없구나… 나만 빼놓다니.",
+     "before": [
+      "old:wiggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "old",
+       "text": "내 접시는 없구나… 나만 빼놓다니.",
+       "emotion": "sad",
+       "direction": "[old woman, hurt and sulky, quiet, not angry, not scary]",
+       "clip": "voice/old_6778b5a0e1.mp3",
+       "dur": 3.52,
+       "lead": 0.079,
+       "tail": 0.074,
+       "env": "001598752585113573799966667311000159996444433211000000000000000003464546687661066665320001057754422100000"
+      }
+     ]
+    },
+    {
+     "id": "R03_forgotten:4",
+     "text": "어이쿠, 깜빡했어요. 미안해요.",
+     "before": [
+      "king:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "king",
+       "text": "어이쿠, 깜빡했어요. 미안해요.",
+       "emotion": null,
+       "direction": "[flustered, sincerely sorry, warm]",
+       "clip": "voice/king_6dfde69c35.mp3",
+       "dur": 3.36,
+       "lead": 0.131,
+       "tail": 0.215,
+       "env": "0000012468984003355333233230005585407930478654588777676666531100000111103699999899988666433100000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_forgotten:5",
+     "text": "막내 요정은 늙은 요정이 무슨 말을 할지 걱정됐어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "막내 요정은 늙은 요정이 무슨 말을 할지 걱정됐어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_cffdb91db8.mp3",
+       "dur": 4.32,
+       "lead": 0.06,
+       "tail": 0.248,
+       "env": "006856899999997249877776778874323333698835987788724887898621343224666788368535772000123522213100257775541111133322221111100000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_forgotten:6",
+     "text": "막내 요정은 살금살금 커튼 뒤로 숨었어요.",
+     "before": [],
+     "after": [
+      "young:hide"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "막내 요정은 살금살금 커튼 뒤로 숨었어요.",
+       "emotion": null,
+       "direction": "[hushed, playful]",
+       "clip": "voice/nar_025e43e7a4.mp3",
+       "dur": 3.68,
+       "lead": 0.03,
+       "tail": 0.198,
+       "env": "02675789999998615665577878632210124246323777566312565214567620000032610239984373453223169621111221111000000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_forgotten:7",
+     "text": "나는 맨 나중에 말할래.",
+     "before": [],
+     "after": [
+      "young:look:peek:left"
+     ],
+     "segs": [
+      {
+       "who": "young",
+       "text": "나는 맨 나중에 말할래.",
+       "emotion": null,
+       "direction": "[young fairy, quiet whisper, thoughtful]",
+       "clip": "voice/young_e9177b6298.mp3",
+       "dur": 2.08,
+       "lead": 0.077,
+       "tail": 0.068,
+       "env": "00488888999988887532000268999986745833589997898546544333222000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04_gifts",
+   "card": "여섯 가지 선물",
+   "set": "sb_bg_room",
+   "enter": [
+    "cradle:set",
+    "baby:look:sleep",
+    "king:at:720,505:joy",
+    "queen:at:820,505:joy",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04_gifts:1",
+     "text": "같은 잔치 자리에서 여섯 요정이 아기 요람을 둘러쌌어요.",
+     "before": [
+      "classical:brahms_lullaby_box"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "같은 잔치 자리에서 여섯 요정이 아기 요람을 둘러쌌어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_6b2e231132.mp3",
+       "dur": 4.4,
+       "lead": 0.07,
+       "tail": 0.102,
+       "env": "001486002987826767614752988547766521167677644311399832697899997228766778887300436632489988847545554111466763103421000233222221111000"
+      }
+     ]
+    },
+    {
+     "id": "R04_gifts:2",
+     "text": "요정들이 한 명씩 다가와 지팡이를 반짝 흔들었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "요정들이 한 명씩 다가와 지팡이를 반짝 흔들었어요.",
+       "emotion": null,
+       "direction": "[warm, gentle wonder]",
+       "clip": "voice/nar_329519eccd.mp3",
+       "dur": 4.08,
+       "lead": 0.091,
+       "tail": 0.071,
+       "env": "00189827999966948887674466776732361004553045544567764210000137200499899759730015656432000038620044388466862110033221110000"
+      }
+     ]
+    },
+    {
+     "id": "R04_gifts:3",
+     "text": "예쁜 얼굴을 줄게.",
+     "before": [
+      "fairy:gift:0"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "fred",
+       "text": "예쁜 얼굴을 줄게.",
+       "emotion": "happy",
+       "direction": "[fairy, gentle blessing, warm]",
+       "clip": "voice/fred_3caa8778b5.mp3",
+       "dur": 1.76,
+       "lead": 0.059,
+       "tail": 0.276,
+       "env": "0049850001899977666357576524234410002433332000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_gifts:4",
+     "text": "상냥한 마음을 줄게.",
+     "before": [
+      "fairy:gift:1"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "forange",
+       "text": "상냥한 마음을 줄게.",
+       "emotion": "happy",
+       "direction": "[fairy, gentle blessing, warm]",
+       "clip": "voice/forange_48e40e10ce.mp3",
+       "dur": 2.16,
+       "lead": 0.175,
+       "tail": 0.276,
+       "env": "0000000246344399649843699656888887313254300001332232000000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_gifts:5",
+     "text": "고운 말씨를 줄게.",
+     "before": [
+      "fairy:gift:2"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "fyellow",
+       "text": "고운 말씨를 줄게.",
+       "emotion": "happy",
+       "direction": "[fairy, gentle blessing, bright]",
+       "clip": "voice/fyellow_eed7e8900b.mp3",
+       "dur": 1.6,
+       "lead": 0.068,
+       "tail": 0.115,
+       "env": "001289778899997653554637742325530014554421100000"
+      }
+     ]
+    },
+    {
+     "id": "R04_gifts:6",
+     "text": "사뿐사뿐 춤을 줄게.",
+     "before": [
+      "fairy:gift:3"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "fgreen",
+       "text": "사뿐사뿐 춤을 줄게.",
+       "emotion": "happy",
+       "direction": "[fairy, gentle blessing, playful]",
+       "clip": "voice/fgreen_583d8e48ff.mp3",
+       "dur": 2.0,
+       "lead": 0.064,
+       "tail": 0.117,
+       "env": "000149200089996397100027887886312437799973367510029643210000"
+      }
+     ]
+    },
+    {
+     "id": "R04_gifts:7",
+     "text": "꾀꼬리 같은 노래를 줄게.",
+     "before": [
+      "fairy:gift:4"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "fblue",
+       "text": "꾀꼬리 같은 노래를 줄게.",
+       "emotion": "happy",
+       "direction": "[fairy, gentle blessing, melodic]",
+       "clip": "voice/fblue_f423117963.mp3",
+       "dur": 1.92,
+       "lead": 0.083,
+       "tail": 0.233,
+       "env": "002982003994972992001389997664664487233332000232110000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_gifts:8",
+     "text": "피리 솜씨를 줄게.",
+     "before": [
+      "fairy:gift:5"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "fpurple",
+       "text": "피리 솜씨를 줄게.",
+       "emotion": "happy",
+       "direction": "[fairy, gentle blessing, calm]",
+       "clip": "voice/fpurple_b6d40be2f5.mp3",
+       "dur": 1.68,
+       "lead": 0.055,
+       "tail": 0.228,
+       "env": "01219719992475621248268621033310001243210000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_gifts:9",
+     "text": "아기는 쌔근쌔근 웃었어요.",
+     "before": [
+      "baby:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아기는 쌔근쌔근 웃었어요.",
+       "emotion": null,
+       "direction": "[soft, tender, slow]",
+       "clip": "voice/nar_61c3ffe262.mp3",
+       "dur": 2.56,
+       "lead": 0.095,
+       "tail": 0.056,
+       "env": "0001775128777899999643000675115654443101994169875255424741110055433222110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R05_hundred_sleep",
+   "card": "백 년 잠",
+   "set": "sb_bg_room",
+   "enter": [
+    "wheel:set",
+    "cradle:set",
+    "baby:look:sleep",
+    "king:at:640,505:worry",
+    "queen:at:730,505:worry",
+    "young:at:900,505:peek:left",
+    "old:at:380,505:sulk:right",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R05_hundred_sleep:1",
+     "text": "여섯 요정이 선물을 주자 늙은 요정이 아기에게 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "여섯 요정이 선물을 주자 늙은 요정이 아기에게 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_3ce4604db5.mp3",
+       "dur": 4.32,
+       "lead": 0.072,
+       "tail": 0.102,
+       "env": "004896327988899826988997213465676758873134202676653220000000489895499889994176655555653064551128775145444332421100232222111100000"
+      }
+     ]
+    },
+    {
+     "id": "R05_hundred_sleep:2",
+     "text": "열여섯 살이 되면 물레 바늘에 찔려 영영 깨어나지 않는 깊은 잠에 빠질 거야.",
+     "before": [
+      "old:wiggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "old",
+       "text": "열여섯 살이 되면 물레 바늘에 찔려 영영 깨어나지 않는 깊은 잠에 빠질 거야.",
+       "emotion": "sad",
+       "direction": "[old woman, hurt and sulky, slow, not scary, not shouting]",
+       "clip": "voice/old_7237d36656.mp3",
+       "dur": 5.84,
+       "lead": 0.075,
+       "tail": 0.072,
+       "env": "0069879788542374213974576389867888787799643331067696798518866665872013778856787655310048647899999989712986767788511776455465665101245200001498877557631065533365100355653321100"
+      }
+     ]
+    },
+    {
+     "id": "R05_hundred_sleep:3",
+     "text": "왕과 왕비는 깜짝 놀라 부들부들 떨었어요.",
+     "before": [
+      "queen:wiggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕과 왕비는 깜짝 놀라 부들부들 떨었어요.",
+       "emotion": null,
+       "direction": "[soft, worried]",
+       "clip": "voice/nar_009bbfa1a9.mp3",
+       "dur": 3.52,
+       "lead": 0.079,
+       "tail": 0.059,
+       "env": "003877688849888864565177578777430004954430016856889676677741000227529996157278402974653211155433222110000"
+      }
+     ]
+    },
+    {
+     "id": "R05_hundred_sleep:4",
+     "text": "그때 커튼 뒤에서 막내 요정이 나왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그때 커튼 뒤에서 막내 요정이 나왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_999263d025.mp3",
+       "dur": 3.12,
+       "lead": 0.068,
+       "tail": 0.057,
+       "env": "002730005978887543300235700257775288998412666542264677899977872897675554443110034333332211000"
+      }
+     ]
+    },
+    {
+     "id": "R05_hundred_sleep:5",
+     "text": "영영이 아니에요. 백 년이 지나면 깨어날 거예요. 그리고 왕자님이 올 거예요.",
+     "before": [
+      "young:step_out",
+      "twinkle:620,355,#9CC7DD",
+      "sparkle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "young",
+       "text": "영영이 아니에요. 백 년이 지나면 깨어날 거예요. 그리고 왕자님이 올 거예요.",
+       "emotion": null,
+       "direction": "[young fairy, clear, kind, reassuring, firm]",
+       "clip": "voice/young_a97bce16de.mp3",
+       "dur": 6.4,
+       "lead": 0.06,
+       "tail": 0.085,
+       "env": "014998898999979899866657788777787665544321010000000000000478889988898835436797767987676105998878877300686543334431110000000000000012688413989741000000777888498788888888977650059876543233211000"
+      }
+     ]
+    },
+    {
+     "id": "R05_hundred_sleep:6",
+     "text": "온 나라의 물레를 모두 치워라!",
+     "before": [
+      "king:look:command",
+      "king:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "king",
+       "text": "온 나라의 물레를 모두 치워라!",
+       "emotion": "toneup",
+       "direction": "[king's order, firm, loud but kind]",
+       "clip": "voice/king_0dce895685.mp3",
+       "dur": 2.4,
+       "lead": 0.061,
+       "tail": 0.254,
+       "env": "013789988889986987786667877698669753322698888278403787499977532100000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_hundred_sleep:7",
+     "text": "덜컹덜컹, 물레들이 수레에 실려 멀리멀리 떠났어요.",
+     "before": [
+      "fx:rattle",
+      "pop:150,310,덜컹"
+     ],
+     "after": [
+      "wheel:exit"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "덜컹덜컹, 물레들이 수레에 실려 멀리멀리 떠났어요.",
+       "emotion": null,
+       "direction": "[calm, a little playful]",
+       "clip": "voice/nar_8c86931ae4.mp3",
+       "dur": 4.88,
+       "lead": 0.037,
+       "tail": 0.123,
+       "env": "01257940183666565233320042232100100000000000679997993189279988865312228499999832168874878876222433444567989957666433430077779951100143322211110000"
+      }
+     ]
+    },
+    {
+     "id": "R05_hundred_sleep:8",
+     "text": "사람들은 마을의 물레를 모두 거두었어요. 탑 꼭대기까지는 소식이 닿지 않았지요.",
+     "before": [],
+     "after": [
+      "king:look:worry"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "사람들은 마을의 물레를 모두 거두었어요. 탑 꼭대기까지는 소식이 닿지 않았지요.",
+       "emotion": null,
+       "direction": "[calm, slow]",
+       "clip": "voice/nar_5bc4509ac9.mp3",
+       "dur": 6.4,
+       "lead": 0.051,
+       "tail": 0.092,
+       "env": "000259599999397599999644434577767994999756676687628886444656604741413542366521101433222111100000000000000000358400057200066418610586322555555554431222653465184133310135445545520013233211110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06_tower",
+   "card": "탑 꼭대기 물레",
+   "set": "sb_bg_stairs",
+   "enter": [
+    "pr:at:140,505:climb:right",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06_tower:1",
+     "text": "공주님이 열여섯 살이 되던 날, 왕과 왕비는 멀리 나들이를 갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공주님이 열여섯 살이 되던 날, 왕과 왕비는 멀리 나들이를 갔어요.",
+       "emotion": null,
+       "direction": "[calm storytelling]",
+       "clip": "voice/nar_510e05f751.mp3",
+       "dur": 5.76,
+       "lead": 0.127,
+       "tail": 0.254,
+       "env": "0001288996489999998999998639997875985225731047737613651454433334334543100000000001898578759988985566337565776695433224445567758873254451286287377413211100222122221100000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_tower:2",
+     "text": "공주님은 성 구석구석을 돌아다니다 탑 꼭대기까지 올라갔어요.",
+     "before": [],
+     "after": [
+      "pr:climb_stairs"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공주님은 성 구석구석을 돌아다니다 탑 꼭대기까지 올라갔어요.",
+       "emotion": null,
+       "direction": "[curious, slow, rising]",
+       "clip": "voice/nar_4ba685bd53.mp3",
+       "dur": 4.96,
+       "lead": 0.062,
+       "tail": 0.072,
+       "env": "0017789448999998898769654441124875561222425761002641885498312446551444444114566510000000002575000049300019817720288415765566642431100243332221110000"
+      }
+     ]
+    },
+    {
+     "id": "R06_tower:3",
+     "text": "계단은 빙글빙글, 끝없이 위로 이어졌어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "계단은 빙글빙글, 끝없이 위로 이어졌어요.",
+       "emotion": null,
+       "direction": "[curious, slow, rising]",
+       "clip": "voice/nar_099075beb6.mp3",
+       "dur": 3.84,
+       "lead": 0.045,
+       "tail": 0.096,
+       "env": "0227981899898988997235499878688889951774542132110000000000000366198302434499736797689644687416311101433332222110000"
+      }
+     ]
+    },
+    {
+     "id": "R06_tower:4",
+     "text": "탑 꼭대기 방에서는 할머니가 물레 앞에 앉아 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "탑 꼭대기 방에서는 할머니가 물레 앞에 앉아 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_538d5625f2.mp3",
+       "dur": 4.08,
+       "lead": 0.033,
+       "tail": 0.091,
+       "env": "01579200069310089819936976777326665568989743333356797678799951688776431588999978951003644544327663113411100343333222110000"
+      }
+     ]
+    },
+    {
+     "id": "R06_tower:5",
+     "text": "할머니, 뭐 하세요?",
+     "before": [
+      "veil:sb_bg_tower",
+      "tower:set",
+      "threads:set"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "princess",
+       "text": "할머니, 뭐 하세요?",
+       "emotion": "toneup",
+       "direction": "[girl, curious, polite, bright]",
+       "clip": "voice/princess_8519bd970d.mp3",
+       "dur": 1.84,
+       "lead": 0.057,
+       "tail": 0.169,
+       "env": "0002774588645776653100000003589999972247776677875200000"
+      }
+     ]
+    },
+    {
+     "id": "R06_tower:6",
+     "text": "실을 잣고 있단다. 물레를 치우라는 말은 못 들었거든.",
+     "before": [
+      "granny:wiggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "granny",
+       "text": "실을 잣고 있단다. 물레를 치우라는 말은 못 들었거든.",
+       "emotion": null,
+       "direction": "[kind old woman, slow, warm]",
+       "clip": "voice/granny_f52570a3bb.mp3",
+       "dur": 4.48,
+       "lead": 0.042,
+       "tail": 0.131,
+       "env": "01589576798635757210187751058886556666654422100000000000100799999897377516864777598677999889578787776576201658610058523566556553321000"
+      }
+     ]
+    },
+    {
+     "id": "R06_tower:7",
+     "text": "물레가 빙글빙글 돌고, 실이 길게 짧게 늘어졌어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "물레가 빙글빙글 돌고, 실이 길게 짧게 늘어졌어요.",
+       "emotion": null,
+       "direction": "[calm, gentle wonder]",
+       "clip": "voice/nar_4b36a78391.mp3",
+       "dur": 5.04,
+       "lead": 0.051,
+       "tail": 0.096,
+       "env": "0258899899717888113258887388888826989679832245554201466664320000000001358828873013323676777621787654310003866530000486432004794996184111004432221110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R07_prick",
+   "card": "콕, 스르르",
+   "set": "sb_bg_tower",
+   "enter": [
+    "tower:set",
+    "threads:set",
+    "pr:at:380,505:stand",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R07_prick:1",
+     "text": "물레를 구경하던 공주님이 할머니에게 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "물레를 구경하던 공주님이 할머니에게 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_704ab45550.mp3",
+       "dur": 3.44,
+       "lead": 0.072,
+       "tail": 0.118,
+       "env": "0045889999956884136259868882587622665412565544444478864311114566568768999515634344243110023221111100000"
+      }
+     ]
+    },
+    {
+     "id": "R07_prick:2",
+     "text": "저도 해 볼래요!",
+     "before": [
+      "pr:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "princess",
+       "text": "저도 해 볼래요!",
+       "emotion": "happy",
+       "direction": "[girl, eager, bright]",
+       "clip": "voice/princess_6339ec2ddd.mp3",
+       "dur": 1.28,
+       "lead": 0.072,
+       "tail": 0.118,
+       "env": "00145895188956951999888766665542211000"
+      }
+     ]
+    },
+    {
+     "id": "R07_prick:3",
+     "text": "공주님이 손을 쑥 내민 순간, 바늘 끝이 손가락을 콕!",
+     "before": [
+      "pr:look:reach:right"
+     ],
+     "after": [
+      "pr:prick",
+      "pop:470,220,콕!"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공주님이 손을 쑥 내민 순간, 바늘 끝이 손가락을 콕!",
+       "emotion": null,
+       "direction": "[a tiny pause before 콕]",
+       "clip": "voice/nar_d5d9270fcc.mp3",
+       "dur": 4.64,
+       "lead": 0.131,
+       "tail": 0.186,
+       "env": "0000258997389999999995223888887312111237820001068677898762216542357743100000000101677788840284001336762121584048648740677400000066861000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_prick:4",
+     "text": "아야… 졸려요…",
+     "before": [
+      "pr:look:yawn",
+      "pop:540,220,하암"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "princess",
+       "text": "아야… 졸려요…",
+       "emotion": null,
+       "direction": "[girl, small, drowsy, yawning, slow and fading, no crying]",
+       "clip": "voice/princess_a5ab8b7b45.mp3",
+       "dur": 2.32,
+       "lead": 0.059,
+       "tail": 0.299,
+       "env": "002457887655422111000000000000012225789998999998888776544321000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_prick:5",
+     "text": "공주님은 눈을 감고 스르르 잠이 들었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공주님은 눈을 감고 스르르 잠이 들었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_a71a8cf358.mp3",
+       "dur": 4.16,
+       "lead": 0.056,
+       "tail": 0.054,
+       "env": "0116798439999998888888888534454776798861654442000146665432001113313456566763255433221000002355655663154343111102322222111000"
+      }
+     ]
+    },
+    {
+     "id": "R07_prick:6",
+     "text": "어머나, 큰일 났네! 누구 없어요?",
+     "before": [
+      "granny:look:startle",
+      "granny:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "granny",
+       "text": "어머나, 큰일 났네! 누구 없어요?",
+       "emotion": "toneup",
+       "direction": "[old woman, startled, calling out, worried but not panicked]",
+       "clip": "voice/granny_1db728b4bb.mp3",
+       "dur": 4.0,
+       "lead": 0.149,
+       "tail": 0.192,
+       "env": "000000695998776654320011112200000468379787654221200446336566976788777644000000000000257669429999422126877789994110000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_prick:7",
+     "text": "왕과 왕비가 허둥지둥 달려왔어요.",
+     "before": [
+      "parents:rush"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕과 왕비가 허둥지둥 달려왔어요.",
+       "emotion": null,
+       "direction": "[quick, worried but soft]",
+       "clip": "voice/nar_cb7d6b091f.mp3",
+       "dur": 2.72,
+       "lead": 0.076,
+       "tail": 0.111,
+       "env": "003997698859999996366727723877753112355286884273288736756788776210034322221100000"
+      }
+     ]
+    },
+    {
+     "id": "R07_prick:8",
+     "text": "왕과 왕비는 잠든 공주님을 침실 침대에 눕혔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕과 왕비는 잠든 공주님을 침실 침대에 눕혔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_4ede98b3a7.mp3",
+       "dur": 4.32,
+       "lead": 0.056,
+       "tail": 0.216,
+       "env": "017996799699999844552776789988544422125668856999726776315788765555566552014368622787213427775598775452002441110033222211110000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_prick:9",
+     "text": "우리 아가, 막내 요정 말대로 백 년을 자는구나.",
+     "before": [
+      "veil:sb_bg_bedroom",
+      "candle:lit",
+      "bed:set",
+      "pr:look:lie:left",
+      "queen:at:700,505:worry",
+      "king:at:800,505:worry"
+     ],
+     "after": [
+      "queen:wiggle"
+     ],
+     "segs": [
+      {
+       "who": "queen",
+       "text": "우리 아가, 막내 요정 말대로 백 년을 자는구나.",
+       "emotion": "sad",
+       "direction": "[mother, tender, sad but calm, slow]",
+       "clip": "voice/queen_6b42743c3e.mp3",
+       "dur": 4.16,
+       "lead": 0.068,
+       "tail": 0.1,
+       "env": "0089979999886248877666665310000000000069885898888899935966788766527773666666410000011389996775687753224666542013433211121000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R08_everyone",
+   "card": "모두 잠들어요",
+   "set": "sb_bg_bedroom",
+   "enter": [
+    "candle:lit",
+    "bed:set",
+    "pr:look:lie:left",
+    "sleepers:set",
+    "young:at:300,505:wand",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R08_everyone:1",
+     "text": "공주님의 침실에 온 막내 요정이 나직이 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공주님의 침실에 온 막내 요정이 나직이 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_c6a1b0fd1c.mp3",
+       "dur": 3.92,
+       "lead": 0.052,
+       "tail": 0.191,
+       "env": "011779962899999999712436873337287765555665534545555666665530143333334431000000345302351155443323311100222111100000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_everyone:2",
+     "text": "공주님이 혼자 깨면 외로울 거야. 모두 함께 자요.",
+     "before": [
+      "young:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "young",
+       "text": "공주님이 혼자 깨면 외로울 거야. 모두 함께 자요.",
+       "emotion": null,
+       "direction": "[young fairy, kind, soft, decided]",
+       "clip": "voice/young_dafcced70e.mp3",
+       "dur": 4.24,
+       "lead": 0.053,
+       "tail": 0.07,
+       "env": "0116999738999998888857411999478500077777887777666357677588887300177655543332211000000000000079973877547840698267777665565431100"
+      }
+     ]
+    },
+    {
+     "id": "R08_everyone:3",
+     "text": "막내 요정이 지팡이를 살랑 흔들자, 강아지도 요리사도 쿨쿨 잠들었어요.",
+     "before": [],
+     "after": [
+      "snd:sleepy_tuba:.5",
+      "young:sleep_all"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "막내 요정이 지팡이를 살랑 흔들자, 강아지도 요리사도 쿨쿨 잠들었어요.",
+       "emotion": null,
+       "direction": "[hushed, gentle]",
+       "clip": "voice/nar_6e927f3597.mp3",
+       "dur": 6.4,
+       "lead": 0.062,
+       "tail": 0.055,
+       "env": "006857999999997269989999982136300488798847996212432444467887317996155542016665310000000000016766789612651178778884487745741134401457642000122211334400123326666412464566447674111005322221111000"
+      }
+     ]
+    },
+    {
+     "id": "R08_everyone:4",
+     "text": "촛불이 후 꺼지고, 성 안이 조용조용해졌어요.",
+     "before": [
+      "candle:out",
+      "fx:blow"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "촛불이 후 꺼지고, 성 안이 조용조용해졌어요.",
+       "emotion": null,
+       "direction": "[hushed, slow]",
+       "clip": "voice/nar_86ea247aeb.mp3",
+       "dur": 4.32,
+       "lead": 0.039,
+       "tail": 0.064,
+       "env": "012381000699699953333477656510388861227502176798631000000000011499887776667777750023226788898899427776763462153221113332221111000"
+      }
+     ]
+    },
+    {
+     "id": "R08_everyone:5",
+     "text": "촛불도 잠들고, 성 둘레에는 가시덤불이 높이높이 자랐어요.",
+     "before": [
+      "veil:sb_bg_outside",
+      "tree:small",
+      "bush:set"
+     ],
+     "after": [
+      "bush:grow",
+      "fx:whoosh",
+      "pop:700,160,스르륵"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "촛불도 잠들고, 성 둘레에는 가시덤불이 높이높이 자랐어요.",
+       "emotion": null,
+       "direction": "[hushed, slow, then rising with 높이높이]",
+       "clip": "voice/nar_9dd5ef7674.mp3",
+       "dur": 5.68,
+       "lead": 0.102,
+       "tail": 0.286,
+       "env": "00014341000399924972476444422544302177775210000000000012489997488999998887789988896310367864457489788636466521114565100003644568610043952354435411111433332222111000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R09_hundred",
+   "card": "백 년 뒤",
+   "set": "sb_bg_outside",
+   "enter": [
+    "tree:small",
+    "bush:set",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R09_hundred:1",
+     "text": "백 년이 흘렀어요. 낮과 밤이 몇 번이나 지났을까요.",
+     "before": [],
+     "after": [
+      "sunmoon",
+      "tree:big"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "백 년이 흘렀어요. 낮과 밤이 몇 번이나 지났을까요.",
+       "emotion": null,
+       "direction": "[slow, wondering]",
+       "clip": "voice/nar_a3d23f3a15.mp3",
+       "dur": 4.4,
+       "lead": 0.07,
+       "tail": 0.059,
+       "env": "001576899999988993587554111104443333332210000000000000035662000398715887577777766424642000288889898761223554210133003343334555321000"
+      }
+     ]
+    },
+    {
+     "id": "R09_hundred:2",
+     "text": "나무는 쑥쑥 자라고, 가시덤불은 더욱 빽빽해졌어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "나무는 쑥쑥 자라고, 가시덤불은 더욱 빽빽해졌어요.",
+       "emotion": null,
+       "direction": "[slow, wondering]",
+       "clip": "voice/nar_2cda02ba2d.mp3",
+       "dur": 4.56,
+       "lead": 0.058,
+       "tail": 0.053,
+       "env": "0157776899899999611115520121167110144544554111466565310000000015785356299888667479889994022235687100008410019611468265111114433222221100"
+      }
+     ]
+    },
+    {
+     "id": "R09_hundred:3",
+     "text": "어느 날 성 밖에서, 할아버지가 찾아온 왕자에게 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "어느 날 성 밖에서, 할아버지가 찾아온 왕자에게 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_2888306d3f.mp3",
+       "dur": 4.48,
+       "lead": 0.048,
+       "tail": 0.055,
+       "env": "03877998999888887654124588854541002774113454454300000000001378998089711839951237614887678874775566516766640463455414411000222111000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_hundred:4",
+     "text": "저 안에 공주님이 백 년째 자고 있대요.",
+     "before": [
+      "grandpa:enter",
+      "prince:at:-200,505:tiptoe:right",
+      "prince:walk:340,3000",
+      "prince:look:stand"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "grandpa",
+       "text": "저 안에 공주님이 백 년째 자고 있대요.",
+       "emotion": null,
+       "direction": "[old farmer, storytelling, friendly, a little mysterious]",
+       "clip": "voice/grandpa_d80a11d2ad.mp3",
+       "dur": 3.36,
+       "lead": 0.063,
+       "tail": 0.101,
+       "env": "0034888999867876775211000002799982587877767655100023479998987761038614235542887510067665555543111000"
+      }
+     ]
+    },
+    {
+     "id": "R09_hundred:5",
+     "text": "제가 가 볼게요.",
+     "before": [
+      "prince:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "prince",
+       "text": "제가 가 볼게요.",
+       "emotion": "toneup",
+       "direction": "[young prince, brave, bright, polite]",
+       "clip": "voice/prince_d36aae5b66.mp3",
+       "dur": 1.52,
+       "lead": 0.063,
+       "tail": 0.272,
+       "env": "003477629999842100136738982047654333100000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_hundred:6",
+     "text": "왕자님이 다가가자 가시덤불이 스르륵 움직였어요.",
+     "before": [],
+     "after": [
+      "bush:open",
+      "fx:swish",
+      "pop:700,160,스르륵"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕자님이 다가가자 가시덤불이 스르륵 움직였어요.",
+       "emotion": null,
+       "direction": "[wonder, soft]",
+       "clip": "voice/nar_2246e57f8c.mp3",
+       "dur": 3.92,
+       "lead": 0.067,
+       "tail": 0.057,
+       "env": "006967966999999998326551565156611176765321000000356554645978845736887522114352576267300000767773483651221123221111000"
+      }
+     ]
+    },
+    {
+     "id": "R09_hundred:7",
+     "text": "가시덤불이 왕자님에게만 길을 열어 주었어요.",
+     "before": [],
+     "after": [
+      "prince:through"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "가시덤불이 왕자님에게만 길을 열어 주었어요.",
+       "emotion": null,
+       "direction": "[wonder, soft]",
+       "clip": "voice/nar_609211efba.mp3",
+       "dur": 3.44,
+       "lead": 0.05,
+       "tail": 0.089,
+       "env": "0226674574898886466278889655322886688569889998999825866665555512437398557535651124431000133222222111000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R10_palace",
+   "card": "잠든 궁전",
+   "set": "sb_bg_kitchen",
+   "enter": [
+    "kitchen:set",
+    "prince:at:-80,505:tiptoe:right",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R10_palace:1",
+     "text": "가시덤불을 지나온 왕자님은 성 안 부엌으로 들어갔어요.",
+     "before": [
+      "classical:gymnopedie1"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "가시덤불을 지나온 왕자님은 성 안 부엌으로 들어갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_dfda84d651.mp3",
+       "dur": 4.0,
+       "lead": 0.065,
+       "tail": 0.075,
+       "env": "001577447639989668699832367777777756755541565554444457788433221112589799878411149995103242665122365223110000322111110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_palace:2",
+     "text": "쉿, 다들 자고 있어요.",
+     "before": [
+      "prince:walk:150,2000",
+      "pop:150,210,쉿"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "prince",
+       "text": "쉿, 다들 자고 있어요.",
+       "emotion": null,
+       "direction": "[prince, whispering, careful]",
+       "clip": "voice/prince_c65708eb42.mp3",
+       "dur": 3.28,
+       "lead": 0.219,
+       "tail": 0.226,
+       "env": "00000001369996410000000000000000001389985300000000000000001898123228799906752898944333442110000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_palace:3",
+     "text": "왕자님은 발소리를 죽이고 걸었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕자님은 발소리를 죽이고 걸었어요.",
+       "emotion": null,
+       "direction": "[hushed, slow]",
+       "clip": "voice/nar_9d3f1eafc7.mp3",
+       "dur": 2.8,
+       "lead": 0.067,
+       "tail": 0.058,
+       "env": "005866856998998688898854331015665321277488479601243543994088111341311111222111100000"
+      }
+     ]
+    },
+    {
+     "id": "R10_palace:4",
+     "text": "탁자 아래에서는 강아지가 쿨쿨, 선반 위에서는 새가 꾸벅꾸벅 졸았어요.",
+     "before": [
+      "glow:dog"
+     ],
+     "after": [
+      "glow:bird"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "탁자 아래에서는 강아지가 쿨쿨, 선반 위에서는 새가 꾸벅꾸벅 졸았어요.",
+       "emotion": null,
+       "direction": "[hushed, slow]",
+       "clip": "voice/nar_5b5817b872.mp3",
+       "dur": 6.48,
+       "lead": 0.053,
+       "tail": 0.097,
+       "env": "01574000499997756999994269888777787752364544663014316530011111345520022214432111000000000000000179987997965577742265444787883333011585178740000252166541000135107530002325566411111554433222110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_palace:5",
+     "text": "요리사 옆에서는 꼬마 요리사가 국자를 든 채 드르렁 코를 골았어요.",
+     "before": [
+      "glow:kid"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "요리사 옆에서는 꼬마 요리사가 국자를 든 채 드르렁 코를 골았어요.",
+       "emotion": null,
+       "direction": "[hushed, playful]",
+       "clip": "voice/nar_f7585418ab.mp3",
+       "dur": 5.44,
+       "lead": 0.064,
+       "tail": 0.104,
+       "env": "0069995983489999200298328755568777843331015867989477668511675058764011420001986486216454101125654210000122335653443221111000002111174798515545311000333322221110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_palace:6",
+     "text": "왕자님은 살금살금, 공주님의 방을 찾아 올라갔어요.",
+     "before": [],
+     "after": [
+      "prince:walk:1100,2000"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕자님은 살금살금, 공주님의 방을 찾아 올라갔어요.",
+       "emotion": null,
+       "direction": "[hushed, slow]",
+       "clip": "voice/nar_9ef5ebcbd0.mp3",
+       "dur": 4.64,
+       "lead": 0.078,
+       "tail": 0.074,
+       "env": "0047567549899998888889986421343345122565355212233201232100000000000000011678733999997865125544555212342114545621766667633521110222111110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R11_awake",
+   "card": "깨어나요",
+   "set": "sb_bg_bedroom",
+   "enter": [
+    "candle:lit",
+    "bed:set",
+    "pr:look:lie:left",
+    "prince:at:660,505:kneel:left",
+    "sleepers:set",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R11_awake:1",
+     "text": "마침내 왕자님은 공주님이 잠든 침실에 도착했어요.",
+     "before": [
+      "amb:birds_chirp_2:.2:4"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "마침내 왕자님은 공주님이 잠든 침실에 도착했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_11d891a561.mp3",
+       "dur": 4.08,
+       "lead": 0.084,
+       "tail": 0.01,
+       "env": "00377401449999989999687455338777765557887743210000259993578889989852344553365621437762347575022501344022210001432222211000"
+      }
+     ]
+    },
+    {
+     "id": "R11_awake:2",
+     "text": "왕자님은 공주님 곁에 조용히 무릎을 꿇고 기다렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕자님은 공주님 곁에 조용히 무릎을 꿇고 기다렸어요.",
+       "emotion": null,
+       "direction": "[hushed, tender]",
+       "clip": "voice/nar_6e10075dc1.mp3",
+       "dur": 4.64,
+       "lead": 0.081,
+       "tail": 0.105,
+       "env": "0038657629999998898899895434310217875378999898576400011355554001222455556677777865436568301267301444200211341024315541421110022221111100000"
+      }
+     ]
+    },
+    {
+     "id": "R11_awake:3",
+     "text": "바로 그때, 백 년이 꽉 찼어요. 공주님이 스스로 눈을 떴어요.",
+     "before": [
+      "twinkle:500,400,#F2B366",
+      "sparkle",
+      "snd:shimmer:.7:400"
+     ],
+     "after": [
+      "pr:wake"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "바로 그때, 백 년이 꽉 찼어요. 공주님이 스스로 눈을 떴어요.",
+       "emotion": "toneup",
+       "direction": "[gentle wonder, brightening]",
+       "clip": "voice/nar_2b98e8118c.mp3",
+       "dur": 5.28,
+       "lead": 0.054,
+       "tail": 0.083,
+       "env": "01576699406871000285321100000000000267899898767500019564001565211146543332221100000000000000001499944899999789996421338422475886467899920663211144332211100000"
+      }
+     ]
+    },
+    {
+     "id": "R11_awake:4",
+     "text": "왕자님이세요? 오래 기다렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "princess",
+       "text": "왕자님이세요? 오래 기다렸어요.",
+       "emotion": "happy",
+       "direction": "[girl, just woken, soft and happy]",
+       "clip": "voice/princess_bf98e271c3.mp3",
+       "dur": 2.96,
+       "lead": 0.056,
+       "tail": 0.085,
+       "env": "0177666469846775567422666567883000000000000000597979993392698477421006766665554433221100"
+      }
+     ]
+    },
+    {
+     "id": "R11_awake:5",
+     "text": "안녕하세요, 공주님.",
+     "before": [
+      "prince:look:stand",
+      "prince:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "prince",
+       "text": "안녕하세요, 공주님.",
+       "emotion": "happy",
+       "direction": "[prince, warm, gentle]",
+       "clip": "voice/prince_7dc4a2ba8f.mp3",
+       "dur": 1.76,
+       "lead": 0.058,
+       "tail": 0.318,
+       "env": "0067988899733998888896310115787246654445444000000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_awake:6",
+     "text": "성 안의 모두가 기지개를 켰어요.",
+     "before": [
+      "sleepers:wake",
+      "fx:hop",
+      "snd:boing:.4",
+      "snd:boing:.4:200",
+      "snd:boing:.4:400"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "성 안의 모두가 기지개를 켰어요.",
+       "emotion": "happy",
+       "direction": "[bright, lively]",
+       "clip": "voice/nar_a4071a4319.mp3",
+       "dur": 2.64,
+       "lead": 0.05,
+       "tail": 0.081,
+       "env": "0001369879988999743777722674277567754201458315845895793123311111543333221110000"
+      }
+     ]
+    },
+    {
+     "id": "R11_awake:7",
+     "text": "그날 저녁 예배당에서 결혼식을 올렸지요. 이번에는 요정 여덟 명을 모두 불렀어요. 접시도 여덟 개!",
+     "before": [
+      "veil:sb_bg_chapel",
+      "chapel:set",
+      "bell:ring",
+      "pop:500,60,딸랑"
+     ],
+     "after": [
+      "glow:plates"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그날 저녁 예배당에서 결혼식을 올렸지요. 이번에는 요정 여덟 명을 모두 불렀어요. 접시도 여덟 개!",
+       "emotion": "happy",
+       "direction": "[warm storybook ending, bright at 여덟 개]",
+       "clip": "voice/nar_09191ccaf0.mp3",
+       "dur": 8.32,
+       "lead": 0.165,
+       "tail": 0.215,
+       "env": "000002677988821764444676641000000005996288389767772156762256687987524734857655366200011321111100000000000000026529776765567755674222798419767847675199654687567677424668851961137556410004421111100000000000025961133364158673338995298650004852100000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_awake:8",
+     "text": "늙은 요정도 예배당에 와서 두 사람을 축하했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "늙은 요정도 예배당에 와서 두 사람을 축하했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_c222ba6857.mp3",
+       "dur": 3.76,
+       "lead": 0.058,
+       "tail": 0.075,
+       "env": "0158989827888898742745554316666755442238992795398788786765311455553011263146535544440132004356651100353322111100"
+      }
+     ]
+    },
+    {
+     "id": "R11_awake:9",
+     "text": "나도 불러 줘서 고마워.",
+     "before": [
+      "old:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "old",
+       "text": "나도 불러 줘서 고마워.",
+       "emotion": "happy",
+       "direction": "[old woman, touched, smiling, warm]",
+       "clip": "voice/old_934e08eadb.mp3",
+       "dur": 1.76,
+       "lead": 0.084,
+       "tail": 0.091,
+       "env": "0037767478411798797517753684004867899886665544321100"
+      }
+     ]
+    },
+    {
+     "id": "R11_awake:10",
+     "text": "모두 손을 흔들며 인사했어요. 안녕!",
+     "before": [
+      "pr:look:wave",
+      "prince:look:wave",
+      "confetti",
+      "finale"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "모두 손을 흔들며 인사했어요. 안녕!",
+       "emotion": "happy",
+       "direction": "[bright send-off]",
+       "clip": "voice/nar_42e0c9d227.mp3",
+       "dur": 3.36,
+       "lead": 0.077,
+       "tail": 0.19,
+       "env": "0024886326666632266688646653776568887466653477762000354333322100000000000006556559999999943210000000"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vo": {},
+ "cut": {
+  "scenes": [],
+  "lines": [
+   "아무도 빼놓지 않아야 해요. 잊힌 사람의 마음은 아프답니다."
+  ]
+ }
+}
