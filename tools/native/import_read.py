@@ -108,6 +108,8 @@ def main():
                 if a.allow_missing: print(f'SKIPPED {sc["key"]} line {k + 1} (no recording): {ln["text"]}'); continue
                 problems.append(f'{sc["key"]} line {k + 1} has no recording: {ln["text"]}'); continue
             rec = rec if isinstance(rec, list) else [rec]
+            if not ln['segs']:   # a chorus line listed with no segs (red_hen): one seg per clip, the speaker from the clip's name
+                ln = {**ln, 'segs': [[os.path.basename(r).split('_')[0], ln['text'], None, None] for r in rec]}
             if len(rec) != len(ln['segs']):
                 problems.append(f'{sc["key"]} line {k + 1}: {len(ln["segs"])} segs but {len(rec)} clips'); continue
             segs = []
@@ -116,7 +118,7 @@ def main():
                 c = take(rel)
                 if c: segs.append({'who': who, 'text': text, 'emotion': emotion, 'direction': direction, **c})
             lines.append({'id': f'{sc["key"]}:{len(lines) + 1}', 'text': ln['text'], 'before': ln.get('before', []), 'after': ln.get('after', []), 'segs': segs,
-                          **({'simultaneous': True} if ln.get('simultaneous') else {})})   # a chorus: the director starts every seg with the line
+                          **({'simultaneous': True} if ln.get('simultaneous') or ln.get('src') == 'chorus' else {})})   # a chorus: the director starts every seg with the line
         scenes.append({'key': sc['key'], 'card': sc.get('card') or sc['key'], 'set': sc.get('set'), 'enter': sc.get('enter', []),
                        'staged': (sc['key'] in build) if build is not None else True, 'lines': lines})
     for t in cut_lines - used_cut_lines: problems.append(f'cut line not found in the script (text changed?): {t}')
