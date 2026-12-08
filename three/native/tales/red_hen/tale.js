@@ -107,7 +107,7 @@ for (const c of all) H.scene.add(c.group);
 const world = buildWorld(H, stage);
 const life = createLife({ scene: H.scene, camera: H.camera, heroHeight: 2.4, seed: 21, wind: [0.9, 0.3], box: { w: 10, d: 8, h: 3 } });
 life.fallers({ count: 8, colors: [C.leaf, C.wheat, C.coral], cut: 'leaf', size: [0.04, 0.07], fall: [0.25, 0.5], sway: 0.7, wind: 1.0 });
-life.motes({ count: 12, colors: ['#fff6da', '#f6e6b0'], size: [0.02, 0.03], height: [0.3, 2.0], speed: [0.1, 0.3], near: 3 });
+life.motes({ count: 8, colors: ['#efdcaa', '#e6cf94'], size: [0.018, 0.026], height: [0.3, 2.0], speed: [0.1, 0.3], near: 3 });
 life.flyers({ count: 5, colors: [C.coral, C.cream, C.gold, C.lavender], size: 0.08, roam: 0.6, height: [0.4, 1.0], anchors: [[-4, 11], [5.5, 11.5], [16.5, 0.5], [-24, 6], [14, 9]] });
 life.flock({ size: 5, every: 50, cross: 14, height: 5, span: 34, wing: 0.3, colors: ['#fbf3dc', '#efe2c4'] });
 

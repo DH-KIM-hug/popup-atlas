@@ -417,6 +417,8 @@ export function stageTale({ D, H, stage, cast, world, props, life }) {
     life.autumn.group.visible = t > SC.R06_autumn.tIn + 1.5 && t < SC.R07_winter.tIn + 1.0;
     life.snow.group.visible = t > SC.R07_winter.tIn + 0.4 && t < SC.R08_cabin.tIn + 1.5;
     life.spring.group.visible = t > SC.R09_spring.tIn + 2.0;
+    // a set folded flat leaves no pale cards lying on the meadow: a piece shows only while it stands even a little
+    for (const nm of ['summer', 'autumn', 'winter', 'spring', 'farm', 'marsh', 'cabin']) for (const h of stage.sets[nm] || []) h.group.visible = (h.p ?? 1) > 0.003;
     life.summer.group.visible = t < SC.R06_autumn.tIn + 1.0;
   };
 
