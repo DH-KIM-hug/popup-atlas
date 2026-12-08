@@ -1,0 +1,1574 @@
+{
+ "tale": "kongjwi",
+ "title": "콩쥐팥쥐",
+ "source": "톡톡 동화극장 tales/kongjwi/read_script_el.json (voices: audio/el/kongjwi/)",
+ "gaps": {
+  "line": 0.7,
+  "scene": 1.5,
+  "seg": 0.12
+ },
+ "envHz": 30,
+ "scenes": [
+  {
+   "key": "R01_yard",
+   "card": "마당",
+   "set": "yard",
+   "enter": [
+    "kong:at:430,505",
+    "kong:look:sweep",
+    "kong:to:right",
+    "step:at:620,505",
+    "step:look:order",
+    "step:to:left",
+    "pat:at:800,505",
+    "pat:look:eat",
+    "pat:to:left",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R01_yard:1",
+     "text": "옛날 옛날에 마음씨 고운 콩쥐가 살았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "옛날 옛날에 마음씨 고운 콩쥐가 살았어요.",
+       "emotion": null,
+       "direction": "[gentle, warm, storytelling]",
+       "clip": "voice/nar_914850bc6c.mp3",
+       "dur": 3.84,
+       "lead": 0.069,
+       "tail": 0.09,
+       "env": "0068878999999999999745555555266877532210000048877888933378317977887888503323677602583587213534421100333332222110000"
+      }
+     ]
+    },
+    {
+     "id": "R01_yard:2",
+     "text": "콩쥐는 새엄마, 팥쥐와 함께 살았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "콩쥐는 새엄마, 팥쥐와 함께 살았어요.",
+       "emotion": null,
+       "direction": "[warm, slightly concerned]",
+       "clip": "voice/nar_8799c6d66a.mp3",
+       "dur": 3.52,
+       "lead": 0.053,
+       "tail": 0.097,
+       "env": "011799972588999889987412567767678545432110000000000000147500012777998447652067212534320000343333332221000"
+      }
+     ]
+    },
+    {
+     "id": "R01_yard:3",
+     "text": "팥쥐는 날마다 뒹굴뒹굴 놀고, 떡을 냠냠 먹기만 했지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "팥쥐는 날마다 뒹굴뒹굴 놀고, 떡을 냠냠 먹기만 했지요.",
+       "emotion": null,
+       "direction": "[playful, slightly amused]",
+       "clip": "voice/nar_ad6efa059b.mp3",
+       "dur": 5.36,
+       "lead": 0.051,
+       "tail": 0.243,
+       "env": "0129500147999999899984455767689846971034388887366667762498856876455544301366674200000000079931777665233544333434541100000047830003989987673000122332221100000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_yard:4",
+     "text": "\"콩쥐야, 마당을 쓸어라!\" 새엄마가 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "step",
+       "text": "콩쥐야, 마당을 쓸어라!",
+       "emotion": null,
+       "direction": "[stern, bossy, comically sharp]",
+       "clip": "voice/step_fce631e13b.mp3",
+       "dur": 2.08,
+       "lead": 0.099,
+       "tail": 0.231,
+       "env": "00017767733799764320000000238895396248810004759848841210000000"
+      },
+      {
+       "who": "nar",
+       "text": "새엄마가 말했어요.",
+       "emotion": null,
+       "direction": "[calm, matter-of-fact]",
+       "clip": "voice/nar_af42e95b79.mp3",
+       "dur": 1.6,
+       "lead": 0.056,
+       "tail": 0.085,
+       "env": "000138999778999616765654346311003533222211100000"
+      }
+     ]
+    },
+    {
+     "id": "R01_yard:5",
+     "text": "콩쥐는 빗자루를 들고 싹싹, 마당을 쓸었어요.",
+     "before": [
+      "sweep:dust",
+      "pop:440,250,싹싹!",
+      "sfx:broom_1:.45"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "콩쥐는 빗자루를 들고 싹싹, 마당을 쓸었어요.",
+       "emotion": null,
+       "direction": "[cheerful, diligent]",
+       "clip": "voice/nar_204e967618.mp3",
+       "dur": 4.16,
+       "lead": 0.046,
+       "tail": 0.065,
+       "env": "0117999715999999889633204651018993784798517767611576542000015520001000014520000000000004776269889982114567311102543322111100"
+      }
+     ]
+    },
+    {
+     "id": "R01_yard:6",
+     "text": "마당이 깨끗해졌어요. 콩쥐는 방긋 웃었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "마당이 깨끗해졌어요. 콩쥐는 방긋 웃었어요.",
+       "emotion": null,
+       "direction": "[relieved, soft smile]",
+       "clip": "voice/nar_702f7f0689.mp3",
+       "dur": 4.16,
+       "lead": 0.076,
+       "tail": 0.101,
+       "env": "0036575299999712781039303952961100576545434322210000000000000127888538899976773210025666665002895111774277211003422111100000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R02_field",
+   "card": "밭",
+   "set": "field",
+   "enter": [
+    "kong:at:380,505",
+    "kong:look:hoe",
+    "kong:to:right",
+    "step:at:770,505",
+    "step:look:order",
+    "step:to:left",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R02_field:1",
+     "text": "마당 일을 마치자 새엄마가 콩쥐를 밭으로 데려갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "마당 일을 마치자 새엄마가 콩쥐를 밭으로 데려갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_f91f232b0b.mp3",
+       "dur": 4.16,
+       "lead": 0.062,
+       "tail": 0.081,
+       "env": "0068861999999968988764001343117777753321101126788467898514877761022147772157469971144620023568512444762562100034322222111000"
+      }
+     ]
+    },
+    {
+     "id": "R02_field:2",
+     "text": "\"이 밭을 다 갈아 놓아라!\" 새엄마가 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "step",
+       "text": "이 밭을 다 갈아 놓아라!",
+       "emotion": null,
+       "direction": "[stern, bossy, impatient]",
+       "clip": "voice/step_eb804b6183.mp3",
+       "dur": 2.08,
+       "lead": 0.064,
+       "tail": 0.113,
+       "env": "00476741457620012667865210155667899215769799847988753421210000"
+      },
+      {
+       "who": "nar",
+       "text": "새엄마가 말했어요.",
+       "emotion": null,
+       "direction": "[calm, matter-of-fact]",
+       "clip": "voice/nar_af42e95b79.mp3",
+       "dur": 1.6,
+       "lead": 0.056,
+       "tail": 0.085,
+       "env": "000138999778999616765654346311003533222211100000"
+      }
+     ]
+    },
+    {
+     "id": "R02_field:3",
+     "text": "밭은 너무 넓어서 콩쥐는 한숨이 나왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "밭은 너무 넓어서 콩쥐는 한숨이 나왔어요.",
+       "emotion": null,
+       "direction": "[sighs, soft, worried]",
+       "clip": "voice/nar_d11ba2b2a6.mp3",
+       "dur": 3.68,
+       "lead": 0.061,
+       "tail": 0.095,
+       "env": "00356300228999566546779999887741487622366666664211002218884168888787335424531126789885444411100333222222110000"
+      }
+     ]
+    },
+    {
+     "id": "R02_field:4",
+     "text": "콩쥐는 호미로 땅을 콕콕 파기 시작했어요. 땀이 뚝뚝 떨어졌지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "콩쥐는 호미로 땅을 콕콕 파기 시작했어요. 땀이 뚝뚝 떨어졌지요.",
+       "emotion": null,
+       "direction": "[steady, a little tired]",
+       "clip": "voice/nar_c7d06d3b6e.mp3",
+       "dur": 5.76,
+       "lead": 0.06,
+       "tail": 0.076,
+       "env": "0117999725999988895434321119779984887200786788761000323000000032561000046450384320253002211100222111110000000000000000366756740000034200000037300076658614520001223322111000"
+      }
+     ]
+    },
+    {
+     "id": "R02_field:5",
+     "text": "그때 검은 소가 나타났어요. \"음메~ 내가 도와줄게!\"",
+     "before": [
+      "ox:at:575,520",
+      "ox:fade",
+      "animal:cow:.4"
+     ],
+     "after": [
+      "cut:ox"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그때 검은 소가 나타났어요.",
+       "emotion": null,
+       "direction": "[gentle, hopeful]",
+       "clip": "voice/nar_7e1ca804a3.mp3",
+       "dur": 2.4,
+       "lead": 0.066,
+       "tail": 0.109,
+       "env": "002620003987754310000002336869996632872996552014555521101443333322110000"
+      },
+      {
+       "who": "ox",
+       "text": "음메~ 내가 도와줄게!",
+       "emotion": null,
+       "direction": "[slow, deep, kindly, mooing]",
+       "clip": "voice/ox_d3d50d0adb.mp3",
+       "dur": 2.96,
+       "lead": 0.151,
+       "tail": 0.208,
+       "env": "0000268999999999888788887776543111000000000222486639841188777426863135976677664321000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_field:6",
+     "text": "소가 쑥쑥 밭을 갈아 주었어요. \"고마워, 소야!\"",
+     "before": [
+      "sfx:dig_soil:.35"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "소가 쑥쑥 밭을 갈아 주었어요.",
+       "emotion": null,
+       "direction": "[warm, pleased]",
+       "clip": "voice/nar_bc9c0ac527.mp3",
+       "dur": 2.72,
+       "lead": 0.042,
+       "tail": 0.079,
+       "env": "001229826998511111689931111116861000046650013789358757732166411101544444433111000"
+      },
+      {
+       "who": "kong",
+       "text": "고마워, 소야!",
+       "emotion": null,
+       "direction": "[cheerful, grateful, childlike]",
+       "clip": "voice/kong_db9b9a7a0f.mp3",
+       "dur": 1.68,
+       "lead": 0.051,
+       "tail": 0.263,
+       "env": "00126634899966766644321100111666667643211000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R03_well",
+   "card": "우물가",
+   "set": "well",
+   "enter": [
+    "kong:at:400,505",
+    "kong:look:pour",
+    "kong:to:right",
+    "prop:jar:at:560,505",
+    "prop:pail:at:480,520",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R03_well:1",
+     "text": "밭일을 마친 콩쥐는 집 우물가로 돌아왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "밭일을 마친 콩쥐는 집 우물가로 돌아왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_e5d0a96387.mp3",
+       "dur": 3.44,
+       "lead": 0.054,
+       "tail": 0.091,
+       "env": "0136789999679879971125885225899513656788768533201459510057768898403876365111435544421000233222221110000"
+      }
+     ]
+    },
+    {
+     "id": "R03_well:2",
+     "text": "\"이 독에 물을 가득 채워라!\" 새엄마가 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "step",
+       "text": "이 독에 물을 가득 채워라!",
+       "emotion": null,
+       "direction": "[stern, bossy, sharp]",
+       "clip": "voice/step_5c8fa28863.mp3",
+       "dur": 2.56,
+       "lead": 0.089,
+       "tail": 0.264,
+       "env": "0015998378752699978422310268898699850014446884397100056567786634211100000000"
+      },
+      {
+       "who": "nar",
+       "text": "새엄마가 말했어요.",
+       "emotion": null,
+       "direction": "[calm, matter-of-fact]",
+       "clip": "voice/nar_af42e95b79.mp3",
+       "dur": 1.6,
+       "lead": 0.056,
+       "tail": 0.085,
+       "env": "000138999778999616765654346311003533222211100000"
+      }
+     ]
+    },
+    {
+     "id": "R03_well:3",
+     "text": "콩쥐는 물동이를 들고 우물을 오르락내리락, 물을 콸콸 부었어요.",
+     "before": [
+      "sfxs:marimba_1,marimba_2,marimba_3:700:.5",
+      "pail:pour:3"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "콩쥐는 물동이를 들고 우물을 오르락내리락, 물을 콸콸 부었어요.",
+       "emotion": null,
+       "direction": "[busy, cheerful]",
+       "clip": "voice/nar_a686cd4d85.mp3",
+       "dur": 5.44,
+       "lead": 0.053,
+       "tail": 0.102,
+       "env": "0116999715889999888875488730089989958972286662037667654310167777885588785175666875887775798666415413321000000004486688610225867303578995113886211106554443332110000"
+      }
+     ]
+    },
+    {
+     "id": "R03_well:4",
+     "text": "앗! 독 밑에 구멍이 나서 물이 줄줄 새어 나왔어요.",
+     "before": [
+      "cut:wet",
+      "kong:look:wet",
+      "jar:leak",
+      "amb:stream_2:.15:3",
+      "daeg"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "앗! 독 밑에 구멍이 나서 물이 줄줄 새어 나왔어요.",
+       "emotion": null,
+       "direction": "[startled, worried, quick]",
+       "clip": "voice/nar_1c66b0485d.mp3",
+       "dur": 4.16,
+       "lead": 0.05,
+       "tail": 0.086,
+       "env": "0178400000000000000000000269998982017711128999986788887511366666763334767831112176840279742354655467786211115443333222111000"
+      }
+     ]
+    },
+    {
+     "id": "R03_well:5",
+     "text": "부어도 부어도 독은 텅텅 비었어요. 콩쥐는 울상이 되었지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "부어도 부어도 독은 텅텅 비었어요. 콩쥐는 울상이 되었지요.",
+       "emotion": "sad:1.1",
+       "direction": "[worried, soft]",
+       "clip": "voice/nar_bc1a774a7f.mp3",
+       "dur": 5.36,
+       "lead": 0.03,
+       "tail": 0.1,
+       "env": "0011789999627973115898882046666853200217716975202322242023468523576411113544332222222100000000000000011387751698998798621045664211989997227654100011333222111000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04_jar",
+   "card": "독 안",
+   "set": "jar",
+   "enter": [
+    "toad:at:500,520",
+    "toad:look:idle",
+    "toad:to:left",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04_jar:1",
+     "text": "콩쥐가 우물가에서 새는 독을 들여다보고 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "콩쥐가 우물가에서 새는 독을 들여다보고 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_6f09b8de94.mp3",
+       "dur": 3.92,
+       "lead": 0.05,
+       "tail": 0.108,
+       "env": "011599982376279878775443378899997119999883178512654557776620031684159987223659745871175126531113211013322223221100000"
+      }
+     ]
+    },
+    {
+     "id": "R04_jar:2",
+     "text": "그때 두꺼비가 폴짝 나타났어요. \"내가 구멍을 막아 줄게!\"",
+     "before": [
+      "toad:hop",
+      "sfx:boing:.5"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그때 두꺼비가 폴짝 나타났어요.",
+       "emotion": null,
+       "direction": "[playful, light, surprised]",
+       "clip": "voice/nar_4d023724a9.mp3",
+       "dur": 2.8,
+       "lead": 0.055,
+       "tail": 0.041,
+       "env": "003920005998767543100236100499517618830011279300188267662036777511003544444332110000"
+      },
+      {
+       "who": "toad",
+       "text": "내가 구멍을 막아 줄게!",
+       "emotion": null,
+       "direction": "[croaky, friendly, eager]",
+       "clip": "voice/toad_8939a88e7e.mp3",
+       "dur": 1.68,
+       "lead": 0.062,
+       "tail": 0.248,
+       "env": "01688758961146999888888998679659861287532000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_jar:3",
+     "text": "두꺼비가 구멍에 쏙! 이제 물이 새지 않아요.",
+     "before": [
+      "cut:toad"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "두꺼비가 구멍에 쏙! 이제 물이 새지 않아요.",
+       "emotion": null,
+       "direction": "[delighted, relieved]",
+       "clip": "voice/nar_16d8a10833.mp3",
+       "dur": 3.92,
+       "lead": 0.03,
+       "tail": 0.081,
+       "env": "001640019981585278874021167776567773111118931000010000000000000006720298788875454479699523792169745544555443222211000"
+      }
+     ]
+    },
+    {
+     "id": "R04_jar:4",
+     "text": "콩쥐는 다시 물을 콸콸 부었어요. 독이 찰랑찰랑 차올랐지요.",
+     "before": [
+      "sfxs:marimba_1,marimba_2,marimba_3:700:.5",
+      "set:well",
+      "kong:look:pour",
+      "pail:pour:3"
+     ],
+     "after": [
+      "jar:full"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "콩쥐는 다시 물을 콸콸 부었어요. 독이 찰랑찰랑 차올랐지요.",
+       "emotion": null,
+       "direction": "[relieved, cheerful]",
+       "clip": "voice/nar_28d217f5d4.mp3",
+       "dur": 5.12,
+       "lead": 0.056,
+       "tail": 0.103,
+       "env": "011599962699999988843267643498746728840032685610005777793113886321135433322110000000000000024742287201355244256323302456888899234646766784000133321110000"
+      }
+     ]
+    },
+    {
+     "id": "R04_jar:5",
+     "text": "독이 물로 가득 찼어요. \"고마워, 두꺼비야!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "독이 물로 가득 찼어요.",
+       "emotion": null,
+       "direction": "[satisfied, gentle]",
+       "clip": "voice/nar_a5fe540ac8.mp3",
+       "dur": 2.16,
+       "lead": 0.051,
+       "tail": 0.078,
+       "env": "0225874249999985444467998889404367851761025641111454433332211000"
+      },
+      {
+       "who": "kong",
+       "text": "고마워, 두꺼비야!",
+       "emotion": null,
+       "direction": "[happy, grateful, childlike]",
+       "clip": "voice/kong_7e30c7769a.mp3",
+       "dur": 2.0,
+       "lead": 0.075,
+       "tail": 0.262,
+       "env": "001166644999967888864321100002410029850033533333110000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R05_mat",
+   "card": "멍석",
+   "set": "mat",
+   "enter": [
+    "kong:at:390,505",
+    "kong:look:sweep",
+    "kong:to:right",
+    "step:at:760,505",
+    "step:look:order",
+    "step:to:left",
+    "prop:basketY:at:500,535",
+    "prop:basketR:at:590,535",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R05_mat:1",
+     "text": "물을 다 채운 콩쥐에게 새엄마가 곡식을 가져왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "물을 다 채운 콩쥐에게 새엄마가 곡식을 가져왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_e75ff62c8f.mp3",
+       "dur": 4.24,
+       "lead": 0.079,
+       "tail": 0.107,
+       "env": "0047797799722666688101459888882317888524896641167587643220000127999778997511876640226513343754898134511554311000443332222110000"
+      }
+     ]
+    },
+    {
+     "id": "R05_mat:2",
+     "text": "\"겉겨를 벗겨서 쌀을 가져오너라!\" 새엄마가 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "step",
+       "text": "겉겨를 벗겨서 쌀을 가져오너라!",
+       "emotion": null,
+       "direction": "[stern, bossy, huffy]",
+       "clip": "voice/step_5142b1d59e.mp3",
+       "dur": 2.56,
+       "lead": 0.068,
+       "tail": 0.09,
+       "env": "0014871000699377626761003865324799874232111399984887256662576544433111111000"
+      },
+      {
+       "who": "nar",
+       "text": "새엄마가 말했어요.",
+       "emotion": null,
+       "direction": "[calm, matter-of-fact]",
+       "clip": "voice/nar_af42e95b79.mp3",
+       "dur": 1.6,
+       "lead": 0.056,
+       "tail": 0.085,
+       "env": "000138999778999616765654346311003533222211100000"
+      }
+     ]
+    },
+    {
+     "id": "R05_mat:3",
+     "text": "곡식이 너무 많아서 콩쥐는 걱정이 되었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "곡식이 너무 많아서 콩쥐는 걱정이 되었어요.",
+       "emotion": null,
+       "direction": "[sighs, worried, soft]",
+       "clip": "voice/nar_75f1e4d616.mp3",
+       "dur": 3.52,
+       "lead": 0.05,
+       "tail": 0.092,
+       "env": "011642434582898568447569989965457773116665655432001148861378898833226200029998872876421111354333322111000"
+      }
+     ]
+    },
+    {
+     "id": "R05_mat:4",
+     "text": "그때 참새들이 날아왔어요. \"짹짹! 우리가 도와줄게!\"",
+     "before": [
+      "flock:at:500,330",
+      "flock:fade"
+     ],
+     "after": [
+      "cut:sparrows"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그때 참새들이 날아왔어요.",
+       "emotion": null,
+       "direction": "[bright, lively]",
+       "clip": "voice/nar_b6cafcf473.mp3",
+       "dur": 2.32,
+       "lead": 0.055,
+       "tail": 0.05,
+       "env": "002820007999885432100257466632797178599756545655521100455444433221000"
+      },
+      {
+       "who": "sparrow",
+       "text": "짹짹! 우리가 도와줄게!",
+       "emotion": null,
+       "direction": "[chirpy, cheerful, high-pitched]",
+       "clip": "voice/sparrow_c74df0baba.mp3",
+       "dur": 2.4,
+       "lead": 0.03,
+       "tail": 0.227,
+       "env": "000069200079878773000000000320466982984148988512862001987665433210000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_mat:5",
+     "text": "참새들이 콕콕 쪼아서 껍질을 벗겨 주었어요.",
+     "before": [
+      "sfxs:marimba_1,marimba_2,marimba_3,marimba_4,marimba_5:420:.5",
+      "sparrows:peck:5"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "참새들이 콕콕 쪼아서 껍질을 벗겨 주었어요.",
+       "emotion": null,
+       "direction": "[playful, lively, counting-along]",
+       "clip": "voice/nar_fc59b1fa19.mp3",
+       "dur": 3.568,
+       "lead": 0.044,
+       "tail": 0.184,
+       "env": "00249886299519839984000324500000437100014897766211565764100893001395795124300299611464210002222111110000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_mat:6",
+     "text": "짹짹, 콕콕! 쌀이 금방 하얗게 되었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "짹짹, 콕콕! 쌀이 금방 하얗게 되었어요.",
+       "emotion": null,
+       "direction": "[delighted, bright]",
+       "clip": "voice/nar_baf49575a3.mp3",
+       "dur": 3.92,
+       "lead": 0.071,
+       "tail": 0.117,
+       "env": "000971000007960000000003391001699600000000000000000003987487203556678886698654677667710478278763110046544433222110000"
+      }
+     ]
+    },
+    {
+     "id": "R05_mat:7",
+     "text": "\"고마워, 참새들아!\" 콩쥐는 참새들에게 손을 흔들었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "kong",
+       "text": "고마워, 참새들아!",
+       "emotion": null,
+       "direction": "[happy, grateful, childlike]",
+       "clip": "voice/kong_6f0e6dc85b.mp3",
+       "dur": 2.0,
+       "lead": 0.1,
+       "tail": 0.24,
+       "env": "000025643699996888875442110001673320875047356443321000000000"
+      },
+      {
+       "who": "nar",
+       "text": "콩쥐는 참새들에게 손을 흔들었어요.",
+       "emotion": null,
+       "direction": "[warm, cheerful]",
+       "clip": "voice/nar_dd0ac8c912.mp3",
+       "dur": 2.88,
+       "lead": 0.057,
+       "tail": 0.129,
+       "env": "01179997268999999787542134767428841777983279842213878877479976746310003443333322110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06_loom",
+   "card": "베틀",
+   "set": "loom",
+   "enter": [
+    "kong:at:430,505",
+    "kong:look:loom",
+    "kong:to:right",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06_loom:1",
+     "text": "곡식 일을 마친 콩쥐는 방 안 베틀 앞에 앉았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "곡식 일을 마친 콩쥐는 방 안 베틀 앞에 앉았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_de2190cd1d.mp3",
+       "dur": 3.68,
+       "lead": 0.062,
+       "tail": 0.091,
+       "env": "01297243578389679989761033995216899625755688888433322003575679799404671002639851014655542353100023322111110000"
+      }
+     ]
+    },
+    {
+     "id": "R06_loom:2",
+     "text": "이제 콩쥐는 베를 짜야 했어요. 콩쥐는 열심히 베를 짰어요.",
+     "before": [
+      "daeg"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "이제 콩쥐는 베를 짜야 했어요. 콩쥐는 열심히 베를 짰어요.",
+       "emotion": null,
+       "direction": "[calm, steady, diligent]",
+       "clip": "voice/nar_f7f67ba0f0.mp3",
+       "dur": 5.28,
+       "lead": 0.058,
+       "tail": 0.12,
+       "env": "01771299513217887227999989559642025568659971178877653311000343322211100000000000000000016989527878998665101355678843233489999713568398301842100043221111100000"
+      }
+     ]
+    },
+    {
+     "id": "R06_loom:3",
+     "text": "찰칵찰칵, 베틀 소리가 밤늦도록 이어졌지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "찰칵찰칵, 베틀 소리가 밤늦도록 이어졌지요.",
+       "emotion": null,
+       "direction": "[calm, steady]",
+       "clip": "voice/nar_a91c0c7d76.mp3",
+       "dur": 4.08,
+       "lead": 0.057,
+       "tail": 0.12,
+       "env": "00356720256201246310034310000000000000000001596002998524993872167666663102556678999820029848722367886326400001122211100000"
+      }
+     ]
+    },
+    {
+     "id": "R06_loom:4",
+     "text": "그때 하늘에서 선녀가 내려왔어요. \"착한 콩쥐야, 선물을 줄게!\"",
+     "before": [
+      "fairy:at:720,420",
+      "fairy:look:float",
+      "fairy:fade",
+      "fx:sparkle"
+     ],
+     "after": [
+      "cut:fairy"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그때 하늘에서 선녀가 내려왔어요.",
+       "emotion": null,
+       "direction": "[hushed, wondrous]",
+       "clip": "voice/nar_3d39185db6.mp3",
+       "dur": 2.8,
+       "lead": 0.062,
+       "tail": 0.069,
+       "env": "003810005999875442211377888867994148763123466556872999667456554300002433333222110000"
+      },
+      {
+       "who": "fairy",
+       "text": "착한 콩쥐야, 선물을 줄게!",
+       "emotion": null,
+       "direction": "[gentle, warm, kind]",
+       "clip": "voice/fairy_78fc314d55.mp3",
+       "dur": 2.56,
+       "lead": 0.065,
+       "tail": 0.277,
+       "env": "0033660047684319798344686666422100000000011689998879842354310043332100000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_loom:5",
+     "text": "콩쥐는 곱디고운 옷과 나비 꽃신을 받았어요. \"고맙습니다, 선녀님!\"",
+     "before": [
+      "kong:look:shoes",
+      "fairy:look:give",
+      "sfx:chime_up:.45"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "콩쥐는 곱디고운 옷과 나비 꽃신을 받았어요.",
+       "emotion": null,
+       "direction": "[delighted, wonder]",
+       "clip": "voice/nar_afa83140cc.mp3",
+       "dur": 3.68,
+       "lead": 0.057,
+       "tail": 0.078,
+       "env": "01189997259899886884432101267100019831989988866100001676555433335483187002763333988671244043110004322222211000"
+      },
+      {
+       "who": "kong",
+       "text": "고맙습니다, 선녀님!",
+       "emotion": null,
+       "direction": "[happy, grateful, childlike]",
+       "clip": "voice/kong_c8a0ad58b1.mp3",
+       "dur": 1.84,
+       "lead": 0.052,
+       "tail": 0.244,
+       "env": "0228979971411376563596765221497545863455886211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_loom:6",
+     "text": "꽃신은 반짝반짝, 나비가 팔랑팔랑 날아갈 것만 같았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꽃신은 반짝반짝, 나비가 팔랑팔랑 날아갈 것만 같았어요.",
+       "emotion": null,
+       "direction": "[delighted, wonder]",
+       "clip": "voice/nar_1cb0f91771.mp3",
+       "dur": 5.04,
+       "lead": 0.073,
+       "tail": 0.093,
+       "env": "0048722237999997887115552220126510006543001233100000000000000037772076118778610155465663430336988776687556767971996139788744463013411001443323222110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R07_stream",
+   "card": "개울",
+   "set": "stream",
+   "enter": [
+    "kong:at:170,520",
+    "kong:look:shoes",
+    "kong:to:right",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R07_stream:1",
+     "text": "다음 날, 콩쥐는 선물 받은 옷과 꽃신을 신었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다음 날, 콩쥐는 선물 받은 옷과 꽃신을 신었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_bacfd54a76.mp3",
+       "dur": 4.32,
+       "lead": 0.055,
+       "tail": 0.258,
+       "env": "003788889999888877453210000001278996279889856964311387677775198729886475000001686764100586212366888933379641100233222111000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_stream:2",
+     "text": "콩쥐는 잔치에 가려고 개울을 건너기로 했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "콩쥐는 잔치에 가려고 개울을 건너기로 했어요.",
+       "emotion": null,
+       "direction": "[cheerful, inviting]",
+       "clip": "voice/nar_f0aa8d052c.mp3",
+       "dur": 3.485,
+       "lead": 0.055,
+       "tail": 0.046,
+       "env": "01169997269999999888431266767513378972798488740286861133579887578732555567861653643100004333222211000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_stream:3",
+     "text": "징검다리를 폴짝, 폴짝, 폴짝! 개울물은 졸졸 흘렀어요.",
+     "before": [
+      "sfxs:marimba_1,marimba_2,marimba_3,marimba_4:500:.5",
+      "kong:cross:4"
+     ],
+     "after": [
+      "cut:splash"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "징검다리를 폴짝, 폴짝, 폴짝! 개울물은 졸졸 흘렀어요.",
+       "emotion": null,
+       "direction": "[cheerful, rhythmic]",
+       "clip": "voice/nar_00525f0d29.mp3",
+       "dur": 5.76,
+       "lead": 0.049,
+       "tail": 0.095,
+       "env": "0034999789788799837744776651000126731000133210000000137610000165410000000149921002632100000000000000000238999998687646887894331122256677775129997232787761111044322211110000"
+      }
+     ]
+    },
+    {
+     "id": "R07_stream:4",
+     "text": "풍덩! 꽃신 한 짝이 개울에 빠졌어요. 꽃신은 둥둥 떠내려갔어요.",
+     "before": [
+      "kong:look:oneshoe",
+      "sfx:whistle_down:.5",
+      "fx:splash"
+     ],
+     "after": [
+      "shoe:drift"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "풍덩! 꽃신 한 짝이 개울에 빠졌어요. 꽃신은 둥둥 떠내려갔어요.",
+       "emotion": null,
+       "direction": "=[splash, surprised gasp] 풍덩! [soft, wistful] 꽃신 한 짝이 개울에 빠졌어요. 꽃신은 둥둥 떠내려갔어요.",
+       "clip": "voice/nar_f4e2a4ee18.mp3",
+       "dur": 8.08,
+       "lead": 0.125,
+       "tail": 0.234,
+       "env": "00000023244223564222223799887643100000133367757987633102100000000000000000000384433549956676201688302246665321043567555574006662174222125433322211000000000000000000028742346999999996442003227877886159888406887599489515311112332221111000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_stream:5",
+     "text": "콩쥐는 아쉬웠지만 한 짝만 신고 잔치로 갔어요.",
+     "before": [],
+     "after": [
+      "kong:walk:1200,505"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "콩쥐는 아쉬웠지만 한 짝만 신고 잔치로 갔어요.",
+       "emotion": null,
+       "direction": "[soft, wistful, then brave smile]",
+       "clip": "voice/nar_e316bf5431.mp3",
+       "dur": 4.48,
+       "lead": 0.125,
+       "tail": 0.251,
+       "env": "00002259994479999865564454677400134555677866531110000000016767502955689996245863000135444311001354531254356313310000333222211000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R08_feast",
+   "card": "잔치",
+   "set": "feast",
+   "enter": [
+    "step:at:330,490",
+    "step:look:dressed",
+    "pat:at:470,490",
+    "pat:look:dressed",
+    "kong:at:650,490",
+    "kong:look:oneshoe",
+    "kong:to:left",
+    "prop:drum:at:400,560",
+    "prop:buk:at:500,560",
+    "prop:gong:at:600,560",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R08_feast:1",
+     "text": "꽃신 한 짝을 신은 콩쥐가 잔칫집에 도착했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꽃신 한 짝을 신은 콩쥐가 잔칫집에 도착했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_d6056c4b96.mp3",
+       "dur": 3.6,
+       "lead": 0.071,
+       "tail": 0.061,
+       "env": "005983345889758883059945987347999896314999512662277777520013666613662014738970364023630344110035443332221100"
+      }
+     ]
+    },
+    {
+     "id": "R08_feast:2",
+     "text": "잔치에서는 북과 장구와 꽹과리 소리가 울렸어요.",
+     "before": [
+      "fx:drum",
+      "pop:400,330,둥!",
+      "fx:gong",
+      "pop:600,330,꽹!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "잔치에서는 북과 장구와 꽹과리 소리가 울렸어요.",
+       "emotion": null,
+       "direction": "[festive, upbeat, lively]",
+       "clip": "voice/nar_5f737dd399.mp3",
+       "dur": 4.042,
+       "lead": 0.051,
+       "tail": 0.181,
+       "env": "0014876831379995178888766753221011740000029889951234444432124465565430037646669948822385771896455374100024433332211000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_feast:3",
+     "text": "둥둥! 덩덩! 꽹꽹! 어깨가 절로 들썩들썩했지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "둥둥! 덩덩! 꽹꽹! 어깨가 절로 들썩들썩했지요.",
+       "emotion": null,
+       "direction": "[festive, upbeat, lively]",
+       "clip": "voice/nar_16dbc3ba0c.mp3",
+       "dur": 5.28,
+       "lead": 0.036,
+       "tail": 0.096,
+       "env": "01489997763497443210000000266998886699432111000000000599343005974565321000000000000000663000796146557741423676688300236742118610058511172022410001243211110000"
+      }
+     ]
+    },
+    {
+     "id": "R08_feast:4",
+     "text": "모두 신나게 춤을 추었어요. 새엄마와 팥쥐도 곱게 차려입고 왔어요.",
+     "before": [],
+     "after": [
+      "cut:shy"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "모두 신나게 춤을 추었어요. 새엄마와 팥쥐도 곱게 차려입고 왔어요.",
+       "emotion": null,
+       "direction": "[joyful, bouncy, cheerful]",
+       "clip": "voice/nar_bab0eaabc7.mp3",
+       "dur": 5.52,
+       "lead": 0.045,
+       "tail": 0.109,
+       "env": "034889615772224425444589836950242667872121885100046544333221110000000000000001199998678999996113650002462047566620002178200006840234638774101777520000243222211111000"
+      }
+     ]
+    },
+    {
+     "id": "R08_feast:5",
+     "text": "콩쥐를 본 새엄마와 팥쥐는 부끄러워서 부채로 얼굴을 가렸어요.",
+     "before": [
+      "step:look:shy",
+      "pat:look:shy"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "콩쥐를 본 새엄마와 팥쥐는 부끄러워서 부채로 얼굴을 가렸어요.",
+       "emotion": null,
+       "direction": "[amused, playful, giggling]",
+       "clip": "voice/nar_c7962dd9d1.mp3",
+       "dur": 5.04,
+       "lead": 0.058,
+       "tail": 0.092,
+       "env": "0122999925975996279999523678888897777771035510012655478678433210000125100276987768622155442110001272014387698777888316648932355345322111543322221110000"
+      }
+     ]
+    },
+    {
+     "id": "R08_feast:6",
+     "text": "\"어머, 저게 콩쥐라고?\" 팥쥐는 부채 뒤에서 눈만 빼꼼 내밀었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "pat",
+       "text": "어머, 저게 콩쥐라고?",
+       "emotion": null,
+       "direction": "[surprised, whiny, sulky]",
+       "clip": "voice/pat_91835f6e1a.mp3",
+       "dur": 2.56,
+       "lead": 0.211,
+       "tail": 0.192,
+       "env": "0000003578998976763111100000000022125338410011037531467877862026889961000000"
+      },
+      {
+       "who": "nar",
+       "text": "팥쥐는 부채 뒤에서 눈만 빼꼼 내밀었어요.",
+       "emotion": null,
+       "direction": "[amused, playful]",
+       "clip": "voice/nar_175e55d7d1.mp3",
+       "dur": 3.68,
+       "lead": 0.03,
+       "tail": 0.068,
+       "env": "01385100279999999998443102372024795238887741167666433366655665651003520000001576689556556635411110232211111000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R09_office",
+   "card": "원님 댁",
+   "set": "office",
+   "enter": [
+    "won:at:480,505",
+    "won:look:shoe",
+    "won:to:right",
+    "prop:shoeP:at:380,545",
+    "prop:shoeB:at:500,545",
+    "prop:shoeM:at:620,545",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R09_office:1",
+     "text": "개울에 빠진 꽃신은 원님에게 닿았어요. \"이 꽃신의 주인을 찾아요!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개울에 빠진 꽃신은 원님에게 닿았어요.",
+       "emotion": null,
+       "direction": "[warm, storytelling]",
+       "clip": "voice/nar_7afeb07d62.mp3",
+       "dur": 3.2,
+       "lead": 0.048,
+       "tail": 0.121,
+       "env": "022589987599400887217885157432233855677786422100004975688898688726622454444110004332222211100000"
+      },
+      {
+       "who": "won",
+       "text": "이 꽃신의 주인을 찾아요!",
+       "emotion": null,
+       "direction": "[friendly, dignified, hopeful]",
+       "clip": "voice/won_0413796fac.mp3",
+       "dur": 2.0,
+       "lead": 0.102,
+       "tail": 0.219,
+       "env": "000587410278468857996237669998889536576587655665432100000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_office:2",
+     "text": "원님은 관아에서 꽃신 주인을 기다렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "원님은 관아에서 꽃신 주인을 기다렸어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_ee40ee4060.mp3",
+       "dur": 3.44,
+       "lead": 0.054,
+       "tail": 0.212,
+       "env": "0169879999878988874443212356658888887116774000774212256885122578998999823424541331100033222211100000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_office:3",
+     "text": "마을 처녀들이 줄줄이 와서 꽃신을 신어 보았지만, 아무에게도 맞지 않았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "마을 처녀들이 줄줄이 와서 꽃신을 신어 보았지만, 아무에게도 맞지 않았어요.",
+       "emotion": null,
+       "direction": "[curious, storytelling]",
+       "clip": "voice/nar_fb0d6543e6.mp3",
+       "dur": 5.68,
+       "lead": 0.065,
+       "tail": 0.079,
+       "env": "00587888984223778985186499982122389710157478899874113565300673233579998332698841355530001244434565643200000000000146879899998259517945443002385455456412114544333322211000"
+      }
+     ]
+    },
+    {
+     "id": "R09_office:4",
+     "text": "\"꼭 맞는 사람이 있을 거요.\" 원님은 콩쥐에게 꽃신을 내밀었어요.",
+     "before": [
+      "prop:shoeP:hide",
+      "prop:shoeM:hide",
+      "kong:at:640,505",
+      "kong:look:shoes",
+      "kong:to:left"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "won",
+       "text": "꼭 맞는 사람이 있을 거요.",
+       "emotion": null,
+       "direction": "[friendly, dignified, hopeful]",
+       "clip": "voice/won_7bace75108.mp3",
+       "dur": 2.08,
+       "lead": 0.062,
+       "tail": 0.25,
+       "env": "01697300127776698999864986976888755558521586665665532100000000"
+      },
+      {
+       "who": "nar",
+       "text": "원님은 콩쥐에게 꽃신을 내밀었어요.",
+       "emotion": null,
+       "direction": "[warm, storytelling]",
+       "clip": "voice/nar_ab2fd7b5d1.mp3",
+       "dur": 2.96,
+       "lead": 0.067,
+       "tail": 0.078,
+       "env": "0069778999899998884433021288873358998404998610027732123688999756544534411000232221111000"
+      }
+     ]
+    },
+    {
+     "id": "R09_office:5",
+     "text": "원님이 콩쥐에게 꽃신을 신겨 주었어요. 꼭 맞았어요!",
+     "before": [
+      "shoe:fit",
+      "fx:sparkle",
+      "pop:640,250,꼭 맞아!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "원님이 콩쥐에게 꽃신을 신겨 주었어요. 꼭 맞았어요!",
+       "emotion": null,
+       "direction": "[delighted, excited]",
+       "clip": "voice/nar_263aa42aa8.mp3",
+       "dur": 4.336,
+       "lead": 0.067,
+       "tail": 0.117,
+       "env": "0059778899989998413237775125688840177662001784212366667433782296212453100003322221110000000011000599356999719841004998565432210000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R10_wedding",
+   "card": "혼례",
+   "set": "wedding",
+   "enter": [
+    "kong:at:430,505",
+    "kong:look:bride",
+    "kong:to:left",
+    "won:at:280,505",
+    "won:look:stand",
+    "won:to:right",
+    "step:at:600,505",
+    "step:look:shy",
+    "pat:at:740,505",
+    "pat:look:shy",
+    "prop:cakes:at:515,548",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R10_wedding:1",
+     "text": "얼마 뒤, 혼례 마당에 콩쥐와 원님이 나란히 섰어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "얼마 뒤, 혼례 마당에 콩쥐와 원님이 나란히 섰어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_fcf8a9b051.mp3",
+       "dur": 4.8,
+       "lead": 0.155,
+       "tail": 0.244,
+       "env": "000028888899892146655686510000000000000599999979983397677888887654104327888612588998876754555554445577543556626676994336211113432211111000000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_wedding:2",
+     "text": "콩쥐와 원님은 혼례를 올렸어요. 콩쥐는 곱게 차린 신부가 되었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "콩쥐와 원님은 혼례를 올렸어요. 콩쥐는 곱게 차린 신부가 되었어요.",
+       "emotion": null,
+       "direction": "[warm, joyful, gentle]",
+       "clip": "voice/nar_0c604082b4.mp3",
+       "dur": 5.68,
+       "lead": 0.051,
+       "tail": 0.049,
+       "env": "01169998337799999887666666656787796451148777785379855546531000333322222210000000000000001189983377679986773300322783000079512358599962425663671886115543110003322111111000"
+      }
+     ]
+    },
+    {
+     "id": "R10_wedding:3",
+     "text": "\"콩쥐야, 그동안 미안했어.\" 새엄마와 팥쥐가 고개를 숙였어요.",
+     "before": [
+      "daeg"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "step",
+       "text": "콩쥐야, 그동안 미안했어.",
+       "emotion": null,
+       "direction": "[sheepish, apologetic, soft]",
+       "clip": "voice/step_c26da41483.mp3",
+       "dur": 2.96,
+       "lead": 0.071,
+       "tail": 0.13,
+       "env": "0000699984369987755444100000000000000004428899887487642100133367777788545433222111111000"
+      },
+      {
+       "who": "nar",
+       "text": "새엄마와 팥쥐가 고개를 숙였어요.",
+       "emotion": null,
+       "direction": "[gentle, calm]",
+       "clip": "voice/nar_162f2660b1.mp3",
+       "dur": 2.88,
+       "lead": 0.05,
+       "tail": 0.06,
+       "env": "00012699987899998888820155300022661166544431110211541576476222241852122114322111110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_wedding:4",
+     "text": "콩쥐는 웃으며 말했어요. \"괜찮아요. 우리 같이 지내요.\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "콩쥐는 웃으며 말했어요.",
+       "emotion": null,
+       "direction": "[gentle, warm]",
+       "clip": "voice/nar_0ce73c5e70.mp3",
+       "dur": 2.0,
+       "lead": 0.057,
+       "tail": 0.099,
+       "env": "011699872589988888985305765226889976765254100004322211110000"
+      },
+      {
+       "who": "kong",
+       "text": "괜찮아요. 우리 같이 지내요.",
+       "emotion": null,
+       "direction": "[kind, forgiving, sweet]",
+       "clip": "voice/kong_8499b192cb.mp3",
+       "dur": 2.96,
+       "lead": 0.056,
+       "tail": 0.205,
+       "env": "0013799513897299778767765565310000000000034546668976300026650014982244888876532321000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_wedding:5",
+     "text": "모두 함께 떡을 나눠 먹어요.",
+     "before": [
+      "pop:500,330,냠냠!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "모두 함께 떡을 나눠 먹어요.",
+       "emotion": null,
+       "direction": "[cheerful, inviting]",
+       "clip": "voice/nar_670ea513b5.mp3",
+       "dur": 2.186,
+       "lead": 0.03,
+       "tail": 0.085,
+       "env": "02599952787686662001667772006997168587655468878753025332222211000"
+      }
+     ]
+    },
+    {
+     "id": "R10_wedding:6",
+     "text": "쫀득쫀득 떡을 냠냠, 웃음소리가 하하 호호 울려 퍼졌어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "쫀득쫀득 떡을 냠냠, 웃음소리가 하하 호호 울려 퍼졌어요.",
+       "emotion": null,
+       "direction": "[joyful, warm]",
+       "clip": "voice/nar_9347c2ebcb.mp3",
+       "dur": 6.4,
+       "lead": 0.054,
+       "tail": 0.079,
+       "env": "002767777729887100179899668100067640277675457554311112223443200000000000000462111992116441020300000000045863862198777322222289332373110001199211115865644431499888991116846741000455443322111000"
+      }
+     ]
+    },
+    {
+     "id": "R10_wedding:7",
+     "text": "모두 둘러앉아 맛있게 먹었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "모두 둘러앉아 맛있게 먹었어요.",
+       "emotion": null,
+       "direction": "[joyful, cheering]",
+       "clip": "voice/nar_3355fd99d9.mp3",
+       "dur": 2.525,
+       "lead": 0.052,
+       "tail": 0.173,
+       "env": "024998527863158878999876764169767425577325200299758517410004433222221100000"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vo": {},
+ "cut": {
+  "scenes": [],
+  "lines": [
+   "착한 마음은 도움을 불러와요."
+  ]
+ }
+}
