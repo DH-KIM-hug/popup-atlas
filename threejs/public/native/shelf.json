@@ -1,6 +1,15 @@
 {
  "tales": [
   {
+   "id": "frog_prince",
+   "name": "개구리 왕자",
+   "cloth": "#806931",
+   "cloth_dark": "#574821",
+   "art_img": "native/tales/frog_prince/cover.webp",
+   "t": 17.8,
+   "bytes": 4162653
+  },
+  {
    "id": "ant_grasshopper",
    "name": "개미와 베짱이",
    "cloth": "#807726",
@@ -19,6 +28,15 @@
    "bytes": 5430639
   },
   {
+   "id": "elves_shoemaker",
+   "name": "구두장이와 요정",
+   "cloth": "#805226",
+   "cloth_dark": "#57381a",
+   "art_img": "native/tales/elves_shoemaker/cover.webp",
+   "t": 23.66,
+   "bytes": 5577735
+  },
+  {
    "id": "kkultteok",
    "name": "구름 공장",
    "cloth": "#806c33",
@@ -35,6 +53,15 @@
    "art_img": "native/tales/red_car/cover.webp",
    "t": 21.81,
    "bytes": 5995049
+  },
+  {
+   "id": "beauty_beast",
+   "name": "미녀와 야수",
+   "cloth": "#806226",
+   "cloth_dark": "#57431a",
+   "art_img": "native/tales/beauty_beast/cover.webp",
+   "t": 24.08,
+   "bytes": 6373514
   },
   {
    "id": "snow_white",
@@ -91,6 +118,15 @@
    "bytes": 5144638
   },
   {
+   "id": "fox_crane",
+   "name": "여우와 두루미",
+   "cloth": "#80622b",
+   "cloth_dark": "#57431e",
+   "art_img": "native/tales/fox_crane/cover.webp",
+   "t": 18.51,
+   "bytes": 4524365
+  },
+  {
    "id": "princess_pea",
    "name": "완두콩 공주",
    "cloth": "#79804a",
@@ -116,6 +152,15 @@
    "art_img": "native/tales/unicorn/cover.webp",
    "t": 24.09,
    "bytes": 5045802
+  },
+  {
+   "id": "magpie",
+   "name": "은혜 갚은 까치",
+   "cloth": "#806d32",
+   "cloth_dark": "#574a22",
+   "art_img": "native/tales/magpie/cover.webp",
+   "t": 21.06,
+   "bytes": 6590704
   },
   {
    "id": "little_mermaid",
@@ -170,6 +215,15 @@
    "art_img": "native/tales/rabbit/cover.webp",
    "t": 16.14,
    "bytes": 5805007
+  },
+  {
+   "id": "hansel",
+   "name": "헨젤과 그레텔",
+   "cloth": "#804026",
+   "cloth_dark": "#572b1a",
+   "art_img": "native/tales/hansel/cover.webp",
+   "t": 23.29,
+   "bytes": 6039797
   },
   {
    "id": "nutcracker",
