@@ -31,6 +31,11 @@ export const LION_FACES = {
   amused: { face: 'amused', muzzle: 'smirk', talk: 'talk' },
   laugh:  { face: 'happy',  muzzle: 'laugh', talk: 'laugh2' },
   kind:   { face: 'kind',   muzzle: 'smile', talk: 'talk' },
+  // R06-R08: caught in the net, the sad roar, the struggle, the ride
+  sad:    { face: 'worry',  muzzle: 'frown', talk: 'talk' },
+  roar:   { face: 'worry',  muzzle: 'yawn',  talk: 'yawn' },
+  strain: { face: 'shut',   muzzle: 'frown', talk: 'talk' },
+  cheer:  { face: 'happy',  muzzle: 'smile', talk: 'laugh2' },
 };
 // the rig's rest numbers
 const NECK = { up: 27.9, down: -8, len: 2.89, y: 3.0, z: 2.55 };     // deg above level awake / asleep; the hinge at the chest
@@ -176,6 +181,7 @@ export function buildLion(H) {
     amused: (c, ink) => { eye(c, ink, 'half', 1); eye(c, ink, 'open', -1); brow(c, ink, 1, -0.35, -0.06); brow(c, ink, -1, 0.3, 0.2); },
     happy:  both((c, ink, s) => { eye(c, ink, 'happy', s); brow(c, ink, s, 0.35, 0.13); }),
     kind:   both((c, ink, s) => { eye(c, ink, 'kind', s); brow(c, ink, s, 0.5, 0.04); }),
+    worry:  both((c, ink, s) => { eye(c, ink, 'open', s); brow(c, ink, s, 1.05, 0.12); }),
   };
   const facePiece = (name) => K.piece((c, ink) => {
     c.translate(0, FACE_Y);
@@ -187,7 +193,7 @@ export function buildLion(H) {
   const face = K.faces(Object.keys(FACES), facePiece, { parent: head, z: 0.14, y: -FACE_Y, k: 1.7, name: 'lion face', back: coat(INK.coatDeep, { ticks: 0 }) });
 
   // the muzzle: a cream plate on a stand-off, the nose and the mouth on it; the jaw drops with the mouth
-  const MUZ = { smile: 0, flat: 0, smirk: 0, o: 0, talk: 0.16, laugh2: 0.38, laugh: 0.62, yawn: 1.0 }, MUZ_Y = 0.68;
+  const MUZ = { smile: 0, flat: 0, smirk: 0, o: 0, talk: 0.16, laugh2: 0.38, laugh: 0.62, yawn: 1.0, frown: 0 }, MUZ_Y = 0.68;
   const muzzlePiece = (name) => {
     const drop = MUZ[name], base = MUZ_Y + drop;
     return K.piece((c, ink) => {
@@ -204,7 +210,8 @@ export function buildLion(H) {
       c.fillStyle = ink('#9a6a48', 'print'); D2.ell(c, -0.1, 0.46, 0.09, 0.035, 0.2);
       line(c, ink, INK.ink, 0.065, [[0, 0.18], [0, -0.02]], false);
       const lip = (sx, up) => line(c, ink, INK.ink, 0.07, [[0, -0.02], [sx * 0.17, -0.2 + (up < 0 ? 0.12 : 0)], [sx * 0.36, -0.04 + up * 0.1]]);
-      if (name === 'flat') { lip(-1, -1); lip(1, -1); } else if (name === 'smirk') { lip(1, -0.6); lip(-1, 1.3); } else if (drop < 0.05) { lip(-1, 1); lip(1, 1); }
+      if (name === 'frown') for (const sx of [-1, 1]) line(c, ink, INK.ink, 0.07, [[0, -0.02], [sx * 0.16, -0.1], [sx * 0.33, -0.25]]);
+      else if (name === 'flat') { lip(-1, -1); lip(1, -1); } else if (name === 'smirk') { lip(1, -0.6); lip(-1, 1.3); } else if (drop < 0.05) { lip(-1, 1); lip(1, 1); }
       if (name === 'o') { c.fillStyle = ink(INK.mouth, 'print'); D2.ell(c, 0, -0.31, 0.1, 0.11); }
       c.fillStyle = ink(INK.coatDeep, 'print'); for (const sx of [-1, 1]) for (const [x, y] of [[0.5, 0.22], [0.64, 0.06], [0.46, 0.0]]) D2.ell(c, sx * x, y, 0.035, 0.035);
       c.translate(0, -base);

@@ -1,6 +1,7 @@
 // 사자와 생쥐 / staging: what the lion, the mouse, the sets, the lens and the sound do at every moment of scenes
 // R01-R04, as pure functions of the tale time. Every time is taken from the timeline (the measured clips), so a
-// re-timed line moves its action with it. R06-R08 drop in as more keys in the same tracks (see docs/NATIVE_TALES.md).
+// re-timed line moves its action with it. R06-R08 (the night, the net, the morning ride) are staged in late.js, whose
+// keys join the same tracks, shots and sounds here.
 //
 //   R01 나무 그늘   the lion sleeps: snores, a nose bubble grows and pops, the mane stirs in a gust
 //   R02 생쥐의 산책  the grass rises; the mouse strolls in, hops along the track, hops onto the paw, climbs the mane,
@@ -11,18 +12,20 @@ import * as THREE from 'three';
 import { clamp, lerp, ease, track, steps, pulse, quiver, lerpAngle } from '../../lib/tracks.js';
 import { PATCH_Y } from './world.js';
 import { TAIL_LEN } from './mouse.js';
+import { stageLate } from './late.js';
 
 const rad = (d) => d * Math.PI / 180, deg = (r) => r * 180 / Math.PI, TAU = Math.PI * 2;
 
 /** Timing the tale adds to the measured clips: the opening, the pop-up folds between scenes, room for an action. */
 export const STAGING = {
   opening: 3.4,
-  leads: { R02_walk: 3.8, R03_caught: 3.4, R04_laugh: 0.4 },
-  pads: { 'R02_walk:3': { post: 0.5 }, 'R02_walk:5': { post: 0.2 }, 'R03_caught:1': { post: 0.5 }, 'R04_laugh:3': { post: 0.4 } },
-  tail: 3.6,
+  leads: { R02_walk: 3.8, R03_caught: 3.4, R04_laugh: 0.4, R06_night: 4.2, R07_gnaw: 0.8, R08_morning: 4.4 },
+  pads: { 'R02_walk:3': { post: 0.5 }, 'R02_walk:5': { post: 0.2 }, 'R03_caught:1': { post: 0.5 }, 'R04_laugh:3': { post: 0.4 },
+    'R06_night:7': { post: 0.4 }, 'R07_gnaw:1': { post: 0.3 }, 'R07_gnaw:3': { post: 0.6 }, 'R07_gnaw:4': { post: 0.4 }, 'R08_morning:2': { pre: 0.2 }, 'R08_morning:5': { post: 0.6 } },
+  tail: 4.2,
 };
 
-export function stageTale({ D, H, stage, lion, mouse, world }) {
+export function stageTale({ D, H, stage, lion, mouse, world, life }) {
   const at = D.at, tl = D.timeline, Sc = (k) => tl.byId[k], Y0 = PATCH_Y + 0.012;
   const R2 = Sc('R02_walk'), R3 = Sc('R03_caught'), R4 = Sc('R04_laugh'), END = tl.duration;
   const L = (id) => tl.byId[id];
@@ -89,7 +92,7 @@ export function stageTale({ D, H, stage, lion, mouse, world }) {
     [tLaugh0, 'laugh'], [tLaugh1, 'kind']]);
   const gust = (t) => pulse(t, at('R01_nap:5', 0, -0.4), at('R01_nap:5', 1, 0.8), 0.9, 1.4);
   const LANDS = [];                                                // [time, phi, strength]: a mouse landing on the mane dips the petal under her
-  const lionAt = (t) => {
+  const lionEarly = (t) => {
     const asleep = SLEEP(t) > 0.99, ph = phase(t), fr = ph - Math.floor(ph), sp = D.speaking(t), speaks = sp && sp.who === 'lion';
     let face = FACE(t), open = speaks ? sp.open : false;
     const breath = asleep ? Math.cos(TAU * ph) : 0.6 * Math.sin(TAU * t / 3.1);
@@ -227,6 +230,10 @@ export function stageTale({ D, H, stage, lion, mouse, world }) {
     return { p: [a.p[0], a.p[1] + mv * 0.05 * Math.abs(Math.sin(Math.PI * s)), a.p[2]], yaw: deg(lerpAngle(lerpAngle(rad(-38), yawNow, clamp((t - tRun) / 0.35)), rad(72), home)), face: home > 0.5 ? 'joy' : 'run', open: mv > 0,
       pose: { lean: 20 * mv - 4 * home, step: mv * Math.sin(Math.PI * s), armL: [mv * 50 * Math.sin(Math.PI * s), 0], armR: [-mv * 50 * Math.sin(Math.PI * s) + 150 * home + 14 * home * Math.sin(t * 12), -16 * home], tail: 26 * Math.sin(t * 19) * mv + 10 * Math.sin(t * 4) * home, tailUp: 22 * mv + 10 * home, ear: -10 * mv, headYaw: -30 * mv + 10 * home, headPitch: -6 * mv - 14 * home } };
   });
+  // R06-R08 (late.js): the night, the net, the morning ride; its mouse stages join M here
+  const late = stageLate({ D, H, stage, lion, mouse, world, life, at, L, Y0, PAW_N, LOOK, TALK, YAW_TALK, HEAD_A, F, lane, hop, hopPose, walkOn, stg, mix3,
+    up: (p, dy, dx = 0, dz = 0) => [p[0] + dx, p[1] + dy, p[2] + dz], smooth: (t, w) => smooth(t, w) });
+  const lionAt = (t) => (late.isLate(t) ? late.lionLate(t) : lionEarly(t));
   M.sort((a, b) => a[0] - b[0]);
   const mouseAt = (t) => { let fn = M[0][1]; for (const [t0, f] of M) { if (t0 <= t) fn = f; else break; } return fn(t); };
   const smooth = (t, w = 0.5) => { const o = [0, 0, 0]; for (let i = 0; i < 5; i++) { const p = mouseAt(t - w * i / 4).p; o[0] += p[0] / 5; o[1] += p[1] / 5; o[2] += p[2] / 5; } return o; };
@@ -235,6 +242,7 @@ export function stageTale({ D, H, stage, lion, mouse, world }) {
   const _d = new THREE.Vector3();
   const update = (t) => {
     const Ls = lionAt(t);
+    late.place(t, Ls.pose);
     for (const q of lion.petals) q.extra = 0;
     for (const [tl0, phi, k] of LANDS) if (t > tl0 && t < tl0 + 1.6) lion.petalAt(phi).extra += k * quiver(t, tl0, 9, 3.4, 3.2) + 5 * k * Math.exp(-(t - tl0) * 2.5);
     if (t >= clT(3) + 0.8 && t < tSlide + slideDur) lion.petalAt(TOP).extra += 4;      // she sits on the top petal
@@ -285,6 +293,7 @@ export function stageTale({ D, H, stage, lion, mouse, world }) {
     { name: 'thank you', t: tOut + 0.35, move: 1.7, at: mAt(0.75, -0.15, 0.4), yaw: -7, pitch: 25, dist: 7.2, band: 0.46, drift: { dist: -0.03, yaw: 0.3 } },
     { name: 'she runs for the grass', t: tRun - 0.3, move: 2.4, at: (t) => { const m = smooth(t, 0.8); return [lerp(m[0], 2.4, 0.3), 1.3, lerp(m[2], 3.6, 0.45)]; }, yaw: -4, pitch: 33, dist: 17, band: 0.5, focus: (t) => up(smooth(t, 0.8), 0.6), drift: { dist: 0, yaw: -0.1 } },
     { name: 'wide: the lion watches her go', t: tRun + 2.7, move: 3.2, at: [-1.2, 2.2, 1.9], yaw: -7, pitch: 41, dist: 38, band: 0.4, drift: { dist: 0.25, yaw: -0.1 } },
+    ...late.shots,
   ];
 
   // ---- the sound -------------------------------------------------------------------------------------------------------------
@@ -314,9 +323,11 @@ export function stageTale({ D, H, stage, lion, mouse, world }) {
   D.sound('sm.scurry', tRun + 0.1, { gain_db: -1 }); D.sound('sm.scurry', tRun + 1.3, { gain_db: -3 }); D.sound('sm.scurry', tRun + 2.5, { gain_db: -5 }); D.sound('tn.rustle', tHome - 1.4, { gain_db: -6 });
   D.sound('spk.bird_finch', 2.2, { gain_db: -4 }); D.sound('spk.bird_robin', R2.tIn + 2.6, { gain_db: -5 }); D.sound('spk.bird_finch', tHome + 0.6, { gain_db: -5 });
 
+  late.sounds();
+
   const _h = new THREE.Vector3();
   const speakerPoint = (who) => (who === 'lion'
     ? [[0, 0, 0.4], [-0.6, 0.27, 0.3], [0.6, 0.27, 0.3], [0, -0.7, 0.7]].map((p) => v3(lion.headPoint(p[0], p[1], p[2], _h)))
     : [[0, 0.28, 0.2], [-0.17, 0.3, 0.2], [0.17, 0.3, 0.2], [0, 0.14, 0.45]].map((p) => v3(mouse.headPoint(p[0], p[1], p[2], _h))));
-  return { update, shots, base, shake, speakerPoint, lionAt, mouseAt, spots: { talk: TALK, free: FREE, land: G0, look: LOOK, pawNear: PAW_N, pin: PIN, headAsleep: HEAD_S, headAwake: HEAD_A, farPaw: F } };
+  return { update, shots, base, shake, speakerPoint, lionAt, mouseAt, spots: { talk: TALK, free: FREE, land: G0, look: LOOK, pawNear: PAW_N, pin: PIN, headAsleep: HEAD_S, headAwake: HEAD_A, farPaw: F, ...late.spots } };
 }

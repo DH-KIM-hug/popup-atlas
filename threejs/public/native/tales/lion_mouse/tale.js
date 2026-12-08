@@ -2,7 +2,8 @@
 //
 // PAPER SPEC
 // BRIEF     A dry savanna at midday; a lion asleep in the shade of one acacia, a mouse out for a walk in grass as tall
-//           as a forest. A picture book for small children on an iPad, played straight through (no taps): calm,
+//           as a forest; that night the lion caught in a net, the mouse gnawing him free; at sunrise the two ride round
+//           the clearing. A picture book for small children on an iPad, played straight through (no taps): calm,
 //           warm, funny; scale is the story (the mouse is a seventh of the lion's head). Voice, script and who the
 //           two are come from 톡톡 동화극장 (its recordings, word for word; its lion and mouse designs as the brief
 //           for who they are, never its art). Must not: felt or plush, a pale sticker rim, teaching, taps.
@@ -21,7 +22,7 @@
 //           6-11 units (her world: the grass towers past the top edge). Sharp band ~0.3-0.42 of the frame on whoever
 //           speaks, blur to 16 px@1080; grass and pebbles in front of the lens overlap the bottom edge.
 // FORMAT    iPad landscape 1180x820 @2x (the player's frame); checked at 1600x900 for the kit's gates. 60 steps a
-//           second on one clock; Phase A (R01-R04) runs about 150 s.
+//           second on one clock; the whole tale (R01-R04, R06-R08; R05 is a counting scene, cut) runs about 286 s.
 // GROUND    A printed straw page with washes, grit and dry-grass ticks in drifts; a paler sand clearing (the lion's
 //           bed) and a track through the grass laid on it as cut layers; an animal track going on to the hills.
 // LAYOUT    Leading line: the track from the tree's foot to the lion's paws (the mouse's way). Landmark: the acacia,
@@ -31,12 +32,22 @@
 //           with ears, aloe, red-hot poker, daisies, lavender, hill sails, and the mouse's forest: giant grass, tall
 //           daisy, dandelion clock, clover, pebbles.
 // MOTION    Sets rise and fold on the kit's hinge springs in waves (savanna at the opening; the grass rises for R02,
-//           folds flat for R03, rises again when the mouse runs home). Actors move on pivots: replacement faces, a
+//           folds flat for R03, rises again when the mouse runs home, folds as night falls, rises round her for "쫑긋!"
+//           and folds as she runs to him; 'night_net' rises with the moon and folds at dawn; 'morning' rises at dawn). Actors move on pivots: replacement faces, a
 //           neck hinge, mane petals on their own hinges, legs on elbows. Nothing scales or fades (the nose bubble
 //           grows as six replacement discs). One continuous camera path; grass sways 0.45-0.8.
 // LIFE      Drifting dry leaves, pollen motes, butterflies at the flowers, a small flock crossing; the mane in the wind.
 // TYPES     card (low plants, rocks), cross (trees, aloe), half cross (termite mound), layered stack (hills), a built
 //           tree (crossed trunk + three die-cut crown plates), built ground (clearing, track), paper models (the cast).
+// SETS      savanna (R01-R08, the place itself), grass (the mouse's forest), night_net (R06-R07: a forest edge of dark
+//           crossed trees and pale moonflowers, plus the net: night.js), morning (R08: flowers round the clearing). The
+//           light changes with H.mixMood: day -> night (a pale-blue moon from the front right, navy haze) -> dawn ->
+//           day; fireflies by night (life.setNight).
+// NET       Two halves of die-cut diamond mesh (real holes) on ground hinges over the lying lion, a low ridge, four
+//           lashings over the near half; it lies flat, springs shut on "앗", each lashing is swapped for its two loose
+//           ends on its "툭", and it falls open on both sides ("스르르").
+// RIDE      R08: two laps of an ellipse round the clearing, each bound a hop, the front legs pumping, the head turned
+//           to the lens; the mouse rides on his back; keyed so her "신난다!" falls on the near arc, side on.
 // SOUND     Voice leads (톡톡 recordings). Beds: breeze + day birds; music home / build / wolf from this repo's
 //           library, ducked 7 dB under a voice; sparse effects (snore, pop, paper pats, a thud); paper flaps on folds.
 // BANNED    look.md's tells + felt, sticker rims, steam, Z letters over the sleeper, taps, counting, a moral.
@@ -96,8 +107,9 @@ life.fallers({ count: 10, colors: [C.straw, C.wheat, C.olive], cut: 'leaf', size
 life.motes({ count: 14, colors: ['#fff6da', '#f6e6b0'], size: [0.016, 0.026], height: [0.3, 1.6], speed: [0.1, 0.3], near: 3 });
 life.flyers({ count: 5, colors: [C.coral, C.cream, C.gold, C.lavender], size: 0.06, roam: 0.55, height: [0.3, 0.75], anchors: [[-12.5, -2.5], [9.8, -4.6], [-7.4, -6.4], [12.6, 1.2], [-3.5, 12.6]] });
 life.flock({ size: 5, every: 46, cross: 13, height: 3.6, span: 30, wing: 0.24, colors: ['#fbf3dc', '#efe2c4'] });
+life.flyers({ count: 8, colors: ['#d6ec6a', '#ece27a'], size: 0.035, roam: 1.2, height: [0.4, 2.2], glow: 0.9, day: 0, night: 1, anchors: [[-6.5, -3.5], [6.5, -5.0], [-3.0, 5.5], [9.0, 3.0], [-9.0, 1.0]] });   // fireflies: at night only (R06-R07)
 
-const film = stageTale({ D, H, stage, lion, mouse, world });
+const film = stageTale({ D, H, stage, lion, mouse, world, life });
 const cam = filmCamera(film.shots, { base: film.base, shake: film.shake });
 if (!TEST) H.setCameraController(cam);
 
@@ -139,8 +151,9 @@ D.attach(H, {
       const H0 = film.spots.headAwake, HS = film.spots.headAsleep, T = film.spots.talk, out = [];
       const lionCam = (h, dy = -0.35) => ({ at: [h[0] + 0.35, h[1] + dy, h[2]], yaw: 16, pitch: 24, dist: 11.5, band: 0.6 });
       const LP = { sleep: { sleep: 1 }, snore: { sleep: 1, bubble: 0.9 }, waking: { sleep: 0.45, headYaw: 12, headPitch: 9 }, grumpy: { headYaw: 12, headPitch: 9 }, yawn: { headYaw: 4, headPitch: -14 },
-        sly: { headYaw: 20, headPitch: 12 }, look: { headYaw: 22, headPitch: 14 }, amused: { headYaw: 22, headPitch: 12, headRoll: -5 }, laugh: { headYaw: 8, headPitch: -12, lift: 0.07 }, kind: { headYaw: 20, headPitch: 12, legFar: 16 } };
-      const LN = { sleep: 'asleep', snore: 'snoring, the nose bubble', waking: 'waking: one eye', grumpy: 'grumpy', yawn: 'yawning', sly: 'sly ("한입에 꿀꺽")', look: 'looking down at her', amused: 'amused ("네가?")', laugh: 'belly laugh', kind: 'kind ("가 보렴")' };
+        sly: { headYaw: 20, headPitch: 12 }, look: { headYaw: 22, headPitch: 14 }, amused: { headYaw: 22, headPitch: 12, headRoll: -5 }, laugh: { headYaw: 8, headPitch: -12, lift: 0.07 }, kind: { headYaw: 20, headPitch: 12, legFar: 16 },
+        sad: { headYaw: 4, headPitch: 20, sleep: 0.2 }, roar: { headYaw: 10, headPitch: -16 }, strain: { headYaw: 4, headPitch: 10, headRoll: 7 }, cheer: { headYaw: 14, headPitch: 6 } };
+      const LN = { sleep: 'asleep', snore: 'snoring, the nose bubble', waking: 'waking: one eye', grumpy: 'grumpy', yawn: 'yawning', sly: 'sly ("한입에 꿀꺽")', look: 'looking down at her', amused: 'amused ("네가?")', laugh: 'belly laugh', kind: 'kind ("가 보렴")', sad: 'sad, in the net', roar: 'the sad roar ("어흥")', strain: 'struggling', cheer: 'cheerful ("꽉 잡아!")' };
       for (const f of Object.keys(LION_FACES)) {
         const asleep = (LP[f].sleep ?? 0) > 0.9, open = f === 'yawn' || f === 'laugh';
         out.push({ label: `lion: ${f}`, note: LN[f], still: { lion: { face: f, open, pose: LP[f] }, mouse: { visible: false }, sets: { grass: 0 }, cam: lionCam(asleep ? HS : H0, asleep ? -0.1 : -0.45) } });

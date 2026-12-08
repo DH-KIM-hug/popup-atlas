@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
 import { makeCard, crossCard, clusterLayout } from 'papercraft/lib/paperkit-3d.js';
 import { blob, ribbon, D2 } from '../../lib/actor.js';
+import { buildNet } from './night.js';
 
 export const C = {
   ground: '#e7dab2', wash: '#dccb92', washDeep: '#cdb87c', washPale: '#f0e5c4', sand: '#f2e7c9', sandDeep: '#e3d3a8',
@@ -381,5 +382,57 @@ export function buildWorld(H, stage, { lion }) {
     for (let i = 0; i < 12; i++) { const [lx, lz] = laneAt(0.06 + 0.76 * i / 11), sd = i % 2 ? 1 : -1; put(i % 3 === 0 ? 'pebble' : 'clover', lx + rr(-0.2, 0.2), lz + sd * rr(1.25, 1.5), { scale: rr(0.7, 1.0), sway: i % 3 ? 0.4 : 0, res: 2.2 }); }
   });
 
-  return { C, K, LANE, laneAt, TREE, tree, patchPts, inPatch: (x, z) => inPoly(x, z, patchPts), free, put, PATCH_Y };
+  // ---- the night (R06-R07) and the morning (R08): built after the savanna and the grass, so those are exactly as before ----
+  // Where a new piece may stand: clear of every piece already standing, of the lion, and of the net lying open beside him.
+  const taken = H.hinges.map((h) => [h.x, h.z]);
+  const roomAt = (x, z, r) => taken.every(([hx, hz]) => Math.hypot(x - hx, z - hz) > r);
+  const _l = new THREE.Vector3();
+  const inNet = (x, z) => { lion.group.worldToLocal(_l.set(x, PATCH_Y, z)); return Math.abs(_l.x) > 2.2 && Math.abs(_l.x) < 6.9 && _l.z > -5.6 && _l.z < 2.4; };
+  const near = (x0, z0, r, test) => { for (let k = 0; k < 30; k++) { const a = k * 2.4, d = 0.55 * Math.sqrt(k), x = x0 + Math.cos(a) * d, z = z0 + Math.sin(a) * d; if (test(x, z)) return [x, z]; } return null; };
+  const N = { crown: '#46604c', crownDeep: '#2f4436', crownLit: '#66845e', trunk: '#5e4a3a', trunkLit: '#76604c', petal: '#f4efdc', eye: '#e6d08a' };
+  // a night tree: a round, lobed crown in three greens on a forked trunk (a cross: two printed planes slotted at 90 deg)
+  K.nightTree = ({ h = rr(7.2, 8.8), w = rr(4.8, 5.8) } = {}) => piece((g, ink) => {
+    g.fillStyle = ink(N.trunk); ribbon(g, [[0, -0.1], [0.1, h * 0.3], [-0.05, h * 0.55]], 0.75, 0.45);
+    ribbon(g, [[0, h * 0.42], [-w * 0.18, h * 0.6]], 0.36, 0.22); ribbon(g, [[0, h * 0.46], [w * 0.16, h * 0.64]], 0.34, 0.2);
+    g.fillStyle = ink(N.trunkLit); ribbon(g, [[-0.2, 0.2], [-0.12, h * 0.3]], 0.22, 0.14);
+    g.fillStyle = ink(N.crownDeep); blob(g, [[-w * 0.5, h * 0.62], [-w * 0.46, h * 0.8], [-w * 0.3, h * 0.95], [0, h], [w * 0.3, h * 0.95], [w * 0.48, h * 0.8], [w * 0.5, h * 0.62], [w * 0.3, h * 0.5], [0, h * 0.54], [-w * 0.3, h * 0.5]]);
+    g.fillStyle = ink(N.crown); blob(g, [[-w * 0.4, h * 0.66], [-w * 0.34, h * 0.84], [-w * 0.12, h * 0.94], [w * 0.16, h * 0.92], [w * 0.36, h * 0.8], [w * 0.3, h * 0.64], [0, h * 0.6]]);
+    g.fillStyle = ink(N.crownLit); for (const [x, y, r] of [[-0.24, 0.84, 0.12], [0.06, 0.9, 0.1], [0.2, 0.76, 0.11], [-0.1, 0.72, 0.1]]) D2.ell(g, x * w, y * h, r * w, r * w * 0.8);
+  }, w + 0.8, h + 0.5, 'night tree', { gap: '#1e2a22', shade: '#1a2418' });
+
+  stage.build('night_net', () => {
+    EDGE = 0.05;
+    // the forest edge: dark trees behind and beside the lion, each where there is room
+    for (const [x0, z0] of [[-15.5, -5.0], [-9.5, -11.0], [-3.0, -12.5], [5.0, -11.5], [12.0, -8.5], [16.0, -0.5], [-18.5, 4.0], [17.5, 8.0]]) {
+      const at = near(x0, z0, 3.0, (x, z) => roomAt(x, z, 3.0) && offLion(x, z, 2.8) && !inNet(x, z));
+      if (!at) continue;
+      put(K.nightTree(), at[0], at[1], { cross: true, sway: 0.08, res: 0.7 }); taken.push(at);
+    }
+    // pale moonflowers open round the clearing (never where the net will lie, never on the mouse's way in)
+    for (const [x0, z0] of [[7.5, -1.0], [9.0, 4.2], [-6.8, -4.6], [3.8, -7.4], [-2.6, -7.8], [10.5, -3.6], [-9.2, 0.4], [6.4, 7.6]]) {
+      const at = near(x0, z0, 1.6, (x, z) => roomAt(x, z, 1.7) && offLion(x, z, 0.6) && !inNet(x, z));
+      if (!at) continue;
+      put(K.daisies({ w: rr(1.8, 2.4), petal: N.petal, eye: N.eye }), at[0], at[1], { sway: 0.4, res: 1.2, scale: 0.9 }); taken.push(at);
+    }
+  });
+  // the net: in the lion's own frame at his resting place; the tale shows it, springs it and opens it
+  const net = buildNet(H);
+  lion.group.updateMatrixWorld(true);
+  net.root.position.copy(lion.group.position); net.root.rotation.y = lion.group.rotation.y; net.root.visible = false;
+  H.scene.add(net.root);
+
+  // the morning: flowers wake round the clearing, outside the ring the lion runs
+  stage.build('morning', () => {
+    EDGE = 0.05;
+    const MK = [() => K.poker({ h: rr(2.2, 2.7) }), () => K.daisies({ w: rr(2.0, 2.6), petal: C.coral, eye: C.gold }), () => K.daisies({ w: rr(2.0, 2.6) }), () => K.lavender({ w: rr(1.9, 2.4) })];
+    for (let i = 0; i < 14; i++) {
+      const a = (i / 14) * Math.PI * 2 + 0.2, x0 = 1.3 + Math.cos(a) * 8.6 * 1.12, z0 = 0.9 + Math.sin(a) * 7.0 * 1.12;
+      if (z0 > 9.5) continue;                                           // nothing tall in the lens's corridor
+      const at = near(x0, z0, 1.6, (x, z) => roomAt(x, z, 1.8) && offLion(x, z, 0.3) && Math.hypot((x - 1.3) / 8.4, (z - 0.9) / 6.8) > 1.0);
+      if (!at) continue;
+      put(MK[i % MK.length](), at[0], at[1], { sway: 0.45, res: 1.1, scale: 0.85 }); taken.push(at);
+    }
+  });
+
+  return { C, K, LANE, laneAt, TREE, tree, patchPts, inPatch: (x, z) => inPoly(x, z, patchPts), free, put, PATCH_Y, net };
 }
