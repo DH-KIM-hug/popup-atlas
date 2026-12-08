@@ -46,6 +46,10 @@ def check_source(tale, script, src):
     own = os.path.join(REPO, 'tools', 'native', 'cuts', tale + '.json')   # the per-tale cuts file, as import_read.py reads it
     if os.path.exists(own): cuts = {**cuts, **json.load(open(own, encoding='utf-8'))}
     source = json.load(open(os.path.join(os.path.expanduser(src), 'tales', tale, 'read_script_el.json'), encoding='utf-8'))
+    from import_read import js_objects                     # the line -> recording table, as the importer reads it
+    clips = js_objects(os.path.join(os.path.expanduser(src), 'tales', tale, 'read_narration_el.js')).get('NARRATION_CLIPS', {})
+    clips.update(cuts.get('clips', {}))
+    retrimmed = []
     cut_scenes, cut_lines = set(cuts.get('scenes', [])), set(cuts.get('lines', []))       # scene keys; lines by their exact text
     bad, kept, dropped = [], 0, []
     ours = {sc['key']: sc for sc in script['scenes']}
@@ -65,10 +69,14 @@ def check_source(tale, script, src):
             # a chorus line listed with no segs gets one seg per voice from the importer (each says the line's text)
             want_segs = [g[1] for g in w['segs']] if w['segs'] else [w['text']] * len(h['segs'])
             if want_segs != [g['text'] for g in h['segs']]: bad.append(f"{h['id']}: the segs differ from the source")
+            rec = clips.get(w['text'])                       # 톡톡 re-trimmed or re-recorded a line: a new clip under the same text
+            rec = [os.path.basename(r) for r in (rec if isinstance(rec, list) else [rec])] if rec else None
+            if rec and len(rec) == len(h['segs']) and rec != [os.path.basename(g['clip']) for g in h['segs']]:
+                bad.append(f"{h['id']}: the recording changed in the source (re-import: import_read.py {tale})"); retrimmed.append(h['id'])
     # a cut line the source no longer has (톡톡 dropped its spoken morals on 2026-12-08) is a stale cut, not a fault:
     # a line still in the source and missing here is caught above by the line count
     stale = sorted(cut_lines - set(dropped))
-    return {'lines': kept, 'cutScenes': sorted(cut_scenes), 'cutLines': len(dropped), 'staleCuts': stale, 'bad': bad, 'ok': not bad}
+    return {'lines': kept, 'cutScenes': sorted(cut_scenes), 'cutLines': len(dropped), 'staleCuts': stale, 'newClips': retrimmed, 'bad': bad, 'ok': not bad}
 
 
 async def run(a):

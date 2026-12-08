@@ -1329,11 +1329,11 @@
        "text": "걸음아 날 살려라~",
        "emotion": "normal",
        "direction": "[yelping, comic, hurried]",
-       "clip": "voice/wolf_67ce554513.mp3",
-       "dur": 2.48,
-       "lead": 0.068,
+       "clip": "voice/wolf_67ce554513_t1.mp3",
+       "dur": 1.6,
+       "lead": 0.019,
        "tail": 0.266,
-       "env": "00121646987959885522012211500678684988528773156875986899988855641000000000"
+       "env": "005488584977366841266966985999988856521000000000"
       },
       {
        "who": "nar",
@@ -1573,7 +1573,9 @@
       "pinky:hook",
       "fx:ding"
      ],
-     "after": [],
+     "after": [
+      "finale"
+     ],
      "segs": [
       {
        "who": "nar",
