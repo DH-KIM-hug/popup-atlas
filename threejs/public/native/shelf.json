@@ -64,6 +64,15 @@
    "bytes": 6373514
   },
   {
+   "id": "ugly_duckling",
+   "name": "미운 아기 오리",
+   "cloth": "#807526",
+   "cloth_dark": "#57501a",
+   "art_img": "native/tales/ugly_duckling/cover.webp",
+   "t": 25.86,
+   "bytes": 6115222
+  },
+  {
    "id": "snow_white",
    "name": "백설공주",
    "cloth": "#804d2a",
@@ -98,6 +107,15 @@
    "art_img": "native/tales/red_hood/cover.webp",
    "t": 23.04,
    "bytes": 5200789
+  },
+  {
+   "id": "red_hen",
+   "name": "빨간 암탉",
+   "cloth": "#806529",
+   "cloth_dark": "#57451c",
+   "art_img": "native/tales/red_hen/cover.webp",
+   "t": 21.96,
+   "bytes": 4568147
   },
   {
    "id": "lion_mouse",
