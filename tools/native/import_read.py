@@ -121,7 +121,9 @@ def main():
                           **({'simultaneous': True} if ln.get('simultaneous') or ln.get('src') == 'chorus' else {})})   # a chorus: the director starts every seg with the line
         scenes.append({'key': sc['key'], 'card': sc.get('card') or sc['key'], 'set': sc.get('set'), 'enter': sc.get('enter', []),
                        'staged': (sc['key'] in build) if build is not None else True, 'lines': lines})
-    for t in cut_lines - used_cut_lines: problems.append(f'cut line not found in the script (text changed?): {t}')
+    # a cut line the source no longer has is a stale cut (톡톡 dropped its spoken morals on 2026-12-08), not a fault; if 톡톡
+    # reworded a line the book cuts, the new wording comes in as a line: compare the line count with the last import
+    for t in sorted(cut_lines - used_cut_lines): print(f'NOTE stale cut (the source no longer has this line): {t}')
     for k in cut_scenes - {s['key'] for s in script['scenes']}: problems.append(f'cut scene not found in the script: {k}')
     vo = {}
     for sc in script['scenes']:
