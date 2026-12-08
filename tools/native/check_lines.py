@@ -82,6 +82,8 @@ async def run(a):
         b, pg = await open_tale(p, port, a.tale, size, 1, '', errors)
         tl = await pg.evaluate('window.__tale.timeline'); names = await pg.evaluate('window.__tale.speakers || {}')
         segs = [dict(g, id=ln['id'], k=k) for ln in tl['lines'] for k, g in enumerate(ln['segs'])]
+        together = {ln['id']: ln.get('together') for ln in tl['lines']}
+        chorus = {ln['id']: {g['who'] for g in ln['segs']} for ln in tl['lines'] if ln.get('together')}
         samples = []
         for g in segs:
             if g['who'] in names:
@@ -93,15 +95,21 @@ async def run(a):
         for t, g in samples:
             r = await pg.evaluate(f'(() => {{ const d = {t} - window.__tale.time; if (d > 1e-6) window.__papercraft.step(d, 60); return window.__tale.probe(); }})()')
             probes.append({'id': g['id'], 'k': g['k'], 'who': g['who'], 't': round(t, 2), 'onScreen': r.get('onScreen'), 'cocPx': r.get('cocPx'), 'seen': r.get('seen'), 'hiddenBy': r.get('hiddenBy'), 'ndc': r.get('ndc'),
-                           'ok': bool(r.get('who') == g['who'] and r.get('onScreen') and (r.get('cocPx') or 0) <= a.coc and (r.get('seen') or 0) >= 0.5)})
+                           'ok': bool((r.get('who') == g['who'] or r.get('who') in chorus.get(g['id'], ())) and r.get('onScreen') and (r.get('cocPx') or 0) <= a.coc and (r.get('seen') or 0) >= 0.5)})
         log = await pg.evaluate(f'(() => {{ const d = {tl["duration"]} - window.__tale.time; if (d > 1e-6) window.__papercraft.step(d, 60); return window.__tale.log.map((e) => ({{ id: e.id, k: e.k, t0: e.t0, at: e.at }})); }})()')
         await b.close()
         want = [(g['id'], g['k']) for g in segs]; got = [(e['id'], e['k']) for e in log]
         late = [e for e in log if abs(e['at'] - e['t0']) > 1 / 60 + 1e-3]
         rep['order'] = {'segs': len(segs), 'lines': len(tl['lines']), 'started': len(log), 'inOrder': got == want, 'once': len(set(got)) == len(got) == len(want),
                         'worstStartErrorMs': round(1000 * max([abs(e['at'] - e['t0']) for e in log] or [0]), 1), 'late': late, 'ok': got == want and not late}
-        gaps = [(round(segs[i + 1]['t0'] - segs[i]['t1'], 3), segs[i]['id'], segs[i + 1]['id']) for i in range(len(segs) - 1)]
-        clipgaps = [(round(segs[i + 1]['t0'] - (segs[i]['t0'] + segs[i]['dur']), 3), segs[i]['id'], segs[i + 1]['id']) for i in range(len(segs) - 1)]
+        # a chorus line (together) sounds as one span: its segs overlap on purpose
+        spans = []
+        for g in segs:
+            if spans and spans[-1]['together'] and spans[-1]['id'] == g['id']:
+                sp = spans[-1]; sp['t1'] = max(sp['t1'], g['t1']); sp['end'] = max(sp['end'], g['t0'] + g['dur'])
+            else: spans.append({'id': g['id'], 't0': g['t0'], 't1': g['t1'], 'end': g['t0'] + g['dur'], 'together': bool(together.get(g['id']))})
+        gaps = [(round(spans[i + 1]['t0'] - spans[i]['t1'], 3), spans[i]['id'], spans[i + 1]['id']) for i in range(len(spans) - 1)] or [(0, '', '')]
+        clipgaps = [(round(spans[i + 1]['t0'] - spans[i]['end'], 3), spans[i]['id'], spans[i + 1]['id']) for i in range(len(spans) - 1)] or [(0, '', '')]
         rep['overlap'] = {'smallestGap': min(gaps), 'smallestGapByClipLength': min(clipgaps), 'ok': min(gaps)[0] >= 0 and min(clipgaps)[0] >= 0}
         badp = [q for q in probes if not q['ok']]
         rep['speaker'] = {'samples': len(probes), 'characterSegs': len({(q['id'], q['k']) for q in probes}), 'worstCocPx': max([q['cocPx'] or 0 for q in probes] or [0]),

@@ -115,7 +115,8 @@ def main():
                 who, text, emotion, direction = (list(seg) + [None] * 4)[:4]   # some scripts leave out the direction
                 c = take(rel)
                 if c: segs.append({'who': who, 'text': text, 'emotion': emotion, 'direction': direction, **c})
-            lines.append({'id': f'{sc["key"]}:{len(lines) + 1}', 'text': ln['text'], 'before': ln.get('before', []), 'after': ln.get('after', []), 'segs': segs})
+            lines.append({'id': f'{sc["key"]}:{len(lines) + 1}', 'text': ln['text'], 'before': ln.get('before', []), 'after': ln.get('after', []), 'segs': segs,
+                          **({'simultaneous': True} if ln.get('simultaneous') else {})})   # a chorus: the director starts every seg with the line
         scenes.append({'key': sc['key'], 'card': sc.get('card') or sc['key'], 'set': sc.get('set'), 'enter': sc.get('enter', []),
                        'staged': (sc['key'] in build) if build is not None else True, 'lines': lines})
     for t in cut_lines - used_cut_lines: problems.append(f'cut line not found in the script (text changed?): {t}')

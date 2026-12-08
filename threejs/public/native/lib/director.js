@@ -31,12 +31,17 @@ export function buildTimeline(script, staging = {}) {
     sc.lines.forEach((ln, li) => {
       const pad = staging.pads?.[ln.id] || {};
       t += pad.pre || 0;
-      const L = { id: ln.id, scene: S, index: tl.lines.length, text: ln.text, before: ln.before, after: ln.after, t0: t, segs: [] };
+      // together: a chorus line (톡톡 `simultaneous`: the sisters, the dwarfs say it at once): every seg starts with the line
+      const L = { id: ln.id, scene: S, index: tl.lines.length, text: ln.text, before: ln.before, after: ln.after, t0: t, segs: [], together: !!ln.simultaneous };
+      let end = t;
       ln.segs.forEach((sg, k) => {
-        if (k) t += pad.seg?.[k] ?? gaps.seg;
-        const G = { ...sg, line: L, k, t0: t, t1: t + sg.dur, mouth: mouthOf(sg.env) };
-        t += sg.dur; L.segs.push(G); tl.segs.push(G);
+        if (k && !L.together) t += pad.seg?.[k] ?? gaps.seg;
+        const s0 = L.together ? L.t0 : t;
+        const G = { ...sg, line: L, k, t0: s0, t1: s0 + sg.dur, mouth: mouthOf(sg.env) };
+        if (!L.together) t += sg.dur;
+        end = Math.max(end, G.t1); L.segs.push(G); tl.segs.push(G);
       });
+      t = Math.max(t, end);
       L.t1 = t; t += pad.post || 0;
       t += li === sc.lines.length - 1 ? gaps.scene : gaps.line;
       S.lines.push(L); tl.lines.push(L); tl.byId[L.id] = L;
@@ -66,7 +71,7 @@ export async function createDirector({ base, staging = {}, speakers = {} }) {
   const manifest = await (await fetch(new URL('sound/manifest.json', lib))).json();
   const tl = buildTimeline(script, staging);
   const plan = [];                                       // every sound of the film: { url, key, t, dur, gain, bus, loop, stop, fadeIn, fadeOut, rate }
-  for (const g of tl.segs) plan.push({ url: url(g.clip), key: g.clip, t: g.t0, dur: g.dur, gain: 1, bus: 'Voice', seg: g });
+  for (const g of tl.segs) plan.push({ url: url(g.clip), key: g.clip, t: g.t0, dur: g.dur, gain: g.line.together ? 1 / Math.sqrt(g.line.segs.length) : 1, bus: 'Voice', seg: g });
   const picks = {};
   const D = {
     script, timeline: tl, capture: CAPTURE, flags: Q, plan, log: [], speakers,
@@ -98,13 +103,22 @@ export async function createDirector({ base, staging = {}, speakers = {} }) {
       }
       return null;
     },
+    /** Every seg sounding at t (a chorus line has several): [{ who, seg, level, open }]. */
+    speakingAll(t) {
+      const out = [];
+      for (const g of tl.segs) if (t >= g.t0 && t < g.t1) {
+        const i = Math.min(g.mouth.length - 1, Math.max(0, Math.floor((t - g.t0) * tl.envHz)));
+        out.push({ who: g.who, seg: g, line: g.line, level: Number(g.env[i] || 0) / 9, open: !!g.mouth[i] });
+      }
+      return out;
+    },
     lineAt(t) { let cur = null; for (const L of tl.lines) { if (t >= L.t0) cur = L; else break; } return cur; },
     sceneAt(t) { let cur = tl.scenes[0]; for (const S of tl.scenes) { if (t >= S.tIn + S.lead * 0.5) cur = S; else break; } return cur; },
   };
   // voice ducks the music and the ambience about 7 dB: one interval per run of segs closer than 1.1 s
   D.ducks = () => {
     const iv = [];
-    for (const g of tl.segs) { const last = iv[iv.length - 1]; if (last && g.t0 - last[1] < 1.1) last[1] = g.t1; else iv.push([g.t0, g.t1]); }
+    for (const g of tl.segs) { const last = iv[iv.length - 1]; if (last && g.t0 - last[1] < 1.1) last[1] = Math.max(last[1], g.t1); else iv.push([g.t0, g.t1]); }
     return iv;
   };
   D.duck = { Music: staging.duck?.Music ?? -7, Ambience: staging.duck?.Ambience ?? -7, attack: 0.12, hold: 0.2, release: 0.55 };
@@ -287,7 +301,7 @@ export async function createDirector({ base, staging = {}, speakers = {} }) {
   D.ready = async () => {
     const plain = { duration: +tl.duration.toFixed(3), gaps: tl.gaps,
       scenes: tl.scenes.map((S) => ({ key: S.key, card: S.card, set: S.set, tIn: +S.tIn.toFixed(3), tFirst: +S.tFirst.toFixed(3), tOut: +S.tOut.toFixed(3), lines: S.lines.map((L) => L.id) })),
-      lines: tl.lines.map((L) => ({ id: L.id, scene: L.scene.key, text: L.text, t0: +L.t0.toFixed(3), t1: +L.t1.toFixed(3),
+      lines: tl.lines.map((L) => ({ id: L.id, scene: L.scene.key, text: L.text, t0: +L.t0.toFixed(3), t1: +L.t1.toFixed(3), together: L.together,
         segs: L.segs.map((g) => ({ who: g.who, text: g.text, clip: g.clip, dur: g.dur, t0: +g.t0.toFixed(3), t1: +g.t1.toFixed(3) })) })) };
     window.__tale = { tale: script.tale, title: script.title, speakers, timeline: plain, log: D.log, probe: D.probe, lensAt: D.lensAt, fps, audio,
       /** The film's sound as data, for the offline mix (tools/native/mix_audio.py): the same list the page schedules. */

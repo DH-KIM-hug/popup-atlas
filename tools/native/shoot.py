@@ -27,8 +27,13 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 
 
+class Server(http.server.ThreadingHTTPServer):
+    request_queue_size = 256   # the default backlog of 5 reset connections when many pages load at once (parallel builds)
+    daemon_threads = True
+
+
 def serve(root=PUBLIC):
-    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=root))
+    srv = Server(('127.0.0.1', 0), functools.partial(Quiet, directory=root))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, srv.server_address[1]
 
