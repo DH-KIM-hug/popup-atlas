@@ -84,6 +84,28 @@ a sticker rim, which the user's rules forbid.
   `play_ipad.json`.
   - Phase A: 154.4 s, 31 segs in order (worst start error 28 ms), median 58.8 fps (p5 55.6), no page errors.
 
+## Size and memory (measured 2026-12-08, lion_mouse Phase A)
+
+Download per tale, against the 8 exported tales (`threejs/public/data/tales/*.size.json`, wire bytes):
+
+| | pictures | motion | voice + sound | per tale |
+|---|---|---|---|---|
+| exported tale (Godot export, GPT-drawn cards), mean of 8 | 12.5 MB textures | 13.0 MB recorded | 10.1 MB | 35.6 MB |
+| native lion_mouse | 163 KB of code (53 KB gzip) for sets, cast and staging together | (in the code) | 3.8 MB voice: 60 clips, 235 s, every line of the tale, mp3 128 kbps mono | about 4 MB |
+
+Shared once by every native tale: three r187 2.1 MB (420 KB gzip), kit + lib 0.4 MB (140 KB gzip), sound effects
+and music 3.2 MB. The voice is nearly all of a native tale; at 64 kbps mono it would halve (not done, not listened to).
+30 tales: about 120 MB in code, about 1.1 GB as exported tales.
+
+GPU memory while it plays (iPad landscape, 2360x1640 drawing buffer; the same parts THREEJS.md counts): about 680 MB,
+the same range as the exported tales (536–673 MB). Code saves download, not memory, because every card is printed into
+its own canvas texture at load: 800 textures, 333 MB with mipmaps. Then render targets 320 MB (scene 4x MSAA half-float,
+DOF half-float, the 4096² shadow map) and geometry 22 MB. Every set is built up front and stays resident for the whole
+film, so each added set adds its prints. Before the whole tale (R06–R08: night_net, morning) goes on the shelf: build a
+set when its scene comes and dispose it after it folds, and consider a 2048² shadow map and no MSAA under the DOF.
+Measured with a read-only Playwright walk of `__papercraft.scene` / `post` (textures by size with mipmaps, attribute
+buffers, render targets); the script is not kept.
+
 ## Known limits
 
 - Phase A only. R05 is cut (a counting scene) and R06–R08 are not staged yet. The page is not on the player's shelf
