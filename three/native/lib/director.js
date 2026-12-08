@@ -69,12 +69,16 @@ export async function createDirector({ base, staging = {}, speakers = {} }) {
   const lib = new URL('../../', base);                   // the native folder (sound/, lib/)
   const script = await (await fetch(url('script.json'))).json();
   const manifest = await (await fetch(new URL('sound/manifest.json', lib))).json();
+  // 톡톡's own music and effects (tools/native/tt_sound.py writes tales/<tale>/sound.json and lists the tale in
+  // sound/tt/tales.json): they replace the tale's D.sound / D.loop calls. ?ownsound plays the tale's own instead.
+  const ttList = Q.has('ownsound') ? [] : await fetch(new URL('sound/tt/tales.json', lib)).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+  const tt = ttList.includes(script.tale) ? await fetch(url('sound.json')).then((r) => (r.ok ? r.json() : null)).catch(() => null) : null;
   const tl = buildTimeline(script, staging);
   const plan = [];                                       // every sound of the film: { url, key, t, dur, gain, bus, loop, stop, fadeIn, fadeOut, rate }
   for (const g of tl.segs) plan.push({ url: url(g.clip), key: g.clip, t: g.t0, dur: g.dur, gain: g.line.together ? 1 / Math.sqrt(g.line.segs.length) : 1, bus: 'Voice', seg: g });
   const picks = {};
   const D = {
-    script, timeline: tl, capture: CAPTURE, flags: Q, plan, log: [], speakers,
+    script, timeline: tl, capture: CAPTURE, flags: Q, plan, log: [], speakers, tt, ownSounds: [],
     /** The line with this id ('R02_walk:3'): { t0, t1, segs: [{ who, t0, t1, mouth }] }; D.S(key) the scene. */
     L: (id) => tl.byId[id] || (() => { throw new Error(`director: no line or scene "${id}" in the timeline`); })(),
     /** A time inside a line: at('R02_walk:3', 0.5) = halfway through; at(id, 's1') = the start of its 2nd seg; + offset. */
@@ -86,12 +90,14 @@ export async function createDirector({ base, staging = {}, speakers = {} }) {
     /** One effect from the sound library (sound/manifest.json) at time t. opts: gain_db (added to the catalog's), rate. */
     sound(id, t, { gain_db = 0, rate = 1, pick = null } = {}) {
       const m = manifest[id]; if (!m) throw new Error(`director: no sound "${id}" in sound/manifest.json (tools/native/copy_sounds.py)`);
+      if (tt) { D.ownSounds.push({ id, t }); return; }
       const i = pick ?? ((picks[id] = (picks[id] ?? -1) + 1) % m.files.length);
       plan.push({ url: new URL('sound/' + m.files[i], lib).href, key: 'sound/' + m.files[i], t, dur: m.dur[i] / rate, gain: dB(m.gain_db + gain_db), bus: m.bus === 'Ambience' ? 'Ambience' : m.bus === 'Music' ? 'Music' : 'SFX', rate });
     },
     /** A looping bed or a music track from t0 to t1, faded in and out. */
     loop(id, t0, t1, { gain_db = 0, fadeIn = 1.5, fadeOut = 2.0 } = {}) {
       const m = manifest[id]; if (!m) throw new Error(`director: no sound "${id}" in sound/manifest.json`);
+      if (tt) { D.ownSounds.push({ id, t: t0, t1 }); return; }
       plan.push({ url: new URL('sound/' + m.files[0], lib).href, key: 'sound/' + m.files[0], t: t0, dur: t1 - t0, src: m.dur[0], gain: dB(m.gain_db + gain_db),
         bus: m.bus === 'Music' ? 'Music' : 'Ambience', loop: true, stop: t1, fadeIn, fadeOut });
     },
@@ -122,6 +128,40 @@ export async function createDirector({ base, staging = {}, speakers = {} }) {
     return iv;
   };
   D.duck = { Music: staging.duck?.Music ?? -7, Ambience: staging.duck?.Ambience ?? -7, attack: 0.12, hold: 0.2, release: 0.55 };
+  if (tt) {
+    if (tt.duck) Object.assign(D.duck, tt.duck);
+    // a pin (tools/native/tt_sound.py): { at: line id, k: 's0' | 'e0', off } a seg's start or end; { scene, off } a scene's
+    // start; { t } the film's; lo / hi / frac: the gap it sat in, so a shorter gap here squeezes it in proportion
+    const segT = (id, k) => { const L = tl.byId[id], g = L && L.segs && L.segs[Number(String(k).slice(1))]; return g ? (k[0] === 'e' ? g.t1 : g.t0) : null; };
+    const when = (a) => {
+      if (!a) return null;
+      if (a.t != null) return a.t;
+      let t = null;
+      if (a.scene) { const S = tl.byId[a.scene]; if (S && S.tIn != null) t = S.tIn + (a.off || 0); }
+      else { const x = segT(a.at, a.k); if (x != null) t = x + (a.off || 0); }
+      if (a.lo && a.hi) {
+        const lo = segT(...a.lo), hi = segT(...a.hi);
+        if (lo != null && hi != null) { if (t == null || t < lo || t > hi) t = lo + (a.frac ?? 0.5) * (hi - lo); }
+        else if (t == null) t = lo ?? hi;
+      }
+      return t == null ? null : Math.max(0, t);
+    };
+    const end = tl.duration - 0.3; let lost = 0;
+    for (const it of tt.items) {
+      const u = new URL('sound/' + it.file, lib).href, key = 'sound/' + it.file;
+      if (it.loop) {
+        const t0 = when(it.from), t1 = it.to ? when(it.to) : end;
+        if (t0 == null || t1 == null || t1 <= t0 + 0.05) { lost++; continue; }
+        const env = (it.env || []).map(([a, g, r]) => [when(a), g, r]).filter((e) => e[0] != null && e[0] > t0 && e[0] < t1).sort((x, y) => x[0] - y[0]);
+        plan.push({ url: u, key, t: t0, dur: t1 - t0, src: it.src, gain: it.gain, bus: it.bus, loop: true, stop: t1, fadeIn: it.fadeIn ?? 1.5, fadeOut: it.fadeOut ?? 1.5, env, tt: it.why });
+      } else {
+        const t = when(it.at); if (t == null) { lost++; continue; }
+        const rate = it.rate || 1, dur = it.dur ?? (it.len - (it.off || 0)) / rate;
+        plan.push({ url: u, key, t, dur, gain: it.gain, bus: it.bus, rate, off: it.off || 0, fadeIn: it.fadeIn || 0, fadeOut: it.fadeOut || 0, cut: it.dur != null, tt: it.why });
+      }
+    }
+    if (lost) console.warn(`director: ${lost} 톡톡 sounds lost their line (script changed since tools/native/tt_sound.py)`);
+  }
 
   // ---- the page: captions, the scene tab, the two chip buttons, the start card --------------------------------------
   let capKey = null, tabKey = null, subsOff = Q.get('cap') === '0';
@@ -196,12 +236,25 @@ export async function createDirector({ base, staging = {}, speakers = {} }) {
       if (p.loop) {
         const ls = MP3_DELAY / buf.sampleRate, le = Math.min(buf.duration, ls + p.src);
         src.loop = true; src.loopStart = ls; src.loopEnd = le;
-        g.gain.setValueAtTime(late > p.fadeIn ? p.gain : 0, when); g.gain.linearRampToValueAtTime(p.gain, Math.max(when + 0.02, t0 + p.t + p.fadeIn));
-        g.gain.setValueAtTime(p.gain, Math.max(when + 0.03, t0 + p.stop)); g.gain.linearRampToValueAtTime(0, Math.max(when + 0.04, t0 + p.stop + p.fadeOut));
+        // the level at `from`: the fade-in, then each dip / volume change (톡톡 music) already passed
+        let last = p.gain, tAt = when + 0.02;
+        const env = (p.env || []).filter(([et, eg, er]) => { if (t0 + et + er <= when) { last = eg; return false; } return true; });
+        g.gain.setValueAtTime(late > p.fadeIn ? last : 0, when); g.gain.linearRampToValueAtTime(last, Math.max(tAt, t0 + p.t + p.fadeIn));
+        for (const [et, eg, er] of env) {
+          const a = Math.max(tAt + 0.005, t0 + et), z = a + Math.max(0.05, er);
+          g.gain.setValueAtTime(last, a); g.gain.linearRampToValueAtTime(eg, z); last = eg; tAt = z;
+        }
+        g.gain.setValueAtTime(last, Math.max(tAt + 0.01, t0 + p.stop)); g.gain.linearRampToValueAtTime(0, Math.max(tAt + 0.02, t0 + p.stop + p.fadeOut));
         src.start(when, ls + (late % (le - ls))); src.stop(t0 + p.stop + p.fadeOut + 0.05);
+      } else if (p.cut || p.fadeIn || p.fadeOut) {
+        const a = t0 + p.t, z = t0 + p.t + p.dur, inFade = p.fadeIn && late < p.fadeIn;
+        g.gain.setValueAtTime(inFade ? 0 : p.gain, when);
+        if (inFade) g.gain.linearRampToValueAtTime(p.gain, Math.max(when + 0.01, a + p.fadeIn));
+        if (p.fadeOut) { g.gain.setValueAtTime(p.gain, Math.max(when + 0.02, z - p.fadeOut)); g.gain.linearRampToValueAtTime(0, Math.max(when + 0.03, z)); }
+        src.start(when, (p.off || 0) + late * (p.rate || 1)); src.stop(Math.max(when + 0.04, z + 0.02));
       } else {
         g.gain.value = p.gain;
-        src.start(when, late * (p.rate || 1));
+        src.start(when, (p.off || 0) + late * (p.rate || 1));
       }
       if (p.seg) { const id = p.seg.line.id, k = p.seg.k; src.onended = () => audio.ended.push({ id, k, at: +(ctx.currentTime - audio.t0).toFixed(3) }); }
       audio.nodes.push(src);
@@ -307,7 +360,8 @@ export async function createDirector({ base, staging = {}, speakers = {} }) {
       /** The film's sound as data, for the offline mix (tools/native/mix_audio.py): the same list the page schedules. */
       plan: () => ({ duration: plain.duration, duck: D.duck, ducks: D.ducks().map(([a, b]) => [+a.toFixed(3), +b.toFixed(3)]), master: 0.9,
         items: plan.map((p) => ({ file: p.key.startsWith('sound/') ? p.key : `tales/${script.tale}/${p.key}`, t: +p.t.toFixed(3), dur: +p.dur.toFixed(3), gain: +p.gain.toFixed(4), bus: p.bus,
-          loop: !!p.loop, src: p.src ?? null, stop: p.stop ?? null, fadeIn: p.fadeIn ?? 0, fadeOut: p.fadeOut ?? 0, rate: p.rate || 1 })) }),
+          loop: !!p.loop, src: p.src ?? null, stop: p.stop ?? null, fadeIn: p.fadeIn ?? 0, fadeOut: p.fadeOut ?? 0, rate: p.rate || 1,
+          off: p.off || 0, cut: !!p.cut, env: p.env || null, tt: p.tt || null })) }),
       play, stop, get time() { return taleTime; }, get mode() { return mode; }, get playing() { return playing; }, get finished() { return !!D.finished; },
       ...(hooks.expose || {}), ready: false };
     $('startTitle').textContent = script.title;
