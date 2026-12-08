@@ -38,7 +38,7 @@
   #start .go { background: #5b8a4a; color: #fffaf0; border-radius: 60px; padding: 1.7vh 5.4vh; font: 700 3.8vh Pretendard, system-ui, sans-serif;
     box-shadow: 0 5px 0 #3f6a35, 0 14px 30px rgba(0,0,0,.3); }
   #start .note { color: #f6efdf; font: 600 2.4vh Pretendard, system-ui, sans-serif; opacity: .9; min-height: 3vh; }
-  #end { position: fixed; inset: 0; display: none; align-items: flex-end; justify-content: center; padding-bottom: 22vh; z-index: 5; pointer-events: none; }
+  #end { position: fixed; inset: 0; display: none; align-items: flex-end; justify-content: center; gap: 2.4vh; padding-bottom: 22vh; z-index: 5; pointer-events: none; }
   #end.on { display: flex; }
   #end button { pointer-events: auto; font: 700 clamp(22px, 3.6vh, 40px) Pretendard, "Apple SD Gothic Neo", system-ui, sans-serif; color: var(--ink); background: var(--paper);
     border: 0; border-radius: 24px; padding: 2.2vh 5vh; min-width: 30vh; box-shadow: 0 5px 0 var(--edge), 0 14px 30px rgba(0,0,0,.3); }
@@ -56,7 +56,7 @@
 <button id="back" class="chipbtn">책장</button>
 <button id="subs" class="chipbtn">자막 켜짐</button>
 <div id="start"><div class="title" id="startTitle"></div><div class="go">이야기 시작</div><div class="note" id="startNote"></div></div>
-<div id="end"><button id="again">다시 보기</button></div>
+<div id="end"><button id="again">다시 보기</button> <button id="other" onclick="location.href='../'">다른 동화</button></div>
 <div id="load">불러오는 중…</div>
 <div id="hud"></div>
 <!-- ?tale=<name> loads ./tales/<name>/tale.js (default lion_mouse).  ?capture: no start card, no sound, the fixed clock

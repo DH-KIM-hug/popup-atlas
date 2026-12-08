@@ -302,7 +302,7 @@ export async function createDirector({ base, staging = {}, speakers = {} }) {
     const go = () => { if (!playing) play(Number(Q.get('t')) || 0); };
     $('start').addEventListener('click', go);
     $('again').addEventListener('click', (e) => { e.stopPropagation(); play(0); });
-    $('back').addEventListener('click', (e) => { e.stopPropagation(); stop(); });
+    $('back').addEventListener('click', (e) => { e.stopPropagation(); stop(); location.href = '../'; });   // the player's shelf (threejs/index.html)
     raf = requestAnimationFrame(tick);
     window.__tale.ready = true;
   };

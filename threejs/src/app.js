@@ -30,12 +30,15 @@ window.__audioLevel = () => audio.level();
 window.__app = { errors, state: 'shelf' };
 
 // ------------------------------------------------------------------ shelf
-let shelfData = null;
+// Exported tales (data/tales.json) first, then the native papercraft tales (native/shelf.json, tools/native/covers.py):
+// a native book opens native/index.html?tale=<id>, a page of its own (its 책장 chip comes back here).
+let shelfData = null, nativeShelf = null;
 async function showShelf() {
   window.__app.state = 'shelf';
   document.body.classList.add('shelf-on');
   $('shelf').classList.add('on');
   if (!shelfData) shelfData = await (await fetch(DATA + 'tales.json')).json();
+  if (!nativeShelf) nativeShelf = await fetch('./native/shelf.json').then((r) => (r.ok ? r.json() : { tales: [] })).catch(() => ({ tales: [] }));
   const grid = $('books');
   grid.innerHTML = '';
   shelfData.tales.forEach((t, i) => {
@@ -66,7 +69,28 @@ async function showShelf() {
     if (t.ready) b.addEventListener('click', () => { audio.unlock(); openTale(t.id, { taps: TAPS }); });
     grid.appendChild(b);
   });
-  window.__app.shelf = shelfData.tales.map((t) => [t.id, t.ready]);
+  nativeShelf.tales.forEach((t, j) => {
+    const b = document.createElement('button');
+    b.className = 'book native';
+    b.style.setProperty('--cloth', t.cloth);
+    b.style.setProperty('--cloth-dark', t.cloth_dark);
+    b.style.setProperty('--tilt', `${[1.4, -2.0, 2.2, -1.4, 1.8, -2.4, 1.1, -1.7][j % 8]}deg`);
+    b.dataset.tale = t.id;
+    const board = document.createElement('div');
+    board.className = 'board';
+    board.style.backgroundImage = `url(./${t.art_img})`;
+    const ti = document.createElement('div');
+    ti.className = 'ntitle';
+    ti.textContent = t.name;
+    board.appendChild(ti);
+    const name = document.createElement('div');
+    name.className = 'name';
+    name.textContent = t.name;
+    b.append(board, name);
+    b.addEventListener('click', () => { location.href = `./native/index.html?tale=${encodeURIComponent(t.id)}`; });
+    grid.appendChild(b);
+  });
+  window.__app.shelf = [...shelfData.tales.map((t) => [t.id, t.ready]), ...nativeShelf.tales.map((t) => [t.id, true])];
 }
 
 // ------------------------------------------------------------------ tale
