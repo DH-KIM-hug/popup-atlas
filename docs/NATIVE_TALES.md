@@ -23,7 +23,7 @@ Compare: `artifacts/native/lion_mouse/compare_existing.jpg` and `phaseA.mp4` (ar
 | `threejs/public/native/vendor/` | three r187 (MIT, `three-LICENSE.txt`). With the import map, the page runs offline. |
 | `threejs/public/native/kit/` | the papercraft kit, byte-identical copies (MIT, `kit/LICENSE.txt`, `kit/README.txt`). Never patched: a tale changes its behaviour only from outside (below). |
 | `threejs/public/native/lib/` | shared plumbing (next section) |
-| `threejs/public/native/sound/` | a subset of `game/audio` as mp3, plus `manifest.json` (`tools/native/copy_sounds.py`) |
+| `threejs/public/native/sound/` | a subset of `game/audio` as mp3, plus `manifest.json` (`tools/native/copy_sounds.py`); `tt/`: 톡톡's music and effects the tales use (`music/`, `sfx/`, `animals/`, its `CREDITS.md`) and `tales.json`, the tales that have a `sound.json` |
 | `threejs/public/native/tales/<id>/` | one tale: `tale.js` (paper spec + harness setup), `world.js` (sets), cast models (`lion.js`, `mouse.js`), `staging.js` (what happens when), `script.json` + `voice/` (imported) |
 | `tools/native/` | import, checks, stills, sheets, film (see Checks) |
 | `artifacts/native/<id>/` | review output (ignored by git) |
@@ -93,6 +93,28 @@ lacks). One file per tale, so tales built at the same time never edit one table.
 no recording and prints it as SKIPPED (elves_shoemaker 2, gingerbread 2, red_hen 7 on the first import). Some 톡톡
 scripts leave out a seg's direction or a scene's set or card; the importer fills them with null (card: the key).
 
+## Sound and lines from 톡톡
+
+The user expects every tale's lines, music and effects to be 톡톡 동화극장's, and to follow 톡톡 as it changes
+(2026-12-08). The 톡톡 repo is read only.
+
+- `tools/native/tt_capture.py <tale>` serves the 톡톡 repo on a local port, opens `tales/<tale>/index.html?read=1` in
+  headless Chrome (muted), presses 읽어 주기 and logs every AudioFX call (sfx, bgm, ambient, music, animal, sting,
+  the named sounds), every stop / dip / setVol on a music handle and every voice clip, in real time (4 to 9 minutes),
+  to `artifacts/native/<tale>/tt_trace.json`.
+- `tools/native/tt_sound.py <tale>` pins each sound to the voice clip it played with (`{at: line id, k: 's0', off}`),
+  or in a gap to the nearer clip, or after 톡톡's page turn to the new scene's start (`{scene, off}`), keeping the gap
+  (lo, hi, frac) so a shorter gap here squeezes it. Sounds inside a line this tale cut are dropped. It writes
+  `tales/<tale>/sound.json`, copies the files to `sound/tt/` and lists the tale in `sound/tt/tales.json`.
+  Synthesized 톡톡 sounds with no file (note, tone, jingle, miss, fanfare ...) are reported as `unplayed`.
+- `lib/director.js` plays `sound.json` in place of the tale's own `D.sound` / `D.loop` calls (they are still checked
+  against the manifest; `?ownsound` plays them instead). One-shots can carry a start offset, a cut and fades; music
+  loops carry 톡톡's dips and volume changes; the duck is 톡톡's (-6.9 dB). `tools/native/mix_audio.py` mixes the same.
+- `tools/native/tt_sync.py [tale ...] --jobs 5` does both for many tales and runs `check_lines.py --source`, which
+  shows a line 톡톡 rewrote. Re-import it with `import_read.py <tale>`: a reworded line keeps its id (safe); an added
+  or removed line shifts the ids the staging uses, so look first. Tales that pick a round at random in 톡톡
+  (byeoljubu, red_hen, witch_candy) are captured with the round the tale stages (`--mix`).
+
 ## On the shelf
 
 `build/native_venv/bin/python tools/native/covers.py [TALE[@SECONDS] ...]` shoots each tale's cover (a frame of the
@@ -138,8 +160,8 @@ still looks off and the sounds it wished for; the common ones:
 - Some narration lines frame the place, not the person they name; a few heads are cut by the frame edge on lines
   where that person is not speaking (check_lines only checks speakers).
 - Doors in some sets are printed, so people appear at them; between sets some characters jump instead of walking.
-- The sound manifest has 26 ids: every tale wished for its own animal calls, door knocks and creaks, water, bells,
-  fire, footsteps in snow, crowd cheers. tools/native/copy_sounds.py is where they go (from game/audio or new sources).
+- With a `sound.json` a tale plays only 톡톡's sounds: the pop-up's own paper flaps and footsteps (the 26-id
+  manifest) are off unless `?ownsound`.
 - lib/camera.js: a shot aimed at a character keeps following it after the next shot starts, so a character parked
   off stage pulls the lens (princess_pea worked round it in its staging). Worth fixing in lib.
 - Alternate versions in 톡톡 (byeoljubu's three doors, red_hen's three dishes) keep one version.

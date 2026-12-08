@@ -118,7 +118,7 @@ async def run(a):
         pg.on('pageerror', lambda e: errors.append(str(e)[:300]))
         q = '?read=1' + (f'&mix={a.mix}' if a.mix else '')
         await pg.goto(f'http://127.0.0.1:{port}/tales/{a.tale}/index.html{q}')
-        await pg.wait_for_selector('#readBtn', state='visible', timeout=30000)
+        await pg.wait_for_selector('#readBtn', state='visible', timeout=150000)   # several captures at once load slowly
         await pg.wait_for_timeout(3500)                       # the tale's own preloads (a sample not loaded yet does not sound)
         t_click = await pg.evaluate('(() => { const t = Math.round(performance.now() - window.__TT.t0) / 1000; window.__TT.ev.push({ k: "start", t }); return t; })()')
         await pg.click('#readBtn')

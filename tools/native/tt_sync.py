@@ -35,10 +35,12 @@ def one(tale, src):
     row = {'tale': tale}
     mix = mix_of(tale, src)
     cmd = [PY, os.path.join(REPO, 'tools', 'native', 'tt_capture.py'), tale, '--src', src] + (['--mix', mix] if mix else [])
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    last = (r.stdout.strip().splitlines() or [''])[-1]
-    try: cap = json.loads(last)
-    except Exception: cap = {'error': (r.stderr or r.stdout)[-400:]}
+    for attempt in (1, 2):                                # a page that loaded too slowly next to the others: once more
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        last = (r.stdout.strip().splitlines() or [''])[-1]
+        try: cap = json.loads(last)
+        except Exception: cap = {'error': (r.stderr or r.stdout)[-400:]}
+        if cap.get('done'): break
     row['capture'] = {k: cap.get(k) for k in ('done', 'seconds', 'said', 'lines', 'fx', 'unknown', 'timeouts', 'pageErrors', 'error') if k in cap}
     if mix: row['mix'] = mix
     if cap.get('done'):
