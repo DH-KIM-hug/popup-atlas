@@ -56,12 +56,25 @@ def mix(plan, native_dir):
             y = np.tile(x[ls:le], (total // (le - ls) + 1, 1))[:total]
             t = np.arange(total) / SR
             env = np.minimum(np.clip(t / max(1e-3, it['fadeIn']), 0, 1), np.clip(1 - (t - (it['stop'] - it['t'])) / max(1e-3, it['fadeOut']), 0, 1))
-            y = y * (env * it['gain'])[:, None].astype(np.float32)
+            g = np.full(total, it['gain'])
+            if it.get('env'):                            # 톡톡 music: each dip / volume change, a ramp from the level before
+                xs, ys, last = [0.0], [it['gain']], it['gain']
+                for et, eg, er in it['env']:
+                    a = max(xs[-1] + 1e-3, et - it['t']); xs += [a, a + max(0.05, er)]; ys += [last, eg]; last = eg
+                g = np.interp(t, xs, ys)
+            y = y * (env * g)[:, None].astype(np.float32)
         else:
             if it['rate'] != 1:                          # playbackRate: faster and higher together
                 idx = np.arange(0, len(x) - 1, it['rate']); i0 = idx.astype(int); fr = (idx - i0)[:, None].astype(np.float32)
                 x = x[i0] * (1 - fr) + x[i0 + 1] * fr
-            y = x * np.float32(it['gain'])
+            y = x[int(round(it.get('off', 0) * SR / it['rate'])):]
+            if it.get('cut') or it.get('fadeIn') or it.get('fadeOut'):   # 톡톡 sounds: cut at their stop, with fades
+                y = y[:max(1, int(round(it['dur'] * SR)))]
+                t = np.arange(len(y)) / SR; env = np.ones(len(y))
+                if it.get('fadeIn'): env = np.minimum(env, np.clip(t / it['fadeIn'], 0, 1))
+                if it.get('fadeOut'): env = np.minimum(env, np.clip((len(y) / SR - t) / it['fadeOut'], 0, 1))
+                y = y * env[:, None].astype(np.float32)
+            y = y * np.float32(it['gain'])
         a = int(round(it['t'] * SR))
         if a < 0: y = y[-a:]; a = 0
         b = min(n, a + len(y))
