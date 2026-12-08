@@ -1,0 +1,112 @@
+{
+ "tales": [
+  {
+   "id": "goldilocks",
+   "name": "골디락스와 곰 세 마리",
+   "cloth": "#805226",
+   "cloth_dark": "#57381a",
+   "art_img": "native/tales/goldilocks/cover.webp",
+   "t": 19.64,
+   "bytes": 5430639
+  },
+  {
+   "id": "red_car",
+   "name": "나의 빨간 자동차",
+   "cloth": "#805c26",
+   "cloth_dark": "#573f1a",
+   "art_img": "native/tales/red_car/cover.webp",
+   "t": 21.81,
+   "bytes": 5995049
+  },
+  {
+   "id": "snow_white",
+   "name": "백설공주",
+   "cloth": "#804d2a",
+   "cloth_dark": "#57341d",
+   "art_img": "native/tales/snow_white/cover.webp",
+   "t": 35.49,
+   "bytes": 9679146
+  },
+  {
+   "id": "bremen",
+   "name": "브레멘 음악대",
+   "cloth": "#806827",
+   "cloth_dark": "#57471b",
+   "art_img": "native/tales/bremen/cover.webp",
+   "t": 21.13,
+   "bytes": 5584306
+  },
+  {
+   "id": "red_hood",
+   "name": "빨간 모자",
+   "cloth": "#806a26",
+   "cloth_dark": "#57481a",
+   "art_img": "native/tales/red_hood/cover.webp",
+   "t": 23.04,
+   "bytes": 5200789
+  },
+  {
+   "id": "princess_pea",
+   "name": "완두콩 공주",
+   "cloth": "#79804a",
+   "cloth_dark": "#525732",
+   "art_img": "native/tales/princess_pea/cover.webp",
+   "t": 18.26,
+   "bytes": 3836330
+  },
+  {
+   "id": "little_mermaid",
+   "name": "인어공주",
+   "cloth": "#4a805f",
+   "cloth_dark": "#325740",
+   "art_img": "native/tales/little_mermaid/cover.webp",
+   "t": 34.82,
+   "bytes": 7390407
+  },
+  {
+   "id": "sleeping_beauty",
+   "name": "잠자는 숲속의 공주",
+   "cloth": "#804626",
+   "cloth_dark": "#572f1a",
+   "art_img": "native/tales/sleeping_beauty/cover.webp",
+   "t": 19.09,
+   "bytes": 5336459
+  },
+  {
+   "id": "night_before",
+   "name": "크리스마스 전날 밤",
+   "cloth": "#804326",
+   "cloth_dark": "#572e1a",
+   "art_img": "native/tales/night_before/cover.webp",
+   "t": 17.71,
+   "bytes": 3190776
+  },
+  {
+   "id": "nutcracker",
+   "name": "호두까기 인형",
+   "cloth": "#804226",
+   "cloth_dark": "#572d1a",
+   "art_img": "native/tales/nutcracker/cover.webp",
+   "t": 9.68,
+   "bytes": 1979684
+  },
+  {
+   "id": "frog",
+   "name": "황소와 개구리",
+   "cloth": "#64804a",
+   "cloth_dark": "#445732",
+   "art_img": "native/tales/frog/cover.webp",
+   "t": 20.88,
+   "bytes": 3869810
+  },
+  {
+   "id": "heungbu",
+   "name": "흥부와 놀부",
+   "cloth": "#806226",
+   "cloth_dark": "#57421a",
+   "art_img": "native/tales/heungbu/cover.webp",
+   "t": 18.21,
+   "bytes": 4742338
+  }
+ ]
+}

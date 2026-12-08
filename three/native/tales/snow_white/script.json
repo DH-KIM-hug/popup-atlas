@@ -1,0 +1,2588 @@
+{
+ "tale": "snow_white",
+ "title": "백설공주",
+ "source": "톡톡 동화극장 tales/snow_white/read_script_el.json (voices: audio/el/snow_white/)",
+ "gaps": {
+  "line": 0.7,
+  "scene": 1.5,
+  "seg": 0.12
+ },
+ "envHz": 30,
+ "scenes": [
+  {
+   "key": "R01_mirror",
+   "card": "거울 앞의 왕비",
+   "set": "queen_room",
+   "enter": [
+    "mirror:room",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R01_mirror:1",
+     "text": "옛날 어느 나라에 눈처럼 하얀 얼굴의 공주가 살았어요. 이름은 백설공주였어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "옛날 어느 나라에 눈처럼 하얀 얼굴의 공주가 살았어요. 이름은 백설공주였어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, once upon a time]",
+       "clip": "voice/nar_321c79540f.mp3",
+       "dur": 7.04,
+       "lead": 0.06,
+       "tail": 0.156,
+       "env": "0159899999888972687788889765465445668765210000000167999843327599788323233457888889987761154877113169895434275213534311002333333311000000000000000016847767879996421000024633311999826989834443332111233223321100000"
+      }
+     ]
+    },
+    {
+     "id": "R01_mirror:2",
+     "text": "백설공주는 마음씨가 곱고, 웃음소리가 방울처럼 또랑또랑했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "백설공주는 마음씨가 곱고, 웃음소리가 방울처럼 또랑또랑했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_379fb8bca6.mp3",
+       "dur": 5.84,
+       "lead": 0.07,
+       "tail": 0.159,
+       "env": "0027612179983799974458988888788653232677668986774627972022631000002898875200000000168845999433874564199888500258667999960533858856530016847643310099586666620001443443322100000"
+      }
+     ]
+    },
+    {
+     "id": "R01_mirror:3",
+     "text": "궁 안의 방에서 왕비가 신기한 거울 앞에 섰어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "궁 안의 방에서 왕비가 신기한 거울 앞에 섰어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_4fa6d159a5.mp3",
+       "dur": 4.16,
+       "lead": 0.065,
+       "tail": 0.299,
+       "env": "0022899998879981145556665221687762321000006867883475168776435677258887259888895062267776596300254323332222333233211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_mirror:4",
+     "text": "왕비에게는 무엇이든 대답하는 신기한 거울이 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕비에게는 무엇이든 대답하는 신기한 거울이 있었어요.",
+       "emotion": null,
+       "direction": "[calm, mysterious, gentle wonder]",
+       "clip": "voice/nar_b34fa74ddc.mp3",
+       "dur": 4.4,
+       "lead": 0.076,
+       "tail": 0.15,
+       "env": "003897899739999832797998778776533233678998575516999525534750001244567775102355622667721978888616225677778965322333212123322321100000"
+      }
+     ]
+    },
+    {
+     "id": "R01_mirror:5",
+     "text": "거울아, 거울아, 이 나라에서 누가 제일 예쁘니?",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "queen",
+       "text": "거울아, 거울아, 이 나라에서 누가 제일 예쁘니?",
+       "emotion": null,
+       "direction": "[icy, elegant, vain, haughty, proud]",
+       "clip": "voice/queen_cc09641855.mp3",
+       "dur": 4.24,
+       "lead": 0.061,
+       "tail": 0.101,
+       "env": "0004899866689988227766666554431111100000000000000026878999698889852127777776541122244415988225267777776543100001333453345211000"
+      }
+     ]
+    },
+    {
+     "id": "R01_mirror:6",
+     "text": "왕비님도 예쁘지만, 백설공주가 더 예뻐요.",
+     "before": [
+      "sparkle",
+      "mirror:face:show"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "mirror",
+       "text": "왕비님도 예쁘지만, 백설공주가 더 예뻐요.",
+       "emotion": null,
+       "direction": "[calm, soft, shimmering, gentle, kind]",
+       "clip": "voice/mirror_076de25900.mp3",
+       "dur": 3.6,
+       "lead": 0.066,
+       "tail": 0.067,
+       "env": "007989984878877757789851001762247898887767777322110000039611099762867723351788711318854330000776533322222100"
+      }
+     ]
+    },
+    {
+     "id": "R01_mirror:7",
+     "text": "왕비는 샘이 나서 얼굴이 빨개졌어요.",
+     "before": [
+      "queen:look:fist",
+      "shake",
+      "fx:thud",
+      "queen:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕비는 샘이 나서 얼굴이 빨개졌어요.",
+       "emotion": null,
+       "direction": "[gentle, slightly tense, storytelling]",
+       "clip": "voice/nar_eaa0e41a36.mp3",
+       "dur": 3.52,
+       "lead": 0.098,
+       "tail": 0.308,
+       "env": "000599689858789777787543212123599999996653314766521002445651364640004466663793463433223322222111000000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_mirror:8",
+     "text": "왕비는 발을 쿵쿵 구르며 거울을 노려보았어요.",
+     "before": [],
+     "after": [
+      "mirror:face:hide"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕비는 발을 쿵쿵 구르며 거울을 노려보았어요.",
+       "emotion": null,
+       "direction": "[tense but gentle, storytelling]",
+       "clip": "voice/nar_16253e871d.mp3",
+       "dur": 4.08,
+       "lead": 0.081,
+       "tail": 0.162,
+       "env": "00389778956779889887432110256755865200013279995012299994225455444444443100042267777657778487667731364322211222222211000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_mirror:9",
+     "text": "내가 제일이어야 해! 사냥꾼을 불러라!",
+     "before": [
+      "queen:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "queen",
+       "text": "내가 제일이어야 해! 사냥꾼을 불러라!",
+       "emotion": "angry",
+       "direction": "[angry, jealous, sharp, commanding, stamping foot]",
+       "clip": "voice/queen_22e382d7a0.mp3",
+       "dur": 3.28,
+       "lead": 0.055,
+       "tail": 0.246,
+       "env": "01346789614971003425776787828988746965467853100000000000000036736842017558731387689689621100000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_mirror:10",
+     "text": "공주를 멀리 데려가거라. 다시는 성에 돌아오지 못하게 해.",
+     "before": [
+      "hunter:at:830,528:1.2",
+      "fx:pop",
+      "queen:turn:right"
+     ],
+     "after": [
+      "hunter:shake"
+     ],
+     "segs": [
+      {
+       "who": "queen",
+       "text": "공주를 멀리 데려가거라. 다시는 성에 돌아오지 못하게 해.",
+       "emotion": "angry",
+       "direction": "[cold, commanding, low, sharp]",
+       "clip": "voice/queen_04e059644d.mp3",
+       "dur": 4.48,
+       "lead": 0.094,
+       "tail": 0.092,
+       "env": "00048789873574787666568989678678618887962872153110110000000000000000024676745686785641256954883187598985235456786002196279411892101000"
+      }
+     ]
+    },
+    {
+     "id": "R01_mirror:11",
+     "text": "사냥꾼은 백설공주의 손을 잡고 숲으로 떠났어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "사냥꾼은 백설공주의 손을 잡고 숲으로 떠났어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_01b03809c1.mp3",
+       "dur": 4.16,
+       "lead": 0.055,
+       "tail": 0.124,
+       "env": "0001488999873025698788886431100165222279873789874647985531389988555530000034555431011274001153643106568652211133332222210000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R02_forest",
+   "card": "깊은 숲",
+   "set": "forest",
+   "enter": [
+    "snow:at:400,530:stand",
+    "hunter:at:610,534",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R02_forest:1",
+     "text": "사냥꾼은 백설공주를 깊은 숲으로 데려갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "사냥꾼은 백설공주를 깊은 숲으로 데려갔어요.",
+       "emotion": null,
+       "direction": "[soft, slightly sad, storytelling]",
+       "clip": "voice/nar_9b530a6c68.mp3",
+       "dur": 4.0,
+       "lead": 0.059,
+       "tail": 0.156,
+       "env": "001149999987102578898765321003542222898726888844452799863000245353000125886211820011556432124355514432111233322321100000"
+      }
+     ]
+    },
+    {
+     "id": "R02_forest:2",
+     "text": "숲은 깜깜하고, 나뭇가지가 삐죽삐죽 뻗어 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "숲은 깜깜하고, 나뭇가지가 삐죽삐죽 뻗어 있었어요.",
+       "emotion": null,
+       "direction": "[soft, gentle suspense]",
+       "clip": "voice/nar_b730dfe586.mp3",
+       "dur": 4.96,
+       "lead": 0.056,
+       "tail": 0.308,
+       "env": "0011356000379998206669961069799768712366677654321000000056868971008862435147766400003430327788100005512245100068953985432342221123333332211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_forest:3",
+     "text": "사냥꾼의 손이 부들부들 떨렸어요.",
+     "before": [
+      "hunter:shake"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "사냥꾼의 손이 부들부들 떨렸어요.",
+       "emotion": null,
+       "direction": "[soft, slightly sad]",
+       "clip": "voice/nar_74a16d3c21.mp3",
+       "dur": 3.04,
+       "lead": 0.058,
+       "tail": 0.128,
+       "env": "0011577999997103699875321488888777531000122232365556510131243200655556544222333333322100000"
+      }
+     ]
+    },
+    {
+     "id": "R02_forest:4",
+     "text": "공주님, 저는 도저히 못 하겠어요. 멀리멀리 달아나세요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "hunter",
+       "text": "공주님, 저는 도저히 못 하겠어요. 멀리멀리 달아나세요.",
+       "emotion": "sad",
+       "direction": "[sad, pitying, gentle, kind, soft]",
+       "clip": "voice/hunter_6b7251f68f.mp3",
+       "dur": 4.48,
+       "lead": 0.081,
+       "tail": 0.108,
+       "env": "00158995788888666543110000000000228677841221897499777669511484673221655454421000000000000001688987889789885861577597697621787875310000"
+      }
+     ]
+    },
+    {
+     "id": "R02_forest:5",
+     "text": "고맙습니다, 아저씨.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "snow",
+       "text": "고맙습니다, 아저씨.",
+       "emotion": "happy",
+       "direction": "[kind, grateful, sweet, childlike, gentle]",
+       "clip": "voice/snow_d56e152fee.mp3",
+       "dur": 2.32,
+       "lead": 0.145,
+       "tail": 0.185,
+       "env": "000020169999623212486899719989887764222156533464544333356544210000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_forest:6",
+     "text": "백설공주는 어두운 숲을 혼자 달리고 또 달렸어요.",
+     "before": [
+      "snow:look:flee:left",
+      "fx:whoosh"
+     ],
+     "after": [
+      "snow:move:-120,530,1600",
+      "snow:hide"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "백설공주는 어두운 숲을 혼자 달리고 또 달렸어요.",
+       "emotion": null,
+       "direction": "[soft, gentle suspense, storytelling]",
+       "clip": "voice/nar_86f6a21530.mp3",
+       "dur": 4.64,
+       "lead": 0.068,
+       "tail": 0.27,
+       "env": "0027503269982689974448888877643100268874478999831142000116776621111589994398602444443475122554431000006678932655544534321333322211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_forest:7",
+     "text": "가시덤불에 치마가 북북 걸리고, 부엉이가 부엉부엉 울었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "가시덤불에 치마가 북북 걸리고, 부엉이가 부엉부엉 울었어요.",
+       "emotion": null,
+       "direction": "[soft, gentle suspense, storytelling]",
+       "clip": "voice/nar_18a1297202.mp3",
+       "dur": 5.84,
+       "lead": 0.051,
+       "tail": 0.15,
+       "env": "0126765766399688645759888883014684999872289700011144100001451004145664563001877785321000000000001139999988863279877764000111145577778972137765553345476422211653333332221100000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R03_house",
+   "card": "작은 집",
+   "set": "house_front",
+   "enter": [
+    "tint:#E8703A,.16",
+    "door:reset",
+    "snow:at:520,352:stand:.62",
+    "cam:370,270,1.7"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R03_house:1",
+     "text": "날이 저물 무렵, 백설공주는 숲속에서 아주 작은 집을 찾았어요.",
+     "before": [
+      "snow:move:410,352,1800"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "날이 저물 무렵, 백설공주는 숲속에서 아주 작은 집을 찾았어요.",
+       "emotion": null,
+       "direction": "[calm, hopeful, warm storytelling]",
+       "clip": "voice/nar_143de915d6.mp3",
+       "dur": 5.44,
+       "lead": 0.076,
+       "tail": 0.126,
+       "env": "0055988848895354688988889864244432000000000000000002751229984698973379899977532121235011198249621177684014663031320352456733899965663576343242352111023433333210000"
+      }
+     ]
+    },
+    {
+     "id": "R03_house:2",
+     "text": "굴뚝도 작고, 창문도 작고, 문도 아주 작았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "굴뚝도 작고, 창문도 작고, 문도 아주 작았어요.",
+       "emotion": null,
+       "direction": "[calm, gentle wonder]",
+       "clip": "voice/nar_f87089f441.mp3",
+       "dur": 4.88,
+       "lead": 0.055,
+       "tail": 0.138,
+       "env": "01129962007810008953455410000027887777655421002566799998996485253421000012432110000000000044579999526676785224676136535445327522213432233333210000"
+      }
+     ]
+    },
+    {
+     "id": "R03_house:3",
+     "text": "백설공주는 발끝을 들고 창문 안을 빼꼼 들여다보았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "백설공주는 발끝을 들고 창문 안을 빼꼼 들여다보았어요.",
+       "emotion": null,
+       "direction": "[curious, playful, gentle]",
+       "clip": "voice/nar_0b3a85bd1c.mp3",
+       "dur": 5.04,
+       "lead": 0.089,
+       "tail": 0.088,
+       "env": "0013723226997269998445899888988642015666500383011676417776412788740000000163479999989877888861000045200000014867876430021578716741355432111233322111000"
+      }
+     ]
+    },
+    {
+     "id": "R03_house:4",
+     "text": "어머, 정말 작은 집이네. 계세요? 아무도 안 계세요?",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "snow",
+       "text": "어머, 정말 작은 집이네. 계세요? 아무도 안 계세요?",
+       "emotion": "toneup",
+       "direction": "[surprised, curious, sweet, childlike, calling out]",
+       "clip": "voice/snow_83d25597a1.mp3",
+       "dur": 4.88,
+       "lead": 0.129,
+       "tail": 0.192,
+       "env": "00006888899764311110001322588664777653568725755345416799888777767300000000000000359931988889999764000000000000777667299764578597317887898673000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_house:5",
+     "text": "백설공주는 문을 똑똑 두드렸어요. 아무 대답이 없었어요.",
+     "before": [
+      "door:knock",
+      "pop:314,170,똑똑!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "백설공주는 문을 똑똑 두드렸어요. 아무 대답이 없었어요.",
+       "emotion": null,
+       "direction": "[calm, quiet, curious]",
+       "clip": "voice/nar_f5b62f2272.mp3",
+       "dur": 5.28,
+       "lead": 0.069,
+       "tail": 0.14,
+       "env": "00276131699736888833789899876432235799998862000286000000597100002273584642221123322331100000000000000000013566899997133561677237953202246321116544433322210000"
+      }
+     ]
+    },
+    {
+     "id": "R03_house:6",
+     "text": "삐걱, 문이 열렸어요. 집 안에는 아무도 없었어요.",
+     "before": [
+      "fx:creak",
+      "door:open",
+      "pop:314,150,삐걱!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "삐걱, 문이 열렸어요. 집 안에는 아무도 없었어요.",
+       "emotion": null,
+       "direction": "[calm, quiet, curious, storytelling]",
+       "clip": "voice/nar_71cfdbc8ea.mp3",
+       "dur": 4.64,
+       "lead": 0.068,
+       "tail": 0.192,
+       "env": "0057317411000000000000000046689999987568675432255434332210000000000000000002659559889988887888764202356777873498421233543222333322221000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_house:7",
+     "text": "백설공주는 살금살금 집 안으로 들어갔어요.",
+     "before": [],
+     "after": [
+      "snow:enter_door"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "백설공주는 살금살금 집 안으로 들어갔어요.",
+       "emotion": null,
+       "direction": "[hushed, playful]",
+       "clip": "voice/nar_3722f6aebf.mp3",
+       "dur": 4.16,
+       "lead": 0.068,
+       "tail": 0.288,
+       "env": "0036502239986279998546898999986421100124536713387557994224566136678840000000287662987876423313326742542121233322221000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04_table",
+   "card": "작은 식탁",
+   "set": "house_table2",
+   "enter": [
+    "table:set",
+    "snow:at:150,548:stand",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04_table:1",
+     "text": "집 안으로 들어온 백설공주는 작은 식탁 앞으로 갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "집 안으로 들어온 백설공주는 작은 식탁 앞으로 갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_b2b0a742c9.mp3",
+       "dur": 4.16,
+       "lead": 0.054,
+       "tail": 0.099,
+       "env": "0036795998899668851275987778851541212888425554332358797753200000000133677632778847625000396189400113443134211113433333211000"
+      }
+     ]
+    },
+    {
+     "id": "R04_table:2",
+     "text": "작은 식탁 위에 작은 접시와 작은 컵이 나란히 놓여 있었어요.",
+     "before": [],
+     "after": [
+      "snow:move:230,548,700"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "작은 식탁 위에 작은 접시와 작은 컵이 나란히 놓여 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle wonder, storytelling]",
+       "clip": "voice/nar_f8fa3075a1.mp3",
+       "dur": 5.28,
+       "lead": 0.054,
+       "tail": 0.095,
+       "env": "01546875179898657000168722466679899764321003456773298996487203767567576666654311335564267885041264114667750000000477775779999987768888632333321123432333321000"
+      }
+     ]
+    },
+    {
+     "id": "R04_table:3",
+     "text": "접시도 일곱 개, 컵도 일곱 개, 작은 의자도 일곱 개였어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "접시도 일곱 개, 컵도 일곱 개, 작은 의자도 일곱 개였어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle wonder]",
+       "clip": "voice/nar_b1ad19edf4.mp3",
+       "dur": 5.76,
+       "lead": 0.05,
+       "tail": 0.133,
+       "env": "0154951446769529996568999438710000245431100000000000032940000007998852578983494000002443210000000000000013368873399998888625898302688873126997479300478743322124333444221000"
+      }
+     ]
+    },
+    {
+     "id": "R04_table:4",
+     "text": "배가 너무 고파요. 한 접시에서 다 먹으면 미안하니까, 조금씩만 먹을게요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "snow",
+       "text": "배가 너무 고파요. 한 접시에서 다 먹으면 미안하니까, 조금씩만 먹을게요.",
+       "emotion": null,
+       "direction": "[sweet, shy, hungry, childlike, polite]",
+       "clip": "voice/snow_aafaf4aeab.mp3",
+       "dur": 5.6,
+       "lead": 0.055,
+       "tail": 0.082,
+       "env": "012788729975496578887861774000688887765555432321000000000000168557931233987438503446769896277987764578997998775000398777775420001218669765545889767654177302233333321000"
+      }
+     ]
+    },
+    {
+     "id": "R04_table:5",
+     "text": "백설공주는 접시마다 한 입씩, 컵마다 한 모금씩 먹었어요.",
+     "before": [
+      "snow:look:eat"
+     ],
+     "after": [
+      "snow:eat3"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "백설공주는 접시마다 한 입씩, 컵마다 한 모금씩 먹었어요.",
+       "emotion": null,
+       "direction": "[calm, cheerful, storytelling]",
+       "clip": "voice/nar_325e670591.mp3",
+       "dur": 5.12,
+       "lead": 0.071,
+       "tail": 0.095,
+       "env": "001760217997278896444888998764321135353065647899851899842347989872033445322000000000000004277999978239988612445889988156863555441135532533111333333221100"
+      }
+     ]
+    },
+    {
+     "id": "R04_table:6",
+     "text": "의자가 정말 작네. 조금 작지만… 영차, 앉았다!",
+     "before": [
+      "snow:look:stand",
+      "snow:move:380,552,1300"
+     ],
+     "after": [
+      "snow:sit7"
+     ],
+     "segs": [
+      {
+       "who": "snow",
+       "text": "의자가 정말 작네. 조금 작지만… 영차, 앉았다!",
+       "emotion": "happy",
+       "direction": "[cheerful, effortful, playful, childlike]",
+       "clip": "voice/snow_0eb6abc56d.mp3",
+       "dur": 5.84,
+       "lead": 0.085,
+       "tail": 0.221,
+       "env": "0026788359953973131236778989542456765676666677664432000000000000000111752778755752000244458898877766766643211000000000000007973310013499973100000000000578879400987653100000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_table:7",
+     "text": "하아암, 너무 졸려요.",
+     "before": [
+      "snd:sleepy_tuba:.6"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "snow",
+       "text": "하아암, 너무 졸려요.",
+       "emotion": null,
+       "direction": "[sleepy, yawning, soft, childlike]",
+       "clip": "voice/snow_f0f0b33e26.mp3",
+       "dur": 3.68,
+       "lead": 0.053,
+       "tail": 0.302,
+       "env": "00001138988755442211100000001425688878765421110000000000013327778889883352105899988999999986653332221000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_table:8",
+     "text": "백설공주는 눈을 비비며 꾸벅꾸벅 졸았어요.",
+     "before": [
+      "snow:wiggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "백설공주는 눈을 비비며 꾸벅꾸벅 졸았어요.",
+       "emotion": null,
+       "direction": "[soft, sleepy]",
+       "clip": "voice/nar_a8ae7b59fa.mp3",
+       "dur": 4.32,
+       "lead": 0.068,
+       "tail": 0.267,
+       "env": "002750326998369898435899898899754422347999988417741677766665543100001331054443200001241145410000121243552222124333222211100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R05_beds",
+   "card": "작은 침대",
+   "set": "house_bed2",
+   "enter": [
+    "beds:lay",
+    "snow:at:60,558:stand",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R05_beds:1",
+     "text": "졸린 백설공주는 식탁을 떠나 침대가 있는 방으로 갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "졸린 백설공주는 식탁을 떠나 침대가 있는 방으로 갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_919ecbdec1.mp3",
+       "dur": 4.72,
+       "lead": 0.055,
+       "tail": 0.304,
+       "env": "003369998898983573122499725788733467878777532113573000169509841048756776665431001465599959943987787667424543343431242111113332222111000000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_beds:2",
+     "text": "방에는 작은 침대가 나란히 놓여 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "방에는 작은 침대가 나란히 놓여 있었어요.",
+       "emotion": null,
+       "direction": "[calm, gentle, storytelling]",
+       "clip": "voice/nar_16501de366.mp3",
+       "dur": 3.68,
+       "lead": 0.064,
+       "tail": 0.299,
+       "env": "01349779888999998865331034567852789944626886297514877765324566657788999868689777632233321122233333211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_beds:3",
+     "text": "이 침대는 너무 짧아요. 다리가 안 펴져요.",
+     "before": [
+      "snow:onbed:0:bedknees",
+      "pop:300,356,끙!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "snow",
+       "text": "이 침대는 너무 짧아요. 다리가 안 펴져요.",
+       "emotion": "toneup",
+       "direction": "[amused, childlike, trying out the bed, giggling]",
+       "clip": "voice/snow_8bdcb335f5.mp3",
+       "dur": 4.88,
+       "lead": 0.056,
+       "tail": 0.229,
+       "env": "00134333312820012343231001234430144623539986885651967853362036977782098669998877777754420012310276897893595797442011992389999888765675322110000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_beds:4",
+     "text": "이 침대는 불편해요. 발끝이 쿵 닿아요.",
+     "before": [
+      "snow:onbed:1:bedtoes",
+      "pop:390,316,쿵!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "snow",
+       "text": "이 침대는 불편해요. 발끝이 쿵 닿아요.",
+       "emotion": "toneup",
+       "direction": "[amused, childlike, trying out the bed, giggling]",
+       "clip": "voice/snow_ff8abd8c3e.mp3",
+       "dur": 5.44,
+       "lead": 0.063,
+       "tail": 0.264,
+       "env": "0001233333233831000012333211111000001367302467233279986888875641117753101898549989998964444333321000000376786036611345810001222157893574998998888776554431100000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_beds:5",
+     "text": "백설공주는 이 침대 저 침대 데굴데굴 굴러 보았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "백설공주는 이 침대 저 침대 데굴데굴 굴러 보았어요.",
+       "emotion": null,
+       "direction": "[amused, playful]",
+       "clip": "voice/nar_de702803c8.mp3",
+       "dur": 4.96,
+       "lead": 0.055,
+       "tail": 0.159,
+       "env": "0037402269994498883457888988543210000577300158289997389888896152541014734433237685300000126651268888527641256774102179899921786421111133333332110000"
+      }
+     ]
+    },
+    {
+     "id": "R05_beds:6",
+     "text": "몸을 동그랗게 웅크리면… 조금 작지만 포근해요. 잘 자요…",
+     "before": [
+      "snow:onbed:6:bedcurl",
+      "fx:paper_down",
+      "pop:840,326,쏙!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "snow",
+       "text": "몸을 동그랗게 웅크리면… 조금 작지만 포근해요. 잘 자요…",
+       "emotion": null,
+       "direction": "[sleepy, cozy, soft, drowsy, whispering goodnight]",
+       "clip": "voice/snow_d78a3fd6e7.mp3",
+       "dur": 5.68,
+       "lead": 0.053,
+       "tail": 0.097,
+       "env": "02699989998852236989565979730348896665324485877667888876644322110000000014287277775366530001247889888767752011293069459866654432100000000000000023767763898888988876541000"
+      }
+     ]
+    },
+    {
+     "id": "R05_beds:7",
+     "text": "이불은 포근포근, 베개는 말랑말랑했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "이불은 포근포근, 베개는 말랑말랑했어요.",
+       "emotion": null,
+       "direction": "[soft, cozy, whispering]",
+       "clip": "voice/nar_8aa9353468.mp3",
+       "dur": 4.48,
+       "lead": 0.059,
+       "tail": 0.176,
+       "env": "00689526876898799986001118313999999982001551323333320000000000000001356325545567788620002564455567789999876676556521100444444322100000"
+      }
+     ]
+    },
+    {
+     "id": "R05_beds:8",
+     "text": "백설공주는 스르르 잠이 들었어요.",
+     "before": [
+      "pop:790,326,새근새근"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "백설공주는 스르르 잠이 들었어요.",
+       "emotion": null,
+       "direction": "[soft, calm, lullaby-like, storytelling]",
+       "clip": "voice/nar_c9b8cacc07.mp3",
+       "dur": 3.52,
+       "lead": 0.065,
+       "tail": 0.244,
+       "env": "002650322998627899945479988899633211211221463554445645455443211000535665679514545333321344444332210000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_beds:9",
+     "text": "창밖에는 별이 반짝반짝, 집 안은 쌔근쌔근 조용했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "창밖에는 별이 반짝반짝, 집 안은 쌔근쌔근 조용했어요.",
+       "emotion": null,
+       "direction": "[soft, calm, lullaby-like]",
+       "clip": "voice/nar_7a52d95eaf.mp3",
+       "dur": 6.24,
+       "lead": 0.041,
+       "tail": 0.264,
+       "env": "0145899678500388899988999875310345655578203654233000323555300017543101324420000000000000000002669528766877789987411001452226577665110155302444554310000032157899999622111244333322100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06_dwarfs",
+   "card": "일곱 난쟁이",
+   "set": "house_bed2",
+   "enter": [
+    "night:on",
+    "beds:lay",
+    "snow:onbed:6:bedcurl",
+    "crew:at:-260,560",
+    "cam:560,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06_dwarfs:1",
+     "text": "밤이 되자, 산에서 일하던 일곱 난쟁이가 집으로 돌아왔어요.",
+     "before": [
+      "fx:step_wood",
+      "crew:enter"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "밤이 되자, 산에서 일하던 일곱 난쟁이가 집으로 돌아왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm, storytelling, nighttime]",
+       "clip": "voice/nar_919f89e9aa.mp3",
+       "dur": 4.88,
+       "lead": 0.071,
+       "tail": 0.135,
+       "env": "00168789997359761469997522200000000000014989996219876767897239987983167986588999775565336554331257765200014768757778633354765542110123333333110000"
+      }
+     ]
+    },
+    {
+     "id": "R06_dwarfs:2",
+     "text": "난쟁이들은 등불을 흔들흔들 들고, 뚜벅뚜벅 들어왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "난쟁이들은 등불을 흔들흔들 들고, 뚜벅뚜벅 들어왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm, nighttime]",
+       "clip": "voice/nar_bee67f2dca.mp3",
+       "dur": 5.04,
+       "lead": 0.063,
+       "tail": 0.138,
+       "env": "0067789957978875347568777776421024997301564777732416888479999995246763666412554421176674210000000047509886100001631555300001276867642111133332332100000"
+      }
+     ]
+    },
+    {
+     "id": "R06_dwarfs:3",
+     "text": "난쟁이들은 집 안을 둘러보며 한 명씩 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "난쟁이들은 집 안을 둘러보며 한 명씩 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_4b2d4c13ff.mp3",
+       "dur": 4.0,
+       "lead": 0.082,
+       "tail": 0.275,
+       "env": "003787799749989963485788888864320466774978799742137777852274554457652000237989997625565410125553432211233222211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_dwarfs:4",
+     "text": "누가 내 의자에 앉았지?",
+     "before": [
+      "crew:hopOne:0"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "dwarfa",
+       "text": "누가 내 의자에 앉았지?",
+       "emotion": "toneup",
+       "direction": "[gruff, surprised, deep, puzzled]",
+       "clip": "voice/dwarfa_808906cc37.mp3",
+       "dur": 2.4,
+       "lead": 0.124,
+       "tail": 0.316,
+       "env": "000022111124677589874344276889978997369777765666455201658896410000000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_dwarfs:5",
+     "text": "누가 내 접시에서 먹었지?",
+     "before": [
+      "crew:hopOne:1"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "dwarfb",
+       "text": "누가 내 접시에서 먹었지?",
+       "emotion": "toneup",
+       "direction": "[gruff, surprised, puzzled]",
+       "clip": "voice/dwarfb_eb47d095ad.mp3",
+       "dur": 2.0,
+       "lead": 0.242,
+       "tail": 0.223,
+       "env": "000000011467499637872582325998887566766446403985783100000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_dwarfs:6",
+     "text": "누가 내 빵을 먹었지?",
+     "before": [
+      "crew:hopOne:2"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "dwarfc",
+       "text": "누가 내 빵을 먹었지?",
+       "emotion": "toneup",
+       "direction": "[surprised, puzzled, funny]",
+       "clip": "voice/dwarfc_ecfd89a194.mp3",
+       "dur": 1.92,
+       "lead": 0.215,
+       "tail": 0.192,
+       "env": "000000122135654986668820068577999789847820134697532000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_dwarfs:7",
+     "text": "누가 내 숟가락을 썼지?",
+     "before": [
+      "crew:hopOne:3"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "dwarfd",
+       "text": "누가 내 숟가락을 썼지?",
+       "emotion": "toneup",
+       "direction": "[surprised, puzzled, grumbling]",
+       "clip": "voice/dwarfd_f07a601685.mp3",
+       "dur": 2.24,
+       "lead": 0.122,
+       "tail": 0.268,
+       "env": "0001321101567737988959866686300488697699656685114779988210000000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_dwarfs:8",
+     "text": "누가 내 포크를 썼지?",
+     "before": [
+      "crew:hopOne:4"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "dwarfe",
+       "text": "누가 내 포크를 썼지?",
+       "emotion": "toneup",
+       "direction": "[surprised, puzzled, funny, cheerful]",
+       "clip": "voice/dwarfe_68c78dcdbc.mp3",
+       "dur": 2.0,
+       "lead": 0.062,
+       "tail": 0.24,
+       "env": "003211124666289735995103375015579842498105879977621000000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_dwarfs:9",
+     "text": "누가 내 컵으로 마셨지?",
+     "before": [
+      "crew:hopOne:5"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "dwarff",
+       "text": "누가 내 컵으로 마셨지?",
+       "emotion": "toneup",
+       "direction": "[surprised, puzzled, childlike, funny]",
+       "clip": "voice/dwarff_4a049d4a48.mp3",
+       "dur": 2.16,
+       "lead": 0.063,
+       "tail": 0.176,
+       "env": "0012212345432698522111279971045374148899688653575100137988730000"
+      }
+     ]
+    },
+    {
+     "id": "R06_dwarfs:10",
+     "text": "어? 내 침대에 누가 자고 있어!",
+     "before": [
+      "crew:hopOne:6"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "dwarfg",
+       "text": "어? 내 침대에 누가 자고 있어!",
+       "emotion": "toneup",
+       "direction": "[loud whisper, amazed, high-pitched, childlike]",
+       "clip": "voice/dwarfg_aa39a2e043.mp3",
+       "dur": 3.36,
+       "lead": 0.107,
+       "tail": 0.22,
+       "env": "0000025456520000000000000032753025546354198667888764100004543961055666632899523322596899865321000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_dwarfs:11",
+     "text": "와아, 정말 예쁜 아이다! 깨우지 말자, 쉿!",
+     "before": [
+      "glow:snow",
+      "crew:hopAll"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "dwarfa",
+       "text": "와아, 정말 예쁜 아이다! 깨우지 말자, 쉿!",
+       "emotion": "whisper",
+       "direction": "[whispering excitedly, amazed, warm, gruff-but-gentle]",
+       "clip": "voice/dwarfa_a3e2104b10.mp3",
+       "dur": 4.24,
+       "lead": 0.059,
+       "tail": 0.174,
+       "env": "0024677877876644332111000017322578999999997998820039897766637777777642210000000131000568876564354324444200000000000246677300000"
+      },
+      {
+       "who": "dwarfb",
+       "text": "와아, 정말 예쁜 아이다! 깨우지 말자, 쉿!",
+       "emotion": "whisper",
+       "direction": "[whispering excitedly, amazed, warm, gruff-but-gentle]",
+       "clip": "voice/dwarfb_695f77cd82.mp3",
+       "dur": 4.32,
+       "lead": 0.108,
+       "tail": 0.238,
+       "env": "000146777877777554322100000028413367888898865898752013868878753998456422100000000000000047777595445449444000000000000799960000000"
+      },
+      {
+       "who": "dwarfc",
+       "text": "와아, 정말 예쁜 아이다! 깨우지 말자, 쉿!",
+       "emotion": "whisper",
+       "direction": "[whispering excitedly, amazed, warm, gruff-but-gentle]",
+       "clip": "voice/dwarfc_70dbaadbe2.mp3",
+       "dur": 4.48,
+       "lead": 0.101,
+       "tail": 0.245,
+       "env": "00036878777666655433211000000142327889888899895898962003969987773998787754220000000000000048999666556843254851000000000003666730000000"
+      },
+      {
+       "who": "dwarfd",
+       "text": "와아, 정말 예쁜 아이다! 깨우지 말자, 쉿!",
+       "emotion": "whisper",
+       "direction": "[whispering excitedly, amazed, warm, gruff-but-gentle]",
+       "clip": "voice/dwarfd_593ed5344a.mp3",
+       "dur": 4.32,
+       "lead": 0.099,
+       "tail": 0.252,
+       "env": "000588888877776543321221000038224799987798898978630079988788578778777743110000000000000478997889866768576200000000004989950000000"
+      },
+      {
+       "who": "dwarfe",
+       "text": "와아, 정말 예쁜 아이다! 깨우지 말자, 쉿!",
+       "emotion": "whisper",
+       "direction": "[whispering excitedly, amazed, warm, gruff-but-gentle]",
+       "clip": "voice/dwarfe_fedda9d7b6.mp3",
+       "dur": 4.0,
+       "lead": 0.051,
+       "tail": 0.084,
+       "env": "026667776776655422111111008415876543899658988600177898866187665656632100000002103999654847456276310000000016999600000000"
+      },
+      {
+       "who": "dwarff",
+       "text": "와아, 정말 예쁜 아이다! 깨우지 말자, 쉿!",
+       "emotion": "whisper",
+       "direction": "[whispering excitedly, amazed, warm, gruff-but-gentle]",
+       "clip": "voice/dwarff_1d18d41622.mp3",
+       "dur": 4.24,
+       "lead": 0.049,
+       "tail": 0.204,
+       "env": "0157768899888876543211000122188789997997953577741027899966974248675321000000000000047755623644664533577310000000000223342000000"
+      },
+      {
+       "who": "dwarfg",
+       "text": "와아, 정말 예쁜 아이다! 깨우지 말자, 쉿!",
+       "emotion": "whisper",
+       "direction": "[whispering excitedly, amazed, warm, gruff-but-gentle]",
+       "clip": "voice/dwarfg_d7e0eeb40c.mp3",
+       "dur": 4.56,
+       "lead": 0.096,
+       "tail": 0.206,
+       "env": "0000555666665665453211000000174226698758999522577740019965997765207865654420000000000000000476555174335554315454200000000000147888200000"
+      }
+     ],
+     "simultaneous": true
+    }
+   ]
+  },
+  {
+   "key": "R07_morning",
+   "card": "아침",
+   "set": "house_bed2",
+   "enter": [
+    "night:on",
+    "beds:lay",
+    "snow:onbed:6:bedcurl",
+    "crew:at:330,560",
+    "cam:560,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R07_morning:1",
+     "text": "아침 햇살이 창문으로 반짝 들어왔어요.",
+     "before": [
+      "amb:birds_chirp_1:.2:4",
+      "night:off"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아침 햇살이 창문으로 반짝 들어왔어요.",
+       "emotion": null,
+       "direction": "[calm, bright, morning]",
+       "clip": "voice/nar_93f69fd4f0.mp3",
+       "dur": 3.6,
+       "lead": 0.054,
+       "tail": 0.307,
+       "env": "004771037799884100997468877795320556699999888765888400034454672000577200024487776411112333333332220000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_morning:2",
+     "text": "아침이 되자 백설공주가 눈을 떴어요.",
+     "before": [
+      "sparkle",
+      "snow:look:awake",
+      "snow:hop",
+      "classical:morning_mood_flute"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아침이 되자 백설공주가 눈을 떴어요.",
+       "emotion": null,
+       "direction": "[calm, bright, warm storytelling, morning]",
+       "clip": "voice/nar_fd478fefed.mp3",
+       "dur": 3.44,
+       "lead": 0.099,
+       "tail": 0.288,
+       "env": "0005761036589998358961569888875421003761212998627788734240587776344799998510852421124333344211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_morning:3",
+     "text": "침대 곁에는 일곱 난쟁이가 모여 있었어요. 백설공주가 난쟁이들에게 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "침대 곁에는 일곱 난쟁이가 모여 있었어요. 백설공주가 난쟁이들에게 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_bce11f9654.mp3",
+       "dur": 6.48,
+       "lead": 0.068,
+       "tail": 0.165,
+       "env": "00364899949961476100257788788877643210005888854989999768744767642135433567777642225221113332232221000000000000000000176121797518688533525988875224555887498898626544312433455353100022322221000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_morning:4",
+     "text": "깜짝이야! 저는 백설공주예요. 갈 곳이 없어요. 여기서 지내도 될까요?",
+     "before": [],
+     "after": [
+      "crew:hopAll"
+     ],
+     "segs": [
+      {
+       "who": "snow",
+       "text": "깜짝이야! 저는 백설공주예요. 갈 곳이 없어요. 여기서 지내도 될까요?",
+       "emotion": "toneup",
+       "direction": "[startled, polite, sweet, childlike, shy, hopeful]",
+       "clip": "voice/snow_a87b071339.mp3",
+       "dur": 6.32,
+       "lead": 0.051,
+       "tail": 0.109,
+       "env": "008984671259972799877644200000000000000449988641764123999769667425897766776665442220000000000022357640157432965202111677776643422100000000000008885477268776124449997255214654025667798741000"
+      }
+     ]
+    },
+    {
+     "id": "R07_morning:5",
+     "text": "그럼! 대신 우리가 일하러 간 사이, 낯선 사람에겐 절대 문을 열지 마!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "dwarfa",
+       "text": "그럼! 대신 우리가 일하러 간 사이, 낯선 사람에겐 절대 문을 열지 마!",
+       "emotion": null,
+       "direction": "[firm, kind, warning, gruff-but-warm, together]",
+       "clip": "voice/dwarfa_a83ec4e006.mp3",
+       "dur": 5.84,
+       "lead": 0.08,
+       "tail": 0.233,
+       "env": "0034889999997453110000000000011000679767976677542100126776398764577877587368555536777777442000001256521239877657875875774288641016217862000000499688988876887634656422000000000"
+      },
+      {
+       "who": "dwarfb",
+       "text": "그럼! 대신 우리가 일하러 간 사이, 낯선 사람에겐 절대 문을 열지 마!",
+       "emotion": null,
+       "direction": "[firm, kind, warning, gruff-but-warm, together]",
+       "clip": "voice/dwarfb_80df3d092c.mp3",
+       "dur": 5.6,
+       "lead": 0.08,
+       "tail": 0.25,
+       "env": "003689999999965211000000000000000006977868875421110002575838986668498789488555557998863210000000136643348865546967856857963101832883100009973476887688755646542100000000"
+      },
+      {
+       "who": "dwarfc",
+       "text": "그럼! 대신 우리가 일하러 간 사이, 낯선 사람에겐 절대 문을 열지 마!",
+       "emotion": null,
+       "direction": "[firm, kind, warning, gruff-but-warm, together]",
+       "clip": "voice/dwarfc_9cf2f51363.mp3",
+       "dur": 5.92,
+       "lead": 0.081,
+       "tail": 0.267,
+       "env": "001589999988743211210000000000000019854698656532100003777737977544779858848865523687878742100000025743113966634787955872785441001532496741000008895667789869887246687521100000000"
+      },
+      {
+       "who": "dwarfd",
+       "text": "그럼! 대신 우리가 일하러 간 사이, 낯선 사람에겐 절대 문을 열지 마!",
+       "emotion": null,
+       "direction": "[firm, kind, warning, gruff-but-warm, together]",
+       "clip": "voice/dwarfd_bee6e2222a.mp3",
+       "dur": 5.68,
+       "lead": 0.08,
+       "tail": 0.114,
+       "env": "00258999999898674421000000000000007877788764431000000478975979656897988786887787688797787631000000024875445597776698777888498643117439873200008888789998798896787886210000"
+      },
+      {
+       "who": "dwarfe",
+       "text": "그럼! 대신 우리가 일하러 간 사이, 낯선 사람에겐 절대 문을 열지 마!",
+       "emotion": null,
+       "direction": "[firm, kind, warning, gruff-but-warm, together]",
+       "clip": "voice/dwarfe_7268d28f8f.mp3",
+       "dur": 5.44,
+       "lead": 0.092,
+       "tail": 0.078,
+       "env": "0006998785321110000000000000006876867763322300000587751997545576992864973455285667652100000023765113775444675773573395333106338531000069823674985599752747963110000"
+      },
+      {
+       "who": "dwarff",
+       "text": "그럼! 대신 우리가 일하러 간 사이, 낯선 사람에겐 절대 문을 열지 마!",
+       "emotion": null,
+       "direction": "[firm, kind, warning, gruff-but-warm, together]",
+       "clip": "voice/dwarff_a9a16d9298.mp3",
+       "dur": 6.08,
+       "lead": 0.052,
+       "tail": 0.073,
+       "env": "01688599899844543210000000000018694115777454100000026644216964113444764849831985631575555677310000002554300098452475586378306975520000011227898410000029874556766997578894128498652100"
+      },
+      {
+       "who": "dwarfg",
+       "text": "그럼! 대신 우리가 일하러 간 사이, 낯선 사람에겐 절대 문을 열지 마!",
+       "emotion": null,
+       "direction": "[firm, kind, warning, gruff-but-warm, together]",
+       "clip": "voice/dwarfg_1c77bd4570.mp3",
+       "dur": 6.64,
+       "lead": 0.069,
+       "tail": 0.258,
+       "env": "0036594999998774433210000000000000016875453777876430000000025665961797544563986685188542237655445776420000000003545211188763258567555541389543000045226898100000079962248789974777734556875579510000000"
+      }
+     ],
+     "simultaneous": true
+    },
+    {
+     "id": "R07_morning:6",
+     "text": "네, 약속할게요.",
+     "before": [
+      "snow:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "snow",
+       "text": "네, 약속할게요.",
+       "emotion": "happy",
+       "direction": "[earnest, sweet, childlike, promising]",
+       "clip": "voice/snow_e235f1ee5a.mp3",
+       "dur": 1.9,
+       "lead": 0.121,
+       "tail": 0.107,
+       "env": "000279999988764211000001568412177104997201697889754210000"
+      }
+     ]
+    },
+    {
+     "id": "R07_morning:7",
+     "text": "난쟁이들은 곡괭이를 메고 뚜벅뚜벅 산으로 일하러 갔어요.",
+     "before": [],
+     "after": [
+      "crew:hide"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "난쟁이들은 곡괭이를 메고 뚜벅뚜벅 산으로 일하러 갔어요.",
+       "emotion": null,
+       "direction": "[cheerful, warm]",
+       "clip": "voice/nar_7b1d3620c9.mp3",
+       "dur": 5.12,
+       "lead": 0.089,
+       "tail": 0.272,
+       "env": "002566799748988985367589878876520327400289989975877875641137667431000000147529998300000254124466300111134889985787424677566868615432211233332321100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R08_bigbed",
+   "card": "큰 침대",
+   "set": "house_bed2",
+   "enter": [
+    "snow:at:860,540:stand",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R08_bigbed:1",
+     "text": "백설공주는 집안일을 하고, 난쟁이들은 산에서 일했어요. 모두 사이좋게 지냈어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "백설공주는 집안일을 하고, 난쟁이들은 산에서 일했어요. 모두 사이좋게 지냈어요.",
+       "emotion": "happy",
+       "direction": "[cheerful, warm, storytelling]",
+       "clip": "voice/nar_3f12f02220.mp3",
+       "dur": 6.72,
+       "lead": 0.07,
+       "tail": 0.139,
+       "env": "002651216997379887457898888971465639779998737854333201678884000000000058769955988985267598788753135579885148765536521002343333321000000000000000037998513877762124589992682045815344452100233443443210000"
+      }
+     ]
+    },
+    {
+     "id": "R08_bigbed:2",
+     "text": "백설공주는 싹싹 쓸고 닦고, 보글보글 국도 끓였어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "백설공주는 싹싹 쓸고 닦고, 보글보글 국도 끓였어요.",
+       "emotion": null,
+       "direction": "[cheerful, warm]",
+       "clip": "voice/nar_46560be74e.mp3",
+       "dur": 5.28,
+       "lead": 0.069,
+       "tail": 0.088,
+       "env": "00275121599835877634588998864321000048500100009983020001787776117877761123310000012477673000000001157349888416521377784000012661000993026577321002443344432100"
+      }
+     ]
+    },
+    {
+     "id": "R08_bigbed:3",
+     "text": "어느 날, 집에 돌아온 난쟁이들이 침대가 있는 방에 모였어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "어느 날, 집에 돌아온 난쟁이들이 침대가 있는 방에 모였어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_8857805095.mp3",
+       "dur": 4.8,
+       "lead": 0.102,
+       "tail": 0.321,
+       "env": "000588998899989988743332100000146684899347669989977874455654786876315536776521100026628884984497787887852443344433467642221233333321110000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_bigbed:4",
+     "text": "백설공주에게는 우리 침대가 너무 작아. 큰 침대를 만들어 주자!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "dwarfa",
+       "text": "백설공주에게는 우리 침대가 너무 작아. 큰 침대를 만들어 주자!",
+       "emotion": "happy",
+       "direction": "[cheerful, excited, warm, gruff-but-warm]",
+       "clip": "voice/dwarfa_7115dd09ae.mp3",
+       "dur": 5.2,
+       "lead": 0.084,
+       "tail": 0.104,
+       "env": "001574254998498897577986378778888877311113677740576477485278324347878852623347424877666764111000000000110027775988737599959968867856857688425425766542110000"
+      },
+      {
+       "who": "dwarfb",
+       "text": "백설공주에게는 우리 침대가 너무 작아. 큰 침대를 만들어 주자!",
+       "emotion": "happy",
+       "direction": "[cheerful, excited, warm, gruff-but-warm]",
+       "clip": "voice/dwarfb_1cc52903cb.mp3",
+       "dur": 4.8,
+       "lead": 0.057,
+       "tail": 0.119,
+       "env": "004636559983877747798737877887666753111256851399535559648634735666285555441686544432000000000000000066788965993475993966976648784465377643210000"
+      },
+      {
+       "who": "dwarfc",
+       "text": "백설공주에게는 우리 침대가 너무 작아. 큰 침대를 만들어 주자!",
+       "emotion": "happy",
+       "direction": "[cheerful, excited, warm, gruff-but-warm]",
+       "clip": "voice/dwarfc_91c1e6f472.mp3",
+       "dur": 5.28,
+       "lead": 0.085,
+       "tail": 0.216,
+       "env": "00056333299638888535998438857777666764221115776314554674961662325232569984344345532666765653110000000000000035789784465687698695586564568842321488642111000000"
+      },
+      {
+       "who": "dwarfd",
+       "text": "백설공주에게는 우리 침대가 너무 작아. 큰 침대를 만들어 주자!",
+       "emotion": "happy",
+       "direction": "[cheerful, excited, warm, gruff-but-warm]",
+       "clip": "voice/dwarfd_078aa70c6b.mp3",
+       "dur": 5.28,
+       "lead": 0.053,
+       "tail": 0.106,
+       "env": "00697685987698898679598589788788787653100003579872597388888659784644679873655447854777777655421000000000000017668784796778699597789778595984565368766663110000"
+      },
+      {
+       "who": "dwarfe",
+       "text": "백설공주에게는 우리 침대가 너무 작아. 큰 침대를 만들어 주자!",
+       "emotion": "happy",
+       "direction": "[cheerful, excited, warm, gruff-but-warm]",
+       "clip": "voice/dwarfe_b13a83fb3e.mp3",
+       "dur": 4.8,
+       "lead": 0.064,
+       "tail": 0.228,
+       "env": "006832659962866636998725966767645674110676841496233793683265773472743367416977766553211000000000058782429534449949638534296961451475311000000000"
+      },
+      {
+       "who": "dwarff",
+       "text": "백설공주에게는 우리 침대가 너무 작아. 큰 침대를 만들어 주자!",
+       "emotion": "happy",
+       "direction": "[cheerful, excited, warm, gruff-but-warm]",
+       "clip": "voice/dwarff_49b2dc6f45.mp3",
+       "dur": 5.28,
+       "lead": 0.053,
+       "tail": 0.222,
+       "env": "00582111995459566237996249767899866865442126747401332553894485224546785577133434661298777776532100000000000056859543122857579829837764448698125329865310000000"
+      },
+      {
+       "who": "dwarfg",
+       "text": "백설공주에게는 우리 침대가 너무 작아. 큰 침대를 만들어 주자!",
+       "emotion": "happy",
+       "direction": "[cheerful, excited, warm, gruff-but-warm]",
+       "clip": "voice/dwarfg_b66129b8b3.mp3",
+       "dur": 5.68,
+       "lead": 0.085,
+       "tail": 0.115,
+       "env": "00146114279972888851488772176554555777665431000045559700553666196419721046469754596035333343017765555443321000000000000457497650359556699599669865718599614531598875421000"
+      }
+     ],
+     "simultaneous": true
+    },
+    {
+     "id": "R08_bigbed:5",
+     "text": "뚝딱뚝딱, 쿵쿵!",
+     "before": [
+      "dwarfs:build"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "뚝딱뚝딱, 쿵쿵!",
+       "emotion": "toneup",
+       "direction": "[cheerful, rhythmic, playful, bouncy]",
+       "clip": "voice/nar_c701a4be80.mp3",
+       "dur": 2.24,
+       "lead": 0.065,
+       "tail": 0.269,
+       "env": "0069100008510002820000454410000000000003679981077998532111000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_bigbed:6",
+     "text": "작은 침대 일곱 개 옆에, 커다란 침대가 짠! 하고 놓였어요.",
+     "before": [
+      "beds:eight",
+      "fx:tada",
+      "glow:bigbed",
+      "snd:marimba_1:.8:0",
+      "snd:marimba_2:.8:380",
+      "snd:marimba_3:.8:760",
+      "snd:marimba_4:.8:1140",
+      "snd:marimba_5:.8:1520",
+      "snd:marimba_6:.8:1900",
+      "snd:marimba_7:.8:2280",
+      "snd:marimba_8:.8:2660"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "작은 침대 일곱 개 옆에, 커다란 침대가 짠! 하고 놓였어요.",
+       "emotion": null,
+       "direction": "[bright, delighted]",
+       "clip": "voice/nar_99f68a5b37.mp3",
+       "dur": 5.36,
+       "lead": 0.04,
+       "tail": 0.147,
+       "env": "0226687329798145488753989842778753851000587653210001467763210000000000232223981996887933535764587329885100000398768543100000000138517854645873211044433333210000"
+      }
+     ]
+    },
+    {
+     "id": "R08_bigbed:7",
+     "text": "와아, 고맙습니다!",
+     "before": [
+      "snow:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "snow",
+       "text": "와아, 고맙습니다!",
+       "emotion": "happy",
+       "direction": "[delighted, grateful, bright, childlike]",
+       "clip": "voice/snow_d0f5aec88c.mp3",
+       "dur": 2.08,
+       "lead": 0.091,
+       "tail": 0.234,
+       "env": "00018998988778775442100239765995210245569639788787764200000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_bigbed:8",
+     "text": "모두 잘 자요. 함께 지내서 행복해요.",
+     "before": [
+      "pop:790,420,쿨쿨"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "snow",
+       "text": "모두 잘 자요. 함께 지내서 행복해요.",
+       "emotion": "happy",
+       "direction": "[warm, content, sleepy, sweet, childlike, happy]",
+       "clip": "voice/snow_48a7072719.mp3",
+       "dur": 3.44,
+       "lead": 0.081,
+       "tail": 0.073,
+       "env": "0039987357888872488678649998899998988654200000000000018734079614879987218988655656548600338766737532100"
+      }
+     ]
+    },
+    {
+     "id": "R08_bigbed:9",
+     "text": "그날 밤은 모두 드르렁 쿨쿨, 꿈나라로 갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그날 밤은 모두 드르렁 쿨쿨, 꿈나라로 갔어요.",
+       "emotion": null,
+       "direction": "[soft, calm, lullaby-like]",
+       "clip": "voice/nar_6951251b96.mp3",
+       "dur": 5.12,
+       "lead": 0.091,
+       "tail": 0.3,
+       "env": "000459998871049768878878877543320034555411455520013323553456554433322111101443214641015313321110000000000000001799999885984462143222112333222211000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R09_apple",
+   "card": "사과 할머니",
+   "set": "queen_room",
+   "enter": [
+    "mirror:room",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R09_apple:1",
+     "text": "한편, 궁 안의 왕비는 다시 거울 앞에 섰어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "한편, 궁 안의 왕비는 다시 거울 앞에 섰어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_bc7cf88705.mp3",
+       "dur": 3.76,
+       "lead": 0.062,
+       "tail": 0.135,
+       "env": "0016996124876688864210000000022899999799998755663487878887443100245656746406324777668730025332223221333333210000"
+      }
+     ]
+    },
+    {
+     "id": "R09_apple:2",
+     "text": "거울아, 거울아, 이 나라에서 누가 제일 예쁘니?",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "queen",
+       "text": "거울아, 거울아, 이 나라에서 누가 제일 예쁘니?",
+       "emotion": null,
+       "direction": "[icy, elegant, vain, haughty, proud]",
+       "clip": "voice/queen_cc09641855.mp3",
+       "dur": 4.24,
+       "lead": 0.061,
+       "tail": 0.101,
+       "env": "0004899866689988227766666554431111100000000000000026878999698889852127777776541122244415988225267777776543100001333453345211000"
+      }
+     ]
+    },
+    {
+     "id": "R09_apple:3",
+     "text": "숲속 일곱 난쟁이 집의 백설공주가 제일 예뻐요.",
+     "before": [
+      "sparkle",
+      "mirror:face:show"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "mirror",
+       "text": "숲속 일곱 난쟁이 집의 백설공주가 제일 예뻐요.",
+       "emotion": null,
+       "direction": "[calm, soft, shimmering, gentle]",
+       "clip": "voice/mirror_c6f888630f.mp3",
+       "dur": 3.92,
+       "lead": 0.036,
+       "tail": 0.074,
+       "env": "021184122159862217999736968999679946979885127338851363110488835777614241276555620000231379978776855100076643332221100"
+      }
+     ]
+    },
+    {
+     "id": "R09_apple:4",
+     "text": "왕비는 부들부들 떨며 나쁜 꾀를 생각해 냈어요.",
+     "before": [
+      "queen:look:fist",
+      "shake",
+      "fx:thud",
+      "queen:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕비는 부들부들 떨며 나쁜 꾀를 생각해 냈어요.",
+       "emotion": null,
+       "direction": "[soft, tense but gentle]",
+       "clip": "voice/nar_5e85ea709e.mp3",
+       "dur": 4.32,
+       "lead": 0.077,
+       "tail": 0.28,
+       "env": "002897799738899787885321011213227678992146358641067654455666400000002466400004999910278623333135755203365532121223222211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_apple:5",
+     "text": "왕비는 할머니로 변장하고 빨간 사과를 들고 숲으로 갔어요.",
+     "before": [
+      "set:house_front",
+      "door:reset",
+      "snow:window",
+      "granny:at:560,356",
+      "cam:280,280,1.7"
+     ],
+     "after": [
+      "granny:move:262,356,2400"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕비는 할머니로 변장하고 빨간 사과를 들고 숲으로 갔어요.",
+       "emotion": null,
+       "direction": "[soft, slightly tense, storytelling]",
+       "clip": "voice/nar_94772d3b3f.mp3",
+       "dur": 4.96,
+       "lead": 0.072,
+       "tail": 0.126,
+       "env": "0038978996578898998775334456798999999957831145555347554454212577750000000089898419777213761686487412544311234542001122800116687245211011233222111000"
+      }
+     ]
+    },
+    {
+     "id": "R09_apple:6",
+     "text": "숲속 작은 집 창가에서 할머니가 백설공주를 불렀어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "숲속 작은 집 창가에서 할머니가 백설공주를 불렀어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_df29b5b648.mp3",
+       "dur": 4.8,
+       "lead": 0.058,
+       "tail": 0.069,
+       "env": "000128301222798100244677626999756510624673037765443111587753210000000138999998986228988764000364132269995288985345244410145454221113433233221000"
+      }
+     ]
+    },
+    {
+     "id": "R09_apple:7",
+     "text": "사과 사세요~ 아주 맛있는 사과란다.",
+     "before": [
+      "apple:show"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "granny",
+       "text": "사과 사세요~ 아주 맛있는 사과란다.",
+       "emotion": null,
+       "direction": "[sweetly coaxing, old woman, warm, singsong]",
+       "clip": "voice/granny_b7b7ee5794.mp3",
+       "dur": 3.36,
+       "lead": 0.051,
+       "tail": 0.054,
+       "env": "0002698199951898218988998888877877631000000001355674026884753522358666777247736765533321443334432100"
+      }
+     ]
+    },
+    {
+     "id": "R09_apple:8",
+     "text": "문은 열면 안 돼요. 난쟁이들과 약속했거든요.",
+     "before": [
+      "snow:wiggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "snow",
+       "text": "문은 열면 안 돼요. 난쟁이들과 약속했거든요.",
+       "emotion": null,
+       "direction": "[kind, polite, firm, childlike, gentle]",
+       "clip": "voice/snow_1b2a256102.mp3",
+       "dur": 3.76,
+       "lead": 0.058,
+       "tail": 0.092,
+       "env": "0167899898899977778997866666479887766556432210000000000377798579658539752987756423136135500684267665544433111000"
+      }
+     ]
+    },
+    {
+     "id": "R09_apple:9",
+     "text": "그럼 창문으로 하나만 맛보렴.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "granny",
+       "text": "그럼 창문으로 하나만 맛보렴.",
+       "emotion": null,
+       "direction": "[sweetly coaxing, old woman, warm, gentle]",
+       "clip": "voice/granny_a9684e2642.mp3",
+       "dur": 2.56,
+       "lead": 0.07,
+       "tail": 0.123,
+       "env": "0017599987998433110024666666666675688787634466568757987654300014513331211000"
+      }
+     ]
+    },
+    {
+     "id": "R09_apple:10",
+     "text": "할머니가 가져온 사과에는 먹으면 깊이 잠드는 약이 들어 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "할머니가 가져온 사과에는 먹으면 깊이 잠드는 약이 들어 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_44730a3b13.mp3",
+       "dur": 5.28,
+       "lead": 0.062,
+       "tail": 0.258,
+       "env": "00147989999997279932356456887786313561287665556779785332000000026462675767777663102343233000346715354457984879989887522321212555432233432112333233322100000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_apple:11",
+     "text": "사과는 새빨갛고 반질반질, 아주 맛있어 보였어요.",
+     "before": [],
+     "after": [
+      "apple:give"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "사과는 새빨갛고 반질반질, 아주 맛있어 보였어요.",
+       "emotion": null,
+       "direction": "[soft, gentle, a touch of warning]",
+       "clip": "voice/nar_0a20b95931.mp3",
+       "dur": 4.88,
+       "lead": 0.063,
+       "tail": 0.104,
+       "env": "00112598159987898998987332114751000998961972000220687850146623465668897285565333222100000000000004789225584476667563119932899952111443444444321000"
+      }
+     ]
+    },
+    {
+     "id": "R09_apple:12",
+     "text": "백설공주는 창문으로 사과를 받았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "백설공주는 창문으로 사과를 받았어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_7d3aa77026.mp3",
+       "dur": 3.28,
+       "lead": 0.07,
+       "tail": 0.289,
+       "env": "00275131599835879744579899875432103654888888998746665211446713985797155324321112333333211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_apple:13",
+     "text": "백설공주는 사과를 한 입 베어 물고, 그만 스르르 잠이 들었어요.",
+     "before": [
+      "fx:chomp",
+      "pop:162,246,아삭!"
+     ],
+     "after": [
+      "snow:fall",
+      "granny:leave"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "백설공주는 사과를 한 입 베어 물고, 그만 스르르 잠이 들었어요.",
+       "emotion": null,
+       "direction": "[soft, gentle, calm, storytelling]",
+       "clip": "voice/nar_965121a96e.mp3",
+       "dur": 6.0,
+       "lead": 0.068,
+       "tail": 0.141,
+       "env": "002751317997369897444898887898653211125594299949983433899995000145555666654320177765200000000000121455544444432111122124444333335354432100000004445656787146552321113343333221100000"
+      }
+     ]
+    },
+    {
+     "id": "R09_apple:14",
+     "text": "백설공주가 창문 아래로 쓰러졌어요. 할머니로 변장한 왕비는 떠나 버렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "백설공주가 창문 아래로 쓰러졌어요. 할머니로 변장한 왕비는 떠나 버렸어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_09b71e977f.mp3",
+       "dur": 6.32,
+       "lead": 0.071,
+       "tail": 0.156,
+       "env": "002650213999358886354238766764201665688999998566377455422117578436332212444333322100000000000000000002399899979857841147687478668878566556531555677875420000077689983475543221223332221100000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R10_coffin",
+   "card": "유리관",
+   "set": "house_front",
+   "enter": [
+    "tint:#E8703A,.16",
+    "door:reset",
+    "worry:at:520,360",
+    "cam:280,280,1.7"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R10_coffin:1",
+     "text": "저녁에 돌아온 난쟁이들은 깜짝 놀랐어요.",
+     "before": [
+      "worry:enter"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "저녁에 돌아온 난쟁이들은 깜짝 놀랐어요.",
+       "emotion": null,
+       "direction": "[soft, worried, gentle, storytelling]",
+       "clip": "voice/nar_d1b00fd661.mp3",
+       "dur": 3.52,
+       "lead": 0.051,
+       "tail": 0.281,
+       "env": "024267899993698136676877767776445654676765215445767531000045457720026958967676763222154333333222100000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_coffin:2",
+     "text": "집 안에는 백설공주가 쓰러져 있었어요. 불러도 눈을 뜨지 않았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "집 안에는 백설공주가 쓰러져 있었어요. 불러도 눈을 뜨지 않았어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_8ab4c0940a.mp3",
+       "dur": 5.52,
+       "lead": 0.055,
+       "tail": 0.156,
+       "env": "003677749987989898878898754200354132799718888444347321266997348543134331122333333222100000000000000000238888984146777862237999986104741665333456322112333232211100000"
+      }
+     ]
+    },
+    {
+     "id": "R10_coffin:3",
+     "text": "백설공주님, 일어나요! 일어나세요…",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "dwarfa",
+       "text": "백설공주님, 일어나요! 일어나세요…",
+       "emotion": "tonedown",
+       "direction": "[gentle, coaxing, soft, worried-warm]",
+       "clip": "voice/dwarfa_f0ecbbbec2.mp3",
+       "dur": 3.6,
+       "lead": 0.086,
+       "tail": 0.261,
+       "env": "001764649974798965879998766221000000000059889989877778888751100000000000004879977976547888888876311000000000"
+      },
+      {
+       "who": "dwarfb",
+       "text": "백설공주님, 일어나요! 일어나세요…",
+       "emotion": "tonedown",
+       "direction": "[gentle, coaxing, soft, worried-warm]",
+       "clip": "voice/dwarfb_a71bc202f7.mp3",
+       "dur": 3.52,
+       "lead": 0.065,
+       "tail": 0.219,
+       "env": "004846569926766675787876321000000000007869977878898897432100000000000000004869977875767889877732210000000"
+      },
+      {
+       "who": "dwarfc",
+       "text": "백설공주님, 일어나요! 일어나세요…",
+       "emotion": "tonedown",
+       "direction": "[gentle, coaxing, soft, worried-warm]",
+       "clip": "voice/dwarfc_bf18dd2fc5.mp3",
+       "dur": 3.76,
+       "lead": 0.09,
+       "tail": 0.262,
+       "env": "0006734299646988547869988653111000000002797986798788889877521100000000000000148698668753379998788776521100000000"
+      },
+      {
+       "who": "dwarfd",
+       "text": "백설공주님, 일어나요! 일어나세요…",
+       "emotion": "tonedown",
+       "direction": "[gentle, coaxing, soft, worried-warm]",
+       "clip": "voice/dwarfd_e19ce12138.mp3",
+       "dur": 3.68,
+       "lead": 0.082,
+       "tail": 0.233,
+       "env": "00197486986797986999987854410000000000797987888788888777641100000000000000006988878888876888888887641110000000"
+      },
+      {
+       "who": "dwarfe",
+       "text": "백설공주님, 일어나요! 일어나세요…",
+       "emotion": "tonedown",
+       "direction": "[gentle, coaxing, soft, worried-warm]",
+       "clip": "voice/dwarfe_3a8f7dfac3.mp3",
+       "dur": 3.44,
+       "lead": 0.081,
+       "tail": 0.201,
+       "env": "0028535599467553855578763322100000006949955987779788532100000000000004978972866665986777667542110000000"
+      },
+      {
+       "who": "dwarff",
+       "text": "백설공주님, 일어나요! 일어나세요…",
+       "emotion": "tonedown",
+       "direction": "[gentle, coaxing, soft, worried-warm]",
+       "clip": "voice/dwarff_ccfa504de6.mp3",
+       "dur": 3.6,
+       "lead": 0.081,
+       "tail": 0.231,
+       "env": "001741129652865425455677844310000000016749963998778889988632100000000003665993887311777887888876431100000000"
+      },
+      {
+       "who": "dwarfg",
+       "text": "백설공주님, 일어나요! 일어나세요…",
+       "emotion": "tonedown",
+       "direction": "[gentle, coaxing, soft, worried-warm]",
+       "clip": "voice/dwarfg_ac6426f454.mp3",
+       "dur": 3.84,
+       "lead": 0.085,
+       "tail": 0.235,
+       "env": "0015513279961879825788789765433100000000069589968887766666788753200000000000269589967997232877788788887532210000000"
+      }
+     ],
+     "simultaneous": true
+    },
+    {
+     "id": "R10_coffin:4",
+     "text": "난쟁이들은 훌쩍훌쩍 울며 백설공주를 안아 들었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "난쟁이들은 훌쩍훌쩍 울며 백설공주를 안아 들었어요.",
+       "emotion": null,
+       "direction": "[soft, tender, sorrowful but gentle]",
+       "clip": "voice/nar_e4c649a2e4.mp3",
+       "dur": 4.72,
+       "lead": 0.099,
+       "tail": 0.26,
+       "env": "000686899859989974385798999886432112199100379400218510488415677466556655310000354122799725777422322344414565567414454222112222222211100000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_coffin:5",
+     "text": "난쟁이들은 백설공주를 맑은 유리관에 눕히고, 날마다 곁을 지켰어요.",
+     "before": [
+      "set:hill",
+      "coffin:set",
+      "worry:at:205,548",
+      "cam:500,280,1"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "난쟁이들은 백설공주를 맑은 유리관에 눕히고, 날마다 곁을 지켰어요.",
+       "emotion": null,
+       "direction": "[soft, gentle, tender, storytelling]",
+       "clip": "voice/nar_2bf3bde9e2.mp3",
+       "dur": 5.92,
+       "lead": 0.098,
+       "tail": 0.14,
+       "env": "000587899849979875485798988775321035612139983598984345468888732265556744789994367587318778877333100314124767741000000000267566887744987630344650022874553115543111343322332110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_coffin:6",
+     "text": "숲속 언덕에 유리관이 놓였어요. 난쟁이들은 잠든 백설공주 곁에 머물렀어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "숲속 언덕에 유리관이 놓였어요. 난쟁이들은 잠든 백설공주 곁에 머물렀어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_bd937c0488.mp3",
+       "dur": 6.72,
+       "lead": 0.059,
+       "tail": 0.187,
+       "env": "000125602113994785578839873369888887543357889981698799865545542222144444444422100000000000000000577688649878873595789887532103356899668896145213269881788733432752000134534664666766522221233222221100000"
+      }
+     ]
+    },
+    {
+     "id": "R10_coffin:7",
+     "text": "유리관은 햇빛을 받아 반짝반짝 빛나고, 새들도 포르르 날아와 곁에 앉았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "유리관은 햇빛을 받아 반짝반짝 빛나고, 새들도 포르르 날아와 곁에 앉았어요.",
+       "emotion": null,
+       "direction": "[soft, tender, calm]",
+       "clip": "voice/nar_3923467ecb.mp3",
+       "dur": 6.8,
+       "lead": 0.051,
+       "tail": 0.298,
+       "env": "026898997369998988998876463471009900337861777218778600134332200456100086761374000235565554103777641000000000001149925998318887100112143898389788785543553357763200033650026863343376210025333333211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_coffin:8",
+     "text": "어느 날, 이웃 나라 왕자님이 숲을 지나가다 백설공주를 보았어요.",
+     "before": [
+      "prince:enter"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "어느 날, 이웃 나라 왕자님이 숲을 지나가다 백설공주를 보았어요.",
+       "emotion": null,
+       "direction": "[calm, hopeful, warm storytelling]",
+       "clip": "voice/nar_b211df549b.mp3",
+       "dur": 5.52,
+       "lead": 0.094,
+       "tail": 0.309,
+       "env": "000477897798666657753310000000000049988999999978986564566348677766566666663224400129834535554213320367542100000014631237997398873262552003554211113322232211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_coffin:9",
+     "text": "이 공주님을 제 성으로 모셔 가 정성껏 돌보고 싶어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "prince",
+       "text": "이 공주님을 제 성으로 모셔 가 정성껏 돌보고 싶어요.",
+       "emotion": null,
+       "direction": "[kind, gentle, polite, warm, young man]",
+       "clip": "voice/prince_9aac84b300.mp3",
+       "dur": 4.32,
+       "lead": 0.056,
+       "tail": 0.114,
+       "env": "018985128998259998878888887863110014477451698888697776652326655421000000002201312468774498610496101377635834742200002221111110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_coffin:10",
+     "text": "그런데 관을 옮기다가 덜컹! 목에 걸렸던 사과 조각이 툭 빠졌어요.",
+     "before": [],
+     "after": [
+      "coffin:jolt"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그런데 관을 옮기다가 덜컹! 목에 걸렸던 사과 조각이 툭 빠졌어요.",
+       "emotion": null,
+       "direction": "[bright, sudden, surprised, storytelling]",
+       "clip": "voice/nar_cf7a82bdee.mp3",
+       "dur": 6.16,
+       "lead": 0.069,
+       "tail": 0.29,
+       "env": "0025787886697778665322000235676999788677635349743862000000038999207658633200000000000000003887559842368759800196532233617961154166522277541000033261000006464465221146443333222000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R11_awake",
+   "card": "깨어나요",
+   "set": "hill",
+   "enter": [
+    "coffin:set",
+    "crew:at:195,550",
+    "prince:at:770,540",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R11_awake:1",
+     "text": "숲속 언덕에서 유리관 뚜껑이 열렸어요. 난쟁이들과 왕자가 곁에서 지켜보았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "숲속 언덕에서 유리관 뚜껑이 열렸어요. 난쟁이들과 왕자가 곁에서 지켜보았어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_79ac17e922.mp3",
+       "dur": 6.8,
+       "lead": 0.064,
+       "tail": 0.152,
+       "env": "000128212119957955886876387522278776432116788799519987025400398688866555456332214433332110000000000000000058887984896886379991299988456444532466215765431000235610255217611685216485257542111123332322000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_awake:2",
+     "text": "백설공주의 손가락이 꼼지락꼼지락 움직였어요.",
+     "before": [
+      "glass:open",
+      "shine",
+      "sparkle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "백설공주의 손가락이 꼼지락꼼지락 움직였어요.",
+       "emotion": null,
+       "direction": "[hushed, hopeful]",
+       "clip": "voice/nar_276ee1a421.mp3",
+       "dur": 4.4,
+       "lead": 0.067,
+       "tail": 0.256,
+       "env": "002650322999549999545788321675103863665212566666311000035556762534254444320000264775343245420000006899965525533212233322211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_awake:3",
+     "text": "어머, 제가 오래 잤나 봐요.",
+     "before": [
+      "snow:look:awake",
+      "glow:snow",
+      "petals"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "snow",
+       "text": "어머, 제가 오래 잤나 봐요.",
+       "emotion": "happy",
+       "direction": "[gentle, sweet, waking up, childlike, surprised]",
+       "clip": "voice/snow_1bb2630522.mp3",
+       "dur": 3.76,
+       "lead": 0.147,
+       "tail": 0.214,
+       "env": "0000000111111110000100000000000004566789988642100000000000000344882999877796994598357983288888876655654320000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_awake:4",
+     "text": "백설공주가 눈을 뜨자, 왕자가 다정하게 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "백설공주가 눈을 뜨자, 왕자가 다정하게 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_1d19b56a58.mp3",
+       "dur": 4.16,
+       "lead": 0.082,
+       "tail": 0.124,
+       "env": "0016713229994699973454699765668999720176233886664210000000007885774378526777652015785155889889734555565354210033443333211000"
+      }
+     ]
+    },
+    {
+     "id": "R11_awake:5",
+     "text": "이제 괜찮아요. 함께 성으로 가요.",
+     "before": [
+      "prince:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "prince",
+       "text": "이제 괜찮아요. 함께 성으로 가요.",
+       "emotion": null,
+       "direction": "[kind, gentle, warm, relieved, young man]",
+       "clip": "voice/prince_a612756efc.mp3",
+       "dur": 2.8,
+       "lead": 0.107,
+       "tail": 0.141,
+       "env": "000474589214786455867766555554100000000000000377302976520001319977959923554454200000"
+      }
+     ]
+    },
+    {
+     "id": "R11_awake:6",
+     "text": "만세! 백설공주가 깨어났다!",
+     "before": [
+      "crew:hopAll"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "dwarfa",
+       "text": "만세! 백설공주가 깨어났다!",
+       "emotion": "toneup",
+       "direction": "[joyful, loud, cheering, delighted]",
+       "clip": "voice/dwarfa_7aafef8128.mp3",
+       "dur": 3.12,
+       "lead": 0.129,
+       "tail": 0.202,
+       "env": "000011310569677565587799887763100011342018724479755867536497310789786885101989998743210000000"
+      },
+      {
+       "who": "dwarfb",
+       "text": "만세! 백설공주가 깨어났다!",
+       "emotion": "toneup",
+       "direction": "[joyful, loud, cheering, delighted]",
+       "clip": "voice/dwarfb_5f62435e18.mp3",
+       "dur": 3.12,
+       "lead": 0.157,
+       "tail": 0.198,
+       "env": "000013888653456898999889854431000011001682445886294433529830049998859620079988877533211000000"
+      },
+      {
+       "who": "dwarfc",
+       "text": "만세! 백설공주가 깨어났다!",
+       "emotion": "toneup",
+       "direction": "[joyful, loud, cheering, delighted]",
+       "clip": "voice/dwarfc_4d97fca488.mp3",
+       "dur": 3.04,
+       "lead": 0.096,
+       "tail": 0.255,
+       "env": "0000013777744329999878865453100012100286221787476773235951029887869710098778874221000000000"
+      },
+      {
+       "who": "dwarfd",
+       "text": "만세! 백설공주가 깨어났다!",
+       "emotion": "toneup",
+       "direction": "[joyful, loud, cheering, delighted]",
+       "clip": "voice/dwarfd_2b1a4ade0f.mp3",
+       "dur": 3.04,
+       "lead": 0.106,
+       "tail": 0.253,
+       "env": "0000002578886787988999977655200001210196475898677774465974118999969951019888888553100000000"
+      },
+      {
+       "who": "dwarfe",
+       "text": "만세! 백설공주가 깨어났다!",
+       "emotion": "toneup",
+       "direction": "[joyful, loud, cheering, delighted]",
+       "clip": "voice/dwarfe_79e84ccccd.mp3",
+       "dur": 3.12,
+       "lead": 0.104,
+       "tail": 0.149,
+       "env": "000138666344679598788876567333200112103871338874492423429630049788577500197888777653221000000"
+      },
+      {
+       "who": "dwarff",
+       "text": "만세! 백설공주가 깨어났다!",
+       "emotion": "toneup",
+       "direction": "[joyful, loud, cheering, delighted]",
+       "clip": "voice/dwarff_6ebb462326.mp3",
+       "dur": 3.2,
+       "lead": 0.095,
+       "tail": 0.238,
+       "env": "000000267684432697899986576210000110168511078761644421427784002965775278400099788786632100000000"
+      },
+      {
+       "who": "dwarfg",
+       "text": "만세! 백설공주가 깨어났다!",
+       "emotion": "toneup",
+       "direction": "[joyful, loud, cheering, delighted]",
+       "clip": "voice/dwarfg_a570a44c10.mp3",
+       "dur": 3.36,
+       "lead": 0.089,
+       "tail": 0.257,
+       "env": "0005772287777441197777677766420000000002873221998519745326448840009988774887200099988777642110000000"
+      }
+     ],
+     "simultaneous": true
+    },
+    {
+     "id": "R11_awake:7",
+     "text": "난쟁이들은 깡충깡충 뛰며 손뼉을 짝짝 쳤어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "난쟁이들은 깡충깡충 뛰며 손뼉을 짝짝 쳤어요.",
+       "emotion": null,
+       "direction": "[bright, joyful]",
+       "clip": "voice/nar_31cd529e08.mp3",
+       "dur": 4.8,
+       "lead": 0.1,
+       "tail": 0.292,
+       "env": "000476799848989995276479898766520028777401532878851287772153885013644447985310001117982039961687620001664000000485100151432322533322211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_awake:8",
+     "text": "왕비는 멀리 떠났어요",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕비는 멀리 떠났어요",
+       "emotion": null,
+       "direction": "[calm, quiet, gentle, storytelling]",
+       "clip": "voice/nar_5d7288af29.mp3",
+       "dur": 2.24,
+       "lead": 0.075,
+       "tail": 0.137,
+       "env": "0037978996588998989855322255457777576005956876221114443333221100000"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vo": {},
+ "cut": {
+  "scenes": [],
+  "lines": [
+   "낯선 사람이 주는 것은 꼭 어른에게 먼저 물어봐요."
+  ]
+ }
+}

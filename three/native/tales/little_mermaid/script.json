@@ -1,0 +1,2231 @@
+{
+ "tale": "little_mermaid",
+ "title": "인어공주",
+ "source": "톡톡 동화극장 tales/little_mermaid/read_script_el.json (voices: audio/el/little_mermaid/)",
+ "gaps": {
+  "line": 0.7,
+  "scene": 1.5,
+  "seg": 0.12
+ },
+ "envHz": 30,
+ "scenes": [
+  {
+   "key": "R01_palace",
+   "card": "바다 밑 궁전",
+   "set": "palace",
+   "enter": [
+    "king:at:690,512",
+    "granny:at:880,516:talk",
+    "sisters:at:500,300",
+    "mer:at:200,520:garden:right",
+    "fish:drift",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R01_palace:1",
+     "text": "깊고 깊은 바다 밑에 인어 나라가 있었어요.",
+     "before": [
+      "bubbles:520,420,4",
+      "sisters:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "깊고 깊은 바다 밑에 인어 나라가 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, once upon a time, underwater wonder]",
+       "clip": "voice/nar_3ce4eeec81.mp3",
+       "dur": 3.92,
+       "lead": 0.021,
+       "tail": 0.154,
+       "env": "112770000002899711226500004564442445632886445300002467654321000000026975799869995896237763111352211144444444321110000"
+      }
+     ]
+    },
+    {
+     "id": "R01_palace:2",
+     "text": "바다 왕님과 할머니, 여섯 공주가 살았지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "바다 왕님과 할머니, 여섯 공주가 살았지요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, once upon a time, underwater wonder]",
+       "clip": "voice/nar_435685fdc0.mp3",
+       "dur": 3.92,
+       "lead": 0.041,
+       "tail": 0.155,
+       "env": "023686069998973333432222169997523345422444323332111000000000001897433770001564431124215543111342442000222333321100000"
+      }
+     ]
+    },
+    {
+     "id": "R01_palace:3",
+     "text": "물고기들이 살랑살랑 헤엄치고, 보글보글 물방울이 올라갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "물고기들이 살랑살랑 헤엄치고, 보글보글 물방울이 올라갔어요.",
+       "emotion": null,
+       "direction": "[calm, underwater wonder, gentle]",
+       "clip": "voice/nar_0d8c3c3452.mp3",
+       "dur": 5.76,
+       "lead": 0.085,
+       "tail": 0.103,
+       "env": "0026997108984397217834777777411457888888865554147766696433247765331038364014897630000000001168405999999710685005877654420000499720099755785599788877862563210047666666532100"
+      }
+     ]
+    },
+    {
+     "id": "R01_palace:4",
+     "text": "막내 인어공주는 조용하고 생각이 많았어요.",
+     "before": [
+      "glow:mer"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "막내 인어공주는 조용하고 생각이 많았어요.",
+       "emotion": null,
+       "direction": "[gentle, soft, fond]",
+       "clip": "voice/nar_c56c0ecddb.mp3",
+       "dur": 4.08,
+       "lead": 0.027,
+       "tail": 0.0,
+       "env": "13899654469977764998177544123543555553445432101234788998434666630024544433322212244379821743545533652121245544433321100000"
+      }
+     ]
+    },
+    {
+     "id": "R01_palace:5",
+     "text": "정원에는 배에서 떨어진 물건을 모았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "정원에는 배에서 떨어진 물건을 모았어요.",
+       "emotion": null,
+       "direction": "[gentle, soft, fond]",
+       "clip": "voice/nar_7a37a3b799.mp3",
+       "dur": 3.52,
+       "lead": 0.0,
+       "tail": 0.159,
+       "env": "022674479843665234554334431100137779972269700497467721244334235766329963355432344542100014433333321100000"
+      }
+     ]
+    },
+    {
+     "id": "R01_palace:6",
+     "text": "유리병과 동그란 돌이 반짝반짝, 차곡차곡 놓여 있었지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "유리병과 동그란 돌이 반짝반짝, 차곡차곡 놓여 있었지요.",
+       "emotion": null,
+       "direction": "[gentle, soft, fond]",
+       "clip": "voice/nar_767bb683f0.mp3",
+       "dur": 5.52,
+       "lead": 0.084,
+       "tail": 0.075,
+       "env": "001599569941997344339998876003698775489598644247661566655000355423210148610004765310346520000000000000033555019960000337740288752000179999888753116620015646666543200"
+      }
+     ]
+    },
+    {
+     "id": "R01_palace:7",
+     "text": "언니들은 열다섯 살이 되면 바다 위로 올라갔어요.",
+     "before": [
+      "granny:at:560,516:hand",
+      "mer:at:400,512:swim:right",
+      "cam:480,330,1.3",
+      "mer:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "언니들은 열다섯 살이 되면 바다 위로 올라갔어요.",
+       "emotion": "toneup",
+       "direction": "[warm, building excitement, storytelling]",
+       "clip": "voice/nar_a689e15b9f.mp3",
+       "dur": 4.0,
+       "lead": 0.029,
+       "tail": 0.141,
+       "env": "047644466416854998753333322899971133352376211587345315653225675322210002358169997787378766554652342111134433433222100000"
+      }
+     ]
+    },
+    {
+     "id": "R01_palace:8",
+     "text": "드디어 막내 차례예요!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "드디어 막내 차례예요!",
+       "emotion": "toneup",
+       "direction": "[warm, building excitement, storytelling]",
+       "clip": "voice/nar_f473965f25.mp3",
+       "dur": 1.92,
+       "lead": 0.038,
+       "tail": 0.151,
+       "env": "013771255599987432139453337950224854656644445443321100000"
+      }
+     ]
+    },
+    {
+     "id": "R01_palace:9",
+     "text": "할머니가 막내 인어공주에게 당부했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "할머니가 막내 인어공주에게 당부했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_b16ff2c4e6.mp3",
+       "dur": 3.6,
+       "lead": 0.063,
+       "tail": 0.087,
+       "env": "000278758985577316998888764122599767767988788768994088666323588774014776630265566641378763211256655554321000"
+      }
+     ]
+    },
+    {
+     "id": "R01_palace:10",
+     "text": "조심해서 다녀오렴.",
+     "before": [
+      "granny:wiggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "granny",
+       "text": "조심해서 다녀오렴.",
+       "emotion": null,
+       "direction": "[warm, gentle, grandmotherly, caring]",
+       "clip": "voice/granny_e0c18ea691.mp3",
+       "dur": 1.52,
+       "lead": 0.068,
+       "tail": 0.096,
+       "env": "001378635999971795145555555554134433324531000"
+      }
+     ]
+    },
+    {
+     "id": "R01_palace:11",
+     "text": "네, 할머니. 다녀올게요!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "mer",
+       "text": "네, 할머니. 다녀올게요!",
+       "emotion": "happy",
+       "direction": "[sweet, eager, young, bright]",
+       "clip": "voice/mer_7ae2a402ba.mp3",
+       "dur": 2.32,
+       "lead": 0.063,
+       "tail": 0.288,
+       "env": "014899999886767767876788888531000000002597899887401988877633100000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_palace:12",
+     "text": "인어공주는 꼬리를 살랑살랑 흔들며 위로, 위로 헤엄쳐 올라갔어요.",
+     "before": [],
+     "after": [
+      "mer:surface"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인어공주는 꼬리를 살랑살랑 흔들며 위로, 위로 헤엄쳐 올라갔어요.",
+       "emotion": null,
+       "direction": "[rising, bright, gentle]",
+       "clip": "voice/nar_f080645981.mp3",
+       "dur": 6.08,
+       "lead": 0.05,
+       "tail": 0.096,
+       "env": "03797799718756414675477755654200029976982699886216445667877555315777696424644258664556776410000000000279899269776654332114777178887540000128999673187998899999961873110057665665322100"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R02_night_sea",
+   "card": "밤바다",
+   "set": "night_sea",
+   "enter": [
+    "ship:at:640,468:lantern",
+    "prince:at:541,341:stand:left",
+    "mer:at:330,452:peek:right",
+    "water:cover:night_sea,460",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R02_night_sea:1",
+     "text": "물 밖으로 고개를 쏙 내밀자, 별이 반짝반짝 빛났어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "물 밖으로 고개를 쏙 내밀자, 별이 반짝반짝 빛났어요.",
+       "emotion": null,
+       "direction": "[wondering, hushed excitement, nighttime]",
+       "clip": "voice/nar_074d63580c.mp3",
+       "dur": 5.36,
+       "lead": 0.072,
+       "tail": 0.091,
+       "env": "0036999816973001588299996121773169844986453226997300005677556676501388765310000000000001169862767750026555331103782000795431038740003577557862100477776665332100"
+      }
+     ]
+    },
+    {
+     "id": "R02_night_sea:2",
+     "text": "커다란 배가 있었어요. 오늘은 왕자님 생일이래요.",
+     "before": [
+      "ship:rock"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "커다란 배가 있었어요. 오늘은 왕자님 생일이래요.",
+       "emotion": null,
+       "direction": "[wondering, hushed excitement, nighttime]",
+       "clip": "voice/nar_406052fd00.mp3",
+       "dur": 4.56,
+       "lead": 0.065,
+       "tail": 0.083,
+       "env": "0033338992399689745214679814999732465432126666666655532100000000000039956787289887754555325987752598445645324776788458716766666654433200"
+      }
+     ]
+    },
+    {
+     "id": "R02_night_sea:3",
+     "text": "배에서는 둥둥 북소리와 하하 웃음소리가 흘러나왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "배에서는 둥둥 북소리와 하하 웃음소리가 흘러나왔어요.",
+       "emotion": null,
+       "direction": "[wondering, cheerful, hushed]",
+       "clip": "voice/nar_839f8949c7.mp3",
+       "dur": 5.28,
+       "lead": 0.055,
+       "tail": 0.063,
+       "env": "00399999933787545877545554100225876666652677555541227402221899537765798664200000003697455589767513787556767413799288204986533677997358878741000577666666443200"
+      }
+     ]
+    },
+    {
+     "id": "R02_night_sea:4",
+     "text": "펑! 펑! 불꽃이 하늘에 피었어요.",
+     "before": [
+      "fireworks"
+     ],
+     "after": [
+      "prince:hop"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "펑! 펑! 불꽃이 하늘에 피었어요.",
+       "emotion": "toneup",
+       "direction": "[excited, delighted, bright]",
+       "clip": "voice/nar_28c34c2ddc.mp3",
+       "dur": 3.92,
+       "lead": 0.068,
+       "tail": 0.136,
+       "env": "006899744544432100038999953443211000000000000000013986004885000134577777754356766786697101328997321117776666553320000"
+      }
+     ]
+    },
+    {
+     "id": "R02_night_sea:5",
+     "text": "\"우와, 불꽃이 꽃처럼 활짝 피었어!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "mer",
+       "text": "우와, 불꽃이 꽃처럼 활짝 피었어!",
+       "emotion": "toneup",
+       "direction": "[amazed, delighted, whisper-like, young]",
+       "clip": "voice/mer_6ff05ce668.mp3",
+       "dur": 3.52,
+       "lead": 0.108,
+       "tail": 0.242,
+       "env": "000378999877553311100000001599500887015548898510049811739897841258871048500037974322188777776431110000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_night_sea:6",
+     "text": "인어공주가 배 위의 왕자님을 보며 속삭였어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인어공주가 배 위의 왕자님을 보며 속삭였어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_c628412081.mp3",
+       "dur": 4.24,
+       "lead": 0.1,
+       "tail": 0.119,
+       "env": "0006977998309656514462268777654321000239999755677799887777677436865557556762105644566655433101325012147521744323246654443210000"
+      }
+     ]
+    },
+    {
+     "id": "R02_night_sea:7",
+     "text": "저 사람이 왕자님이구나.",
+     "before": [
+      "glow:prince",
+      "mer:wiggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "mer",
+       "text": "저 사람이 왕자님이구나.",
+       "emotion": null,
+       "direction": "[soft, wondering, a little shy, whisper-like]",
+       "clip": "voice/mer_c0cd0350ad.mp3",
+       "dur": 2.24,
+       "lead": 0.068,
+       "tail": 0.111,
+       "env": "0043347634986877677777777763645777489799999985137387665554332110000"
+      }
+     ]
+    },
+    {
+     "id": "R02_night_sea:8",
+     "text": "인어공주는 눈을 동그랗게 뜨고 한참을 가만가만 바라보았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인어공주는 눈을 동그랗게 뜨고 한참을 가만가만 바라보았어요.",
+       "emotion": null,
+       "direction": "[soft, wondering, tender]",
+       "clip": "voice/nar_52b92e7d68.mp3",
+       "dur": 6.16,
+       "lead": 0.096,
+       "tail": 0.114,
+       "env": "0005997999339777513856688976777643159978997202216766435998950026710016740029997531000000000132556510754885568777764100214444346777774455425764578754431457669830498872211176666665321000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R03_storm",
+   "card": "폭풍",
+   "set": "night_sea",
+   "enter": [
+    "tint:#1F2A56,.35",
+    "storm:on",
+    "ship:at:620,480:tilt",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R03_storm:1",
+     "text": "밤이 깊자 바람이 세졌어요. 배가 기우뚱!",
+     "before": [
+      "fx:whoosh"
+     ],
+     "after": [
+      "ship:rock"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "밤이 깊자 바람이 세졌어요. 배가 기우뚱!",
+       "emotion": "toneup",
+       "direction": "[dramatic but not scary, brisk, storytelling]",
+       "clip": "voice/nar_17dd49fb63.mp3",
+       "dur": 4.4,
+       "lead": 0.072,
+       "tail": 0.13,
+       "env": "001578746875158300000468877655200256884886556444259449833222777766664321000000000000002599502998765320000357899980000006965432110000"
+      }
+     ]
+    },
+    {
+     "id": "R03_storm:2",
+     "text": "쏴아쏴아, 파도가 높이 솟고 번쩍 번개가 쳤어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "쏴아쏴아, 파도가 높이 솟고 번쩍 번개가 쳤어요.",
+       "emotion": null,
+       "direction": "[dramatic but not scary, brisk]",
+       "clip": "voice/nar_c523eb9389.mp3",
+       "dur": 5.2,
+       "lead": 0.063,
+       "tail": 0.064,
+       "env": "000011298887777641115999886653210000000000234860687149862348851000469644661000027777520000000002379666200158741000000012796565497378305454422156555555442100"
+      }
+     ]
+    },
+    {
+     "id": "R03_storm:3",
+     "text": "왕자님이 바다에 빠졌어요.",
+     "before": [
+      "prince:fall",
+      "pop:500,330,풍덩!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕자님이 바다에 빠졌어요.",
+       "emotion": null,
+       "direction": "[worried, urgent, hushed]",
+       "clip": "voice/nar_9678782937.mp3",
+       "dur": 2.48,
+       "lead": 0.068,
+       "tail": 0.102,
+       "env": "00697666249855566555666665300156786078789600487915963321287666665544221000"
+      }
+     ]
+    },
+    {
+     "id": "R03_storm:4",
+     "text": "인어공주가 물에 빠진 왕자님에게 헤엄쳐 갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인어공주가 물에 빠진 왕자님에게 헤엄쳐 갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_9bbcd7dc55.mp3",
+       "dur": 3.92,
+       "lead": 0.107,
+       "tail": 0.066,
+       "env": "000498799961975541457138988877643447969990008993266568986764378656665566620277665211359996724588157432113776666643210"
+      }
+     ]
+    },
+    {
+     "id": "R03_storm:5",
+     "text": "내가 도와줄게요!",
+     "before": [
+      "mer:at:-150,452:hold:right",
+      "fx:bubbles"
+     ],
+     "after": [
+      "mer:rescue"
+     ],
+     "segs": [
+      {
+       "who": "mer",
+       "text": "내가 도와줄게요!",
+       "emotion": "toneup",
+       "direction": "[brave, urgent but gentle, determined]",
+       "clip": "voice/mer_3529676527.mp3",
+       "dur": 1.44,
+       "lead": 0.077,
+       "tail": 0.224,
+       "env": "0037995898214699884488301976666753210000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_storm:6",
+     "text": "인어공주는 왕자님의 머리를 물 위로 받쳐 주었어요.",
+     "before": [
+      "glow:mer"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인어공주는 왕자님의 머리를 물 위로 받쳐 주었어요.",
+       "emotion": null,
+       "direction": "[relieved, warm, calm]",
+       "clip": "voice/nar_942247d00e.mp3",
+       "dur": 4.48,
+       "lead": 0.105,
+       "tail": 0.081,
+       "env": "00049979994198566236645687745542200289877549965576578756888826761488776542113569998864358888289950366710267961247875321136655565422100"
+      }
+     ]
+    },
+    {
+     "id": "R03_storm:7",
+     "text": "인어공주는 첨벙첨벙 파도를 헤치고 밤새 헤엄쳤어요.",
+     "before": [],
+     "after": [
+      "mer:fade:out",
+      "prince:fade:out"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인어공주는 첨벙첨벙 파도를 헤치고 밤새 헤엄쳤어요.",
+       "emotion": null,
+       "direction": "[brave, gentle, steady]",
+       "clip": "voice/nar_ed798404b0.mp3",
+       "dur": 5.12,
+       "lead": 0.051,
+       "tail": 0.133,
+       "env": "037978998078666246755777556763100254579983999778405476542897443125477069938974674002655401477654200000346876677632288753259985541548543223776666543210000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04_beach",
+   "card": "모래밭",
+   "set": "beach",
+   "enter": [
+    "mer:at:360,470:hide:right",
+    "prince:at:580,512:lie",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04_beach:1",
+     "text": "밤새 헤엄친 인어공주는 마침내 바닷가에 닿았어요.",
+     "before": [
+      "classical:clair_de_lune_piano"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "밤새 헤엄친 인어공주는 마침내 바닷가에 닿았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_b95ad29471.mp3",
+       "dur": 4.48,
+       "lead": 0.056,
+       "tail": 0.111,
+       "env": "02479755632799744999985641576766798688730876661346555777644420000058930057565557887751027686198500069998840466787621111788777665321000"
+      }
+     ]
+    },
+    {
+     "id": "R04_beach:2",
+     "text": "인어공주는 왕자님을 모래밭에 눕히고, 바위 뒤에 숨었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인어공주는 왕자님을 모래밭에 눕히고, 바위 뒤에 숨었어요.",
+       "emotion": null,
+       "direction": "[calm, morning, gentle storytelling]",
+       "clip": "voice/nar_87778ab64e.mp3",
+       "dur": 5.12,
+       "lead": 0.111,
+       "tail": 0.114,
+       "env": "000598799940875651467655876455522100179777628984567644888844479949980895002773475100125620078875100000000246898789930167887743333778733312676666654321000"
+      }
+     ]
+    },
+    {
+     "id": "R04_beach:3",
+     "text": "아침 해가 반짝 떠오르고, 갈매기가 끼룩끼룩 울었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아침 해가 반짝 떠오르고, 갈매기가 끼룩끼룩 울었어요.",
+       "emotion": null,
+       "direction": "[calm, morning, gentle]",
+       "clip": "voice/nar_30aa8cd9e4.mp3",
+       "dur": 5.2,
+       "lead": 0.083,
+       "tail": 0.069,
+       "env": "001576001667567996129888950027655343100576200008999999438720248887643100000000003689965598514861189987630001486699400002375587510136629752110177666665432100"
+      }
+     ]
+    },
+    {
+     "id": "R04_beach:4",
+     "text": "그때 하얀 옷을 입은 아가씨가 사뿐사뿐 걸어왔어요.",
+     "before": [
+      "lady:at:1100,510:stand:left",
+      "fx:step_grass"
+     ],
+     "after": [
+      "lady:move:720,510,1800"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그때 하얀 옷을 입은 아가씨가 사뿐사뿐 걸어왔어요.",
+       "emotion": null,
+       "direction": "[calm, gentle, storytelling]",
+       "clip": "voice/nar_77358a329d.mp3",
+       "dur": 4.8,
+       "lead": 0.055,
+       "tail": 0.068,
+       "env": "002920000798887765421001235999999878995669659821874688723874545564017886542100000256000079888777228710001676555431435977999874100057777877642100"
+      }
+     ]
+    },
+    {
+     "id": "R04_beach:5",
+     "text": "어머, 괜찮으세요?",
+     "before": [
+      "lady:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "lady",
+       "text": "어머, 괜찮으세요?",
+       "emotion": null,
+       "direction": "[kind, surprised, gentle, caring]",
+       "clip": "voice/lady_a77355177f.mp3",
+       "dur": 2.0,
+       "lead": 0.106,
+       "tail": 0.278,
+       "env": "000598546655599963210100014598755874555359778886621000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_beach:6",
+     "text": "왕자님은 아가씨에게 웃어 주었어요. 인어공주는 보지 못했지요.",
+     "before": [
+      "prince:look:wake:right",
+      "fx:sparkle",
+      "glow:prince"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕자님은 아가씨에게 웃어 주었어요. 인어공주는 보지 못했지요.",
+       "emotion": null,
+       "direction": "[gentle, a touch wistful, storytelling]",
+       "clip": "voice/nar_622a3265bf.mp3",
+       "dur": 5.76,
+       "lead": 0.085,
+       "tail": 0.076,
+       "env": "0039967636994457865688875544320058850787645647987401788756765459971237875211006776666543210000000000000000038967996179675124766777544321113971676556840027830015647777654210"
+      }
+     ]
+    },
+    {
+     "id": "R04_beach:7",
+     "text": "왕자님이 깨어났어요. 다행이에요.",
+     "before": [
+      "mer:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "mer",
+       "text": "왕자님이 깨어났어요. 다행이에요.",
+       "emotion": "whisper",
+       "direction": "[relieved, soft, happy, whispering from a hiding place]",
+       "clip": "voice/mer_6e56216984.mp3",
+       "dur": 2.96,
+       "lead": 0.081,
+       "tail": 0.099,
+       "env": "0049788669799999960088999899741117767777766532111000000001456667777777777776554432210000"
+      }
+     ]
+    },
+    {
+     "id": "R04_beach:8",
+     "text": "인어공주는 바위 뒤에서 살금살금 바다로 돌아갔어요.",
+     "before": [],
+     "after": [
+      "mer:fade:out",
+      "prince:look:stand:right",
+      "prince:move:1150,510,1800",
+      "lady:move:1180,510,1800"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인어공주는 바위 뒤에서 살금살금 바다로 돌아갔어요.",
+       "emotion": null,
+       "direction": "[soft, tender, a touch wistful]",
+       "clip": "voice/nar_27b836282f.mp3",
+       "dur": 5.28,
+       "lead": 0.11,
+       "tail": 0.125,
+       "env": "00059979994098565246656788757653210004569979987114899876322577765432011554556212876555442115666502487543210000001567832999288603389698616851111287776664321000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R05_granny",
+   "card": "할머니의 이야기",
+   "set": "palace",
+   "enter": [
+    "granny:at:590,516:talk",
+    "mer:at:400,514:worry:right",
+    "cam:490,330,1.3"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R05_granny:1",
+     "text": "궁전으로 돌아온 인어공주는 한숨을 폭폭 쉬었어요.",
+     "before": [
+      "mer:hop",
+      "classical:aquarium"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "궁전으로 돌아온 인어공주는 한숨을 폭폭 쉬었어요.",
+       "emotion": null,
+       "direction": "[soft, thoughtful]",
+       "clip": "voice/nar_b21c12084b.mp3",
+       "dur": 4.48,
+       "lead": 0.06,
+       "tail": 0.068,
+       "env": "01149987399945896999227987999877766886787317666413365556765444310001236754223644477730000123332200000128511233337775332126776666543100"
+      }
+     ]
+    },
+    {
+     "id": "R05_granny:2",
+     "text": "인어공주가 할머니 곁에 앉아 물었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인어공주가 할머니 곁에 앉아 물었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_a0258e84c2.mp3",
+       "dur": 3.28,
+       "lead": 0.072,
+       "tail": 0.142,
+       "env": "00488799961886752457126988875532124697899967962896100267776564135767532366887532113776655532210000"
+      }
+     ]
+    },
+    {
+     "id": "R05_granny:3",
+     "text": "할머니, 사람은 어떻게 살아요?",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "mer",
+       "text": "할머니, 사람은 어떻게 살아요?",
+       "emotion": null,
+       "direction": "[curious, soft, thoughtful, young]",
+       "clip": "voice/mer_9939daba46.mp3",
+       "dur": 2.88,
+       "lead": 0.062,
+       "tail": 0.138,
+       "env": "00026989988889864320000000000012135978888998788887310477300882039731565566555676420000"
+      }
+     ]
+    },
+    {
+     "id": "R05_granny:4",
+     "text": "사람은 땅 위에서 살고, 우리는 바다에서 살지.",
+     "before": [
+      "granny:look:hand",
+      "bubbles:550,316,3"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "granny",
+       "text": "사람은 땅 위에서 살고, 우리는 바다에서 살지.",
+       "emotion": null,
+       "direction": "[warm, slow, wise, tender, grandmotherly]",
+       "clip": "voice/granny_f92cf3bb84.mp3",
+       "dur": 3.84,
+       "lead": 0.019,
+       "tail": 0.107,
+       "env": "0012695888999988872177446942334799313421122222001222111110000001145234332345651122231245655112210112110010111100000"
+      }
+     ]
+    },
+    {
+     "id": "R05_granny:5",
+     "text": "사람에겐 별처럼 영원히 남는 마음이 있단다.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "granny",
+       "text": "사람에겐 별처럼 영원히 남는 마음이 있단다.",
+       "emotion": null,
+       "direction": "[warm, slow, wise, tender, grandmotherly]",
+       "clip": "voice/granny_32e8ad7cd5.mp3",
+       "dur": 3.76,
+       "lead": 0.024,
+       "tail": 0.211,
+       "env": "0012566999996402444455322111000001234420113424444313322222599999975332222222222222122210000211111111111000000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_granny:6",
+     "text": "인어공주의 눈이 별처럼 반짝반짝 빛났어요.",
+     "before": [
+      "granny:look:talk"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인어공주의 눈이 별처럼 반짝반짝 빛났어요.",
+       "emotion": null,
+       "direction": "[gentle, hopeful]",
+       "clip": "voice/nar_c9e148b209.mp3",
+       "dur": 4.32,
+       "lead": 0.07,
+       "tail": 0.144,
+       "env": "005998999709877634489997457775556666655421000125898503677658764431026443331002785000069653013962000276755874100057777677643320000"
+      }
+     ]
+    },
+    {
+     "id": "R05_granny:7",
+     "text": "나도 왕자님 곁에서 그런 마음을 갖고 싶어요.",
+     "before": [
+      "mer:look:resolve:right"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "mer",
+       "text": "나도 왕자님 곁에서 그런 마음을 갖고 싶어요.",
+       "emotion": null,
+       "direction": "[longing, quiet determination, soft]",
+       "clip": "voice/mer_ce6a6dfcbe.mp3",
+       "dur": 3.6,
+       "lead": 0.062,
+       "tail": 0.109,
+       "env": "015988717999988859887883998998887696001774116776431110002458976999987745761133200077461000035554444321110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06_witch",
+   "card": "바다 마녀",
+   "set": "witch",
+   "enter": [
+    "witch:at:690,520:stand",
+    "cauldron:at:480,526",
+    "shell:at:780,506",
+    "mer:at:-150,520:swim:right",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06_witch:1",
+     "text": "인어공주는 소용돌이 너머 바다 마녀를 찾아갔어요.",
+     "before": [
+      "fx:bubbles"
+     ],
+     "after": [
+      "mer:move:290,520,1800",
+      "mer:look:worry:right"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인어공주는 소용돌이 너머 바다 마녀를 찾아갔어요.",
+       "emotion": null,
+       "direction": "[hushed, mysterious but calm, storytelling]",
+       "clip": "voice/nar_5bcd598902.mp3",
+       "dur": 4.24,
+       "lead": 0.098,
+       "tail": 0.078,
+       "env": "0004876998359656424665477754554211101229999866679848765777644678876520013578507985588744776147661243422663165111015665444422100"
+      }
+     ]
+    },
+    {
+     "id": "R06_witch:2",
+     "text": "소용돌이가 빙글빙글 돌고, 가마솥이 보글보글 끓고 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "소용돌이가 빙글빙글 돌고, 가마솥이 보글보글 끓고 있었어요.",
+       "emotion": null,
+       "direction": "[hushed, mysterious but calm]",
+       "clip": "voice/nar_479dee8a12.mp3",
+       "dur": 6.0,
+       "lead": 0.066,
+       "tail": 0.112,
+       "env": "000218999866638992785019988885002247776554998889820865545987313576654013988751000000000023795597533861001454677750001167303999999501884039886102889702279853237531003776666654221000"
+      }
+     ]
+    },
+    {
+     "id": "R06_witch:3",
+     "text": "마녀가 찾아온 인어공주에게 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "마녀가 찾아온 인어공주에게 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_3cec9d590d.mp3",
+       "dur": 3.2,
+       "lead": 0.108,
+       "tail": 0.128,
+       "env": "000289886589846993054883468877777755553103797799715966641358776216764566716652101566555432210000"
+      }
+     ]
+    },
+    {
+     "id": "R06_witch:4",
+     "text": "다리를 갖고 싶다고? 좋아. 대신 네 고운 목소리를 다오.",
+     "before": [
+      "witch:look:hand"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "witch",
+       "text": "다리를 갖고 싶다고? 좋아. 대신 네 고운 목소리를 다오.",
+       "emotion": null,
+       "direction": "[mysterious, slow, gentle, slightly amused, NOT scary, soft low voice]",
+       "clip": "voice/witch_06a95d0c10.mp3",
+       "dur": 5.52,
+       "lead": 0.059,
+       "tail": 0.104,
+       "env": "001235666985887123420005745300004431026643100000000000000000136899796664210000000000000000499655567877754410000255776200011357889999998740123475254233203332111111000"
+      }
+     ]
+    },
+    {
+     "id": "R06_witch:5",
+     "text": "다리는 조금 흔들흔들할 거야.",
+     "before": [
+      "witch:look:stand"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "witch",
+       "text": "다리는 조금 흔들흔들할 거야.",
+       "emotion": null,
+       "direction": "[calm, matter-of-fact, soft warning, kind, not threatening]",
+       "clip": "voice/witch_b644866b88.mp3",
+       "dur": 2.8,
+       "lead": 0.031,
+       "tail": 0.153,
+       "env": "012567689999999965764211110112541267665541112332366355575263433310002221111111100000"
+      }
+     ]
+    },
+    {
+     "id": "R06_witch:6",
+     "text": "그리고 왕자가 다른 사람과 결혼하면, 너는 바다 거품이 된단다.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "witch",
+       "text": "그리고 왕자가 다른 사람과 결혼하면, 너는 바다 거품이 된단다.",
+       "emotion": null,
+       "direction": "[calm, matter-of-fact, soft warning, kind, not threatening]",
+       "clip": "voice/witch_2f5824c55d.mp3",
+       "dur": 5.52,
+       "lead": 0.032,
+       "tail": 0.163,
+       "env": "004759841378887874422112576689833995299502344547643224547656558741144334455432222335644310000000000033975334333232001234516995099200034444236444234455412211112100000"
+      }
+     ]
+    },
+    {
+     "id": "R06_witch:7",
+     "text": "그래도 갈래요.",
+     "before": [
+      "mer:look:resolve:right",
+      "mer:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "mer",
+       "text": "그래도 갈래요.",
+       "emotion": null,
+       "direction": "[quiet, determined, brave, small voice]",
+       "clip": "voice/mer_3d15523601.mp3",
+       "dur": 1.92,
+       "lead": 0.245,
+       "tail": 0.062,
+       "env": "000000023463799903977853211000000000034546775997543211000"
+      }
+     ]
+    },
+    {
+     "id": "R06_witch:8",
+     "text": "마녀가 가마솥을 휘휘 젓자, 반짝반짝 약이 생겼어요.",
+     "before": [
+      "cauldron:glow",
+      "pop:480,326,보글보글",
+      "sparkle:480,406"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "마녀가 가마솥을 휘휘 젓자, 반짝반짝 약이 생겼어요.",
+       "emotion": null,
+       "direction": "[mysterious, gentle wonder]",
+       "clip": "voice/nar_cbe3223b58.mp3",
+       "dur": 5.6,
+       "lead": 0.094,
+       "tail": 0.114,
+       "env": "000499864688711999885013678459853376001478776225217999994332986154771000036986654100000000000267754210389300078633201498641000239889603785268443874311177766776543220000"
+      }
+     ]
+    },
+    {
+     "id": "R06_witch:9",
+     "text": "마녀가 목소리를 진주처럼 가져갔어요. 이제 인어공주는 말을 할 수 없어요.",
+     "before": [
+      "pearl:take"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "마녀가 목소리를 진주처럼 가져갔어요. 이제 인어공주는 말을 할 수 없어요.",
+       "emotion": null,
+       "direction": "[soft, hushed, a little sad, gentle]",
+       "clip": "voice/nar_55ab54312d.mp3",
+       "dur": 6.88,
+       "lead": 0.082,
+       "tail": 0.083,
+       "env": "00179995579860298788764102794112379917982799850028768875478202759778554337752575475232116666654320000000000000000027730499998875200001159979995188664246655677554410248898559866686422188730223337766665443100"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R07_legs",
+   "card": "다리가 생겼어요",
+   "set": "steps",
+   "enter": [
+    "mer:at:520,520:sit_tail",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R07_legs:1",
+     "text": "인어공주는 약을 가지고 사람들의 궁전으로 헤엄쳐 갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인어공주는 약을 가지고 사람들의 궁전으로 헤엄쳐 갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_7cedb551b2.mp3",
+       "dur": 4.88,
+       "lead": 0.105,
+       "tail": 0.085,
+       "env": "00059879983097665137865677556542100188884079893299712657002577776543101368599556359399601336764258655565277766412488856226773475111115666665322100"
+      }
+     ]
+    },
+    {
+     "id": "R07_legs:2",
+     "text": "새벽, 궁전 계단에서 인어공주는 약을 마셨어요.",
+     "before": [],
+     "after": [
+      "potion:drink",
+      "pop:560,290,꿀꺽!"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "새벽, 궁전 계단에서 인어공주는 약을 마셨어요.",
+       "emotion": null,
+       "direction": "[calm, early morning, hushed storytelling]",
+       "clip": "voice/nar_df9e1f65a2.mp3",
+       "dur": 4.72,
+       "lead": 0.048,
+       "tail": 0.113,
+       "env": "001225981078764100000000000000021688745995453298418875576531267887664300018977996168665124856787655443287786049865777555634211476666654321000"
+      }
+     ]
+    },
+    {
+     "id": "R07_legs:3",
+     "text": "꼬리가 사라지고 다리가 생겼어요! 걸음은 흔들흔들.",
+     "before": [
+      "sparkle:520,420",
+      "mer:look:stand:right",
+      "glow:mer"
+     ],
+     "after": [
+      "mer:wobble:540,1800",
+      "pop:520,270,흔들흔들"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꼬리가 사라지고 다리가 생겼어요! 걸음은 흔들흔들.",
+       "emotion": "toneup",
+       "direction": "[surprised, bright, playful on \"wobble wobble\"]",
+       "clip": "voice/nar_3b808a079b.mp3",
+       "dur": 4.88,
+       "lead": 0.115,
+       "tail": 0.093,
+       "env": "00028998897299724788598604564016989985200768894894799218654883311588777787765421000000000000549973875446753354101168775189998888423655524765332000"
+      }
+     ]
+    },
+    {
+     "id": "R07_legs:4",
+     "text": "뚜벅뚜벅, 누군가 계단을 내려왔어요. 왕자님이었어요!",
+     "before": [
+      "prince:at:1100,520:stand:left",
+      "fx:step_wood"
+     ],
+     "after": [
+      "prince:move:740,520,1500",
+      "prince:hop"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "뚜벅뚜벅, 누군가 계단을 내려왔어요. 왕자님이었어요!",
+       "emotion": null,
+       "direction": "[curious, bright]",
+       "clip": "voice/nar_2d345166d4.mp3",
+       "dur": 5.6,
+       "lead": 0.068,
+       "tail": 0.072,
+       "env": "001774089998300000016630186531000000000000000034772486554588877650042799359976987579853987874231146666766554200000000000000048886763799568987899984210599889998665542100"
+      }
+     ]
+    },
+    {
+     "id": "R07_legs:5",
+     "text": "계단에서 인어공주를 발견한 왕자님이 물었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "계단에서 인어공주를 발견한 왕자님이 물었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_a560285a39.mp3",
+       "dur": 4.08,
+       "lead": 0.065,
+       "tail": 0.073,
+       "env": "00259926995467753378877765312887699827966623673997046766315764587744455766775248745556655555554333584975221115766665432100"
+      }
+     ]
+    },
+    {
+     "id": "R07_legs:6",
+     "text": "누구세요? 어디서 왔어요?",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "prince",
+       "text": "누구세요? 어디서 왔어요?",
+       "emotion": null,
+       "direction": "[kind, curious, friendly, warm]",
+       "clip": "voice/prince_348093a1fc.mp3",
+       "dur": 2.48,
+       "lead": 0.058,
+       "tail": 0.245,
+       "env": "01421234676466539987778776100000000000003588488539999523335555676300000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_legs:7",
+     "text": "인어공주는 말을 못 해요. 그저 웃었지요.",
+     "before": [
+      "fx:doop",
+      "pop:540,300,…",
+      "mer:wiggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인어공주는 말을 못 해요. 그저 웃었지요.",
+       "emotion": null,
+       "direction": "[gentle, soft, tender]",
+       "clip": "voice/nar_06571ec9d0.mp3",
+       "dur": 4.08,
+       "lead": 0.092,
+       "tail": 0.077,
+       "env": "00059879996088676136866788765554432979854996547970002488887777765443210000000000334871269886630125765589810003547775543100"
+      }
+     ]
+    },
+    {
+     "id": "R07_legs:8",
+     "text": "우리 궁전에서 지내요.",
+     "before": [
+      "prince:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "prince",
+       "text": "우리 궁전에서 지내요.",
+       "emotion": "happy",
+       "direction": "[warm, welcoming, kind]",
+       "clip": "voice/prince_09d3cb25da.mp3",
+       "dur": 1.84,
+       "lead": 0.064,
+       "tail": 0.281,
+       "env": "0056898773013399974986787269413356543322332110000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_legs:9",
+     "text": "인어공주는 왕자님 뒤를 아장아장 따라갔어요.",
+     "before": [],
+     "after": [
+      "prince:move:1150,520,1600",
+      "mer:wobble:1150,2000"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인어공주는 왕자님 뒤를 아장아장 따라갔어요.",
+       "emotion": null,
+       "direction": "[gentle, playful]",
+       "clip": "voice/nar_a79917f665.mp3",
+       "dur": 4.16,
+       "lead": 0.109,
+       "tail": 0.116,
+       "env": "0005987999439766433765578865665310179888638974687663127871487766420058751578765678613466554310387679732862211157656654321000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R08_garden",
+   "card": "궁전 정원",
+   "set": "garden",
+   "enter": [
+    "prince:at:170,520:stand:right",
+    "mer:at:840,520:stand:left",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R08_garden:1",
+     "text": "궁전 정원에는 꽃이 활짝활짝 피고, 나비가 팔랑팔랑 날았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "궁전 정원에는 꽃이 활짝활짝 피고, 나비가 팔랑팔랑 날았어요.",
+       "emotion": null,
+       "direction": "[warm, light, happy]",
+       "clip": "voice/nar_ae53e1fd99.mp3",
+       "dur": 6.16,
+       "lead": 0.065,
+       "tail": 0.1,
+       "env": "0012988747996454598756997468755587765554421029840025697511466553000159830133984037620002473018999640000000000004989406960199887601054377799654211678767854445887486421005877777765432100"
+      }
+     ]
+    },
+    {
+     "id": "R08_garden:2",
+     "text": "인어공주는 날마다 왕자님과 정원을 사붓사붓 거닐었어요.",
+     "before": [
+      "prince:hop",
+      "mer:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인어공주는 날마다 왕자님과 정원을 사붓사붓 거닐었어요.",
+       "emotion": null,
+       "direction": "[warm, gentle storytelling]",
+       "clip": "voice/nar_e448f1df0a.mp3",
+       "dur": 5.44,
+       "lead": 0.051,
+       "tail": 0.111,
+       "env": "0289779961985662568656877645654210029887557993199998865897776279945575554349988851634675567754566655321012573058721111166303774000141287556638644101366555554221000"
+      }
+     ]
+    },
+    {
+     "id": "R08_garden:3",
+     "text": "왕자님이 인어공주에게 다정하게 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕자님이 인어공주에게 다정하게 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_a207106d0b.mp3",
+       "dur": 3.84,
+       "lead": 0.068,
+       "tail": 0.116,
+       "env": "0059667626984567866687777666531005986799815965542348887510377665430024577427975687505765666547521001677666653220000"
+      }
+     ]
+    },
+    {
+     "id": "R08_garden:4",
+     "text": "바다에서 온 아이 같아요. 내 귀여운 동생처럼 지내요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "prince",
+       "text": "바다에서 온 아이 같아요. 내 귀여운 동생처럼 지내요.",
+       "emotion": "happy",
+       "direction": "[fond, warm, friendly, like talking to a little sister]",
+       "clip": "voice/prince_a8596e6559.mp3",
+       "dur": 4.08,
+       "lead": 0.073,
+       "tail": 0.128,
+       "env": "00146662877896349987577735676268400156543333432111000000000000000045994011227996768673177873976433867563325543333332110000"
+      }
+     ]
+    },
+    {
+     "id": "R08_garden:5",
+     "text": "인어공주는 흔들흔들해도 왕자님과 함께 춤추었어요.",
+     "before": [
+      "mer:at:430,520:dance:right",
+      "prince:at:580,520:dance:left",
+      "fx:giggle_xylo"
+     ],
+     "after": [
+      "dance"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인어공주는 흔들흔들해도 왕자님과 함께 춤추었어요.",
+       "emotion": "happy",
+       "direction": "[warm, light, happy storytelling]",
+       "clip": "voice/nar_0168bfe9dd.mp3",
+       "dur": 4.88,
+       "lead": 0.057,
+       "tail": 0.071,
+       "env": "02786699826955533476568776444421227887399999974855429716664005887654100000000696664399645664444896565343000477651034355512359863210157666666432100"
+      }
+     ]
+    },
+    {
+     "id": "R08_garden:6",
+     "text": "빙글빙글 돌 때마다 발이 아팠지만, 인어공주는 방긋 웃었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "빙글빙글 돌 때마다 발이 아팠지만, 인어공주는 방긋 웃었어요.",
+       "emotion": null,
+       "direction": "[tender, light, a touch wistful]",
+       "clip": "voice/nar_b6b4ab9c6b.mp3",
+       "dur": 6.08,
+       "lead": 0.054,
+       "tail": 0.218,
+       "env": "00334766656998888317855499842379720069845788502688777640026678637776500048400136445687777754432100000000036987999259766446776677655432002666244310049931377546952110187777665431000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R09_wedding",
+   "card": "왕자의 결혼",
+   "set": "deck",
+   "enter": [
+    "prince:at:480,518:stand:right",
+    "lady:at:650,518:wed:left",
+    "mer:at:210,520:sad:right",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R09_wedding:1",
+     "text": "어느 날, 커다란 배에 꽃이 주렁주렁 걸렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "어느 날, 커다란 배에 꽃이 주렁주렁 걸렸어요.",
+       "emotion": null,
+       "direction": "[calm, gentle]",
+       "clip": "voice/nar_abcb2fb13c.mp3",
+       "dur": 4.48,
+       "lead": 0.053,
+       "tail": 0.106,
+       "env": "04897567644888876654200000000000322699079969986641787777777765200018730015756761003543589976665324649754342687677432123766566653321000"
+      }
+     ]
+    },
+    {
+     "id": "R09_wedding:2",
+     "text": "그 배에 왕자님과 인어공주, 이웃 나라 공주님이 모였어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그 배에 왕자님과 인어공주, 이웃 나라 공주님이 모였어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_4069f949de.mp3",
+       "dur": 5.28,
+       "lead": 0.054,
+       "tail": 0.115,
+       "env": "01169961188977789877653211004995663399645675444339999886437876888603766664122254221000000000189988666699669831268774257565676667655788764321036665556553221000"
+      }
+     ]
+    },
+    {
+     "id": "R09_wedding:3",
+     "text": "왕자님이 이웃 나라 공주님에게 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕자님이 이웃 나라 공주님에게 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_620f496cf1.mp3",
+       "dur": 3.36,
+       "lead": 0.069,
+       "tail": 0.081,
+       "env": "0059766538974456655666666553102689976555799499611166653255565665576511566535666466421101665555432100"
+      }
+     ]
+    },
+    {
+     "id": "R09_wedding:4",
+     "text": "당신이 모래밭에서 저를 구해 준 분이군요!",
+     "before": [
+      "fx:bell",
+      "prince:hop",
+      "lady:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "prince",
+       "text": "당신이 모래밭에서 저를 구해 준 분이군요!",
+       "emotion": "toneup",
+       "direction": "[joyful, grateful, bright]",
+       "clip": "voice/prince_14bd6c23ed.mp3",
+       "dur": 3.04,
+       "lead": 0.055,
+       "tail": 0.075,
+       "env": "0025577734478777543457889827850117433877310322576976312259994469964689833677666666542111000"
+      }
+     ]
+    },
+    {
+     "id": "R09_wedding:5",
+     "text": "왕자님은 하얀 집 아가씨를 보고 활짝 웃었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕자님은 하얀 집 아가씨를 보고 활짝 웃었어요.",
+       "emotion": null,
+       "direction": "[gentle, tender]",
+       "clip": "voice/nar_a5e100bfff.mp3",
+       "dur": 4.16,
+       "lead": 0.076,
+       "tail": 0.066,
+       "env": "0049856638974568655888754554322135589999766249529874088544757278610476102688742000015545760000398632664558511102777666653210"
+      }
+     ]
+    },
+    {
+     "id": "R09_wedding:6",
+     "text": "왕자님은 이웃 나라 공주님과 결혼했어요.",
+     "before": [
+      "follow:400",
+      "mer:wiggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕자님은 이웃 나라 공주님과 결혼했어요.",
+       "emotion": null,
+       "direction": "[gentle, tender, a little sad, slow]",
+       "clip": "voice/nar_e0adf93b3d.mp3",
+       "dur": 3.52,
+       "lead": 0.039,
+       "tail": 0.103,
+       "env": "039755339844455435888653344311013788776767995996023554312543334333212666530223554653354111004443344311000"
+      }
+     ]
+    },
+    {
+     "id": "R09_wedding:7",
+     "text": "인어공주는 말없이 웃었어요. 마음은 아팠지요.",
+     "before": [],
+     "after": [
+      "glow:mer"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인어공주는 말없이 웃었어요. 마음은 아팠지요.",
+       "emotion": null,
+       "direction": "[gentle, tender, a little sad, slow]",
+       "clip": "voice/nar_9c1621b3fa.mp3",
+       "dur": 4.72,
+       "lead": 0.029,
+       "tail": 0.125,
+       "env": "169879993197664125655787643333210367994992125647854325675311125665555433210000000000000000013656776433344432221222440004660001113554443221000"
+      }
+     ]
+    },
+    {
+     "id": "R09_wedding:8",
+     "text": "종소리가 댕댕 울리고, 인어공주는 혼자 뱃머리에 서 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "종소리가 댕댕 울리고, 인어공주는 혼자 뱃머리에 서 있었어요.",
+       "emotion": null,
+       "direction": "[soft, slow, a little sad]",
+       "clip": "voice/nar_f5fcd4dfe9.mp3",
+       "dur": 5.76,
+       "lead": 0.063,
+       "tail": 0.103,
+       "env": "0012977742289938850599998001256643445665299775556788875774100788764300000000000003875899409866412676687754433000197744997003587766887837887543268764346535212466666655322100"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R10_dawn",
+   "card": "새벽 바다",
+   "set": "dawn_sea",
+   "enter": [
+    "sun:at:820,530",
+    "ship:at:720,506:flower",
+    "prince:at:760,407:sleep:left",
+    "lady:at:870,407:sleep:right",
+    "mer:at:500,407:sad:right",
+    "sisters:at:250,550:short",
+    "water:cover:dawn_sea,498",
+    "cam:300,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R10_dawn:1",
+     "text": "새벽, 배 옆에 언니들이 올라왔어요. 긴 머리가 짧아졌어요.",
+     "before": [
+      "fx:bubbles",
+      "sisters:fade:in"
+     ],
+     "after": [
+      "sisters:hop"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "새벽, 배 옆에 언니들이 올라왔어요. 긴 머리가 짧아졌어요.",
+       "emotion": null,
+       "direction": "[hushed, early dawn, gentle surprise]",
+       "clip": "voice/nar_f2a692ac05.mp3",
+       "dur": 6.0,
+       "lead": 0.052,
+       "tail": 0.161,
+       "env": "001225981048775200000000000000000169999950002788887775499866668825973998778879998663211166666666654320000000000000013668766658885686205987762104977860899448534322477666554333100000"
+      }
+     ]
+    },
+    {
+     "id": "R10_dawn:2",
+     "text": "언니들이 배 위의 인어공주에게 속삭였어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "언니들이 배 위의 인어공주에게 속삭였어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_57db4e4e1a.mp3",
+       "dur": 3.76,
+       "lead": 0.048,
+       "tail": 0.112,
+       "env": "0198666787218944877777642000238999754777789996357776798505855531336766410266653242402227651464321116555544221000"
+      }
+     ]
+    },
+    {
+     "id": "R10_dawn:3",
+     "text": "마녀에게 머리카락을 주고 이 단검을 받았어.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "sisa",
+       "text": "마녀에게 머리카락을 주고 이 단검을 받았어.",
+       "emotion": null,
+       "direction": "[urgent, loving, hushed, together, worried big sisters]",
+       "clip": "voice/sisa_a9c50bf496.mp3",
+       "dur": 3.6,
+       "lead": 0.058,
+       "tail": 0.286,
+       "env": "017998799888872388886788757503266896148631212201577653100000007760178578886995698604431532111024210000000000"
+      },
+      {
+       "who": "sisb",
+       "text": "마녀에게 머리카락을 주고 이 단검을 받았어.",
+       "emotion": null,
+       "direction": "[urgent, loving, hushed, together, worried big sisters]",
+       "clip": "voice/sisb_77349eadb0.mp3",
+       "dur": 3.28,
+       "lead": 0.065,
+       "tail": 0.064,
+       "env": "00499976489995215868888845200187685267431135104676664000005752133379985795478642330431100014210000"
+      },
+      {
+       "who": "sisc",
+       "text": "마녀에게 머리카락을 주고 이 단검을 받았어.",
+       "emotion": null,
+       "direction": "[urgent, loving, hushed, together, worried big sisters]",
+       "clip": "voice/sisc_3978a05799.mp3",
+       "dur": 3.44,
+       "lead": 0.072,
+       "tail": 0.096,
+       "env": "0058998779999883298766588847402367886267533344116799753100000676307676678679698761355174110003775421000"
+      },
+      {
+       "who": "sisd",
+       "text": "마녀에게 머리카락을 주고 이 단검을 받았어.",
+       "emotion": null,
+       "direction": "[urgent, loving, hushed, together, worried big sisters]",
+       "clip": "voice/sisd_653b610886.mp3",
+       "dur": 3.36,
+       "lead": 0.061,
+       "tail": 0.091,
+       "env": "0289899888998872598798586640115666517863113510466665310000006885124399988597788612321331000022111000"
+      },
+      {
+       "who": "sise",
+       "text": "마녀에게 머리카락을 주고 이 단검을 받았어.",
+       "emotion": null,
+       "direction": "[urgent, loving, hushed, together, worried big sisters]",
+       "clip": "voice/sise_a56dbba224.mp3",
+       "dur": 3.44,
+       "lead": 0.051,
+       "tail": 0.135,
+       "env": "0358798999999951688886676867600335476638751424211665643211004783024446777488998621441342110013321110000"
+      }
+     ],
+     "simultaneous": true
+    },
+    {
+     "id": "R10_dawn:4",
+     "text": "해가 뜨기 전에 이걸 왕자에게 쓰면 너는 다시 인어가 돼.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "sisa",
+       "text": "해가 뜨기 전에 이걸 왕자에게 쓰면 너는 다시 인어가 돼.",
+       "emotion": null,
+       "direction": "[urgent, pleading, hushed, together, loving]",
+       "clip": "voice/sisa_2b649c0174.mp3",
+       "dur": 4.32,
+       "lead": 0.021,
+       "tail": 0.181,
+       "env": "013735950016515623444455787643200000046279996454355523654403411101233347622000000000343444333126443465453148999993353011111000000"
+      },
+      {
+       "who": "sisb",
+       "text": "해가 뜨기 전에 이걸 왕자에게 쓰면 너는 다시 인어가 돼.",
+       "emotion": null,
+       "direction": "[urgent, pleading, hushed, together, loving]",
+       "clip": "voice/sisb_c83cd7af59.mp3",
+       "dur": 4.08,
+       "lead": 0.023,
+       "tail": 0.136,
+       "env": "00272897101542342146688555446211103764998766644897267654244200023335454110000015889976622232222453039997654144200111000000"
+      },
+      {
+       "who": "sisc",
+       "text": "해가 뜨기 전에 이걸 왕자에게 쓰면 너는 다시 인어가 돼.",
+       "emotion": null,
+       "direction": "[urgent, pleading, hushed, together, loving]",
+       "clip": "voice/sisc_37b3bb086b.mp3",
+       "dur": 4.24,
+       "lead": 0.027,
+       "tail": 0.126,
+       "env": "0269799700273385246667777666664421000005845986648965664479642473111234457764442100012999666724566653556559999817971145544310000"
+      },
+      {
+       "who": "sisd",
+       "text": "해가 뜨기 전에 이걸 왕자에게 쓰면 너는 다시 인어가 돼.",
+       "emotion": null,
+       "direction": "[urgent, pleading, hushed, together, loving]",
+       "clip": "voice/sisd_017267979c.mp3",
+       "dur": 4.32,
+       "lead": 0.036,
+       "tail": 0.14,
+       "env": "004834960024224413557766544453221000003973999654975887335555315410014554333342100000024753445411124422234326998653133100111100000"
+      },
+      {
+       "who": "sise",
+       "text": "해가 뜨기 전에 이걸 왕자에게 쓰면 너는 다시 인어가 돼.",
+       "emotion": null,
+       "direction": "[urgent, pleading, hushed, together, loving]",
+       "clip": "voice/sise_f0a2655229.mp3",
+       "dur": 4.48,
+       "lead": 0.024,
+       "tail": 0.146,
+       "env": "01472997103655863466554678876432110000396399874644577336666516721113332345542100000001355433445431022332343532599999733431012211110000"
+      }
+     ],
+     "simultaneous": true
+    },
+    {
+     "id": "R10_dawn:5",
+     "text": "그러지 않으면 거품이 되는 거야.",
+     "before": [],
+     "after": [
+      "follow:560",
+      "fx:swish",
+      "dagger:give"
+     ],
+     "segs": [
+      {
+       "who": "sisa",
+       "text": "그러지 않으면 거품이 되는 거야.",
+       "emotion": null,
+       "direction": "[urgent, pleading, hushed, together, loving]",
+       "clip": "voice/sisa_239ee24148.mp3",
+       "dur": 2.56,
+       "lead": 0.027,
+       "tail": 0.198,
+       "env": "0115499923699754566665467775542221012344001234445426545443212222222111000000"
+      },
+      {
+       "who": "sisb",
+       "text": "그러지 않으면 거품이 되는 거야.",
+       "emotion": null,
+       "direction": "[urgent, pleading, hushed, together, loving]",
+       "clip": "voice/sisb_5f2a83f21f.mp3",
+       "dur": 2.4,
+       "lead": 0.049,
+       "tail": 0.169,
+       "env": "000459993249699688457778754466211126400113333214643322112111111110000000"
+      },
+      {
+       "who": "sisc",
+       "text": "그러지 않으면 거품이 되는 거야.",
+       "emotion": null,
+       "direction": "[urgent, pleading, hushed, together, loving]",
+       "clip": "voice/sisc_6a80e4292f.mp3",
+       "dur": 2.56,
+       "lead": 0.039,
+       "tail": 0.131,
+       "env": "0123467823699974554444766655544301225300124996644775444325455444332221100000"
+      },
+      {
+       "who": "sisd",
+       "text": "그러지 않으면 거품이 되는 거야.",
+       "emotion": null,
+       "direction": "[urgent, pleading, hushed, together, loving]",
+       "clip": "voice/sisd_ad9b50905c.mp3",
+       "dur": 2.4,
+       "lead": 0.033,
+       "tail": 0.151,
+       "env": "012999972259798887677666655556411118710113676515787655222221111111000000"
+      },
+      {
+       "who": "sise",
+       "text": "그러지 않으면 거품이 되는 거야.",
+       "emotion": null,
+       "direction": "[urgent, pleading, hushed, together, loving]",
+       "clip": "voice/sise_61c30f598e.mp3",
+       "dur": 2.48,
+       "lead": 0.04,
+       "tail": 0.107,
+       "env": "01149985247785567999875567887422111115200112555525643322122222221111110000"
+      }
+     ],
+     "simultaneous": true
+    },
+    {
+     "id": "R10_dawn:6",
+     "text": "언니가 내민 단검을 인어공주가 받아 들었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "언니가 내민 단검을 인어공주가 받아 들었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_8de7381d92.mp3",
+       "dur": 3.76,
+       "lead": 0.05,
+       "tail": 0.121,
+       "env": "0399877787469976998568665266755553787456888866421000388679940976631366069887204678349950764754211166666665321000"
+      }
+     ]
+    },
+    {
+     "id": "R10_dawn:7",
+     "text": "인어공주는 잠든 왕자님과 공주님을 보았어요. 그리고 고개를 저었지요.",
+     "before": [
+      "glow:prince",
+      "glow:lady"
+     ],
+     "after": [
+      "mer:look:shake",
+      "mer:wiggle"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인어공주는 잠든 왕자님과 공주님을 보았어요. 그리고 고개를 저었지요.",
+       "emotion": null,
+       "direction": "[soft, tender, slow, meaningful]",
+       "clip": "voice/nar_eeb5c83338.mp3",
+       "dur": 6.56,
+       "lead": 0.064,
+       "tail": 0.114,
+       "env": "0059779994197565247766887755565410255686643696567997665279844456444413888773031897524876667558740027776321015655555532100000000000000217288510099976300000002159624999289844457777300046366654321000"
+      }
+     ]
+    },
+    {
+     "id": "R10_dawn:8",
+     "text": "인어공주는 왕자님이 행복하기를 마음속으로 조용조용 빌었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인어공주는 왕자님이 행복하기를 마음속으로 조용조용 빌었어요.",
+       "emotion": null,
+       "direction": "[soft, tender, slow]",
+       "clip": "voice/nar_58cc19168a.mp3",
+       "dur": 6.08,
+       "lead": 0.102,
+       "tail": 0.075,
+       "env": "00049989994098775158767899756764220007779873999456765589545666389401558830398168877654200001577887444423575104733876654300001214677888776655313366667755542023283975321015766655542100"
+      }
+     ]
+    },
+    {
+     "id": "R10_dawn:9",
+     "text": "인어공주는 단검을 칼집째 바다에 던졌어요.",
+     "before": [
+      "mer:look:throw:left",
+      "fx:whoosh",
+      "dagger:throw",
+      "pop:430,410,풍덩!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인어공주는 단검을 칼집째 바다에 던졌어요.",
+       "emotion": null,
+       "direction": "[calm, clear, gently rising hope]",
+       "clip": "voice/nar_cb311b5148.mp3",
+       "dur": 4.0,
+       "lead": 0.072,
+       "tail": 0.179,
+       "env": "004896999269654125644787444432001457644459964687400345576001391000024876421000258860699888044664437532212544433221000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_dawn:10",
+     "text": "물결이 붉은 금빛으로 반짝였어요. 해가 떠올랐어요.",
+     "before": [],
+     "after": [
+      "mer:look:sad:left"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "물결이 붉은 금빛으로 반짝였어요. 해가 떠올랐어요.",
+       "emotion": null,
+       "direction": "[calm, clear, gently rising hope]",
+       "clip": "voice/nar_147754c538.mp3",
+       "dur": 5.04,
+       "lead": 0.023,
+       "tail": 0.175,
+       "env": "1389850039996266566541002249984285553023653200572002325166303333221247524531111144433443221000000000000000002473199700599988666641110255445554321100000"
+      }
+     ]
+    },
+    {
+     "id": "R10_dawn:11",
+     "text": "인어공주는 반짝이는 거품이 되어 하늘로 둥실 올라갔어요.",
+     "before": [
+      "mer:bubble",
+      "fx:slide_up"
+     ],
+     "after": [
+      "sisters:fade:out"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인어공주는 반짝이는 거품이 되어 하늘로 둥실 올라갔어요.",
+       "emotion": null,
+       "direction": "[soft, wondering, light, uplifting]",
+       "clip": "voice/nar_f2d1fb9797.mp3",
+       "dur": 5.52,
+       "lead": 0.097,
+       "tail": 0.109,
+       "env": "000598799932966642477558775565420004767553003997148667654679500017556763157766778642000000002765787767998600021155445564687457765664259999999615741100266666554321000"
+      }
+     ]
+    },
+    {
+     "id": "R10_dawn:12",
+     "text": "거품은 햇살을 받아 알록달록 무지개빛으로 빛났어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "거품은 햇살을 받아 알록달록 무지개빛으로 빛났어요.",
+       "emotion": null,
+       "direction": "[soft, wondering, uplifting]",
+       "clip": "voice/nar_4d3cf5f744.mp3",
+       "dur": 4.96,
+       "lead": 0.034,
+       "tail": 0.109,
+       "env": "0036950013865578774556422102582005999399716997118988765310026878888996000058766658885100003489427761984004740026372896113477658762100477766665332000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R11_breeze",
+   "card": "바닷바람",
+   "set": "morning_sea",
+   "enter": [
+    "ship:at:640,468:flower",
+    "prince:at:600,341:stand:left",
+    "lady:at:700,341:wed:left",
+    "mer:at:340,300:bubble:right",
+    "gulls:fly",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R11_breeze:1",
+     "text": "아침 바다 위로 배가 조용히 흘러갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아침 바다 위로 배가 조용히 흘러갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_a1c6f21e96.mp3",
+       "dur": 3.84,
+       "lead": 0.087,
+       "tail": 0.142,
+       "env": "0016960017765534989518998678871688997653100000228850198887200242688899987655477741248889961575210016776666542210000"
+      }
+     ]
+    },
+    {
+     "id": "R11_breeze:2",
+     "text": "인어공주는 부드러운 바닷바람이 되었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인어공주는 부드러운 바닷바람이 되었어요.",
+       "emotion": null,
+       "direction": "[warm, bright, gentle, hopeful]",
+       "clip": "voice/nar_45122ea364.mp3",
+       "dur": 3.52,
+       "lead": 0.076,
+       "tail": 0.117,
+       "env": "004786899506644411353346653333211001115515756998754332033453288100599657523441235543211002444444432211000"
+      }
+     ]
+    },
+    {
+     "id": "R11_breeze:3",
+     "text": "길 잃은 배의 돛을 밀어 주고, 더운 날엔 시원한 바람을 보내지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "길 잃은 배의 돛을 밀어 주고, 더운 날엔 시원한 바람을 보내지요.",
+       "emotion": null,
+       "direction": "[warm, bright, gentle, hopeful]",
+       "clip": "voice/nar_52ab68790c.mp3",
+       "dur": 5.28,
+       "lead": 0.038,
+       "tail": 0.109,
+       "env": "01269739974875443178778897011584002437654467567540112300257885321000000000002389996444489956876532222123342689998469844224456488645662025545541121244443211000"
+      }
+     ]
+    },
+    {
+     "id": "R11_breeze:4",
+     "text": "휘잉~ 바람이 불자 돛이 펄럭펄럭, 배가 쑥쑥 나아갔어요.",
+     "before": [
+      "wind:blow",
+      "pop:470,170,휘잉~"
+     ],
+     "after": [
+      "prince:hop",
+      "lady:hop"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "휘잉~ 바람이 불자 돛이 펄럭펄럭, 배가 쑥쑥 나아갔어요.",
+       "emotion": null,
+       "direction": "[bright, gentle, hopeful]",
+       "clip": "voice/nar_24054db8ec.mp3",
+       "dur": 6.64,
+       "lead": 0.053,
+       "tail": 0.093,
+       "env": "0011267766554332211111000000000000000000003689679965778315987511599876542210003696000364772000125579999982000024787786410000000000000016981197653211147850111211278600236878886178521103777667765532000"
+      }
+     ]
+    },
+    {
+     "id": "R11_breeze:5",
+     "text": "갈매기들이 끼룩끼룩, 바람을 따라 춤을 추었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "갈매기들이 끼룩끼룩, 바람을 따라 춤을 추었어요.",
+       "emotion": null,
+       "direction": "[light, cheerful]",
+       "clip": "voice/nar_13c3bf403f.mp3",
+       "dur": 4.48,
+       "lead": 0.038,
+       "tail": 0.108,
+       "env": "03389986589841773169638888730000289299600000248637764000000000000002579779844677200888638877640026567889960243887632103877777764331000"
+      }
+     ]
+    },
+    {
+     "id": "R11_breeze:6",
+     "text": "사랑하는 마음은 사라지지 않아요. 안녕, 또 만나요!",
+     "before": [
+      "glow:mer",
+      "mer:hop",
+      "confetti",
+      "finale"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "mer",
+       "text": "사랑하는 마음은 사라지지 않아요. 안녕, 또 만나요!",
+       "emotion": "happy",
+       "direction": "[warm, bright, free, happy farewell, voice returned]",
+       "clip": "voice/mer_04c8a553c9.mp3",
+       "dur": 4.56,
+       "lead": 0.075,
+       "tail": 0.136,
+       "env": "0000389797899798898887777877798987775421256688834673249655445666554443222100000000000000067888999997761000000001989987999977889988721000"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vo": {},
+ "cut": {
+  "scenes": [],
+  "lines": [
+   "사랑하는 마음으로 양보하면, 그 마음은 좋은 일이 되어 남아요."
+  ]
+ }
+}

@@ -1,0 +1,1843 @@
+{
+ "tale": "unicorn",
+ "title": "유니콘을 찾아서",
+ "source": "톡톡 동화극장 tales/unicorn/read_script_el.json (voices: audio/el/unicorn/)",
+ "gaps": {
+  "line": 0.7,
+  "scene": 1.5,
+  "seg": 0.12
+ },
+ "envHz": 30,
+ "scenes": [
+  {
+   "key": "R01_hill",
+   "card": "설렘",
+   "set": "uc_bg2_hill",
+   "enter": [
+    "uni:look:hide_cloud:left",
+    "uni:at:800,365:0.6",
+    "fg:cloud_hill:790,372",
+    "kid:look:stand",
+    "kid:at:300",
+    "fg:grass_flowers:110,600",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R01_hill:1",
+     "text": "언덕 위에 다현이가 서 있어요. 하늘을 올려다보고 있어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "언덕 위에 다현이가 서 있어요. 하늘을 올려다보고 있어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/40ccbdd514.mp3",
+       "dur": 5.435,
+       "lead": 0.03,
+       "tail": 0.0,
+       "env": "2777885899521544455446665221001355532798889711542001144599972221145544333332110000000000000000000001556999997289787655321205788766885288501630155411100144333322211"
+      }
+     ]
+    },
+    {
+     "id": "R01_hill:2",
+     "text": "파란 하늘에 하얀 구름이 두둥실 떠가고, 풀잎은 살랑살랑 흔들렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "파란 하늘에 하얀 구름이 두둥실 떠가고, 풀잎은 살랑살랑 흔들렸어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_c61787339d.mp3",
+       "dur": 6.24,
+       "lead": 0.051,
+       "tail": 0.117,
+       "env": "0146788499999699999855877777654556766788987983374364555661022241257777852227630066512554101456642000000000000001698872001399899984135245567776572158766564473589868875531000243322222110000"
+      }
+     ]
+    },
+    {
+     "id": "R01_hill:3",
+     "text": "다현이가 혼잣말을 했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이가 혼잣말을 했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/7977f9ccd6.mp3",
+       "dur": 2.137,
+       "lead": 0.039,
+       "tail": 0.0,
+       "env": "0134766889899612554455431000899739957998634653441111154433333221"
+      }
+     ]
+    },
+    {
+     "id": "R01_hill:4",
+     "text": "진짜 유니콘을 만나고 싶어요.",
+     "before": [
+      "kid:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "kid",
+       "text": "진짜 유니콘을 만나고 싶어요.",
+       "emotion": null,
+       "direction": "[child, wishful, bright, dreamy]",
+       "clip": "voice/kid_d896f1b9a3.mp3",
+       "dur": 2.96,
+       "lead": 0.136,
+       "tail": 0.279,
+       "env": "0000035357760000157545431100147743491012973886169842239951974410013777665332210000000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_hill:5",
+     "text": "다현이는 바람에 떨어진 꽃 한 송이를 살며시 주워 바구니에 쏙 넣었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이는 바람에 떨어진 꽃 한 송이를 살며시 주워 바구니에 쏙 넣었어요.",
+       "emotion": null,
+       "direction": "[warm, playful, light, storybook tone]",
+       "clip": "voice/b2fceec77f.mp3",
+       "dur": 6.021,
+       "lead": 0.042,
+       "tail": 0.0,
+       "env": "014566678888866555678786321003688589999961099879871227889898840285103489842299755535655543113438878996333841221244755652100000000014664026676555531232574100136555554111004332322222"
+      }
+     ]
+    },
+    {
+     "id": "R01_hill:6",
+     "text": "다현이는 구름 나라로 올라가 보기로 했어요.",
+     "before": [
+      "kid:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이는 구름 나라로 올라가 보기로 했어요.",
+       "emotion": null,
+       "direction": "[hopeful, brightening, slow]",
+       "clip": "voice/7e73daafa0.mp3",
+       "dur": 3.292,
+       "lead": 0.035,
+       "tail": 0.0,
+       "env": "01456668898999776667899874321001288899888999788852777887548777699727862364127155442100044333333321"
+      }
+     ]
+    },
+    {
+     "id": "R01_hill:7",
+     "text": "다현이는 간식 바구니를 들고 사뿐사뿐 언덕을 올라갔어요.",
+     "before": [
+      "kid:look:walk:right",
+      "kid:walk:520,1800"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이는 간식 바구니를 들고 사뿐사뿐 언덕을 올라갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/e52748fbce.mp3",
+       "dur": 5.038,
+       "lead": 0.037,
+       "tail": 0.0,
+       "env": "0134666789888867655677753220157779758510079841999995487413655411489884320001254000146678777415710000465556766104865774997199866655662652110043222222211"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R02_cloudland",
+   "card": "구름 나라",
+   "set": "uc_bg2_cloudland",
+   "enter": [
+    "uni:look:peek_cloud_horn:left",
+    "uni:at:1060,FL+30",
+    "fg:cloud_bank:985,FL+60",
+    "cloud:at:620,FL-50",
+    "sheep:look:cry:left",
+    "sheep:at:620,CLOUD_TOP",
+    "kid:look:walk:right",
+    "kid:at:280",
+    "fg:cloud_wisp:110,600",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R02_cloudland:1",
+     "text": "다현이가 언덕을 올라 구름 나라에 다다랐어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이가 언덕을 올라 구름 나라에 다다랐어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/d614e68b35.mp3",
+       "dur": 3.653,
+       "lead": 0.037,
+       "tail": 0.0,
+       "env": "0256767888998511655566652098789699816988966665576665544310124968877889875645556503555136535411001443333332211"
+      }
+     ]
+    },
+    {
+     "id": "R02_cloudland:2",
+     "text": "구름 섬에 양 한 마리가 혼자 앉아 있어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "구름 섬에 양 한 마리가 혼자 앉아 있어요.",
+       "emotion": null,
+       "direction": "[gentle, a little curious, slow]",
+       "clip": "voice/nar_fecc1e6b65.mp3",
+       "dur": 3.36,
+       "lead": 0.054,
+       "tail": 0.107,
+       "env": "0113869999844996898898645321249976786787889887585117877641113676218764554415676311013433222221110000"
+      }
+     ]
+    },
+    {
+     "id": "R02_cloudland:3",
+     "text": "양은 길을 잃어 훌쩍훌쩍 울고 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "양은 길을 잃어 훌쩍훌쩍 울고 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_4a81519afd.mp3",
+       "dur": 3.68,
+       "lead": 0.07,
+       "tail": 0.244,
+       "env": "00588667889989998653012649759996896177776621222461003851032560015651026777415997222341211134433322211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_cloudland:4",
+     "text": "훌쩍… 집에 어떻게 가지…",
+     "before": [
+      "pop:sheep,훌쩍…"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "sheep",
+       "text": "훌쩍… 집에 어떻게 가지…",
+       "emotion": "sad",
+       "direction": "[small sheep, sniffling, lost, soft, not wailing]",
+       "clip": "voice/sheep_08e2d6509b.mp3",
+       "dur": 4.96,
+       "lead": 0.087,
+       "tail": 0.235,
+       "env": "0000233310000000134431000000000000001332890000258954663110000000000099902123310000000000000000000377741089996660002770073531233581059628831100000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_cloudland:5",
+     "text": "다현이가 양 아래에서 두 팔을 벌렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이가 양 아래에서 두 팔을 벌렸어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/5945d3d95f.mp3",
+       "dur": 3.302,
+       "lead": 0.033,
+       "tail": 0.0,
+       "env": "024577889988751267777543200189999988666579987651228777543102439710245582687511466567412113432222211"
+      }
+     ]
+    },
+    {
+     "id": "R02_cloudland:6",
+     "text": "괜찮아, 내가 받아 줄게!",
+     "before": [
+      "kid:walk:470,900",
+      "kid:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "kid",
+       "text": "괜찮아, 내가 받아 줄게!",
+       "emotion": "happy",
+       "direction": "[child, warm, brave, encouraging, bright]",
+       "clip": "voice/kid_6710707171.mp3",
+       "dur": 2.48,
+       "lead": 0.134,
+       "tail": 0.234,
+       "env": "00001236740159827966675332100000110149943970145626971266400013322100000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_cloudland:7",
+     "text": "양이 폴짝 뛰어내렸어요!",
+     "before": [
+      "fx:hop",
+      "cut:uc_cut2_sheep_jump",
+      "sheep:look:jump:left",
+      "sheep:jump:kid+150",
+      "snd:boing:.6:250"
+     ],
+     "after": [
+      "pop:sheep,폴짝!"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "양이 폴짝 뛰어내렸어요!",
+       "emotion": "toneup",
+       "direction": "[bouncy, bright, surprised and happy]",
+       "clip": "voice/nar_005fe1efc4.mp3",
+       "dur": 2.4,
+       "lead": 0.102,
+       "tail": 0.199,
+       "env": "000386789966720000123982100693100299875696793110598777677766543110000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_cloudland:8",
+     "text": "양은 폭신폭신 구름을 미끄러져, 다현이 품에 폭, 안겼어요.",
+     "before": [
+      "sheep:look:happy:left",
+      "sheep:hop",
+      "kid:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "양은 폭신폭신 구름을 미끄러져, 다현이 품에 폭, 안겼어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/c8af62b9fa.mp3",
+       "dur": 5.585,
+       "lead": 0.041,
+       "tail": 0.0,
+       "env": "05876589999999911125033426764115223229997116668788875441002554554111676652000001100000001245666888789830011154445666321100122697300001000001303366775586321105543322221"
+      }
+     ]
+    },
+    {
+     "id": "R02_cloudland:9",
+     "text": "같이 가자!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "kid",
+       "text": "같이 가자!",
+       "emotion": "happy",
+       "direction": "[child, warm, cheerful, inviting]",
+       "clip": "voice/kid_9bd3bd4baa.mp3",
+       "dur": 1.2,
+       "lead": 0.067,
+       "tail": 0.249,
+       "env": "002473003862996029979764221000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R03_path",
+   "card": "길 찾기",
+   "set": "uc_bg2_cloudland",
+   "enter": [
+    "uni:look:peek_cloud_horn:left",
+    "uni:at:935,FL+2",
+    "home:at:880,FL+6",
+    "kid:look:walk:right",
+    "kid:at:150",
+    "sheep:look:happy:right",
+    "sheep:at:300",
+    "fg:cloud_wisp:110,600",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R03_path:1",
+     "text": "다현이와 양은 손을 잡고 구름 길을 걸었어요.",
+     "before": [
+      "follow:660",
+      "kid:walk:560,2500",
+      "sheep:walk:700,2500"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이와 양은 손을 잡고 구름 길을 걸었어요.",
+       "emotion": null,
+       "direction": "[warm, steady, walking rhythm, slow]",
+       "clip": "voice/efaacf0c57.mp3",
+       "dur": 3.644,
+       "lead": 0.03,
+       "tail": 0.0,
+       "env": "0457667877888777665401986567899999454432327999988449710000258966430022497998830497397612234443110034333333221"
+      }
+     ]
+    },
+    {
+     "id": "R03_path:2",
+     "text": "구름 길은 폭신폭신, 걸을 때마다 발밑이 통통 튀었어요.",
+     "before": [
+      "kid:hop",
+      "sheep:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "구름 길은 폭신폭신, 걸을 때마다 발밑이 통통 튀었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_921c95fbf5.mp3",
+       "dur": 5.28,
+       "lead": 0.054,
+       "tail": 0.115,
+       "env": "01149699972019929999997420126112323223434311440132222432111100000000100124884985109889988308766776114666556750024710111353102269911342986111116654433222110000"
+      }
+     ]
+    },
+    {
+     "id": "R03_path:3",
+     "text": "저 멀리 작은 지붕이 보였어요. 양이 귀를 쫑긋 세웠지요.",
+     "before": [
+      "sheep:wiggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "저 멀리 작은 지붕이 보였어요. 양이 귀를 쫑긋 세웠지요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_bc8cbd5f7e.mp3",
+       "dur": 5.2,
+       "lead": 0.03,
+       "tail": 0.069,
+       "env": "012224688989766656547878743101246675179785134595148889941466541111134333322110000000000000006986578999884202369378730012654420058400011257861001223211000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_path:4",
+     "text": "고마워! 이제 집이 보여!",
+     "before": [
+      "sheep:turn:left",
+      "sheep:hop",
+      "fx:sparkle",
+      "snd:ding_glock:.7:400"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "sheep",
+       "text": "고마워! 이제 집이 보여!",
+       "emotion": "happy",
+       "direction": "[small sheep, overjoyed, bright, bouncy]",
+       "clip": "voice/sheep_707d1a66ba.mp3",
+       "dur": 2.64,
+       "lead": 0.114,
+       "tail": 0.247,
+       "env": "0003258862499998999985443103432111100475177101357167200686878998875432100000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_path:5",
+     "text": "양은 집으로 돌아갔어요. 유니콘은 아직 보이지 않아요.",
+     "before": [
+      "sheep:walk:790,600",
+      "sheep:turn:left",
+      "sheep:hop",
+      "kid:look:wave",
+      "kid:hop"
+     ],
+     "after": [
+      "sheep:turn:right",
+      "sheep:behind:home",
+      "sheep:walk:880,800",
+      "sheep:hide"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "양은 집으로 돌아갔어요. 유니콘은 아직 보이지 않아요.",
+       "emotion": null,
+       "direction": "[gentle, a soft pause after 돌아갔어요, slightly wistful]",
+       "clip": "voice/nar_086a2c3ae5.mp3",
+       "dur": 4.4,
+       "lead": 0.075,
+       "tail": 0.065,
+       "env": "004876579999999313588248688421566773662111054333322111000000000000000588994002698899999974202464155100137777213844543444433322210000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04_forest",
+   "card": "별빛 숲",
+   "set": "uc_bg2_night_forest",
+   "enter": [
+    "uni:look:peek_tree:right",
+    "uni:at:30,FL-10",
+    "fg:tree_trunk:70,FL+40",
+    "bush:at:840,FL-6",
+    "deer:look:hurt:left",
+    "deer:at:690",
+    "kid:look:walk:right",
+    "kid:at:200",
+    "fg:pine_branch:900,210",
+    "fg:fern_night:70,600",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04_forest:1",
+     "text": "밤이 되자, 다현이는 별빛 숲으로 들어갔어요.",
+     "before": [
+      "kid:walk:400,1200"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "밤이 되자, 다현이는 별빛 숲으로 들어갔어요.",
+       "emotion": null,
+       "direction": "[hushed, calm, a little mysterious, slow]",
+       "clip": "voice/31bc719ed4.mp3",
+       "dur": 3.954,
+       "lead": 0.042,
+       "tail": 0.0,
+       "env": "0246869999459741167767545421000000002677777888888776899887554210026995108941116310129767888611453987285110025443333322"
+      }
+     ]
+    },
+    {
+     "id": "R04_forest:2",
+     "text": "별빛이 반짝반짝, 나뭇잎 사이로 쏟아져 내렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "별빛이 반짝반짝, 나뭇잎 사이로 쏟아져 내렸어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_17e636e395.mp3",
+       "dur": 4.32,
+       "lead": 0.038,
+       "tail": 0.091,
+       "env": "014899103971034378611676433002364100187431011332100000000000005765679789931113766665167776111785799359996643531100144333222111000"
+      }
+     ]
+    },
+    {
+     "id": "R04_forest:3",
+     "text": "다현이는 숲속에서 아픈 사슴을 만났어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이는 숲속에서 아픈 사슴을 만났어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/3b38f22ed6.mp3",
+       "dur": 3.615,
+       "lead": 0.03,
+       "tail": 0.0,
+       "env": "024655788888655556777743332001273111587429961146666555530456300129997135551216889985544445531110443333333321"
+      }
+     ]
+    },
+    {
+     "id": "R04_forest:4",
+     "text": "아야, 아야…",
+     "before": [
+      "deer:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "deer",
+       "text": "아야, 아야…",
+       "emotion": "sad",
+       "direction": "[gentle deer, soft small ouch, hurting a little, not crying]",
+       "clip": "voice/deer_f1503b0f99.mp3",
+       "dur": 8.16,
+       "lead": 0.234,
+       "tail": 0.257,
+       "env": "0000000214589999876332211110000103554546665454431100000000000000001156889999888862221100000000001576888997787322111315755687667655110000000000000004667999988643211113256666777775211100000000000000467777987789974321110202565566555455410000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_forest:5",
+     "text": "사슴 다리에 가시가 박혔어요.",
+     "before": [
+      "thorns:show"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "사슴 다리에 가시가 박혔어요.",
+       "emotion": null,
+       "direction": "[kind, caring, clear, a tiny pause before 톡]",
+       "clip": "voice/nar_ce4adc4a6a.mp3",
+       "dur": 2.633,
+       "lead": 0.072,
+       "tail": 0.043,
+       "env": "0000000036861478878998399998999981456764367479617610234211115433333232221100000"
+      }
+     ]
+    },
+    {
+     "id": "R04_forest:6",
+     "text": "다현이는 살살, 조심조심 가시를 하나씩 뽑았어요. 쏙, 쏙, 쏙!",
+     "before": [
+      "cut:uc_cut2_thorns"
+     ],
+     "after": [
+      "thorns:pull"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이는 살살, 조심조심 가시를 하나씩 뽑았어요. 쏙, 쏙, 쏙!",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/7b63551f36.mp3",
+       "dur": 7.404,
+       "lead": 0.037,
+       "tail": 0.0,
+       "env": "013456677776655455578995322210057999971125554445774000000000000337885559999943975333287888765123555333262566334366874133272001971674100034322211100000000000000000000111396100000000000000000001111783000000000000000000112794"
+      }
+     ]
+    },
+    {
+     "id": "R04_forest:7",
+     "text": "가시 세 개를 모두 뺐어요!",
+     "before": [
+      "fx:sparkle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "가시 세 개를 모두 뺐어요!",
+       "emotion": "happy",
+       "direction": "[bright, relieved, cheerful]",
+       "clip": "voice/nar_b943b91a5a.mp3",
+       "dur": 2.32,
+       "lead": 0.055,
+       "tail": 0.21,
+       "env": "002767434762236885196636898843358998298101973100699767765533110000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_forest:8",
+     "text": "고마워! 이제 하나도 안 아파.",
+     "before": [
+      "deer:look:relief:left",
+      "deer:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "deer",
+       "text": "고마워! 이제 하나도 안 아파.",
+       "emotion": "happy",
+       "direction": "[gentle deer, relieved, warm, smiling]",
+       "clip": "voice/deer_8076c51b68.mp3",
+       "dur": 2.64,
+       "lead": 0.078,
+       "tail": 0.163,
+       "env": "0022587998977778876432100000000000023635884444555579994299745675100147431000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R05_antlers",
+   "card": "사슴의 뿔",
+   "set": "uc_bg2_night_forest",
+   "enter": [
+    "uni:look:peek_tree:right",
+    "uni:at:30,FL-10",
+    "fg:tree_trunk:70,FL+40",
+    "bush:at:840,FL-6",
+    "deer:look:relief:left",
+    "deer:at:690",
+    "kid:look:sad:right",
+    "kid:at:400",
+    "fg:pine_branch:900,210",
+    "fg:fern_night:70,600",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R05_antlers:1",
+     "text": "가시를 뺀 뒤에도, 다현이는 숲에서 사슴 곁에 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "가시를 뺀 뒤에도, 다현이는 숲에서 사슴 곁에 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/e8b08e4056.mp3",
+       "dur": 4.829,
+       "lead": 0.031,
+       "tail": 0.0,
+       "env": "033777545998994019997882328787772048899544321000000003576788798655689888432210022810039951179988745311576721279986971023864211562111254444444322"
+      }
+     ]
+    },
+    {
+     "id": "R05_antlers:2",
+     "text": "다현이는 사슴의 작은 뿔을 가만히 보았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이는 사슴의 작은 뿔을 가만히 보았어요.",
+       "emotion": null,
+       "direction": "[soft, slow, a thoughtful pause]",
+       "clip": "voice/597fa46a6e.mp3",
+       "dur": 4.044,
+       "lead": 0.03,
+       "tail": 0.0,
+       "env": "0245666789899877766667776543322100017785216999999981135665516989830145425546756300023555456567768982112655411102433222211"
+      }
+     ]
+    },
+    {
+     "id": "R05_antlers:3",
+     "text": "유니콘은… 아니구나.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "kid",
+       "text": "유니콘은… 아니구나.",
+       "emotion": "sad",
+       "direction": "[child, quietly disappointed, a pause after 유니콘은, gentle]",
+       "clip": "voice/kid_2d9c9ccf21.mp3",
+       "dur": 2.88,
+       "lead": 0.086,
+       "tail": 0.041,
+       "env": "00038999766100021675334454444444443310000000000000000000113455799500367667877852110000"
+      }
+     ]
+    },
+    {
+     "id": "R05_antlers:4",
+     "text": "사슴은 고개를 끄덕끄덕 인사하고, 사뿐사뿐 숲속으로 돌아갔어요.",
+     "before": [
+      "deer:hop"
+     ],
+     "after": [
+      "deer:turn:right",
+      "deer:walk:1000,1800",
+      "deer:hide"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "사슴은 고개를 끄덕끄덕 인사하고, 사뿐사뿐 숲속으로 돌아갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_01674d71a6.mp3",
+       "dur": 5.84,
+       "lead": 0.085,
+       "tail": 0.228,
+       "env": "0001498314999989898895429825993699510371297750000295189732445541145434431013576320000000000035300016788873165000013322100000001262112897249489712485874563100034322211100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06_waterfall",
+   "card": "무지개 폭포",
+   "set": "uc_bg2_waterfall",
+   "enter": [
+    "rainbow:at:690,400",
+    "uni:look:peek_spray:left",
+    "uni:at:900,472",
+    "fg:spray:890,545",
+    "horse:look:hungry:left",
+    "horse:at:470",
+    "kid:look:walk:right",
+    "kid:at:60",
+    "fg:grass_flowers:30,600",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06_waterfall:1",
+     "text": "숲을 지나는 사이 어느새 아침이 밝았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "숲을 지나는 사이 어느새 아침이 밝았어요.",
+       "emotion": null,
+       "direction": "[calm, gentle, soft morning]",
+       "clip": "voice/nar_8f0b40ac6c.mp3",
+       "dur": 4.0,
+       "lead": 0.13,
+       "tail": 0.216,
+       "env": "000001337200499973559898899987213676666666654210001113797766311166543111135650056399991355531541110155444333210000000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_waterfall:2",
+     "text": "쏴아아, 커다란 폭포 소리가 들려왔어요.",
+     "before": [
+      "kid:walk:250,800",
+      "basket:show"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "쏴아아, 커다란 폭포 소리가 들려왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_f62d4b7bf8.mp3",
+       "dur": 3.76,
+       "lead": 0.069,
+       "tail": 0.081,
+       "env": "0001112467887766675554322111111000000002111226785299399451001520001992116865729941377687764310004443333332211000"
+      }
+     ]
+    },
+    {
+     "id": "R06_waterfall:3",
+     "text": "다현이는 숲을 떠나 폭포 앞에 다다랐어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이는 숲을 떠나 폭포 앞에 다다랐어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/f9fb21478f.mp3",
+       "dur": 3.503,
+       "lead": 0.031,
+       "tail": 0.0,
+       "env": "034667888986566999973322100134910129981049767789997665310036910021899981012674266614764641111344333332211"
+      }
+     ]
+    },
+    {
+     "id": "R06_waterfall:4",
+     "text": "폭포 위에 무지개가 떠 있어요. 말 한 마리가 서 있어요.",
+     "before": [
+      "follow:840,1600"
+     ],
+     "after": [
+      "follow:420,1600"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "폭포 위에 무지개가 떠 있어요. 말 한 마리가 서 있어요.",
+       "emotion": null,
+       "direction": "[bright, wondering, slow]",
+       "clip": "voice/nar_dac91bcfd8.mp3",
+       "dur": 4.4,
+       "lead": 0.055,
+       "tail": 0.083,
+       "env": "001851001798899999999996443578425966982794007665311014443333333221000000000000004888986766677877478516766412237872111044332211110000"
+      }
+     ]
+    },
+    {
+     "id": "R06_waterfall:5",
+     "text": "물방울이 반짝반짝 튀고, 무지개는 알록달록 빛났지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "물방울이 반짝반짝 튀고, 무지개는 알록달록 빛났지요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_2a6170bcb0.mp3",
+       "dur": 4.72,
+       "lead": 0.055,
+       "tail": 0.083,
+       "env": "017997009998998399811576333012654000598941772001418401167663200000000001577225726975666567730556666599400069866681003587666620001145332221000"
+      }
+     ]
+    },
+    {
+     "id": "R06_waterfall:6",
+     "text": "말의 배에서 소리가 났어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "말의 배에서 소리가 났어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_195df3a0b9.mp3",
+       "dur": 2.16,
+       "lead": 0.057,
+       "tail": 0.101,
+       "env": "0157667689971598888722166665311223829407888531111254333332210000"
+      }
+     ]
+    },
+    {
+     "id": "R06_waterfall:7",
+     "text": "꼬르륵…",
+     "before": [
+      "horse:hop",
+      "pop:horse,꼬르륵…",
+      "snd:stomach_growl:.6"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "horse",
+       "text": "꼬르륵…",
+       "emotion": "sad",
+       "direction": "[young horse, a hungry tummy-rumble sound, sheepish, soft]",
+       "clip": "voice/horse_bae05e7d7b.mp3",
+       "dur": 1.19,
+       "lead": 0.033,
+       "tail": 0.078,
+       "env": "02487755994389400000001015733210000"
+      }
+     ]
+    },
+    {
+     "id": "R06_waterfall:8",
+     "text": "말은 다현이의 간식 바구니를 보고 있어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "말은 다현이의 간식 바구니를 보고 있어요.",
+       "emotion": null,
+       "direction": "[gentle, a little playful, slow]",
+       "clip": "voice/nar_6b047bb683.mp3",
+       "dur": 3.2,
+       "lead": 0.046,
+       "tail": 0.121,
+       "env": "035877739998996443211566767998899998512666677348200298517867646620054116542110023223333222100000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R07_snack",
+   "card": "간식 나누기",
+   "set": "uc_bg2_waterfall",
+   "enter": [
+    "rainbow:at:690,400",
+    "uni:look:peek_spray:left",
+    "uni:at:900,472",
+    "fg:spray:890,545",
+    "horse:look:hungry:left",
+    "horse:at:470",
+    "kid:look:walk:right",
+    "kid:at:250",
+    "basket:at:335",
+    "fg:grass_flowers:30,600",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R07_snack:1",
+     "text": "폭포 앞에서, 다현이가 배고픈 말에게 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "폭포 앞에서, 다현이가 배고픈 말에게 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/b406d70a50.mp3",
+       "dur": 4.19,
+       "lead": 0.035,
+       "tail": 0.0,
+       "env": "01581001299984001675112555544332110000000003566789899741167766321100389719820036999985664775115676665335656457421114543333221"
+      }
+     ]
+    },
+    {
+     "id": "R07_snack:2",
+     "text": "자, 같이 먹자.",
+     "before": [
+      "kid:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "kid",
+       "text": "자, 같이 먹자.",
+       "emotion": "happy",
+       "direction": "[child, kind, warm, offering]",
+       "clip": "voice/kid_868b763662.mp3",
+       "dur": 1.77,
+       "lead": 0.151,
+       "tail": 0.081,
+       "env": "00000146788765431100000279101493495100001897764310000"
+      }
+     ]
+    },
+    {
+     "id": "R07_snack:3",
+     "text": "다현이는 바구니를 열어 간식을 반으로 똑 나누었어요.",
+     "before": [
+      "fx:paper_up",
+      "basket:move:310,1000"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이는 바구니를 열어 간식을 반으로 똑 나누었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/73bad6e24b.mp3",
+       "dur": 4.306,
+       "lead": 0.041,
+       "tail": 0.0,
+       "env": "012365677888876667897875332015783299999949997566534677764320034666673428219886413554555544774100067610004555666897721110333222211"
+      }
+     ]
+    },
+    {
+     "id": "R07_snack:4",
+     "text": "말은 간식을 냠냠 맛있게 먹었어요.",
+     "before": [
+      "horse:look:happy:left",
+      "pop:horse,냠냠",
+      "horse:hop:3",
+      "snd:horse_neigh_1:.5:600"
+     ],
+     "after": [
+      "basket:hide"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "말은 간식을 냠냠 맛있게 먹었어요.",
+       "emotion": "happy",
+       "direction": "[warm, playful, munching rhythm]",
+       "clip": "voice/nar_c852795205.mp3",
+       "dur": 3.6,
+       "lead": 0.057,
+       "tail": 0.13,
+       "env": "016778739999999743440376678833671698787444444554444456322100000001355952340007889675285110046544343221100000"
+      }
+     ]
+    },
+    {
+     "id": "R07_snack:5",
+     "text": "고마워! 정말 맛있었어.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "horse",
+       "text": "고마워! 정말 맛있었어.",
+       "emotion": "happy",
+       "direction": "[young horse, cheerful, grateful, bright]",
+       "clip": "voice/horse_094e7a955e.mp3",
+       "dur": 2.72,
+       "lead": 0.081,
+       "tail": 0.214,
+       "env": "001101169869989999998887653210000003622668766977477545663126722323776543221000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_snack:6",
+     "text": "너도… 유니콘은 아니구나.",
+     "before": [
+      "kid:look:sad:right"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "kid",
+       "text": "너도… 유니콘은 아니구나.",
+       "emotion": "sad",
+       "direction": "[child, quietly disappointed, a pause after 너도, gentle]",
+       "clip": "voice/kid_277367f92c.mp3",
+       "dur": 3.36,
+       "lead": 0.048,
+       "tail": 0.204,
+       "env": "0132454440016666554333332100000000000000000001469995500021965455796321235459940037888664463100000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_snack:7",
+     "text": "말은 히힝 인사하고, 다그닥다그닥 무지개 너머로 달려갔어요.",
+     "before": [
+      "horse:hop"
+     ],
+     "after": [
+      "horse:turn:right",
+      "horse:walk:1100,1800",
+      "horse:hide",
+      "follow:840,1400",
+      "follow:420,1200"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "말은 히힝 인사하고, 다그닥다그닥 무지개 너머로 달려갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_ab1e236c5e.mp3",
+       "dur": 5.04,
+       "lead": 0.059,
+       "tail": 0.085,
+       "env": "0057787659998889511328532364211102218877616977655201666840000000000695174494100005412215410000000000568823958998986667748852566899975741000433222211000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R08_road",
+   "card": "빈 길",
+   "set": "uc_bg2_dusk_road",
+   "enter": [
+    "fg:bare_branch:150,236",
+    "kid:look:tired:left",
+    "kid:at:760",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R08_road:1",
+     "text": "다현이는 말과 헤어져 혼자 길로 나왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이는 말과 헤어져 혼자 길로 나왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/88b0b37819.mp3",
+       "dur": 3.475,
+       "lead": 0.031,
+       "tail": 0.0,
+       "env": "02576778989876555576753210677777199874259876630246655555432111299842885133267669965544454111104433222211"
+      }
+     ]
+    },
+    {
+     "id": "R08_road:2",
+     "text": "해가 지고, 길은 텅 비었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "해가 지고, 길은 텅 비었어요.",
+       "emotion": null,
+       "direction": "[quiet, slow, calm, lonely but not scary]",
+       "clip": "voice/nar_1c2410cf3a.mp3",
+       "dur": 3.04,
+       "lead": 0.047,
+       "tail": 0.077,
+       "env": "0013991999812377102676666544310000000000123935677772034221689831535765212113444332222110000"
+      }
+     ]
+    },
+    {
+     "id": "R08_road:3",
+     "text": "바람만 휘이잉, 마른 나뭇가지를 흔들고 지나갔어요.",
+     "before": [
+      "fg:bare_branch:wiggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "바람만 휘이잉, 마른 나뭇가지를 흔들고 지나갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_ecc3076155.mp3",
+       "dur": 4.64,
+       "lead": 0.056,
+       "tail": 0.112,
+       "env": "0136866988999978888412664254433222111111100000000000000001678873999998766892108993168399833268736898423655540242666533421000233222211110000"
+      }
+     ]
+    },
+    {
+     "id": "R08_road:4",
+     "text": "진짜 유니콘은… 없나 봐.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "kid",
+       "text": "진짜 유니콘은… 없나 봐.",
+       "emotion": "sad",
+       "direction": "[child, tired, small voice, a pause after 유니콘은, not crying]",
+       "clip": "voice/kid_645d28c887.mp3",
+       "dur": 3.28,
+       "lead": 0.083,
+       "tail": 0.312,
+       "env": "00001344424998101576654222479952000101455679997731000000000000023445665666530001222210000000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_road:5",
+     "text": "다현이는 땅만 보며 터벅터벅 걸었어요.",
+     "before": [
+      "follow:430,3000",
+      "kid:walk:430,3000"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이는 땅만 보며 터벅터벅 걸었어요.",
+       "emotion": null,
+       "direction": "[slow, soft, trudging rhythm]",
+       "clip": "voice/127549fac9.mp3",
+       "dur": 4.798,
+       "lead": 0.041,
+       "tail": 0.0,
+       "env": "012345435767777655555556654322100478899999999963665566666555431110000000021111002543321100000000021112000332100000000000211142332111111332222211"
+      }
+     ]
+    },
+    {
+     "id": "R08_road:6",
+     "text": "다리는 무겁고, 눈은 자꾸 깜빡깜빡 감겼어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다리는 무겁고, 눈은 자꾸 깜빡깜빡 감겼어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_17524db028.mp3",
+       "dur": 4.32,
+       "lead": 0.068,
+       "tail": 0.08,
+       "env": "002567848999999853453167500000024755554442111110000165778998933443000135663000335410173002696301720043344434531111154433222111000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R09_steps",
+   "card": "사박사박",
+   "set": "uc_bg2_moon_night",
+   "enter": [
+    "uni:look:hide_bush:right",
+    "uni:at:745,FL-5",
+    "cbush:at:930,FL+20",
+    "kid:look:tired:left",
+    "kid:at:640",
+    "fg:fern_night:70,600",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R09_steps:1",
+     "text": "둥근 달이 두둥실 떠올라 길을 환하게 비추었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "둥근 달이 두둥실 떠올라 길을 환하게 비추었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_0f8d8c8d7a.mp3",
+       "dur": 4.16,
+       "lead": 0.042,
+       "tail": 0.121,
+       "env": "0117999958999979993768971122442689999734388610576355554444443100000001238279951235664338971792144003246420000443322221110000"
+      }
+     ]
+    },
+    {
+     "id": "R09_steps:2",
+     "text": "다현이는 그 길을 계속 걷고 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이는 그 길을 계속 걷고 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/829ffad6e2.mp3",
+       "dur": 3.022,
+       "lead": 0.03,
+       "tail": 0.0,
+       "env": "025667888998676556778643302369834994699999644133367325840324610016888411541100343333332221"
+      }
+     ]
+    },
+    {
+     "id": "R09_steps:3",
+     "text": "그때, 뒤에서 작은 소리가 났어요.",
+     "before": [
+      "follow:430,1000",
+      "kid:walk:500,1000"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그때, 뒤에서 작은 소리가 났어요.",
+       "emotion": null,
+       "direction": "[hushed, a pause after 그때, curious, building]",
+       "clip": "voice/nar_ad3575e791.mp3",
+       "dur": 2.96,
+       "lead": 0.057,
+       "tail": 0.088,
+       "env": "0038100069888754421000000000234899971178871024566506999422938608955531111244332332210000"
+      }
+     ]
+    },
+    {
+     "id": "R09_steps:4",
+     "text": "사박, 사박. 조용한 발소리가 점점 가까워졌어요.",
+     "before": [
+      "vo:steps",
+      "pop:830,FL-345,사박, 사박"
+     ],
+     "after": [
+      "vo:steps",
+      "pop:830,FL-345,사박, 사박"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "사박, 사박. 조용한 발소리가 점점 가까워졌어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_5397a06caf.mp3",
+       "dur": 4.72,
+       "lead": 0.037,
+       "tail": 0.052,
+       "env": "000156564015321000000000000013432001110000000000000000000144488999699994466522238617511556665431024469846967444641057989932622112243222111000"
+      }
+     ]
+    },
+    {
+     "id": "R09_steps:5",
+     "text": "다현이 뒤에 누가 왔을까요?",
+     "before": [
+      "follow:545,900",
+      "uni:look:stand:left",
+      "uni:at:930,FL",
+      "uni:walk:760,FL,1400",
+      "uni:glow"
+     ],
+     "after": [
+      "kid:look:walk:right",
+      "kid:hop",
+      "snd:swish:.45",
+      "cut:uc_cut2_turn"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이 뒤에 누가 왔을까요?",
+       "emotion": null,
+       "direction": "[soft, hushed, playful suspense, a question to the listener]",
+       "clip": "voice/bb323bf9a3.mp3",
+       "dur": 2.17,
+       "lead": 0.028,
+       "tail": 0.0,
+       "env": "05999788964794034237765543321000004450777676223452007587667886631"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R10_unicorn",
+   "card": "진짜 유니콘",
+   "set": "uc_bg2_moon_night",
+   "enter": [
+    "halo:at:878,moon",
+    "kid:look:stand",
+    "kid:at:420",
+    "uni:look:stand:left",
+    "uni:at:720",
+    "cam:moon"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R10_unicorn:1",
+     "text": "달빛 아래, 하얀 유니콘이 서 있었어요.",
+     "before": [
+      "uni:fade:in",
+      "uni:glow",
+      "halo:fade:in",
+      "classical:arabesque_box"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "달빛 아래, 하얀 유니콘이 서 있었어요.",
+       "emotion": "toneup",
+       "direction": "[wondering, warm, rising, a soft pause after 달빛 아래]",
+       "clip": "voice/nar_89d116ba54.mp3",
+       "dur": 3.65,
+       "lead": 0.072,
+       "tail": 0.21,
+       "env": "0014555551000596159764355576421110000000000001368766779979956889971042998962257641156221116554433333210000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_unicorn:2",
+     "text": "유니콘이 다현이에게 다정하게 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "유니콘이 다현이에게 다정하게 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/de35e4d3c2.mp3",
+       "dur": 3.27,
+       "lead": 0.04,
+       "tail": 0.0,
+       "env": "04789997111228766666576332201444555666655444311245664210035665159989986166655554353110024433222211"
+      }
+     ]
+    },
+    {
+     "id": "R10_unicorn:3",
+     "text": "나는 계속 여기 있었어.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "uni",
+       "text": "나는 계속 여기 있었어.",
+       "emotion": null,
+       "direction": "[soft, gentle, warm, slow, kind voice]",
+       "clip": "voice/uni_b5190d9185.mp3",
+       "dur": 2.24,
+       "lead": 0.064,
+       "tail": 0.064,
+       "env": "0089888999889887533210034887426934998873499742227332221275543311000"
+      }
+     ]
+    },
+    {
+     "id": "R10_unicorn:4",
+     "text": "네가 친절한 걸 다 보고 있었어.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "uni",
+       "text": "네가 친절한 걸 다 보고 있었어.",
+       "emotion": "happy",
+       "direction": "[warm, tender, smiling, slow voice]",
+       "clip": "voice/uni_af80c37b3c.mp3",
+       "dur": 2.8,
+       "lead": 0.068,
+       "tail": 0.086,
+       "env": "007999578711333899479868788867987766677543002666787103983399752126521111065543311000"
+      }
+     ]
+    },
+    {
+     "id": "R10_unicorn:5",
+     "text": "양에게도, 사슴에게도, 말에게도 말이야.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "uni",
+       "text": "양에게도, 사슴에게도, 말에게도 말이야.",
+       "emotion": "happy",
+       "direction": "[warm, tender, smiling, slow voice]",
+       "clip": "voice/uni_33af3f64a2.mp3",
+       "dur": 3.6,
+       "lead": 0.072,
+       "tail": 0.121,
+       "env": "006977688997289821896876530000000103886114999873488306765330000000000009976876986299359788675377765442110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_unicorn:6",
+     "text": "유니콘…!",
+     "before": [
+      "kid:hop",
+      "fx:tada"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "kid",
+       "text": "유니콘…!",
+       "emotion": "toneup",
+       "direction": "[child, breathless wonder, joyful, a soft gasp]",
+       "clip": "voice/kid_4596165b64.mp3",
+       "dur": 1.42,
+       "lead": 0.209,
+       "tail": 0.065,
+       "env": "000000002345742258400079589989510111110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_unicorn:7",
+     "text": "다현이의 눈이 반짝반짝 빛났어요. 가슴이 콩닥콩닥 뛰었지요.",
+     "before": [
+      "uni:glow",
+      "fx:sparkle",
+      "pop:uni,반짝!",
+      "snd:shimmer:.7:500"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이의 눈이 반짝반짝 빛났어요. 가슴이 콩닥콩닥 뛰었지요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/41924883ba.mp3",
+       "dur": 5.788,
+       "lead": 0.042,
+       "tail": 0.0,
+       "env": "01345556799888876666433332478775210067993296100899711784001469889983111555444333332210000000000000000266521247768999721000231388723765421003178752554100000298864100223543221"
+      }
+     ]
+    },
+    {
+     "id": "R10_unicorn:8",
+     "text": "다현이는 유니콘을 꼭 안았어요.",
+     "before": [
+      "cut:uc_cut2_hug",
+      "kid:look:hug",
+      "kid:front",
+      "kid:walk:585,700",
+      "confetti",
+      "kid:hop",
+      "uni:hop",
+      "snd:chime_up:.5:500"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이는 유니콘을 꼭 안았어요.",
+       "emotion": "happy",
+       "direction": "[warm, joyful, storybook ending tone, slow]",
+       "clip": "voice/4d78729f10.mp3",
+       "dur": 3.01,
+       "lead": 0.029,
+       "tail": 0.059,
+       "env": "046765578898865556899886432100078999851012798999999831002666413144354577211015433222211000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R11_home",
+   "card": "집으로",
+   "set": "uc_bg2_hill",
+   "enter": [
+    "kid:look:walk:right",
+    "kid:at:360",
+    "uni:look:stand:left",
+    "uni:at:640",
+    "fg:grass_flowers:110,600",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R11_home:1",
+     "text": "다음 날 아침, 다현이는 유니콘과 함께 집 앞 언덕으로 돌아왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다음 날 아침, 다현이는 유니콘과 함께 집 앞 언덕으로 돌아왔어요.",
+       "emotion": null,
+       "direction": "[warm, calm, gentle storybook ending tone, slow]",
+       "clip": "voice/f8697bf497.mp3",
+       "dur": 5.213,
+       "lead": 0.041,
+       "tail": 0.0,
+       "env": "014778999998877552001232454321100000001246667888887565678778520079998630227887498658776400278777432100144719971557556658872185565322355655542110043322222211"
+      }
+     ]
+    },
+    {
+     "id": "R11_home:2",
+     "text": "다현이는 바구니 속 빨간 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이는 바구니 속 빨간 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
+       "emotion": "happy",
+       "direction": "[warm, tender, joyful, slow]",
+       "clip": "voice/de45d3f7cb.mp3",
+       "dur": 5.811,
+       "lead": 0.033,
+       "tail": 0.0,
+       "env": "024656566778888766556678887432200147741899998211169940005967525787501751001221776763320000047899951217989465565211344555443111333786688877222187201565266612355421100332222211"
+      }
+     ]
+    },
+    {
+     "id": "R11_home:3",
+     "text": "유니콘이 다현이에게 고맙다고 말했어요.",
+     "before": [
+      "finale"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "유니콘이 다현이에게 고맙다고 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/bdbff1dc4d.mp3",
+       "dur": 3.334,
+       "lead": 0.038,
+       "tail": 0.0,
+       "env": "0578999711227867778989433101455555677776544541135567510002188999610059951975545535311104444333332221"
+      }
+     ]
+    },
+    {
+     "id": "R11_home:4",
+     "text": "고마워, 정말 예뻐!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "uni",
+       "text": "고마워, 정말 예뻐!",
+       "emotion": "happy",
+       "direction": "[soft, warm, delighted, gentle voice]",
+       "clip": "voice/uni_b08146d33c.mp3",
+       "dur": 2.4,
+       "lead": 0.046,
+       "tail": 0.136,
+       "env": "043298999778777776666665311100000013679889999888688530000028565333200000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R_bed",
+   "card": "잘 자요",
+   "set": null,
+   "enter": [
+    "bed:open"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R_bed:1",
+     "text": "그날 밤, 다현이는 포근한 이불 속에 누웠어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그날 밤, 다현이는 포근한 이불 속에 누웠어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried, sleepy, soft]",
+       "clip": "voice/e2bf523f3d.mp3",
+       "dur": 4.032,
+       "lead": 0.036,
+       "tail": 0.0,
+       "env": "0349999872001655555433210000000134666787887666567888754301169238899996899994565219863211542135544333457641110044332222211"
+      }
+     ]
+    },
+    {
+     "id": "R_bed:2",
+     "text": "\"유니콘, 내일도 거기 있을 거지?\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "kid",
+       "text": "유니콘, 내일도 거기 있을 거지?",
+       "emotion": null,
+       "direction": "[child, sleepy, soft, dreamy]",
+       "clip": "voice/kid_95f29b8b04.mp3",
+       "dur": 3.12,
+       "lead": 0.054,
+       "tail": 0.263,
+       "env": "017998520033776322100000000000013599978994079987631002257411466421117730133301379741000000000"
+      }
+     ]
+    },
+    {
+     "id": "R_bed:3",
+     "text": "\"그럼. 언제나 여기 있어.\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "uni",
+       "text": "그럼. 언제나 여기 있어.",
+       "emotion": null,
+       "direction": "[soft, gentle, warm, slow, kind voice]",
+       "clip": "voice/uni_92bedb3a60.mp3",
+       "dur": 2.64,
+       "lead": 0.068,
+       "tail": 0.138,
+       "env": "0024797788768865210000000000000058789947978987766421298764378752110046532210000"
+      }
+     ]
+    },
+    {
+     "id": "R_bed:4",
+     "text": "창밖 언덕 위에서 유니콘 뿔이 반짝, 하늘에 별 하나가 켜졌어요.",
+     "before": [
+      "bed:star"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "창밖 언덕 위에서 유니콘 뿔이 반짝, 하늘에 별 하나가 켜졌어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried, sleepy, soft]",
+       "clip": "voice/nar_ae6cc05a0a.mp3",
+       "dur": 5.6,
+       "lead": 0.03,
+       "tail": 0.11,
+       "env": "002479986997110686678499954678877611156555554135898993032986200564850166422310012332000000000000000002598898588888652002247899767967993784132551651110055444332222110000"
+      }
+     ]
+    },
+    {
+     "id": "R_bed:5",
+     "text": "다현이는 친절한 마음을 꼭 안고 스르르 잠이 들었어요.",
+     "before": [
+      "bed:dim"
+     ],
+     "after": [
+      "bed:end"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이는 친절한 마음을 꼭 안고 스르르 잠이 들었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried, sleepy, soft]",
+       "clip": "voice/48f7c8d969.mp3",
+       "dur": 4.988,
+       "lead": 0.033,
+       "tail": 0.0,
+       "env": "01446677788887776666788865432000352999399969998985555665555554000256667772554433200015787531000000011438279862888877750235555678216354211003333222222"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vo": {
+  "steps": {
+   "clip": "voice/nar_9028431d27.mp3",
+   "dur": 3.92,
+   "lead": 0.193,
+   "tail": 0.292,
+   "env": "000000011399961299963200000000000000000000000000000115997620266632100000000000000000000000001124653203334311000000000"
+  }
+ },
+ "cut": {
+  "scenes": [],
+  "lines": [
+   "너도 누군가에게 친절하면, 너만의 유니콘을 만날 수 있답니다."
+  ]
+ }
+}

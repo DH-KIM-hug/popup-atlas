@@ -1,0 +1,2044 @@
+{
+ "tale": "rabbit",
+ "title": "토끼와 거북이",
+ "source": "톡톡 동화극장 tales/rabbit/read_script_el.json (voices: audio/el/rabbit/)",
+ "gaps": {
+  "line": 0.7,
+  "scene": 1.5,
+  "seg": 0.12
+ },
+ "envHz": 30,
+ "scenes": [
+  {
+   "key": "R01_morning",
+   "card": "숲속 아침",
+   "set": "village",
+   "enter": [
+    "turtle:at:200,500,1.25",
+    "rabbit:at:1150,500,1",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R01_morning:1",
+     "text": "숲속 마을에 아침이 왔어요.",
+     "before": [
+      "turtle:walk:330,500,2600"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "숲속 마을에 아침이 왔어요.",
+       "emotion": "happy:1.0",
+       "direction": "[calm, fresh, warm storytelling, morning]",
+       "clip": "voice/nar_1c1d4ad825.mp3",
+       "dur": 2.56,
+       "lead": 0.051,
+       "tail": 0.11,
+       "env": "0013881123598556698758886299888765210699500398556888897521003877777776432000"
+      }
+     ]
+    },
+    {
+     "id": "R01_morning:2",
+     "text": "해님이 방긋 떠오르고, 새들이 짹짹 노래했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "해님이 방긋 떠오르고, 새들이 짹짹 노래했어요.",
+       "emotion": null,
+       "direction": "[calm, fresh, warm storytelling, morning]",
+       "clip": "voice/nar_de77d97e51.mp3",
+       "dur": 4.48,
+       "lead": 0.053,
+       "tail": 0.102,
+       "env": "00178666786567771027886544100469600007877887157511079986310000000000012994069729888500038830000039961013699939998732100687777665332000"
+      }
+     ]
+    },
+    {
+     "id": "R01_morning:3",
+     "text": "거북이가 엉금엉금 산책해요.",
+     "before": [],
+     "after": [
+      "turtle:hop",
+      "turtle:neck:1.6"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "거북이가 엉금엉금 산책해요.",
+       "emotion": "happy:1.0",
+       "direction": "[calm, fresh, warm storytelling, morning]",
+       "clip": "voice/nar_8c672a59f8.mp3",
+       "dur": 3.04,
+       "lead": 0.075,
+       "tail": 0.073,
+       "env": "0032996147831585119998878510698765543688777665687655533575444321248540368200115777776432100"
+      }
+     ]
+    },
+    {
+     "id": "R01_morning:4",
+     "text": "\"안녕! 나는 거북이야.\"",
+     "before": [],
+     "after": [
+      "turtle:neck:1",
+      "rabbit:face:left"
+     ],
+     "segs": [
+      {
+       "who": "turtle",
+       "text": "안녕! 나는 거북이야.",
+       "emotion": "happy:1.0",
+       "direction": "[slow, friendly, calm, gentle, gentle warm older woman]",
+       "clip": "voice/turtle_c08eaa6bda.mp3",
+       "dur": 2.88,
+       "lead": 0.123,
+       "tail": 0.192,
+       "env": "00005788778889999964100000000000034888666788677675410123577205862016764422333200000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_morning:5",
+     "text": "깡충깡충 토끼도 왔어요.",
+     "before": [
+      "rabbit:walk:700,500,1100",
+      "fx:hop"
+     ],
+     "after": [
+      "rabbit:hop"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "깡충깡충 토끼도 왔어요.",
+       "emotion": "happy:1.0",
+       "direction": "[calm, fresh, warm storytelling, morning]",
+       "clip": "voice/nar_34036f0fcc.mp3",
+       "dur": 2.56,
+       "lead": 0.052,
+       "tail": 0.07,
+       "env": "0088657613678761177466302547754432000003693002997299997731101788887777544210"
+      }
+     ]
+    },
+    {
+     "id": "R01_morning:6",
+     "text": "\"안녕! 나는 깡충 토끼야!\"",
+     "before": [],
+     "after": [
+      "rabbit:hop"
+     ],
+     "segs": [
+      {
+       "who": "rabbit",
+       "text": "안녕! 나는 깡충 토끼야!",
+       "emotion": "happy:1.5",
+       "direction": "[bouncy, energetic, cocky, cheerful, young]",
+       "clip": "voice/rabbit_f46137db1b.mp3",
+       "dur": 2.64,
+       "lead": 0.053,
+       "tail": 0.232,
+       "env": "0064356899792211100000005597634788445410398633025654216700014978989863210000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R02_challenge",
+   "card": "달리기 약속",
+   "set": "village",
+   "enter": [
+    "turtle:at:330,500,1.25",
+    "rabbit:at:700,500,1",
+    "rabbit:face:left",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R02_challenge:1",
+     "text": "숲속 길에서 토끼와 거북이가 마주 섰어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "숲속 길에서 토끼와 거북이가 마주 섰어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_1483881418.mp3",
+       "dur": 3.92,
+       "lead": 0.051,
+       "tail": 0.122,
+       "env": "001249211279810026956876311688877642000039700025889999986105429920486214851058877634557702565577442125777777664321000"
+      }
+     ]
+    },
+    {
+     "id": "R02_challenge:2",
+     "text": "토끼는 거북이의 짧은 다리를 보고 킥킥 웃었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토끼는 거북이의 짧은 다리를 보고 킥킥 웃었어요.",
+       "emotion": null,
+       "direction": "[light, amused, storytelling]",
+       "clip": "voice/nar_24a7e4b5f9.mp3",
+       "dur": 4.56,
+       "lead": 0.068,
+       "tail": 0.107,
+       "env": "0029700029855788864455432014399325852147998600178789407867566882687398611686102699854200000248510000143950002275436862100077666665422000"
+      }
+     ]
+    },
+    {
+     "id": "R02_challenge:3",
+     "text": "토끼가 말했어요. \"느림보야, 나랑 달리기 할래?\"",
+     "before": [],
+     "after": [
+      "turtle:hop"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토끼가 말했어요.",
+       "emotion": null,
+       "direction": "[light, storytelling]",
+       "clip": "voice/nar_1577161b63.mp3",
+       "dur": 1.76,
+       "lead": 0.131,
+       "tail": 0.2,
+       "env": "0000458000499406998886558777387431015766666422000000"
+      },
+      {
+       "who": "rabbit",
+       "text": "느림보야, 나랑 달리기 할래?",
+       "emotion": "happy:1.3",
+       "direction": "[teasing, cocky, playful, challenging]",
+       "clip": "voice/rabbit_2644171f29.mp3",
+       "dur": 2.4,
+       "lead": 0.062,
+       "tail": 0.28,
+       "env": "015784986867978863210000000001489788656665277677594178554458982000000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_challenge:4",
+     "text": "거북이가 방긋 웃었어요. \"좋아!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "거북이가 방긋 웃었어요.",
+       "emotion": null,
+       "direction": "[warm, smiling, storytelling]",
+       "clip": "voice/nar_19bbba6642.mp3",
+       "dur": 2.48,
+       "lead": 0.067,
+       "tail": 0.085,
+       "env": "00429941795149830698887641002785554310037861010475477972100187766665322100"
+      },
+      {
+       "who": "turtle",
+       "text": "좋아!",
+       "emotion": "happy",
+       "direction": "[calm, unbothered, smiling, slow, friendly]",
+       "clip": "voice/turtle_457d440d71.mp3",
+       "dur": 0.88,
+       "lead": 0.082,
+       "tail": 0.246,
+       "env": "00014889999753210000000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_challenge:5",
+     "text": "\"느려도 괜찮아. 나는 끝까지 갈 거야.\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "turtle",
+       "text": "느려도 괜찮아. 나는 끝까지 갈 거야.",
+       "emotion": "happy",
+       "direction": "[calm, unbothered, smiling, slow, friendly]",
+       "clip": "voice/turtle_f65aae8891.mp3",
+       "dur": 3.6,
+       "lead": 0.06,
+       "tail": 0.213,
+       "env": "015799599917931256651213444444320000000000000000000277655676764100000396000089711730322200013322111000000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_challenge:6",
+     "text": "거북이는 느릿느릿 걸어도 한 번 마음먹으면 끝까지 하는 친구였거든요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "거북이는 느릿느릿 걸어도 한 번 마음먹으면 끝까지 하는 친구였거든요.",
+       "emotion": null,
+       "direction": "[warm, smiling, storytelling]",
+       "clip": "voice/nar_b3a4c93746.mp3",
+       "dur": 6.0,
+       "lead": 0.069,
+       "tail": 0.072,
+       "env": "003299337821886689887555564298728888766655882884000457747774018998663200000001387885998555797998666688621665567775543100597100004999126875675665318844425887400377313555446655432100"
+      }
+     ]
+    },
+    {
+     "id": "R02_challenge:7",
+     "text": "\"숲속 친구들한테 응원해 달라고 하자!\"",
+     "before": [],
+     "after": [
+      "rabbit:hop"
+     ],
+     "segs": [
+      {
+       "who": "rabbit",
+       "text": "숲속 친구들한테 응원해 달라고 하자!",
+       "emotion": "happy:1.3",
+       "direction": "[excited, cheerful, bouncy, bright]",
+       "clip": "voice/rabbit_1a44e2d194.mp3",
+       "dur": 2.72,
+       "lead": 0.05,
+       "tail": 0.232,
+       "env": "001281112940015466577347577773035788874320048988996496186666842565650233210000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R03_stands",
+   "card": "응원석",
+   "set": "alley",
+   "enter": [
+    "rabbit:hide",
+    "turtle:hide",
+    "owl:post",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R03_stands:1",
+     "text": "경주 소식을 전하려고 부엉이가 마을 집집마다 날아갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "경주 소식을 전하려고 부엉이가 마을 집집마다 날아갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_27c3c6d650.mp3",
+       "dur": 4.88,
+       "lead": 0.052,
+       "tail": 0.059,
+       "env": "00369777515874399667761798264775478744776302598876532100001129999545673049988763449897788401656200056756659771287642678577625642100377666776553210"
+      }
+     ]
+    },
+    {
+     "id": "R03_stands:2",
+     "text": "부엉이 우체부가 초대장을 가져왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "부엉이 우체부가 초대장을 가져왔어요.",
+       "emotion": null,
+       "direction": "[bright, light, storytelling, whimsical]",
+       "clip": "voice/nar_9d0c5a80d2.mp3",
+       "dur": 3.28,
+       "lead": 0.118,
+       "tail": 0.188,
+       "env": "00011389996677866640014794125304878876654300143771994018954675147753578753100176666666554322100000"
+      }
+     ]
+    },
+    {
+     "id": "R03_stands:3",
+     "text": "똑똑! 문을 두드리자 오리, 소, 돼지, 강아지가 얼굴을 쏙 내밀었어요.",
+     "before": [
+      "doors:open"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "똑똑! 문을 두드리자 오리, 소, 돼지, 강아지가 얼굴을 쏙 내밀었어요.",
+       "emotion": null,
+       "direction": "[bright, playful, storytelling]",
+       "clip": "voice/nar_db8b3cf9c5.mp3",
+       "dur": 7.76,
+       "lead": 0.068,
+       "tail": 0.125,
+       "env": "0068400006999930000000000000000479966888722366139834851037876654100000000005988992577776664100001222326887776530000000031798730035445531100000137775479841356204997543100001899961287279863642139950000004998568759642100577667765332000"
+      }
+     ]
+    },
+    {
+     "id": "R03_stands:4",
+     "text": "닭이랑 양이랑 고양이도 초대장을 받았어요!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "닭이랑 양이랑 고양이도 초대장을 받았어요!",
+       "emotion": null,
+       "direction": "[surprised, bright, storytelling, light]",
+       "clip": "voice/nar_572e676bbc.mp3",
+       "dur": 3.68,
+       "lead": 0.068,
+       "tail": 0.199,
+       "env": "00366674149749744557766544464688878644441023599999545750576104174785008834783167617741004876666666543321000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_stands:5",
+     "text": "초대장을 받은 친구들은 경주 길 옆 응원석으로 갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "초대장을 받은 친구들은 경주 길 옆 응원석으로 갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_4e16dc2bc8.mp3",
+       "dur": 4.64,
+       "lead": 0.087,
+       "tail": 0.12,
+       "env": "0002299099601698457840788127654484444387117716886645532100002298786326850022688887699882001039876998764588613938721663100037776677753220000"
+      }
+     ]
+    },
+    {
+     "id": "R03_stands:6",
+     "text": "동물 친구들이 응원하러 모였어요!",
+     "before": [
+      "set:stands",
+      "aud:all:sit"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "동물 친구들이 응원하러 모였어요!",
+       "emotion": "happy:1.2",
+       "direction": "[happy, lively, excited, storytelling]",
+       "clip": "voice/nar_7ad7d230fb.mp3",
+       "dur": 2.64,
+       "lead": 0.069,
+       "tail": 0.079,
+       "env": "0017765578851365443664167346776673686569994699699434888763100277666667654432100"
+      }
+     ]
+    },
+    {
+     "id": "R03_stands:7",
+     "text": "친구들이 벌떡 일어나 응원해요!",
+     "before": [
+      "aud:all:stand",
+      "aud:all:cheer"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "친구들이 벌떡 일어나 응원해요!",
+       "emotion": "happy:1.0",
+       "direction": "[calm, fresh, warm storytelling, morning]",
+       "clip": "voice/nar_1a9db8d31a.mp3",
+       "dur": 2.72,
+       "lead": 0.064,
+       "tail": 0.097,
+       "env": "002756553785168527678200124799710000997325826764357765218986579974677766665332000"
+      }
+     ]
+    },
+    {
+     "id": "R03_stands:8",
+     "text": "와, 신나는 응원 소리!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "와, 신나는 응원 소리!",
+       "emotion": "happy:1.4",
+       "direction": "[delighted, excited, proud, lively]",
+       "clip": "voice/nar_9ccfd07c97.mp3",
+       "dur": 2.48,
+       "lead": 0.112,
+       "tail": 0.213,
+       "env": "00026767766655543212344454533447993376345565699932019871788865764210000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_stands:9",
+     "text": "모두 응원석에 옹기종기 앉아 두근두근 경주를 기다렸지요.",
+     "before": [
+      "aud:all:sit"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "모두 응원석에 옹기종기 앉아 두근두근 경주를 기다렸지요.",
+       "emotion": null,
+       "direction": "[warm, lively, storytelling]",
+       "clip": "voice/nar_e5f06b3508.mp3",
+       "dur": 5.36,
+       "lead": 0.064,
+       "tail": 0.057,
+       "env": "0047999721578887885229976799766438871179887478877642896567655338777655422587653100000000036831998776537510685544321012698776268829972135519864874000364666654320"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04_start",
+   "card": "요이~ 땅!",
+   "set": "start",
+   "enter": [
+    "turtle:at:300,470,1.25",
+    "rabbit:at:480,470,1",
+    "aud:all:sit",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04_start:1",
+     "text": "토끼와 거북이는 친구들 앞 출발선에 나란히 섰어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토끼와 거북이는 친구들 앞 출발선에 나란히 섰어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_75dbfd1ff5.mp3",
+       "dur": 4.64,
+       "lead": 0.068,
+       "tail": 0.127,
+       "env": "0028810026999999504699206941277656887556642100004854545961698884077940001556886199885235675467776542117778668884677346644111476666653220000"
+      }
+     ]
+    },
+    {
+     "id": "R04_start:2",
+     "text": "달리기 전에 준비 운동을 해요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "달리기 전에 준비 운동을 해요.",
+       "emotion": null,
+       "direction": "[bright, sporty, energetic, storytelling]",
+       "clip": "voice/nar_619369730c.mp3",
+       "dur": 2.56,
+       "lead": 0.066,
+       "tail": 0.111,
+       "env": "0036899869732883277764468776664310014487654799986542996577764466666655322000"
+      }
+     ]
+    },
+    {
+     "id": "R04_start:3",
+     "text": "토끼가 귀를 쭉~",
+     "before": [
+      "rabbit:ears:1.35",
+      "pop:480,250,쭉!"
+     ],
+     "after": [
+      "rabbit:ears:1"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토끼가 귀를 쭉~",
+       "emotion": "happy:1.0",
+       "direction": "[calm, fresh, warm storytelling, morning]",
+       "clip": "voice/nar_4d8eb453cd.mp3",
+       "dur": 2.32,
+       "lead": 0.067,
+       "tail": 0.173,
+       "env": "002781003982089988763001165964998620000113487778899888776300010000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_start:4",
+     "text": "거북이는 목을 쭉~",
+     "before": [
+      "turtle:neck:3.4",
+      "pop:500,340,쭈욱~"
+     ],
+     "after": [
+      "turtle:neck:1"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "거북이는 목을 쭉~",
+       "emotion": "happy:1.0",
+       "direction": "[calm, fresh, warm storytelling, morning]",
+       "clip": "voice/nar_d2bad1a9b2.mp3",
+       "dur": 2.4,
+       "lead": 0.061,
+       "tail": 0.095,
+       "env": "022599327731676557875555321133999305987640000003457778898887753000020000"
+      }
+     ]
+    },
+    {
+     "id": "R04_start:5",
+     "text": "와, 거북이 목이 쭈욱~ 길어졌어요!",
+     "before": [
+      "aud:pig:cheer:하하!",
+      "vo:laugh_pig"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "와, 거북이 목이 쭈욱~ 길어졌어요!",
+       "emotion": "happy:1.3",
+       "direction": "[amused, delighted, giggles softly, amazed]",
+       "clip": "voice/nar_f839683967.mp3",
+       "dur": 3.6,
+       "lead": 0.105,
+       "tail": 0.044,
+       "env": "000256766654433221100000004259832464189456862137500000133235568999940002657859872785532278777666666545531110"
+      }
+     ]
+    },
+    {
+     "id": "R04_start:6",
+     "text": "너구리 심판이 커다란 북을 가져왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "너구리 심판이 커다란 북을 가져왔어요.",
+       "emotion": null,
+       "direction": "[bright, announcing, storytelling, drum roll build-up]",
+       "clip": "voice/nar_918d6f14c1.mp3",
+       "dur": 3.44,
+       "lead": 0.058,
+       "tail": 0.09,
+       "env": "0037997217839875754421277744556666420000322224970799599666202366406988613666137766411112667667665422100"
+      }
+     ]
+    },
+    {
+     "id": "R04_start:7",
+     "text": "친구들은 모두 숨을 죽이고 두근두근 북을 바라보았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "친구들은 모두 숨을 죽이고 두근두근 북을 바라보았어요.",
+       "emotion": null,
+       "direction": "[hushed, building suspense, storytelling]",
+       "clip": "voice/nar_051a9eb437.mp3",
+       "dur": 4.96,
+       "lead": 0.064,
+       "tail": 0.13,
+       "env": "0027665538961797498775666533349981287522337788999313461167300276654300000034450498545424401576443210000023694089992065758871068763210157666654321000"
+      }
+     ]
+    },
+    {
+     "id": "R04_start:8",
+     "text": "둥둥! 북소리가 쿵쿵 울리자 둘은 나란히 출발했어요.",
+     "before": [
+      "drum:hit",
+      "pop:745,330,땅!",
+      "aud:all:cheer"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "둥둥! 북소리가 쿵쿵 울리자 둘은 나란히 출발했어요.",
+       "emotion": "toneup:1.2",
+       "direction": "[excited, bright, announcing]",
+       "clip": "voice/nar_1245c77d84.mp3",
+       "dur": 6.0,
+       "lead": 0.066,
+       "tail": 0.077,
+       "env": "003899999876552499985543321000000000000001294012239871773069974000136477665100255786554348887466510378655410000000000026964997444433218878389865666305539826997575421047666665532100"
+      }
+     ]
+    },
+    {
+     "id": "R04_start:9",
+     "text": "토끼는 쌩~ 거북이는 엉금 한 발!",
+     "before": [
+      "rabbit:pose:run",
+      "fx:whoosh",
+      "speedlines",
+      "rabbit:walk:1250,470,450",
+      "turtle:walk:470,470,700",
+      "bar:show",
+      "race:0.3,0.04"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토끼는 쌩~ 거북이는 엉금 한 발!",
+       "emotion": "happy:1.2",
+       "direction": "[lively, amused, comical contrast, storytelling]",
+       "clip": "voice/nar_369d528b9c.mp3",
+       "dur": 4.24,
+       "lead": 0.068,
+       "tail": 0.103,
+       "env": "0028910016755698554330000159776776555443222100000000000003379713993268556885543000039977777359956641100000000159878849874321000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R05_dash",
+   "card": "쌩쌩 토끼",
+   "set": "hill",
+   "enter": [
+    "turtle:hide",
+    "rabbit:pose:run",
+    "rabbit:at:470,505,1",
+    "bar:show",
+    "race:0.3,0.04",
+    "cam:470,300,1.12"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R05_dash:1",
+     "text": "토끼는 쌩쌩 달려요!",
+     "before": [
+      "fx:whoosh",
+      "speedlines",
+      "rabbit:hop",
+      "pop:530,300,쌩!",
+      "classical:cancan"
+     ],
+     "after": [
+      "race:0.6,0.04"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토끼는 쌩쌩 달려요!",
+       "emotion": "happy:1.2",
+       "direction": "[excited, lively, racing, encouraging]",
+       "clip": "voice/nar_39e77bc6b2.mp3",
+       "dur": 2.101,
+       "lead": 0.069,
+       "tail": 0.171,
+       "env": "002881001884577765442100796463210396465577777699977766532100000"
+      }
+     ]
+    },
+    {
+     "id": "R05_dash:2",
+     "text": "돌멩이도 개울도 폴짝폴짝, 눈 깜짝할 사이에 지나갔지요.",
+     "before": [
+      "fx:whoosh",
+      "speedlines",
+      "rabbit:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "돌멩이도 개울도 폴짝폴짝, 눈 깜짝할 사이에 지나갔지요.",
+       "emotion": null,
+       "direction": "[lively, amused, storytelling]",
+       "clip": "voice/nar_3e680540d6.mp3",
+       "dur": 5.6,
+       "lead": 0.068,
+       "tail": 0.076,
+       "env": "001599985599855774019898887520002268876666620498765200001129970001596100001487200146420000000000001478543117974411895014999534888776677764027556786347600027446666532100"
+      }
+     ]
+    },
+    {
+     "id": "R05_dash:3",
+     "text": "금세 언덕 위 나무 그늘까지 왔어요.",
+     "before": [
+      "rabbit:pose:stand",
+      "rabbit:walk:470,505,500"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "금세 언덕 위 나무 그늘까지 왔어요.",
+       "emotion": null,
+       "direction": "[calm, relaxed, storytelling, slowing down]",
+       "clip": "voice/nar_43cb9ddb94.mp3",
+       "dur": 3.12,
+       "lead": 0.051,
+       "tail": 0.089,
+       "env": "013797765325988876652059975653998204788864274684688409856874047751557776311004776677655432100"
+      }
+     ]
+    },
+    {
+     "id": "R05_dash:4",
+     "text": "뒤를 돌아보니… 거북이는 안 보여요!",
+     "before": [
+      "rabbit:face:left"
+     ],
+     "after": [
+      "rabbit:face:right"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "뒤를 돌아보니… 거북이는 안 보여요!",
+       "emotion": "toneup:1.2",
+       "direction": "[curious, playful, mock surprise, storytelling]",
+       "clip": "voice/nar_be0769fee0.mp3",
+       "dur": 3.68,
+       "lead": 0.051,
+       "tail": 0.052,
+       "env": "01244893699850356668861046654456655554432100000000000000002339932595089567865556176866535999998777766655553210"
+      }
+     ]
+    },
+    {
+     "id": "R05_dash:5",
+     "text": "\"거북이는 아직 한참 멀었겠지? 히히.\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "rabbit",
+       "text": "거북이는 아직 한참 멀었겠지? 히히.",
+       "emotion": "happy:1.3",
+       "direction": "[smug, teasing, giggling, cocky]",
+       "clip": "voice/rabbit_e71f38cddf.mp3",
+       "dur": 3.52,
+       "lead": 0.063,
+       "tail": 0.11,
+       "env": "012369524831989999898765421015432450134433241444689555554630026510002545664000000000000074433239300500000"
+      }
+     ]
+    },
+    {
+     "id": "R05_dash:6",
+     "text": "\"하암~ 한숨 자고 가도 되겠다~\"",
+     "before": [
+      "classical:off",
+      "rabbit:eyes:drowsy"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "rabbit",
+       "text": "하암~ 한숨 자고 가도 되겠다~",
+       "emotion": "tonedown:1.2",
+       "direction": "[yawning, sleepy, smug, drowsy, slow, sighs happily]",
+       "clip": "voice/rabbit_c632babeff.mp3",
+       "dur": 9.2,
+       "lead": 0.099,
+       "tail": 0.1,
+       "env": "000000233998886554322111000000000000011126654334322211110000000000000000001117777777655322211100000000001121599888777654334310000000000000000000011358999998765432210000000000000011012899998865532210000000000000000134899945279934457850574069711540114651451000002755443221000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06_shade",
+   "card": "나무 그늘",
+   "set": "shade",
+   "enter": [
+    "turtle:hide",
+    "rabbit:pose:sleep",
+    "rabbit:eyes:drowsy",
+    "rabbit:at:390,500,1",
+    "aud:owl:sit",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06_shade:1",
+     "text": "토끼는 나무 아래에 벌렁 드러누워 하암~ 하품을 했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토끼는 나무 아래에 벌렁 드러누워 하암~ 하품을 했어요.",
+       "emotion": null,
+       "direction": "[soft, cozy, storytelling]",
+       "clip": "voice/nar_365bd0771c.mp3",
+       "dur": 5.45,
+       "lead": 0.068,
+       "tail": 0.128,
+       "env": "0028800049756887755555422225999755889999838777788300122478888998996565225728765445666887420000000000001346777655433210000000013850002576677558633101677666654321000"
+      }
+     ]
+    },
+    {
+     "id": "R06_shade:2",
+     "text": "포근포근~ 이불을 덮어 줬어요.",
+     "before": [
+      "blanket:cover"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "포근포근~ 이불을 덮어 줬어요.",
+       "emotion": "whisper",
+       "direction": "[soft, cozy, sleepy, storytelling]",
+       "clip": "voice/nar_3df0d67137.mp3",
+       "dur": 3.68,
+       "lead": 0.037,
+       "tail": 0.089,
+       "env": "02138610699988755544100215630236665443222110000000000000000388710799369998503567101499338644211287666665432100"
+      }
+     ]
+    },
+    {
+     "id": "R06_shade:3",
+     "text": "부엉이가 자장가를 불러 줘요.",
+     "before": [
+      "owl:lullaby"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "부엉이가 자장가를 불러 줘요.",
+       "emotion": null,
+       "direction": "[soft, hushed, lullaby, calm, slow]",
+       "clip": "voice/nar_1d360614ba.mp3",
+       "dur": 3.0,
+       "lead": 0.212,
+       "tail": 0.2,
+       "env": "000000222269997567831338887777542000006599418983235896338401313669851431555455555420000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_shade:4",
+     "text": "부엉 부엉~ 토끼 눈이 스르르 감겨요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "부엉 부엉~ 토끼 눈이 스르르 감겨요.",
+       "emotion": "whisper",
+       "direction": "[sleepy, slow, lullaby, whispers, gentle]",
+       "clip": "voice/nar_a3defbcb14.mp3",
+       "dur": 5.12,
+       "lead": 0.091,
+       "tail": 0.218,
+       "env": "000122214899998744433212211267878887764222210000000000000000042520003399547997558999987531000001113662353775456886655421044751244342887655555321100000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_shade:5",
+     "text": "구름도 뭉게뭉게 다가와 해님을 살며시 가려 주었어요.",
+     "before": [
+      "cloud:cover"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "구름도 뭉게뭉게 다가와 해님을 살며시 가려 주었어요.",
+       "emotion": "whisper",
+       "direction": "[whispers, soft, slow, gentle]",
+       "clip": "voice/nar_4b7a403018.mp3",
+       "dur": 5.04,
+       "lead": 0.053,
+       "tail": 0.126,
+       "env": "0115969956651799994435876643289996676552997036672058876689776420000000001787778865698886322432577658899558746887401377957997034787632111677666653220000"
+      }
+     ]
+    },
+    {
+     "id": "R06_shade:6",
+     "text": "토끼가 쿨쿨 잠이 들었어요.",
+     "before": [
+      "rabbit:eyes:sleep",
+      "zzz:on"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토끼가 쿨쿨 잠이 들었어요.",
+       "emotion": "whisper",
+       "direction": "[whispers, soft, very sleepy, tender, slow]",
+       "clip": "voice/nar_0423173d3e.mp3",
+       "dur": 3.04,
+       "lead": 0.073,
+       "tail": 0.109,
+       "env": "0025910027872099777755100012332688997000221788877641065867967886139577543212777777764321000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R07_dream",
+   "card": "토끼의 꿈",
+   "set": "dream",
+   "enter": [
+    "rabbit:pose:congrats",
+    "rabbit:at:500,480,1",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R07_dream:1",
+     "text": "토끼가 꿈을 꿔요. 꿈속에서 1등을 했어요!",
+     "before": [
+      "confetti"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토끼가 꿈을 꿔요. 꿈속에서 1등을 했어요!",
+       "emotion": null,
+       "direction": "[soft, dreamy, wondrous, gentle storytelling]",
+       "clip": "voice/nar_a0519faa0f.mp3",
+       "dur": 4.16,
+       "lead": 0.074,
+       "tail": 0.087,
+       "env": "0023810026730687640002876799810177777666532100000000000000276653348862786215898654210159998002974699698410069767777665542100"
+      }
+     ]
+    },
+    {
+     "id": "R07_dream:2",
+     "text": "상으로 커다란 당근을 받았어요.",
+     "before": [
+      "dream:carrot"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "상으로 커다란 당근을 받았어요.",
+       "emotion": null,
+       "direction": "[bright, delighted, storytelling, playful]",
+       "clip": "voice/nar_dc651b2d70.mp3",
+       "dur": 3.756,
+       "lead": 0.085,
+       "tail": 0.065,
+       "env": "0001367944675688987510023234565872986997626768755379589936993785200198767666666543200000122001565442166349975420"
+      }
+     ]
+    },
+    {
+     "id": "R07_dream:3",
+     "text": "\"아삭! 음~ 맛있다!\"",
+     "before": [
+      "dream:bite",
+      "fx:chomp",
+      "pop:560,420,아삭!"
+     ],
+     "after": [
+      "rabbit:hop"
+     ],
+     "segs": [
+      {
+       "who": "rabbit",
+       "text": "아삭! 음~ 맛있다!",
+       "emotion": "happy:1.5",
+       "direction": "[dreamy, delighted, munching, happy sigh, sleepy talking]",
+       "clip": "voice/rabbit_90a2c60d23.mp3",
+       "dur": 3.28,
+       "lead": 0.06,
+       "tail": 0.267,
+       "env": "00026877796411258876653100000000232221223333333222455544568996874552000000899997665431100000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_dream:4",
+     "text": "하지만 진짜 토끼는 나무 아래에서 드르렁 쿨쿨~",
+     "before": [
+      "set:shade",
+      "rabbit:pose:sleep",
+      "rabbit:eyes:sleep",
+      "rabbit:at:390,500,1",
+      "zzz:on"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "하지만 진짜 토끼는 나무 아래에서 드르렁 쿨쿨~",
+       "emotion": "tonedown:1.1",
+       "direction": "[amused, soft, comical, storytelling]",
+       "clip": "voice/nar_310e068c07.mp3",
+       "dur": 5.36,
+       "lead": 0.06,
+       "tail": 0.099,
+       "env": "0025922775599996555563014877875116994036920036865676543310000037999766899987257776631158874200000000326368747775543322111000000022333477750002432344322211000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R08_turtle",
+   "card": "엉금엉금 거북이",
+   "set": "grass_low",
+   "enter": [
+    "rabbit:hide",
+    "turtle:at:120,470,1.25",
+    "bar:show",
+    "race:0.6,0.04",
+    "cam:300,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R08_turtle:1",
+     "text": "토끼가 자는 동안, 거북이는 숲속 경주 길을 따라갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토끼가 자는 동안, 거북이는 숲속 경주 길을 따라갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_e71f4cb56a.mp3",
+       "dur": 4.88,
+       "lead": 0.067,
+       "tail": 0.123,
+       "env": "00279100398319981456785786653786556887545532000000002389624972288567997666542124940111698200547777632672003891676301976687438622101776666654321000"
+      }
+     ]
+    },
+    {
+     "id": "R08_turtle:2",
+     "text": "그동안 거북이는? 엉금엉금 걷고 있어요.",
+     "before": [
+      "turtle:steps:6"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그동안 거북이는? 엉금엉금 걷고 있어요.",
+       "emotion": null,
+       "direction": "[calm, steady, warm, storytelling, slow and plodding]",
+       "clip": "voice/nar_c1e6c1022b.mp3",
+       "dur": 4.4,
+       "lead": 0.056,
+       "tail": 0.137,
+       "env": "002394299657997455323215951057412876677644310000000000004997877653699877777668776653238765544223438810003999856532377777776533210000"
+      }
+     ]
+    },
+    {
+     "id": "R08_turtle:3",
+     "text": "엉금엉금, 한 발 또 한 발. 거북이는 한 번도 쉬지 않았어요.",
+     "before": [
+      "turtle:steps:4"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "엉금엉금, 한 발 또 한 발. 거북이는 한 번도 쉬지 않았어요.",
+       "emotion": null,
+       "direction": "[calm, steady, warm, storytelling, slow and plodding]",
+       "clip": "voice/nar_c6239923f9.mp3",
+       "dur": 6.48,
+       "lead": 0.051,
+       "tail": 0.104,
+       "env": "00599776654699986665578776664325654332100000000000002364555535977766543100000089987666454326554320000000000000002389711883158655877555432113557986699566298734659702699678558744312677767665432000"
+      }
+     ]
+    },
+    {
+     "id": "R08_turtle:4",
+     "text": "어? 커다란 돌멩이예요!",
+     "before": [],
+     "after": [
+      "turtle:rock"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "어? 커다란 돌멩이예요!",
+       "emotion": null,
+       "direction": "[surprised, bright, playful, storytelling]",
+       "clip": "voice/nar_eb76e5b8f2.mp3",
+       "dur": 2.35,
+       "lead": 0.089,
+       "tail": 0.014,
+       "env": "0016899841000000000000243496298598621359886689865798777667678876443200"
+      }
+     ]
+    },
+    {
+     "id": "R08_turtle:5",
+     "text": "영차! 돌멩이를 넘었어요!",
+     "before": [
+      "pop:620,330,영차!"
+     ],
+     "after": [
+      "race:0.6,0.2"
+     ],
+     "segs": [
+      {
+       "who": "turtle",
+       "text": "영차!",
+       "emotion": "toneup:1.3",
+       "direction": "[grunts with effort, determined, slow, steady, warm woman]",
+       "clip": "voice/turtle_1cd342825f.mp3",
+       "dur": 3.2,
+       "lead": 0.1,
+       "tail": 0.227,
+       "env": "000000112369776555442100000000000000000000000000000113345578852000000004899999998765210000000000"
+      },
+      {
+       "who": "nar",
+       "text": "돌멩이를 넘었어요!",
+       "emotion": "happy:1.2",
+       "direction": "[relieved, proud, cheerful, storytelling]",
+       "clip": "voice/nar_3d39246555.mp3",
+       "dur": 1.68,
+       "lead": 0.068,
+       "tail": 0.064,
+       "env": "00128987459875686587339885598422159867788776542100"
+      }
+     ]
+    },
+    {
+     "id": "R08_turtle:6",
+     "text": "앗, 개울이에요! 거북이는 헤엄을 잘 쳐요.",
+     "before": [
+      "set:stream",
+      "turtle:swim:on",
+      "turtle:at:120,430,1.35",
+      "cam:270,280,1"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "앗, 개울이에요! 거북이는 헤엄을 잘 쳐요.",
+       "emotion": null,
+       "direction": "[surprised, bright, cheerful, storytelling]",
+       "clip": "voice/nar_a0ff01e569.mp3",
+       "dur": 4.08,
+       "lead": 0.03,
+       "tail": 0.104,
+       "env": "04888300000000000012799899959988877666766555421000000000003299225731474446666443322257988557762435566410646776666554221000"
+      }
+     ]
+    },
+    {
+     "id": "R08_turtle:7",
+     "text": "첨벙첨벙, 거북이는 물살을 가르며 헤엄쳤어요.",
+     "before": [
+      "turtle:swimacross"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "첨벙첨벙, 거북이는 물살을 가르며 헤엄쳤어요.",
+       "emotion": null,
+       "direction": "[cheerful, splashy, storytelling]",
+       "clip": "voice/nar_4549705de9.mp3",
+       "dur": 4.96,
+       "lead": 0.035,
+       "tail": 0.115,
+       "env": "0254766665298655555412634345531766443211000000000000000014699326852287557877556532213799864129984998238762765567876632479865515574532247666665422000"
+      }
+     ]
+    },
+    {
+     "id": "R08_turtle:8",
+     "text": "물고기랑 같이 개울을 건넜어요!",
+     "before": [],
+     "after": [
+      "race:0.6,0.38"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "물고기랑 같이 개울을 건넜어요!",
+       "emotion": null,
+       "direction": "[delighted, refreshed, bright, storytelling]",
+       "clip": "voice/nar_1bd00e0fd6.mp3",
+       "dur": 2.72,
+       "lead": 0.053,
+       "tail": 0.053,
+       "env": "024897304997178596333873000145577665003269977984998242874448631104986677765543210"
+      }
+     ]
+    },
+    {
+     "id": "R08_turtle:9",
+     "text": "이번엔 높은 언덕이에요.",
+     "before": [
+      "set:hill",
+      "turtle:swim:off",
+      "turtle:at:120,470,1.3",
+      "cam:290,280,1"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "이번엔 높은 언덕이에요.",
+       "emotion": null,
+       "direction": "[thoughtful, steady, storytelling, light challenge]",
+       "clip": "voice/nar_af5dc13974.mp3",
+       "dur": 2.4,
+       "lead": 0.102,
+       "tail": 0.114,
+       "env": "000478169865688764555521226985000044987788766539993126777666677653220000"
+      }
+     ]
+    },
+    {
+     "id": "R08_turtle:10",
+     "text": "영차, 영차. 거북이는 느릿느릿, 그래도 멈추지 않고 올라갔어요.",
+     "before": [
+      "turtle:climb"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "영차, 영차. 거북이는 느릿느릿, 그래도 멈추지 않고 올라갔어요.",
+       "emotion": null,
+       "direction": "[thoughtful, steady, rhythmic, storytelling]",
+       "clip": "voice/nar_2306f56d5d.mp3",
+       "dur": 7.2,
+       "lead": 0.089,
+       "tail": 0.131,
+       "env": "000599865555420003568886421100000188754432110055576421000000000000000000469921785148655788755565439884498988755566787327652000000000000003759996069999349985552368821689964541022787654999989862763210157666776654310000"
+      }
+     ]
+    },
+    {
+     "id": "R08_turtle:11",
+     "text": "영차! 언덕 꼭대기에 올라왔어요.",
+     "before": [
+      "pop:600,300,영차!"
+     ],
+     "after": [
+      "race:0.6,0.55"
+     ],
+     "segs": [
+      {
+       "who": "turtle",
+       "text": "영차!",
+       "emotion": "toneup:1.3",
+       "direction": "[grunts with effort, determined, steady, slow, warm woman]",
+       "clip": "voice/turtle_b51dbfea93.mp3",
+       "dur": 3.2,
+       "lead": 0.099,
+       "tail": 0.225,
+       "env": "000001234688642111000000000000000000000000000001125757766532000000000267899999998664221000000000"
+      },
+      {
+       "who": "nar",
+       "text": "언덕 꼭대기에 올라왔어요.",
+       "emotion": "happy:1.2",
+       "direction": "[proud, relieved, cheerful, storytelling]",
+       "clip": "voice/nar_1c2583cbc1.mp3",
+       "dur": 2.32,
+       "lead": 0.063,
+       "tail": 0.126,
+       "env": "004886553897000298100029983146898776888888887774210136666666543221000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R09_tiptoe",
+   "card": "쉿, 살금살금",
+   "set": "shade",
+   "enter": [
+    "rabbit:pose:sleep",
+    "rabbit:eyes:sleep",
+    "rabbit:at:390,500,1",
+    "zzz:on",
+    "turtle:at:110,472,1.25",
+    "bar:show",
+    "race:0.6,0.55",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R09_tiptoe:1",
+     "text": "언덕을 오른 거북이가 토끼가 자는 나무 곁에 왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "언덕을 오른 거북이가 토끼가 자는 나무 곁에 왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_168f299584.mp3",
+       "dur": 4.32,
+       "lead": 0.046,
+       "tail": 0.109,
+       "env": "017876657994078789993775552548610573136400587755420000000029600297429970467745566554333768856663297300266666620000577666665331000"
+      }
+     ]
+    },
+    {
+     "id": "R09_tiptoe:2",
+     "text": "위에는 쿨쿨 자는 토끼, 아래에는 거북이!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "위에는 쿨쿨 자는 토끼, 아래에는 거북이!",
+       "emotion": null,
+       "direction": "[amused, whispering, playful, storytelling]",
+       "clip": "voice/nar_380f0ae76e.mp3",
+       "dur": 4.08,
+       "lead": 0.093,
+       "tail": 0.118,
+       "env": "00037999986347765554300132888301269995477644653213672000011564310000000000001777427776654457644420005479811693114763221000"
+      }
+     ]
+    },
+    {
+     "id": "R09_tiptoe:3",
+     "text": "쉿, 조용히 지나가요~ 살금살금.",
+     "before": [
+      "turtle:tiptoe"
+     ],
+     "after": [
+      "race:0.6,0.75"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "쉿, 조용히 지나가요~ 살금살금.",
+       "emotion": "whisper",
+       "direction": "[whispers, tiptoeing, playful, hushed]",
+       "clip": "voice/nar_a4afb86068.mp3",
+       "dur": 4.64,
+       "lead": 0.117,
+       "tail": 0.283,
+       "env": "0000146899421000000000000000012799952100000000000138641245313420795249513898888999973100000000000013653310041111000125542100311100000000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_tiptoe:4",
+     "text": "와, 거북이가 토끼를 앞질렀어요!",
+     "before": [
+      "turtle:walk:760,472,700"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "와, 거북이가 토끼를 앞질렀어요!",
+       "emotion": "happy:1.4",
+       "direction": "[excited, amazed, delighted, bright]",
+       "clip": "voice/nar_a3fc8b6669.mp3",
+       "dur": 3.28,
+       "lead": 0.132,
+       "tail": 0.049,
+       "env": "00004676665432111100000001315992058418841498887400227500299188966800016879996432388777777765542110"
+      }
+     ]
+    },
+    {
+     "id": "R09_tiptoe:5",
+     "text": "해가 뉘엿뉘엿 지고 있어요.",
+     "before": [
+      "set:dusk",
+      "rabbit:pose:sleep",
+      "rabbit:at:500,500,1",
+      "aud:rooster:sit",
+      "zzz:on",
+      "race:0.6,0.9"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "해가 뉘엿뉘엿 지고 있어요.",
+       "emotion": null,
+       "direction": "[soft, calm, storytelling, evening, slow]",
+       "clip": "voice/nar_6667e3dc63.mp3",
+       "dur": 2.8,
+       "lead": 0.051,
+       "tail": 0.133,
+       "env": "001389317998887774211016789998888545567788887500002796720599854321247776666533210000"
+      }
+     ]
+    },
+    {
+     "id": "R09_tiptoe:6",
+     "text": "그때 닭이 큰 소리로 울었어요. 꼬끼오!",
+     "before": [
+      "aud:rooster:stand",
+      "aud:rooster:cry",
+      "fx:rooster",
+      "pop:300,280,꼬끼오!"
+     ],
+     "after": [
+      "aud:rooster:sit"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그때 닭이 큰 소리로 울었어요. 꼬끼오!",
+       "emotion": "toneup:1.2",
+       "direction": "[lively, surprised, loud, storytelling]",
+       "clip": "voice/nar_6040c6cc2d.mp3",
+       "dur": 4.24,
+       "lead": 0.036,
+       "tail": 0.107,
+       "env": "0247100007777665543200045786214640000535236774449946862686454367533222655556543210000000000005997200028998966877899964453100000"
+      }
+     ]
+    },
+    {
+     "id": "R09_tiptoe:7",
+     "text": "토끼가 벌떡 일어났어요! \"앗, 내가 잠들었네!\"",
+     "before": [
+      "zzz:off",
+      "rabbit:pose:wake",
+      "rabbit:eyes:open",
+      "vo:wake_rabbit",
+      "cut:wake"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토끼가 벌떡 일어났어요!",
+       "emotion": "toneup:1.2",
+       "direction": "[lively, surprised, storytelling]",
+       "clip": "voice/nar_35dcdb7f27.mp3",
+       "dur": 2.24,
+       "lead": 0.082,
+       "tail": 0.097,
+       "env": "0023820048615988664000025899300069851377697458532114766666655431000"
+      },
+      {
+       "who": "rabbit",
+       "text": "앗, 내가 잠들었네!",
+       "emotion": "toneup:1.5",
+       "direction": "[startled, flustered, gasps, panicked, loud]",
+       "clip": "voice/rabbit_315bc64a75.mp3",
+       "dur": 3.36,
+       "lead": 0.067,
+       "tail": 0.274,
+       "env": "0015631852000003988743202221101000006961341000000001235972981000000357796757989857999957621100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R10_finish",
+   "card": "마지막 한 발",
+   "set": "finish",
+   "enter": [
+    "rabbit:pose:run",
+    "rabbit:at:-200,472,1",
+    "turtle:at:560,476,1.25",
+    "aud:all:sit",
+    "bar:show",
+    "race:0.6,0.92",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R10_finish:1",
+     "text": "거북이가 결승선 가까이 오자 친구들이 몸을 쭉 내밀었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "거북이가 결승선 가까이 오자 친구들이 몸을 쭉 내밀었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_626182556f.mp3",
+       "dur": 5.28,
+       "lead": 0.065,
+       "tail": 0.118,
+       "env": "00349932584167414998761035898322656737975534763003797888776730369876530000000000756664981396288888443897467874000114487884000136997679678544211777766653221000"
+      }
+     ]
+    },
+    {
+     "id": "R10_finish:2",
+     "text": "응원하던 친구들이 모두 일어났어요!",
+     "before": [
+      "aud:all:stand",
+      "aud:all:cheer"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "응원하던 친구들이 모두 일어났어요!",
+       "emotion": null,
+       "direction": "[excited, bright, building, storytelling]",
+       "clip": "voice/nar_128373154c.mp3",
+       "dur": 2.88,
+       "lead": 0.063,
+       "tail": 0.067,
+       "env": "00576569874786187551565443576147526687664323377998069996664986596310018766777665442100"
+      }
+     ]
+    },
+    {
+     "id": "R10_finish:3",
+     "text": "토끼가 쌩쌩 달려와요! 거북이는 딱 한 발 남았어요.",
+     "before": [
+      "cut:dash",
+      "race:0.8,0.92"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토끼가 쌩쌩 달려와요! 거북이는 딱 한 발 남았어요.",
+       "emotion": "toneup:1.3",
+       "direction": "[urgent, thrilling, fast, bright, light]",
+       "clip": "voice/nar_738ed62eb3.mp3",
+       "dur": 4.56,
+       "lead": 0.067,
+       "tail": 0.128,
+       "env": "0024910069617997421005964642007855467678669988976666665543100000000000004598237415533675331000086410224544657976698346421115555544221000"
+      }
+     ]
+    },
+    {
+     "id": "R10_finish:4",
+     "text": "\"영차, 조금만 더. 조금만 더 가면 돼.\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "turtle",
+       "text": "영차, 조금만 더. 조금만 더 가면 돼.",
+       "emotion": "toneup:1.2",
+       "direction": "[grunts with effort, determined, slow, steady, warm woman]",
+       "clip": "voice/turtle_080f758bf2.mp3",
+       "dur": 3.6,
+       "lead": 0.043,
+       "tail": 0.088,
+       "env": "008986443200342443110000000000024984998676751322210000000000000000000179559878965246837987887412543211000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_finish:5",
+     "text": "거북이는 후우 숨을 크게 쉬고 마지막 한 발을 쿵 내디뎠어요.",
+     "before": [
+      "turtle:walk:650,476,2000",
+      "rabbit:walk:430,472,2100"
+     ],
+     "after": [
+      "tape:break",
+      "race:0.95,1",
+      "pop:790,330,골인!"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "거북이는 후우 숨을 크게 쉬고 마지막 한 발을 쿵 내디뎠어요.",
+       "emotion": "toneup:1.3",
+       "direction": "[urgent, thrilling, building tension, bright]",
+       "clip": "voice/nar_db95a2d837.mp3",
+       "dur": 6.48,
+       "lead": 0.053,
+       "tail": 0.116,
+       "env": "01359824662376547775565432000012233322211100000000000001133656687760003557749719996444473005898741000000000028894175569611355544377745998641000000389996654200000002399921871876221115666555311000"
+      }
+     ]
+    },
+    {
+     "id": "R10_finish:6",
+     "text": "찰칵! 둘이 결승선에 닿는 순간이 사진에 담겼어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "찰칵! 둘이 결승선에 닿는 순간이 사진에 담겼어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_682a4a2583.mp3",
+       "dur": 4.48,
+       "lead": 0.052,
+       "tail": 0.063,
+       "env": "00559910469510000000000000000038947886114899852366764997488606786667874574554477755455555532001479327867981366566488531006777666543200"
+      }
+     ]
+    },
+    {
+     "id": "R10_finish:7",
+     "text": "사진을 보니… 거북이 코끝이 먼저 닿았어요!",
+     "before": [
+      "photo",
+      "cut:photo"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "사진을 보니… 거북이 코끝이 먼저 닿았어요!",
+       "emotion": null,
+       "direction": "[amazed, bright, delighted, breathless]",
+       "clip": "voice/nar_059f9a76a2.mp3",
+       "dur": 4.24,
+       "lead": 0.051,
+       "tail": 0.077,
+       "env": "0012246723676567652047644455555554443210000000000000000346993157319710329700397000465777545899553998178787411117666666765532100"
+      }
+     ]
+    },
+    {
+     "id": "R10_finish:8",
+     "text": "거북이가 1등이에요!",
+     "before": [
+      "fx:win",
+      "confetti",
+      "aud:all:cheer"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "거북이가 1등이에요!",
+       "emotion": "happy:1.5",
+       "direction": "[delighted, triumphant, joyful, celebrating]",
+       "clip": "voice/nar_b93e6d3416.mp3",
+       "dur": 2.24,
+       "lead": 0.081,
+       "tail": 0.233,
+       "env": "0033688312652474189954421379974005963457677777888987676543100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R11_party",
+   "card": "시상식과 잔치",
+   "set": "finish",
+   "enter": [
+    "podium",
+    "turtle:at:600,460,1.25",
+    "rabbit:pose:stand",
+    "rabbit:at:850,500,1",
+    "aud:all:sit",
+    "bar:hide",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R11_party:1",
+     "text": "경주가 끝나고, 거북이는 시상대 위로 올라갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "경주가 끝나고, 거북이는 시상대 위로 올라갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_1a6ef48287.mp3",
+       "dur": 4.32,
+       "lead": 0.066,
+       "tail": 0.066,
+       "env": "003698775368569940077455698730178888877642210003479514852276458775554333676962696554598766787268777899888872675211047665666543210"
+      }
+     ]
+    },
+    {
+     "id": "R11_party:2",
+     "text": "시상식이에요! 응원하던 친구들이 파도타기를 해요.",
+     "before": [
+      "aud:all:wave"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "시상식이에요! 응원하던 친구들이 파도타기를 해요.",
+       "emotion": null,
+       "direction": "[cheerful, festive, joyful, storytelling]",
+       "clip": "voice/nar_6416dd4f19.mp3",
+       "dur": 4.32,
+       "lead": 0.053,
+       "tail": 0.116,
+       "env": "002559725965757785126797676776666554310000000000049656995498418744147544367514871567775310025493597003696138637765566555544221000"
+      }
+     ]
+    },
+    {
+     "id": "R11_party:3",
+     "text": "반짝반짝, 금메달이에요!",
+     "before": [
+      "medal:give",
+      "turtle:medal",
+      "turtle:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "반짝반짝, 금메달이에요!",
+       "emotion": "happy:1.3",
+       "direction": "[delighted, proud, ceremonial, warm]",
+       "clip": "voice/nar_6e65e7205c.mp3",
+       "dur": 2.56,
+       "lead": 0.068,
+       "tail": 0.044,
+       "env": "0036744301793000973310268543200000000000047765568733999367787766777776544220"
+      }
+     ]
+    },
+    {
+     "id": "R11_party:4",
+     "text": "거북이는 반짝반짝 메달을 목에 걸고 활짝 웃었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "거북이는 반짝반짝 메달을 목에 걸고 활짝 웃었어요.",
+       "emotion": "happy:1.2",
+       "direction": "[proud, warm, storytelling]",
+       "clip": "voice/nar_211fd03ce0.mp3",
+       "dur": 4.88,
+       "lead": 0.062,
+       "tail": 0.059,
+       "env": "01349723872177446775444420000457441002795000098543002994445698821987269855598415873047766202799853100000135677850003875403854476411004776666643210"
+      }
+     ]
+    },
+    {
+     "id": "R11_party:5",
+     "text": "토끼가 다가와 말했어요.",
+     "before": [
+      "rabbit:walk:330,500,1200",
+      "rabbit:face:right"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토끼가 다가와 말했어요.",
+       "emotion": null,
+       "direction": "[warm, gentle, storytelling]",
+       "clip": "voice/nar_a80eee5bf6.mp3",
+       "dur": 2.08,
+       "lead": 0.053,
+       "tail": 0.079,
+       "env": "00387000499319980377830588766888765235789579642003776665432100"
+      }
+     ]
+    },
+    {
+     "id": "R11_party:6",
+     "text": "\"축하해! 다음엔 나도 쉬지 않고 열심히 할게.\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "rabbit",
+       "text": "축하해! 다음엔 나도 쉬지 않고 열심히 할게.",
+       "emotion": "happy:0.9",
+       "direction": "[sincere, humble, warm, friendly, sheepish, sporty]",
+       "clip": "voice/rabbit_4bbed0c63c.mp3",
+       "dur": 4.0,
+       "lead": 0.062,
+       "tail": 0.157,
+       "env": "003540049995998776521100000000000000056887767898887886310001972374446495018965541224652001677677654888656510013321000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_party:7",
+     "text": "거북이도 말했어요. \"고마워! 우리 또 같이 달리자!\"",
+     "before": [],
+     "after": [
+      "rabbit:hop",
+      "turtle:hop"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "거북이도 말했어요.",
+       "emotion": null,
+       "direction": "[warm, smiling, storytelling]",
+       "clip": "voice/nar_4e9a586f9a.mp3",
+       "dur": 1.68,
+       "lead": 0.066,
+       "tail": 0.089,
+       "env": "00229971388305860299974586744753100376555554311000"
+      },
+      {
+       "who": "turtle",
+       "text": "고마워! 우리 또 같이 달리자!",
+       "emotion": "happy:1.3",
+       "direction": "[happy, warm, friendly, slow, grateful, chuckles]",
+       "clip": "voice/turtle_3288d0fe06.mp3",
+       "dur": 2.72,
+       "lead": 0.071,
+       "tail": 0.225,
+       "env": "000596599999888876541000000000003856600017886210000245013514565345204552200000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_party:8",
+     "text": "밤이 되었어요. 숲속 잔치가 열렸어요!",
+     "before": [
+      "set:party",
+      "turtle:medal",
+      "turtle:at:580,486,1.15",
+      "rabbit:at:420,490,1",
+      "aud:all:sit"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "밤이 되었어요. 숲속 잔치가 열렸어요!",
+       "emotion": "happy:1.2",
+       "direction": "[warm, glowing, festive, storytelling, evening]",
+       "clip": "voice/nar_a50713cf23.mp3",
+       "dur": 3.6,
+       "lead": 0.063,
+       "tail": 0.077,
+       "env": "004678656673399765331117666666654321000000000000134830137950019844215571699768988959843100997888887655422100"
+      }
+     ]
+    },
+    {
+     "id": "R11_party:9",
+     "text": "친구들은 둥둥 북을 치고 딸랑딸랑 방울을 흔들었어요.",
+     "before": [
+      "party:band"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "친구들은 둥둥 북을 치고 딸랑딸랑 방울을 흔들었어요.",
+       "emotion": "happy:1.2",
+       "direction": "[cheerful, festive, storytelling]",
+       "clip": "voice/nar_c5ff4c60d2.mp3",
+       "dur": 5.12,
+       "lead": 0.064,
+       "tail": 0.079,
+       "env": "003766553996069739877555551004598877643875564123661499620256561018998420000000007978889655301986767977544331055686557956996358543694774310047666676543200"
+      }
+     ]
+    },
+    {
+     "id": "R11_party:10",
+     "text": "모두 함께 신나는 잔치를 했답니다.",
+     "before": [
+      "confetti"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "모두 함께 신나는 잔치를 했답니다.",
+       "emotion": "happy:1.3",
+       "direction": "[warm, content, joyful, storytelling, slow]",
+       "clip": "voice/nar_6604c26c01.mp3",
+       "dur": 2.96,
+       "lead": 0.065,
+       "tail": 0.067,
+       "env": "0035999850689977833320005776664347655566699956865336785521558177657400196334464057553210"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vo": {
+  "laugh_pig": {
+   "clip": "voice/pig_d88c1d7ba8.mp3",
+   "dur": 2.48,
+   "lead": 0.05,
+   "tail": 0.294,
+   "env": "00000116721149710019810001344543310143349941111997100037861000102100000000"
+  },
+  "wake_rabbit": {
+   "clip": "voice/rabbit_3ede431f96.mp3",
+   "dur": 0.63,
+   "lead": 0.035,
+   "tail": 0.079,
+   "env": "039976611201310000"
+  }
+ },
+ "cut": {
+  "scenes": [],
+  "lines": [
+   "천천히 가도 끝까지 하면 해낼 수 있어요!"
+  ]
+ }
+}

@@ -1,0 +1,1431 @@
+{
+ "tale": "frog_prince",
+ "title": "개구리 왕자",
+ "source": "톡톡 동화극장 tales/frog_prince/read_script_el.json (voices: audio/el/frog_prince/)",
+ "gaps": {
+  "line": 0.7,
+  "scene": 1.5,
+  "seg": 0.12
+ },
+ "envHz": 30,
+ "scenes": [
+  {
+   "key": "R01_yard",
+   "card": "성 뜰",
+   "set": "fp_bg_yard",
+   "enter": [
+    "prin:at:300,505:ball:right",
+    "ball:bounce",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R01_yard:1",
+     "text": "옛날 어느 성에 금빛 공을 가장 좋아하는 공주가 살았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "옛날 어느 성에 금빛 공을 가장 좋아하는 공주가 살았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_d437a939cd.mp3",
+       "dur": 4.88,
+       "lead": 0.074,
+       "tail": 0.07,
+       "env": "00598788999888898178567995235654468887432200000034989610972100599899888820356772038998882347888853554444432221678861262775113323200002322222211000"
+      }
+     ]
+    },
+    {
+     "id": "R01_yard:2",
+     "text": "금공은 동글동글, 햇빛에 반짝반짝 빛났어요.",
+     "before": [
+      "glow:ball"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "금공은 동글동글, 햇빛에 반짝반짝 빛났어요.",
+       "emotion": null,
+       "direction": "[calm, light, slow]",
+       "clip": "voice/nar_ba44f798e2.mp3",
+       "dur": 4.56,
+       "lead": 0.069,
+       "tail": 0.103,
+       "env": "0025999988999999978895115789864877877447554422443211000000000017100662002298610465543100266200078552015630003586666631000454333332211000"
+      }
+     ]
+    },
+    {
+     "id": "R01_yard:3",
+     "text": "공주는 성 뜰에서 금공을 통통 튀겼어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공주는 성 뜰에서 금공을 통통 튀겼어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_7c1f8cbe32.mp3",
+       "dur": 3.52,
+       "lead": 0.053,
+       "tail": 0.057,
+       "env": "012989982699998598433214587850177599921589841003587877499679862001222554100345676103563684111046432211100"
+      }
+     ]
+    },
+    {
+     "id": "R01_yard:4",
+     "text": "통통통! 내 금공은 세상에서 제일 예뻐.",
+     "before": [
+      "ball:hop:3",
+      "pop:420,205,통통!"
+     ],
+     "after": [
+      "prin:hop"
+     ],
+     "segs": [
+      {
+       "who": "prin",
+       "text": "통통통! 내 금공은 세상에서 제일 예뻐.",
+       "emotion": "happy",
+       "direction": "[young girl, playful, proud, bouncy]",
+       "clip": "voice/prin_20abb6d8fb.mp3",
+       "dur": 4.32,
+       "lead": 0.085,
+       "tail": 0.239,
+       "env": "001773520494330179984653432110000000100024678301246654237643477211100001574199412430386100002233579999977647643000002622100000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_yard:5",
+     "text": "공주는 날마다 공을 높이높이 던지며 놀았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공주는 날마다 공을 높이높이 던지며 놀았어요.",
+       "emotion": null,
+       "direction": "[warm, light]",
+       "clip": "voice/nar_4e5a077b7f.mp3",
+       "dur": 3.84,
+       "lead": 0.058,
+       "tail": 0.076,
+       "env": "0018899726999988798434455577789873986122755689863167720000034225689820028714655421133345543664753100024322221110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R02_spring",
+   "card": "샘가",
+   "set": "fp_bg_pond",
+   "enter": [
+    "prin:at:380,505:ball:right",
+    "ball:bounce",
+    "cam:520,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R02_spring:1",
+     "text": "어느 날, 공주는 숲속 샘가에서 공놀이를 했어요.",
+     "before": [
+      "amb:stream_1:.25:4"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "어느 날, 공주는 숲속 샘가에서 공놀이를 했어요.",
+       "emotion": null,
+       "direction": "[calm, light, slow]",
+       "clip": "voice/nar_7c11a5cbc0.mp3",
+       "dur": 4.08,
+       "lead": 0.051,
+       "tail": 0.098,
+       "env": "01898999997667887533210000002288982488999989854222711218712114666637887755113676520135878999766975863431100143322221110000"
+      }
+     ]
+    },
+    {
+     "id": "R02_spring:2",
+     "text": "샘물은 맑고, 물속에서 물고기가 살랑살랑 헤엄쳤어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "샘물은 맑고, 물속에서 물고기가 살랑살랑 헤엄쳤어요.",
+       "emotion": null,
+       "direction": "[calm, gentle]",
+       "clip": "voice/nar_983bcd05bc.mp3",
+       "dur": 4.88,
+       "lead": 0.047,
+       "tail": 0.071,
+       "env": "00024988999866889955545420000165546653000000000059873228747993169989954699502894286168773114424545666665036887776568633898441325310003433222111000"
+      }
+     ]
+    },
+    {
+     "id": "R02_spring:3",
+     "text": "공이 높이, 더 높이… 어머나!",
+     "before": [
+      "ball:hop:2",
+      "pop:500,205,통통!"
+     ],
+     "after": [
+      "fx:swish",
+      "ball:fly",
+      "prin:look:stand",
+      "prin:wiggle"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공이 높이, 더 높이… 어머나!",
+       "emotion": "toneup",
+       "direction": "[rising, then a small gasp at 어머나]",
+       "clip": "voice/nar_d809c38a26.mp3",
+       "dur": 3.12,
+       "lead": 0.134,
+       "tail": 0.162,
+       "env": "000022499899946530000152775221100000103347997971001579722100000000001100665785797544311000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_spring:4",
+     "text": "공이 휙 날아가 샘 위로 뚝 떨어졌어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공이 휙 날아가 샘 위로 뚝 떨어졌어요.",
+       "emotion": null,
+       "direction": "[rising, a small gasp]",
+       "clip": "voice/nar_7ce8288dc4.mp3",
+       "dur": 3.44,
+       "lead": 0.056,
+       "tail": 0.173,
+       "env": "0128879999854665810002266645553057776432100011686799774775100003781000006875971663221144332211100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R03_splash",
+   "card": "풍덩",
+   "set": "fp_bg_pond",
+   "enter": [
+    "prin:at:380,505:stand",
+    "ball:at:600,420",
+    "cam:520,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R03_splash:1",
+     "text": "공이 샘 속으로 풍덩! 금공이 깊은 물속으로 가라앉았어요.",
+     "before": [
+      "fx:splash_big",
+      "pop:600,315,풍덩!",
+      "ripple"
+     ],
+     "after": [
+      "ball:sink"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공이 샘 속으로 풍덩! 금공이 깊은 물속으로 가라앉았어요.",
+       "emotion": null,
+       "direction": "[a small splash at 풍덩, then slow and sinking]",
+       "clip": "voice/nar_b27374601a.mp3",
+       "dur": 7.2,
+       "lead": 0.226,
+       "tail": 0.278,
+       "env": "000000145349999155421100000000000000000000002378788999984222677862158621662877400000035379995864211000000000000000000000358887399899899973101327100032877885665221287305525555303455525567653152111113322221110000000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_splash:2",
+     "text": "물결이 동글동글 퍼지고, 금공은 보이지 않았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "물결이 동글동글 퍼지고, 금공은 보이지 않았어요.",
+       "emotion": null,
+       "direction": "[slow, sinking feeling]",
+       "clip": "voice/nar_6764c05e2b.mp3",
+       "dur": 4.24,
+       "lead": 0.049,
+       "tail": 0.082,
+       "env": "0357883039983888403367876688888379886797111136311240114565420000000000248898759888997786320127899413964553452111144333322111000"
+      }
+     ]
+    },
+    {
+     "id": "R03_splash:3",
+     "text": "엉엉, 내 금공… 내 금공이 사라졌어.",
+     "before": [
+      "prin:look:cry",
+      "pop:290,235,엉엉"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "prin",
+       "text": "엉엉, 내 금공… 내 금공이 사라졌어.",
+       "emotion": "sad",
+       "direction": "[young girl, tearful, sniffling, not loud]",
+       "clip": "voice/prin_b9f595a213.mp3",
+       "dur": 5.04,
+       "lead": 0.073,
+       "tail": 0.22,
+       "env": "0000133222110001354321100000333333344555221100001002554300217711121039753331110000112211110000279930339924429972971136887995198221101886574211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_splash:4",
+     "text": "공주는 샘가에 주저앉아 훌쩍훌쩍 울었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공주는 샘가에 주저앉아 훌쩍훌쩍 울었어요.",
+       "emotion": null,
+       "direction": "[soft, a little sad]",
+       "clip": "voice/nar_fa3cf77432.mp3",
+       "dur": 3.92,
+       "lead": 0.051,
+       "tail": 0.098,
+       "env": "011678972489999999986431125767505989982121411877644442135433431111213520015620122652014541132336411111343322211110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04_promise",
+   "card": "개구리의 약속",
+   "set": "fp_bg_pond",
+   "enter": [
+    "prin:at:380,505:cry",
+    "frog:at:540,540:sit",
+    "cam:520,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04_promise:1",
+     "text": "그때 샘물 위로 초록 개구리가 고개를 내밀었어요.",
+     "before": [
+      "fx:bubbles",
+      "pop:670,335,뽀글뽀글"
+     ],
+     "after": [
+      "frog:rise"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그때 샘물 위로 초록 개구리가 고개를 내밀었어요.",
+       "emotion": null,
+       "direction": "[gentle, a little curious]",
+       "clip": "voice/nar_24aa6e4100.mp3",
+       "dur": 4.0,
+       "lead": 0.054,
+       "tail": 0.237,
+       "env": "012810005989986454321125777777779877745877641000033278950038861575973188730335737993899766555445211113332222211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_promise:2",
+     "text": "공주님, 왜 울어요?",
+     "before": [
+      "frog:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "frog",
+       "text": "공주님, 왜 울어요?",
+       "emotion": null,
+       "direction": "[slow, gentle, slightly croaky frog voice, kind]",
+       "clip": "voice/frog_3264ecb3b0.mp3",
+       "dur": 1.84,
+       "lead": 0.065,
+       "tail": 0.128,
+       "env": "0016998478878887754321000000004579998666687766565520000"
+      }
+     ]
+    },
+    {
+     "id": "R04_promise:3",
+     "text": "내 금공이 샘에 빠졌어. 흑흑.",
+     "before": [
+      "prin:look:stand"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "prin",
+       "text": "내 금공이 샘에 빠졌어. 흑흑.",
+       "emotion": "sad",
+       "direction": "[young girl, sad, sniffling]",
+       "clip": "voice/prin_ec513f2b62.mp3",
+       "dur": 4.16,
+       "lead": 0.122,
+       "tail": 0.227,
+       "env": "0000001111000000001454310000000000111982004292222169942691113794884004999602992221110765442421111110000001217700000101000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_promise:4",
+     "text": "내가 공을 찾아 줄게. 대신 나랑 친구가 되고, 같이 먹고, 한 침대에서 자 줄래?",
+     "before": [
+      "frog:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "frog",
+       "text": "내가 공을 찾아 줄게. 대신 나랑 친구가 되고, 같이 먹고, 한 침대에서 자 줄래?",
+       "emotion": null,
+       "direction": "[slow, gentle, slightly croaky, earnest, a small pause before 대신]",
+       "clip": "voice/frog_04ec7d94bd.mp3",
+       "dur": 6.24,
+       "lead": 0.063,
+       "tail": 0.15,
+       "env": "0068994997138979994648498559510366644200000000000000000798668988766432211024766756426746655648994698426988777643100001153156586576200001576532000000000186535466578777385313552344366510000"
+      }
+     ]
+    },
+    {
+     "id": "R04_promise:5",
+     "text": "공주는 눈물을 쓱쓱 닦고 고개를 끄덕끄덕했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공주는 눈물을 쓱쓱 닦고 고개를 끄덕끄덕했어요.",
+       "emotion": null,
+       "direction": "[light, quick]",
+       "clip": "voice/nar_2972e778b6.mp3",
+       "dur": 4.4,
+       "lead": 0.052,
+       "tail": 0.092,
+       "env": "011689961699999999996443768778983998211136213101620003532000012454432100000002155147615553002731763000262253002131110033222211110000"
+      }
+     ]
+    },
+    {
+     "id": "R04_promise:6",
+     "text": "좋아, 약속할게!",
+     "before": [
+      "prin:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "prin",
+       "text": "좋아, 약속할게!",
+       "emotion": "happy",
+       "direction": "[young girl, quick and light, not really thinking about it]",
+       "clip": "voice/prin_1da7bd260e.mp3",
+       "dur": 3.36,
+       "lead": 0.093,
+       "tail": 0.248,
+       "env": "0000035999997332100028401075046751005754310000000000000136899985321000057300072027640006754200000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R05_found",
+   "card": "공을 찾았어요",
+   "set": "fp_bg_pond",
+   "enter": [
+    "prin:at:380,505:stand",
+    "frog:at:540,460:sit",
+    "cam:520,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R05_found:1",
+     "text": "개구리는 풍덩 물속으로 들어가 금공을 물고 올라왔어요.",
+     "before": [
+      "fx:splash",
+      "pop:660,315,풍덩!"
+     ],
+     "after": [
+      "frog:dive"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개구리는 풍덩 물속으로 들어가 금공을 물고 올라왔어요.",
+       "emotion": null,
+       "direction": "[lively, a small splash at 풍덩, bright at the end]",
+       "clip": "voice/nar_dacf406d6f.mp3",
+       "dur": 4.32,
+       "lead": 0.051,
+       "tail": 0.092,
+       "env": "012895288799999668821000221266678598469983787321676376796135466402666641000469899768877888946776179866777765421100243332221110000"
+      }
+     ]
+    },
+    {
+     "id": "R05_found:2",
+     "text": "개구리는 물속을 요리조리 헤엄쳐 반짝이는 금공을 찾아냈어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개구리는 물속을 요리조리 헤엄쳐 반짝이는 금공을 찾아냈어요.",
+       "emotion": null,
+       "direction": "[lively, bright]",
+       "clip": "voice/nar_74e8290c09.mp3",
+       "dur": 4.88,
+       "lead": 0.051,
+       "tail": 0.08,
+       "env": "01279716979999999879743245788411576288895497658897137757872367654540021566410000000167778304994388987841559887759889994134317889711001443322111000"
+      }
+     ]
+    },
+    {
+     "id": "R05_found:3",
+     "text": "내 공이다!",
+     "before": [
+      "prin:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "prin",
+       "text": "내 공이다!",
+       "emotion": "toneup",
+       "direction": "[young girl, delighted, quick]",
+       "clip": "voice/prin_f0b0a74e93.mp3",
+       "dur": 1.2,
+       "lead": 0.145,
+       "tail": 0.175,
+       "env": "000022666711985245219985332210000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_found:4",
+     "text": "공주는 공을 받아 안고 성으로 쌩 달려갔어요.",
+     "before": [
+      "ball:to_prin",
+      "fx:paper_up",
+      "prin:look:run:left",
+      "pop:490,255,쌩!"
+     ],
+     "after": [
+      "prin:run_out"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공주는 공을 받아 안고 성으로 쌩 달려갔어요.",
+       "emotion": null,
+       "direction": "[quick, light, a whoosh feeling at 쌩]",
+       "clip": "voice/nar_6eb8de3c0e.mp3",
+       "dur": 3.36,
+       "lead": 0.083,
+       "tail": 0.204,
+       "env": "0013999735888767741228989875397358863321003677421125665658831000158635638767697244110023211110000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_found:5",
+     "text": "기다려, 약속했잖아!",
+     "before": [
+      "frog:wiggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "frog",
+       "text": "기다려, 약속했잖아!",
+       "emotion": "toneup",
+       "direction": "[slightly croaky, calling after someone, a little hurt but not angry]",
+       "clip": "voice/frog_739e4364fc.mp3",
+       "dur": 2.24,
+       "lead": 0.054,
+       "tail": 0.057,
+       "env": "0013595999779999988877632100000156464267232830689668887777532111100"
+      }
+     ]
+    },
+    {
+     "id": "R05_found:6",
+     "text": "개구리는 샘가에 혼자 남아 눈만 끔뻑끔뻑했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개구리는 샘가에 혼자 남아 눈만 끔뻑끔뻑했어요.",
+       "emotion": null,
+       "direction": "[gentle, a little lonely]",
+       "clip": "voice/nar_bebe27e763.mp3",
+       "dur": 4.48,
+       "lead": 0.051,
+       "tail": 0.096,
+       "env": "00269815987999999989995444113777863998998321477627878986555555444200004356654454334103446610035533100036420351011311101333222221110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06_door",
+   "card": "문 앞의 개구리",
+   "set": "fp_bg_dining",
+   "enter": [
+    "table:set",
+    "prin:at:420,505:stand:left",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06_door:1",
+     "text": "혼자 남았던 개구리도 공주를 따라 성까지 찾아왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "혼자 남았던 개구리도 공주를 따라 성까지 찾아왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_ad35cd131c.mp3",
+       "dur": 4.0,
+       "lead": 0.074,
+       "tail": 0.077,
+       "env": "000199976986997997101987833466115546510377785432100021888842665763018773766631124651398226212342366642100033222221111000"
+      }
+     ]
+    },
+    {
+     "id": "R06_door:2",
+     "text": "저녁 식사 때, 문 밖에서 폴짝폴짝 소리가 났어요. 똑똑!",
+     "before": [],
+     "after": [
+      "fx:knock",
+      "pop:140,150,똑똑!"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "저녁 식사 때, 문 밖에서 폴짝폴짝 소리가 났어요. 똑똑!",
+       "emotion": null,
+       "direction": "[calm, then two light knocks at 똑똑]",
+       "clip": "voice/nar_07596189f4.mp3",
+       "dur": 5.92,
+       "lead": 0.093,
+       "tail": 0.3,
+       "env": "000521000631000000000000125989981226131196100018879854321000000000006989878610597225888610001274003630011572002774122229492699753211124433332110000000000000038300079950000000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_door:3",
+     "text": "그 소리는 성의 식당 문 앞에서 났어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그 소리는 성의 식당 문 앞에서 났어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_6bdd06453a.mp3",
+       "dur": 3.12,
+       "lead": 0.039,
+       "tail": 0.129,
+       "env": "002286258849978999987443221112359999875245400008746973457888400176236444311001433333322100000"
+      }
+     ]
+    },
+    {
+     "id": "R06_door:4",
+     "text": "개구리가 폴짝폴짝, 문턱을 넘어 들어왔어요.",
+     "before": [
+      "frog:at:-60,505:hop:right",
+      "pop:80,375,폴짝"
+     ],
+     "after": [
+      "frog:hops:160,3",
+      "frog:look:sit"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개구리가 폴짝폴짝, 문턱을 넘어 들어왔어요.",
+       "emotion": null,
+       "direction": "[light, playful]",
+       "clip": "voice/nar_91313cc1e3.mp3",
+       "dur": 3.84,
+       "lead": 0.038,
+       "tail": 0.053,
+       "env": "0127951686983188899300112571002552000127400023320000000000000689851489368899874567762033599888611103554443332211000"
+      }
+     ]
+    },
+    {
+     "id": "R06_door:5",
+     "text": "공주님, 약속했잖아요. 문 좀 열어 줘요.",
+     "before": [
+      "frog:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "frog",
+       "text": "공주님, 약속했잖아요. 문 좀 열어 줘요.",
+       "emotion": null,
+       "direction": "[slow, gentle, slightly croaky, polite, pleading softly]",
+       "clip": "voice/frog_89970b65aa.mp3",
+       "dur": 3.68,
+       "lead": 0.08,
+       "tail": 0.067,
+       "env": "00129985588879989886433310000001655242841357135987899889887876754221000000369986876798869934999988767653211100"
+      }
+     ]
+    },
+    {
+     "id": "R06_door:6",
+     "text": "싫어! 저리 가!",
+     "before": [
+      "prin:look:refuse:left",
+      "prin:move:460,505,500"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "prin",
+       "text": "싫어! 저리 가!",
+       "emotion": "toneup",
+       "direction": "[young girl, grumpy, pouting, not screaming]",
+       "clip": "voice/prin_a886dbd25a.mp3",
+       "dur": 2.0,
+       "lead": 0.046,
+       "tail": 0.28,
+       "env": "001244473986976653210000001236847202234799977543111000000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_door:7",
+     "text": "공주는 팔짱을 끼고 홱 돌아섰어요.",
+     "before": [],
+     "after": [
+      "frog:wiggle"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공주는 팔짱을 끼고 홱 돌아섰어요.",
+       "emotion": null,
+       "direction": "[playful, a little grumpy]",
+       "clip": "voice/nar_521798fabe.mp3",
+       "dur": 2.8,
+       "lead": 0.062,
+       "tail": 0.081,
+       "env": "001679961688886763200577810297688511552178610000012993000000259697327311015432210000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R07_king",
+   "card": "아버지의 말씀",
+   "set": "fp_bg_dining",
+   "enter": [
+    "table:set",
+    "frog:at:160,505:sit",
+    "prin:at:460,505:refuse:left",
+    "king:at:1100,505:stand:left",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R07_king:1",
+     "text": "성의 식당으로 임금님이 다가왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "성의 식당으로 임금님이 다가왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_6115d960a0.mp3",
+       "dur": 2.96,
+       "lead": 0.047,
+       "tail": 0.251,
+       "env": "0002599999853510007866666268888664018799847888899899215443156554210003433322211100000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_king:2",
+     "text": "그 모습을 본 임금님이 공주에게 물었어요.",
+     "before": [
+      "king:enter",
+      "follow:560"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그 모습을 본 임금님이 공주에게 물었어요.",
+       "emotion": null,
+       "direction": "[calm, slow]",
+       "clip": "voice/nar_541df468b4.mp3",
+       "dur": 3.12,
+       "lead": 0.076,
+       "tail": 0.054,
+       "env": "002389999861463888317989546555266676554444577754200002178985148995187433448732110343221111000"
+      }
+     ]
+    },
+    {
+     "id": "R07_king:3",
+     "text": "공주야, 무슨 약속을 했느냐?",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "king",
+       "text": "공주야, 무슨 약속을 했느냐?",
+       "emotion": null,
+       "direction": "[kind old father, calm, gently asking]",
+       "clip": "voice/king_9783793810.mp3",
+       "dur": 2.56,
+       "lead": 0.059,
+       "tail": 0.235,
+       "env": "0028888458977643211000000000233465548999995132583786676555546556542110000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_king:4",
+     "text": "개구리가 금공을 찾아 주면… 친구가 되겠다고 했어요.",
+     "before": [
+      "prin:look:sorry"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "prin",
+       "text": "개구리가 금공을 찾아 주면… 친구가 되겠다고 했어요.",
+       "emotion": "sad",
+       "direction": "[young girl, small voice, hesitant, a pause before 친구가]",
+       "clip": "voice/prin_50bf8afb74.mp3",
+       "dur": 5.68,
+       "lead": 0.134,
+       "tail": 0.24,
+       "env": "00000111132005839830187655542100000000002114630158298129820211899964864665033361287402259999887778985320000000002653455299518840124315500056401443122111322222221100000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_king:5",
+     "text": "약속은 지켜야 한단다. 도와준 친구에게는 더욱 그렇지.",
+     "before": [
+      "king:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "king",
+       "text": "약속은 지켜야 한단다. 도와준 친구에게는 더욱 그렇지.",
+       "emotion": null,
+       "direction": "[kind old father, soft but firm, slow, warm]",
+       "clip": "voice/king_e478a5084a.mp3",
+       "dur": 4.72,
+       "lead": 0.101,
+       "tail": 0.141,
+       "env": "000586422645973989982486761257999886777767533125554432110000000000000000269989845989476558754987645765677663100133359972004756310444221110000"
+      }
+     ]
+    },
+    {
+     "id": "R07_king:6",
+     "text": "…알겠어요, 아버지.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "prin",
+       "text": "…알겠어요, 아버지.",
+       "emotion": "sad",
+       "direction": "[young girl, quiet, a little ashamed, accepting]",
+       "clip": "voice/prin_cec2614327.mp3",
+       "dur": 2.64,
+       "lead": 0.115,
+       "tail": 0.061,
+       "env": "0000000000000000000001124567329946421799987654232110000002331013201341122100000"
+      }
+     ]
+    },
+    {
+     "id": "R07_king:7",
+     "text": "공주는 입을 삐죽 내밀었지만, 개구리 쪽으로 돌아섰어요.",
+     "before": [
+      "prin:look:stand"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공주는 입을 삐죽 내밀었지만, 개구리 쪽으로 돌아섰어요.",
+       "emotion": null,
+       "direction": "[calm, a little shy]",
+       "clip": "voice/nar_4b0bdeddc8.mp3",
+       "dur": 4.4,
+       "lead": 0.059,
+       "tail": 0.267,
+       "env": "011789971589999889962158627873000364001263798676675663001244456777642200000336962979711477368596032658842552111244333222111000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_king:8",
+     "text": "공주는 개구리를 식탁으로 데려갔어요.",
+     "before": [],
+     "after": [
+      "frog:look:hop:right",
+      "frog:hops:330,2",
+      "fx:hop",
+      "frog:to_table",
+      "frog:look:sit"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공주는 개구리를 식탁으로 데려갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm]",
+       "clip": "voice/nar_744f18eef7.mp3",
+       "dur": 3.04,
+       "lead": 0.062,
+       "tail": 0.229,
+       "env": "0017799725999999988863313357814775875787623510003576137579512455651541100033322221110000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R08_dinner",
+   "card": "같이 먹어요",
+   "set": "fp_bg_dining",
+   "enter": [
+    "table:set",
+    "plate:set",
+    "breads:set",
+    "frog:at:330,430:sit",
+    "prin:at:800,505:sit:left",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R08_dinner:1",
+     "text": "이제 공주와 개구리는 식당의 같은 식탁 앞에 앉았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "이제 공주와 개구리는 식당의 같은 식탁 앞에 앉았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_e6a7712a07.mp3",
+       "dur": 4.16,
+       "lead": 0.052,
+       "tail": 0.015,
+       "env": "0276139999994032989982579997237851664665558887853333124500059788884025661001397723400026726840013544443153110004332222211000"
+      }
+     ]
+    },
+    {
+     "id": "R08_dinner:2",
+     "text": "약속했으니까 같이 먹자.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "prin",
+       "text": "약속했으니까 같이 먹자.",
+       "emotion": null,
+       "direction": "[young girl, a little shy but kind]",
+       "clip": "voice/prin_1683ebed68.mp3",
+       "dur": 2.16,
+       "lead": 0.081,
+       "tail": 0.059,
+       "env": "0048512359102962115444200049998555200002772035846730000145343100"
+      }
+     ]
+    },
+    {
+     "id": "R08_dinner:3",
+     "text": "접시에는 노릇노릇 구운 빵이 놓여 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "접시에는 노릇노릇 구운 빵이 놓여 있었어요.",
+       "emotion": null,
+       "direction": "[warm, cozy]",
+       "clip": "voice/nar_27d9dfd56b.mp3",
+       "dur": 3.28,
+       "lead": 0.05,
+       "tail": 0.052,
+       "env": "00267213335999979998789843446875898678888747610114667785107746656897555665311341100133322322111000"
+      }
+     ]
+    },
+    {
+     "id": "R08_dinner:4",
+     "text": "개구리가 빵을 한 입 냠 베어 물었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개구리가 빵을 한 입 냠 베어 물었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_5bea781f6c.mp3",
+       "dur": 3.76,
+       "lead": 0.052,
+       "tail": 0.076,
+       "env": "0026991398699219999975300006877789886664677778851000000024477211100000000000002378899885574985111117644343211100"
+      }
+     ]
+    },
+    {
+     "id": "R08_dinner:5",
+     "text": "냠냠, 맛있다!",
+     "before": [
+      "bread:eat:frog",
+      "fx:chomp",
+      "pop:330,280,냠냠"
+     ],
+     "after": [
+      "bread:eat:prin",
+      "frog:wiggle"
+     ],
+     "segs": [
+      {
+       "who": "frog",
+       "text": "냠냠, 맛있다!",
+       "emotion": "happy",
+       "direction": "[slightly croaky, happy, munching]",
+       "clip": "voice/frog_abca640d9e.mp3",
+       "dur": 4.0,
+       "lead": 0.09,
+       "tail": 0.238,
+       "env": "000035664344489778987747731100142743677500008989988765410000000000122633344448898976675100233736677200079799865200000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_dinner:6",
+     "text": "공주도 빵을 한 입 베어 물고, 피식 웃음이 나왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공주도 빵을 한 입 베어 물고, 피식 웃음이 나왔어요.",
+       "emotion": null,
+       "direction": "[warm, light]",
+       "clip": "voice/nar_26b26e0048.mp3",
+       "dur": 4.08,
+       "lead": 0.06,
+       "tail": 0.087,
+       "env": "01179998247517899984106886668755678898300267766444444201677752100000004466233941000004872299799877556620000554333322111000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R09_pillow",
+   "card": "베개 위로 폴짝",
+   "set": "fp_bg_room",
+   "enter": [
+    "pillow:set",
+    "prin:at:360,505:stand:right",
+    "cam:520,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R09_pillow:1",
+     "text": "밤이 되자 개구리가 공주의 방까지 따라왔어요.",
+     "before": [
+      "frog:at:-60,505:hop:right"
+     ],
+     "after": [
+      "frog:hops:480,4",
+      "frog:look:sit"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "밤이 되자 개구리가 공주의 방까지 따라왔어요.",
+       "emotion": null,
+       "direction": "[quiet, night-time, slow]",
+       "clip": "voice/nar_76664df993.mp3",
+       "dur": 3.52,
+       "lead": 0.047,
+       "tail": 0.054,
+       "env": "013676999629982168767776643204487148678617998630234789961488921555420565153017464766762111144322222110000"
+      }
+     ]
+    },
+    {
+     "id": "R09_pillow:2",
+     "text": "공주님, 같은 침대에서 자기로 했잖아요.",
+     "before": [
+      "frog:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "frog",
+       "text": "공주님, 같은 침대에서 자기로 했잖아요.",
+       "emotion": null,
+       "direction": "[slow, gentle, slightly croaky, sleepy, polite]",
+       "clip": "voice/frog_6ef85f7384.mp3",
+       "dur": 3.28,
+       "lead": 0.098,
+       "tail": 0.061,
+       "env": "00019996488878888543332210000000000022393128756726665998759625114627689962448767766543444332111100"
+      }
+     ]
+    },
+    {
+     "id": "R09_pillow:3",
+     "text": "공주는 베개를 보고 잠깐 망설였어요.",
+     "before": [
+      "prin:look:sorry"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공주는 베개를 보고 잠깐 망설였어요.",
+       "emotion": null,
+       "direction": "[quiet, gentle, a small hesitant pause]",
+       "clip": "voice/nar_383f3d73e4.mp3",
+       "dur": 3.2,
+       "lead": 0.056,
+       "tail": 0.071,
+       "env": "011689972599999988985421146732797499512751115444320123234200554554344551257273111114433322211000"
+      }
+     ]
+    },
+    {
+     "id": "R09_pillow:4",
+     "text": "그래, 약속했지. 여기서 자.",
+     "before": [
+      "prin:look:hand:right"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "prin",
+       "text": "그래, 약속했지. 여기서 자.",
+       "emotion": null,
+       "direction": "[young girl, a soft sigh then kind, keeping her promise]",
+       "clip": "voice/prin_203e229a4c.mp3",
+       "dur": 4.08,
+       "lead": 0.103,
+       "tail": 0.217,
+       "env": "00000111111000000000000001124899999999864210000004341123660022700000244554454200000000000000156511421662042355532100000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_pillow:5",
+     "text": "개구리는 폴짝폴짝 베개 위로 뛰어올랐어요. 푹신한 베개 위에 포옥!",
+     "before": [
+      "frog:pillow"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개구리는 폴짝폴짝 베개 위로 뛰어올랐어요. 푹신한 베개 위에 포옥!",
+       "emotion": null,
+       "direction": "[bouncy at 폴짝폴짝, then soft and cozy at 포옥, playful]",
+       "clip": "voice/nar_486dff7d2d.mp3",
+       "dur": 5.84,
+       "lead": 0.037,
+       "tail": 0.045,
+       "env": "0238722993997999979434001168310275553001298100287410000358817999866277300289987878965310003333222100000000000001373134546899978813774166654444445774100000012448986422100033100"
+      }
+     ]
+    },
+    {
+     "id": "R09_pillow:6",
+     "text": "그 순간 팡! 눈부신 빛이 방 안을 가득 채웠어요.",
+     "before": [
+      "fx:sparkle",
+      "pop:720,170,팡!",
+      "flash",
+      "snd:shimmer:.7:350"
+     ],
+     "after": [
+      "frog:hide",
+      "prince:appear",
+      "glow:prince"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그 순간 팡! 눈부신 빛이 방 안을 가득 채웠어요.",
+       "emotion": null,
+       "direction": "[bright, magical]",
+       "clip": "voice/nar_55adc96e7a.mp3",
+       "dur": 4.56,
+       "lead": 0.067,
+       "tail": 0.086,
+       "env": "0025932399874998973100000000899866542110000000000000003799979479437899287100123267788301577668989996134779519310345766211004333222111100"
+      }
+     ]
+    },
+    {
+     "id": "R09_pillow:7",
+     "text": "빛이 걷히자 개구리 대신 왕자가 서 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "빛이 걷히자 개구리 대신 왕자가 서 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_64c97eb988.mp3",
+       "dur": 3.6,
+       "lead": 0.054,
+       "tail": 0.089,
+       "env": "005971036983874013372168888654211000358931777874499623389899744377657883897198323886212531101343333321110000"
+      }
+     ]
+    },
+    {
+     "id": "R09_pillow:8",
+     "text": "고마워요. 나는 마법에 걸린 왕자였어요. 약속을 지켜 줘서 마법이 풀렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "prince",
+       "text": "고마워요. 나는 마법에 걸린 왕자였어요. 약속을 지켜 줘서 마법이 풀렸어요.",
+       "emotion": "happy",
+       "direction": "[young prince, warm, clear, grateful, gentle smile in the voice]",
+       "clip": "voice/prince_12589b63b4.mp3",
+       "dur": 6.64,
+       "lead": 0.087,
+       "tail": 0.171,
+       "env": "0011697898887877655554311000000000000025775777656564321256783697499559995977754347864777642332321111100000000000000000000002865133894994235111982698432988853100003668269439610115587332224221110000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_pillow:9",
+     "text": "어머, 개구리가… 왕자님이었구나!",
+     "before": [
+      "prin:look:stand",
+      "prin:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "prin",
+       "text": "어머, 개구리가… 왕자님이었구나!",
+       "emotion": "toneup",
+       "direction": "[young girl, amazed, wide-eyed, a pause before 왕자님]",
+       "clip": "voice/prin_a1193f73d8.mp3",
+       "dur": 4.32,
+       "lead": 0.17,
+       "tail": 0.178,
+       "env": "000000122222222111000000011110044623963321000000100022468701585971296321000000000000676566537985799579872002734779998544431000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R10_friends",
+   "card": "약속을 지켜요",
+   "set": "fp_bg_yard",
+   "enter": [
+    "ball:at:510,507",
+    "prin:at:400,505:stand:right",
+    "prince:at:620,505:stand:left",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R10_friends:1",
+     "text": "다음 날, 공주와 왕자는 성 뜰에서 함께 놀았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다음 날, 공주와 왕자는 성 뜰에서 함께 놀았어요.",
+       "emotion": "happy",
+       "direction": "[bright, warm, morning feeling]",
+       "clip": "voice/nar_923614bf3c.mp3",
+       "dur": 4.16,
+       "lead": 0.066,
+       "tail": 0.095,
+       "env": "0046888888875543322100000000000028799835799988985455248755787685331148563038569761157752344420287956647531000343332222111000"
+      }
+     ]
+    },
+    {
+     "id": "R10_friends:2",
+     "text": "이제 우리는 진짜 친구예요.",
+     "before": [
+      "prin:look:hand:right",
+      "prince:look:hand:left",
+      "prince:move:520,505,500"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "prince",
+       "text": "이제 우리는 진짜 친구예요.",
+       "emotion": "happy",
+       "direction": "[young prince, warm, sincere, smiling]",
+       "clip": "voice/prince_186fa753bd.mp3",
+       "dur": 2.48,
+       "lead": 0.099,
+       "tail": 0.153,
+       "env": "00058456998875321000005778978877203774896103496048677753978744322222100000"
+      }
+     ]
+    },
+    {
+     "id": "R10_friends:3",
+     "text": "응! 우리 같이 공놀이하자!",
+     "before": [
+      "fx:sparkle",
+      "pop:470,205,반짝!",
+      "prin:hop",
+      "prince:hop",
+      "petals",
+      "snd:ding_glock:.8:350"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "prin",
+       "text": "응! 우리 같이 공놀이하자!",
+       "emotion": "happy",
+       "direction": "[young girl, joyful, bouncy]",
+       "clip": "voice/prin_0541a5ae89.mp3",
+       "dur": 2.64,
+       "lead": 0.069,
+       "tail": 0.228,
+       "env": "0027996546420000000110035658402443000135998531001487644899598643112222110000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_friends:4",
+     "text": "금공이 통통, 두 사람 사이를 오락가락했어요.",
+     "before": [
+      "ball:pass"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "금공이 통통, 두 사람 사이를 오락가락했어요.",
+       "emotion": null,
+       "direction": "[bright, playful]",
+       "clip": "voice/nar_46248643fe.mp3",
+       "dur": 3.92,
+       "lead": 0.06,
+       "tail": 0.095,
+       "env": "003789997799998610212343100116654322111000000001156328959977714887785278778751665587510058555202121100244332222110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_friends:5",
+     "text": "둘은 금공을 주고받으며 오래오래 사이좋게 지냈답니다.",
+     "before": [
+      "confetti",
+      "finale"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "둘은 금공을 주고받으며 오래오래 사이좋게 지냈답니다.",
+       "emotion": "happy",
+       "direction": "[warm, joyful, storybook ending tone, slow at the end]",
+       "clip": "voice/nar_3705c208a9.mp3",
+       "dur": 4.24,
+       "lead": 0.053,
+       "tail": 0.066,
+       "env": "0015775898898431066979959998877221551992486404434345566540005555677898865543443321001354677327500375123655100433322201222110000"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vo": {},
+ "cut": {
+  "scenes": [],
+  "lines": [
+   "빵이 세 개! 너 하나, 나 하나, 남은 하나는 나눠 먹자.",
+   "한 약속은 꼭 지켜야 한답니다. 그러면 마음도 반짝반짝 빛나요."
+  ]
+ }
+}
