@@ -56,7 +56,7 @@
 <button id="back" class="chipbtn">책장</button>
 <button id="subs" class="chipbtn">자막 켜짐</button>
 <div id="start"><div class="title" id="startTitle"></div><div class="go">이야기 시작</div><div class="note" id="startNote"></div></div>
-<div id="end"><button id="again">다시 보기</button> <button id="other" onclick="location.href='../'">다른 동화</button></div>
+<div id="end"><button id="again">다시 보기</button> <button id="other" onclick="try { window.__tale && window.__tale.stop(); window.parent.__closeNative(); } catch (e) { location.href = '../'; }">다른 동화</button></div>
 <div id="load">불러오는 중…</div>
 <div id="hud"></div>
 <!-- ?tale=<name> loads ./tales/<name>/tale.js (default lion_mouse).  ?capture: no start card, no sound, the fixed clock

@@ -57,6 +57,9 @@ function mouthOf(env = '') {
 
 export async function createDirector({ base, staging = {}, speakers = {} }) {
   const CAPTURE = Q.has('capture'), MUTE = CAPTURE || Q.has('mute');
+  // &embed: opened from the player's shelf in an iframe; the shelf tap resumed the player's AudioContext (iOS needs a
+  // gesture), which this page then plays on, so the film starts with no second tap.
+  const EMBED = Q.has('embed') && window.parent !== window;
   const url = (p) => new URL(p, base).href;
   const lib = new URL('../../', base);                   // the native folder (sound/, lib/)
   const script = await (await fetch(url('script.json'))).json();
@@ -137,12 +140,14 @@ export async function createDirector({ base, staging = {}, speakers = {} }) {
   async function loadAudio(onProgress) {
     if (MUTE) return;
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) { audio.state = 'unsupported'; return; }
-    audio.ctx = new AC({ latencyHint: 'playback' });
+    const shared = EMBED ? (() => { try { return window.parent.__nativeAudioCtx || null; } catch (e) { return null; } })() : null;
+    audio.ctx = shared || new AC({ latencyHint: 'playback' }); audio.shared = !!shared;
     const urls = [...new Set(plan.map((p) => p.url))]; let done = 0;
     await Promise.all(urls.map(async (u) => {
       const key = plan.find((p) => p.url === u).key;
       try {
-        const data = await (await fetch(u)).arrayBuffer();
+        let data = await (await fetch(u)).arrayBuffer();
+        if (audio.shared) { const W = window.parent, c = new W.ArrayBuffer(data.byteLength); new W.Uint8Array(c).set(new Uint8Array(data)); data = c; }   // the parent's context decodes the parent's bytes
         const buf = await new Promise((ok, no) => { const r = audio.ctx.decodeAudioData(data, ok, no); if (r && r.then) r.then(ok, no); });
         audio.buffers.set(u, buf); audio.decoded[key] = +buf.duration.toFixed(3);
       } catch (e) { audio.decoded[key] = false; console.warn('director: could not decode ' + key, e); }
@@ -296,14 +301,19 @@ export async function createDirector({ base, staging = {}, speakers = {} }) {
     if (CAPTURE) { $('load').classList.add('off'); document.body.classList.remove('idle'); window.__tale.ready = true; return; }
     window.__papercraft.step(1e-6, 60);                 // the harness's own loop off: the director steps the film
     await loadAudio((n, of) => { $('load').textContent = `불러오는 중… ${Math.round(100 * n / of)}%`; });
-    $('load').classList.add('off'); $('start').classList.add('on');
+    $('load').classList.add('off');
     const bad = Object.entries(audio.decoded).filter(([, v]) => v === false).map(([k]) => k);
     if (bad.length) $('startNote').textContent = `소리 ${bad.length}개를 열지 못했어요`;
     const go = () => { if (!playing) play(Number(Q.get('t')) || 0); };
     $('start').addEventListener('click', go);
     $('again').addEventListener('click', (e) => { e.stopPropagation(); play(0); });
-    $('back').addEventListener('click', (e) => { e.stopPropagation(); stop(); location.href = '../'; });   // the player's shelf (threejs/index.html)
+    $('back').addEventListener('click', (e) => {   // back to the player's shelf (threejs/index.html)
+      e.stopPropagation(); stop();
+      if (EMBED) { try { window.parent.__closeNative(); return; } catch (err) { /* not the player */ } }
+      location.href = '../';
+    });
     raf = requestAnimationFrame(tick);
+    if (EMBED && audio.ctx && audio.ctx.state === 'running') go(); else $('start').classList.add('on');
     window.__tale.ready = true;
   };
   return D;

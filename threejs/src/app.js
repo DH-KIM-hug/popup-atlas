@@ -87,11 +87,33 @@ async function showShelf() {
     name.className = 'name';
     name.textContent = t.name;
     b.append(board, name);
-    b.addEventListener('click', () => { location.href = `./native/index.html?tale=${encodeURIComponent(t.id)}`; });
+    b.addEventListener('click', () => openNative(t));
     grid.appendChild(b);
   });
   window.__app.shelf = [...shelfData.tales.map((t) => [t.id, t.ready]), ...nativeShelf.tales.map((t) => [t.id, true])];
 }
+
+// ------------------------------------------------------------------ native tale (an iframe over the shelf)
+// The shelf tap is the one gesture of the film: it resumes the player's AudioContext (iOS), which the native page
+// plays on (native/lib/director.js &embed), so the tale starts straight away, like an exported one.
+function openNative(t) {
+  audio.unlock();
+  window.__nativeAudioCtx = audio.ctx;
+  $('shelf').classList.remove('on');
+  document.body.classList.remove('shelf-on');
+  window.__app.state = 'native';
+  const f = document.createElement('iframe');
+  f.id = 'native';
+  f.title = t.name;
+  f.allow = 'autoplay; fullscreen';
+  f.src = `./native/index.html?tale=${encodeURIComponent(t.id)}&embed`;
+  document.body.appendChild(f);
+}
+window.__closeNative = () => {
+  const f = $('native');
+  if (f) { try { f.contentWindow.__tale?.stop?.(); } catch (e) { /* page gone */ } f.remove(); }
+  showShelf();
+};
 
 // ------------------------------------------------------------------ tale
 let current = null;
