@@ -84,8 +84,8 @@ export function stageTale({ D, H, stage, world, cast, props }) {
   key('horse', t38.t0 + 1.4, { vis: false });
   const t310 = L('R03_snow:10'), t311 = L('R03_snow:11');
   key('father', t310.t0 + 0.2, { yaw: 180, face: 'happy', eat: true });
-  key('father', t311.t0 + 0.2, { eat: false, at: [hx - 9.2, hz - 3.9], move: 2.0, yaw: 20 });
-  key('father', t311.t0 + 2.3, { sit: 1, face: 'sleep', yaw: 20 });
+  key('father', t311.t0 + 0.2, { eat: false, at: [hx - 10.5, hz - 0.9], move: 2.0, yaw: 30 });
+  key('father', t311.t0 + 2.3, { sit: 1, face: 'sleep', yaw: 30 });
 
   // ---- R04 장미 정원과 야수 ---------------------------------------------------------------------------------------------------
   const r4 = S.R04;
@@ -170,7 +170,7 @@ export function stageTale({ D, H, stage, world, cast, props }) {
   key('sisa', r9.tIn + 0.5, { away: false, vis: true, at: [cx + 2.8, 1.5], yaw: -20, face: 'calm', move: 0.01 }); key('sisb', r9.tIn + 0.5, { away: false, vis: true, at: [cx + 4.2, 0.7], yaw: -30, face: 'calm', move: 0.01 });
   key('father', ln('R09_home:3', 0, 0), { sick: false, face: 'happy' });
   const t94 = L('R09_home:4');
-  key('sisa', t94.t0 + 0.3, { at: [cx + 1.5, 1.9], move: 1.2, yaw: -70 }); key('sisb', t94.t0 + 0.5, { at: [cx + 2.0, 0.6], move: 1.2, yaw: -80 });
+  key('sisa', t94.t0 + 0.3, { at: [cx + 1.5, 1.9], move: 1.2, yaw: -70 }); key('sisb', t94.t0 + 0.5, { at: [cx + 2.7, 2.2], move: 1.2, yaw: -80 });   // beside her sister, not behind her
   key('belle', t94.t0 + 0.8, { yaw: 80 });
   key('sisa', ln('R09_home:5', 0, 0), { plead: true }); key('sisb', ln('R09_home:5', 0, 0), { plead: true });
   key('sisa', ln('R09_home:7', 0, 0), { plead: false }); key('sisb', ln('R09_home:7', 0, 0), { plead: false });
@@ -341,10 +341,8 @@ export function stageTale({ D, H, stage, world, cast, props }) {
 
   // ---- the lens ----------------------------------------------------------------------------------------------------------------
   const HEAD = { belle: 2.05, father: 2.2, sisa: 2.05, sisb: 2.0, beast: 2.85, prince: 2.3 };
-  const smoothPos = (a, t, w = 0.6) => { const o = [0, 0, 0]; let n = 0; for (let i = 0; i < 5; i++) { const tt = t - w * i / 4; update0(tt); const p = posOf[a]; if (p) { o[0] += p[0]; o[1] += p[1]; o[2] += p[2]; n++; } } return n ? o.map((v) => v / n) : null; };
   // the positions without posing (a light copy of update for the lens: where each actor's feet are)
   const where = (a, t) => { const s = stateOf(a, t); if (s.vis === false) return null; if (s.ride) { const h = stateOf('horse', t); return [h.at[0], 1.0, h.at[1]]; } if (s.spin !== undefined && s.spin !== null) return [SPIN.c[0], 0, SPIN.c[1]]; return [s.at[0], s.y || 0, s.at[1]]; };
-  const update0 = () => {};
   const follow = (a, dy = 1.4, dx = 0, w = 0.8) => (t) => { const o = [0, 0, 0]; let n = 0; for (let i = 0; i < 5; i++) { const p = where(a, t - w * i / 4); if (p) { o[0] += p[0]; o[1] += p[1]; o[2] += p[2]; n++; } } return n ? [o[0] / n + dx, o[1] / n + dy, o[2] / n] : [0, dy, 0]; };
   const groupAt = (names, t) => { const ps = names.map((a) => where(a, t)).filter(Boolean); if (!ps.length) return null; const c = [0, 0, 0]; for (const p of ps) { c[0] += p[0] / ps.length; c[2] += p[2] / ps.length; } let r = 0; for (const p of ps) r = Math.max(r, Math.hypot(p[0] - c[0], p[2] - c[2])); return { c, r }; };
   const base = { band: 0.36, ramp: 0.3, blur: 14, exposure: 0.82, near: 1 };
@@ -374,7 +372,7 @@ export function stageTale({ D, H, stage, world, cast, props }) {
   sh('R03_snow:7', { at: [gx, 2.8, gz - 9], yaw: 4, pitch: 14, dist: 17, exposure: 0.68, focus: [gx, 2.2, gz - 10.6] });
   sh('R03_snow:8', { at: [hx - 1, 1.8, hz - 1], yaw: 0, pitch: 36, dist: 30, exposure: 0.74 });
   sh('R03_snow:10', { at: [hx - 4.5, 1.6, hz - 0.6], yaw: 0, pitch: 30, dist: 15, exposure: 0.76 });
-  sh('R03_snow:11', { at: [hx - 9.0, 1.4, hz - 3.6], yaw: 18, pitch: 26, dist: 13, exposure: 0.7 });
+  sh('R03_snow:11', { at: [hx - 10.2, 1.3, hz - 0.9], yaw: 25, pitch: 22, dist: 11, exposure: 0.7 });
   sh('R04_garden:1', { at: follow('father', 1.6, 0, 1.0), yaw: -6, pitch: 26, dist: 22 });
   sh('R04_garden:2', { at: [gx - 1.6, 1.4, gz - 1.0], yaw: 0, pitch: 24, dist: 15 });
   sh('R04_garden:3', { at: [gx - 1.5, 1.2, gz - 1.2], yaw: 6, pitch: 22, dist: 11.5 });

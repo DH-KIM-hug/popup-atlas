@@ -100,14 +100,14 @@ export function stageTale({ D, H, stage, cast, props, world }) {
   const tSit = at('R03_splash:4', 0, 0.6);
   P.add(R3.tIn, (t) => {
     const sit = ease.io(clamp((t - tSit) / 0.8)), sob = t > at('R03_splash:3', 0, 0) ? Math.sin(t * 9) : 0, cry = t > at('R03_splash:2', 1, 0.3);
-    return { p: P_BANK, yaw: 62, face: cry ? 'cry' : 'wow', pose: { sit: 0.5 * sit, armL: cry ? [100, -24] : [40, 20], armR: cry ? [100, -24] : [40, 20], headPitch: cry ? 14 : 8, headYaw: -18, shake: [0.006 * sob, 0], lean: cry ? 8 : 0 } };
+    return { p: P_BANK, yaw: 62, face: cry ? 'cry' : 'wow', pose: { sit: 0.85 * sit, armL: cry ? [100, -24] : [40, 20], armR: cry ? [100, -24] : [40, 20], headPitch: cry ? 14 : 8, headYaw: -18, shake: [0.006 * sob, 0], lean: cry ? 8 : 0 } };
   });
   // R04: the frog comes up: she looks; stands; wipes her tears; nods; "좋아, 약속할게!"
   const tStand = at('R04_promise:3', 0, -0.4), tWipe = at('R04_promise:5', 0, 0.2), tNod = at('R04_promise:5', 0, 2.2), tOk = at('R04_promise:6', 0, 0.1);
   P.add(R4.tIn, (t) => {
     const sit = 1 - ease.io(clamp((t - tStand) / 0.7)), wipe = pulse(t, tWipe, tWipe + 1.8, 0.3, 0.3), nod = pulse(t, tNod, tNod + 1.4, 0.2, 0.2) * Math.sin((t - tNod) * 10), hop = pulse(t, tOk, tOk + 0.5, 0.2, 0.3);
     const face = t < tStand ? (t > tRise ? 'wow' : 'cry') : t < tOk ? 'sad' : 'happy';
-    return { p: P_BANK, yaw: 64, face, pose: { sit: 0.5 * sit, y: 0.18 * hop, armL: [t < tStand ? 90 : 20 + 100 * wipe, -20], armR: [t < tStand ? 90 : 14 + 30 * hop, -6], headPitch: 6 + 9 * nod - talkNod('prin', t), headYaw: -24, headRoll: 6 * wipe } };
+    return { p: P_BANK, yaw: 64, face, pose: { sit: 0.85 * sit, y: 0.18 * hop, armL: [t < tStand ? 90 : 20 + 100 * wipe, -20], armR: [t < tStand ? 90 : 14 + 30 * hop, -6], headPitch: 6 + 9 * nod - talkNod('prin', t), headYaw: -24, headRoll: 6 * wipe } };
   });
   // R05: "내 공이다!" - takes the ball, runs off to the left, out of the frame
   const RUNPATH = [P_BANK, [-8.5, 0, 2.6], [-14.5, 0, 4.0], [-19, 0, 4.4]];
@@ -143,7 +143,7 @@ export function stageTale({ D, H, stage, cast, props, world }) {
   P.add(R9.tIn, (t) => {
     const look = pulse(t, tLookP, at('R09_pillow:4', 0, 0.8), 0.5, 0.5), point = pulse(t, tPoint, tPoint + 2.6, 0.4, 0.5), dazzle = pulse(t, tPang - 0.05, tPang + 1.6, 0.1, 0.6), hop = pulse(t, tWow + 0.3, tWow + 0.9, 0.2, 0.3);
     const face = t > tWow - 0.4 ? 'wow' : t > tPang - 0.1 ? 'wow' : t > tLookP && t < tPoint ? 'sorry' : 'calm';
-    return { p: P_ROOM, yaw: t > tPang + 1 ? 70 : lerp(-70, 30, look), face, pose: { y: 0.18 * hop, armL: [10 + 90 * dazzle, -20], armR: [10 + 70 * point + 90 * dazzle, 30 * point - 20 * dazzle], headYaw: lerp(-10, 30, look), headPitch: 10 * look + 4, lean: -6 * dazzle } };
+    return { p: P_ROOM, yaw: t > tPang + 1 ? 70 : lerp(-42, 30, look), face, pose: { y: 0.18 * hop, armL: [10 + 90 * dazzle, -20], armR: [10 + 70 * point + 90 * dazzle, 30 * point - 20 * dazzle], headYaw: lerp(-10, 30, look), headPitch: 10 * look + 4, lean: -6 * dazzle } };
   });
   // R10: the garden; hands out to the prince; the ball back and forth
   P.add(R10.tIn, (t) => {
@@ -218,7 +218,7 @@ export function stageTale({ D, H, stage, cast, props, world }) {
   KG.add(tKing, (t) => {
     if (t < at('R07_king:2', 1, -0.6)) return walk(K_IN, K_STOP, tKing, at('R07_king:2', 1, -0.6), { stepLen: 0.5, face: 'calm' })(t);
     const finger = pulse(t, at('R07_king:5', 0, 0.1), at('R07_king:5', 1, 0.2), 0.4, 0.4);
-    return { p: K_STOP, yaw: -78, face: 'kind', pose: { armR: [20 + 110 * finger, 10 - 30 * finger], armL: [10, 4], headYaw: 22, headPitch: 6 - talkNod('king', t) } };
+    return { p: K_STOP, yaw: -58, face: 'kind', pose: { armR: [20 + 110 * finger, 10 - 30 * finger], armL: [10, 4], headYaw: 22, headPitch: 6 - talkNod('king', t) } };
   });
   KG.add(R8.tIn, () => ({ p: K_STOP, hide: true }));
   const PR = lane();
@@ -249,8 +249,8 @@ export function stageTale({ D, H, stage, cast, props, world }) {
       const hp = holdAt(prin);
       if (t < R2.tFirst) return { p: hp, vis: t > R2.tIn + 1.6 };
       if (t < tHigh - 0.3) { const u = ((t - R2.tFirst) / 0.62) % 1, y = r + (hp[1] - r) * Math.abs(Math.cos(Math.PI * u)); return { p: [hp[0], y, hp[2] + 0.1], vis: true }; }
-      if (t < tHigh + 1.2) { const k = clamp((t - tHigh) / 1.2); return { p: [hp[0], hp[1] + 2.4 * 4 * k * (1 - k), hp[2]], vis: true }; }
-      if (t < tAway) { const k = clamp((t - tHigh - 1.2) / (tAway - tHigh - 1.2)); return { p: [hp[0], hp[1] + 4.2 * 4 * k * (1 - k), hp[2]], vis: true }; }
+      if (t < tHigh + 1.2) { const k = clamp((t - tHigh) / 1.2); return { p: [hp[0], hp[1] + 1.9 * 4 * k * (1 - k), hp[2]], vis: true }; }
+      if (t < tAway) { const k = clamp((t - tHigh - 1.2) / (tAway - tHigh - 1.2)); return { p: [hp[0], hp[1] + 3.0 * 4 * k * (1 - k), hp[2]], vis: true }; }
       const k = clamp((t - tAway) / (tSplash - tAway)); return { p: arc(hp, [BALL_FALL[0], 0.05, BALL_FALL[2]], k, 3.4), vis: true };
     }
     if (t < tUp + 0.2) return { p: BALL_FALL, vis: false };          // R03-R05: under the water
@@ -317,7 +317,7 @@ export function stageTale({ D, H, stage, cast, props, world }) {
     // R02
     { name: 'across the page to the spring', t: R2.tIn + 0.2, move: 3.8, at: [-0.5, 1.6, 0.4], yaw: 6, pitch: 28, dist: 24, drift: { dist: -0.2, yaw: 0.15 } },
     { name: 'fish in the clear water', t: at('R02_spring:2', 0, -0.4), move: 2.2, at: [POND.x + 0.2, 0.2, POND.z + 0.4], yaw: 10, pitch: 40, dist: 10.5, band: 0.5, drift: { dist: -0.08, yaw: 0.3 } },
-    { name: 'higher, higher', t: at('R02_spring:3', 0, -0.4), move: 1.6, at: up(P_BANK, 2.6, 1.2), yaw: 14, pitch: 12, dist: 11, band: 0.55, focus: up(P_BANK, 1.8), drift: { dist: -0.05, yaw: 0.2 } },
+    { name: 'higher, higher', t: at('R02_spring:3', 0, -0.4), move: 1.6, at: up(P_BANK, 2.5, 1.2), yaw: 14, pitch: 9, dist: 12.5, band: 0.6, focus: up(P_BANK, 2.2), drift: { dist: -0.05, yaw: 0.2 } },
     { name: 'it drops over the water', t: at('R02_spring:4', 0, -0.4), move: 1.6, at: mix3(up(P_BANK, 1.5), [BALL_FALL[0], 0.6, BALL_FALL[2]], 0.55), yaw: 4, pitch: 26, dist: 14, band: 0.5, drift: { dist: -0.06, yaw: 0.1 } },
     // R03
     { name: 'splash', t: R3.tIn, move: 1.4, at: [BALL_FALL[0], 0.5, BALL_FALL[2] + 0.4], yaw: 6, pitch: 30, dist: 9, band: 0.5, drift: { dist: -0.08, yaw: 0.2 } },
@@ -344,7 +344,7 @@ export function stageTale({ D, H, stage, cast, props, world }) {
     { name: 'the frog asks', t: at('R06_door:5', 0, -0.4), move: 1.4, at: up(F_IN, 0.6, 0.3), yaw: 22, pitch: 16, dist: 5.0, band: 0.6, drift: { dist: -0.03, yaw: 0.2 } },
     { name: 'no!', t: at('R06_door:6', 0, -0.5), move: 1.2, at: mix3(up(P_AWAY, 1.7), up(F_IN, 0.5), 0.3), yaw: -6, pitch: 14, dist: 7.6, band: 0.55, focus: up(P_AWAY, 1.9), drift: { dist: -0.04, yaw: 0.2 } },
     // R07
-    { name: 'the king comes in', t: R7.tIn + 0.2, move: 2.0, at: [38.2, 1.8, 0.8], yaw: 4, pitch: 16, dist: 13, band: 0.5, focus: (t) => up(KG.at(t).p, 2.0), drift: { dist: -0.06, yaw: 0.15 } },
+    { name: 'the king comes in', t: R7.tIn + 0.2, move: 2.0, at: (t) => [clamp(KG.at(t).p[0] - 2.4, 38.2, 43.0), 1.8, 0.8], yaw: 4, pitch: 16, dist: 13, band: 0.5, focus: (t) => up(KG.at(t).p, 2.0), drift: { dist: -0.06, yaw: 0.15 } },
     { name: 'the king asks', t: at('R07_king:3', 0, -0.5), move: 1.4, at: up(K_STOP, 2.0, -0.2), yaw: -24, pitch: 12, dist: 6.6, band: 0.55, drift: { dist: -0.03, yaw: -0.15 } },
     { name: 'she answers, small', t: at('R07_king:3', 1, 0.0), move: 0.7, at: up(P_AWAY, 1.8, 0.4), yaw: 28, pitch: 12, dist: 6.2, band: 0.55, drift: { dist: -0.03, yaw: 0.15 } },
     { name: 'a promise is kept', t: at('R07_king:4', 1, 0.0), move: 0.7, at: mix3(up(K_STOP, 1.9), up(P_AWAY, 1.7), 0.35), yaw: -12, pitch: 12, dist: 8.0, band: 0.6, focus: up(K_STOP, 2.1), drift: { dist: -0.04, yaw: -0.1 } },
@@ -361,7 +361,7 @@ export function stageTale({ D, H, stage, cast, props, world }) {
     { name: 'night: her room', t: R9.tIn + 0.2, move: 3.0, at: [49.2, 1.8, -1.6], yaw: -4, pitch: 20, dist: 14, band: 0.5, drift: { dist: -0.08, yaw: 0.1 } },
     { name: 'the frog asks again', t: at('R09_pillow:2', 0, -0.4), move: 1.4, at: up(F_ROOM, 0.6, 0.3), yaw: 10, pitch: 16, dist: 5.0, band: 0.6, drift: { dist: -0.03, yaw: 0.2 } },
     { name: 'she looks at the pillow', t: at('R09_pillow:3', 0, -0.2), move: 1.6, at: mix3(up(P_ROOM, 1.6), up(F_PILLOW, 0.3), 0.4), yaw: 6, pitch: 16, dist: 9, band: 0.55, focus: up(P_ROOM, 1.9), drift: { dist: -0.04, yaw: 0.1 } },
-    { name: 'sleep here', t: at('R09_pillow:4', 0, -0.4), move: 1.4, at: up(P_ROOM, 1.8, 0.4), yaw: 20, pitch: 12, dist: 6.4, band: 0.55, drift: { dist: -0.03, yaw: 0.15 } },
+    { name: 'sleep here', t: at('R09_pillow:4', 0, -0.4), move: 1.4, at: up(P_ROOM, 1.8, 0.4), yaw: -4, pitch: 12, dist: 6.4, band: 0.55, drift: { dist: -0.03, yaw: 0.15 } },
     { name: 'onto the pillow', t: at('R09_pillow:5', 0, -0.2), move: 1.6, at: [BED.x - 1.0, 1.6, BED.z + 0.4], yaw: 12, pitch: 22, dist: 9.6, band: 0.55, focus: (t) => up(F.at(Math.min(t, tPang - 0.1)).p, 0.4), drift: { dist: -0.04, yaw: 0.1 } },
     { name: '팡!', t: tPang - 0.5, move: 1.0, at: [PR_ROOM[0] + 0.2, 1.8, PR_ROOM[2] - 0.8], yaw: 4, pitch: 14, dist: 9.0, band: 0.55, focus: up(PR_ROOM, 2.0), drift: { dist: 0.1, yaw: 0.1 } },
     { name: 'the prince', t: at('R09_pillow:8', 0, -0.5), move: 1.4, at: up(PR_ROOM, 2.0, -0.2), yaw: -16, pitch: 10, dist: 6.4, band: 0.55, drift: { dist: -0.03, yaw: -0.15 } },

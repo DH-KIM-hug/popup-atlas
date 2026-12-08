@@ -1,7 +1,8 @@
 // 빨간 암탉 / props: small paper things the story reaches (each a function with options, so it can move into a shared
 // prop library): a wheat seed, the seed sack, a watering can, a round paper sickle, the flour sack, the dough bowl, the
 // bread tin, the loaf, tomato, cheese, lettuce, an egg, sandwich layers, a milk cup, a paper picnic cloth.
-// A prop is a group with one frontal card and, for the round ones, a T card behind it (they read from the side too).
+// A prop is a group with one frontal card and, for the round ones, a T card behind it (they read from the side too); the
+// loaf and the half loaf, which the lens sees from every side in her hands, are solid: a crust strip over a domed section + end caps.
 import * as THREE from 'three';
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
 import { makeCard } from 'papercraft/lib/paperkit-3d.js';
@@ -61,9 +62,9 @@ export function buildProps(H) {
   };
   // the loaf and the half loaf: solid folded volumes, a strip of crust wrapped over a domed cross-section (its long edges
   // are folds, no rim) and closed by two end caps: bread from every side, in her hands and on the table, never crossed cards
-  const PROF = [[0.3, 0], [0.33, 0.13], [0.29, 0.28], [0.18, 0.4], [0, 0.45], [-0.18, 0.4], [-0.29, 0.28], [-0.33, 0.13], [-0.3, 0]];   // [z, y]
+  const PROF = [[0.3, 0], [0.34, 0.1], [0.31, 0.22], [0.22, 0.33], [0.1, 0.4], [0, 0.415], [-0.1, 0.4], [-0.22, 0.33], [-0.31, 0.22], [-0.34, 0.1], [-0.3, 0]];   // [z, y]: a domed cross-section
   const crust = (Pp) => { Pp.fill(P.bread); Pp.innerShade('#6a3c16', { alpha: 0.18, blurPx: 4 }); };
-  const scored = (Pp) => { Pp.fill(P.bread); Pp.layer((g) => { const b = Pp.box; for (let k = -1; k <= 1; k++) D2.ell(g, b.x0 + b.w * (0.5 + k * 0.27), b.y0 + b.h * 0.5, b.w * 0.07, b.h * 0.28, 0.5); }, P.breadLit, { depth: 0.35 }); };
+  const scored = (Pp) => { Pp.fill(P.bread); Pp.layer((g) => { const b = Pp.box; for (let k = -1; k <= 1; k++) D2.ell(g, b.x0 + b.w * (0.5 + k * 0.26), b.y0 + b.h * 0.5, b.w * 0.045, b.h * 0.62); }, P.breadLit, { depth: 0.35 }); };   // three cuts across the top, each running over the two top panels
   const capCrust = (Pp) => { Pp.fill(P.breadDeep); Pp.innerShade('#4a2a10', { alpha: 0.2, blurPx: 5 }); };
   const crumbFace = (Pp) => { Pp.fill(P.crumb); Pp.layer((g) => { const b = Pp.box; for (let k = 0; k < 9; k++) D2.ell(g, b.x0 + b.w * (0.15 + ((k * 0.37) % 0.7)), b.y0 + b.h * (0.15 + ((k * 0.61) % 0.6)), b.w * 0.025, b.h * 0.035); }, P2.shade(P.crumb, -0.14), { depth: 0.2 }); Pp.innerShade(P.breadDeep, { alpha: 0.95, blurPx: 3 }); };
   const solidLoaf = (name, L, { cut = false } = {}) => {
@@ -71,7 +72,7 @@ export function buildProps(H) {
     const o = (paint, seed, extra = {}) => ({ paint, paper: H.paper, thickness: 0.022, edgeWidth: 0.008, pxPerUnit: 170, seed, contact: null, back: 'kraft', ...extra });
     for (let i = 0; i < PROF.length; i++) {
       const a = PROF[i], b = PROF[(i + 1) % PROF.length], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      const m = makeCard([[-L / 2, 0], [L / 2, 0], [L / 2, len], [-L / 2, len]], o(i === 3 || i === 4 ? scored : crust, 9200 + i, { folds: ['bottom', 'top'] }));
+      const m = makeCard([[-L / 2, 0], [L / 2, 0], [L / 2, len], [-L / 2, len]], o(i === 4 || i === 5 ? scored : crust, 9200 + i, { folds: ['bottom', 'top'] }));
       m.position.set(0, a[1], a[0]); m.rotation.x = Math.atan2(b[0] - a[0], b[1] - a[1]); m.name = `${name} crust ${i}`; body.add(m);
     }
     const capR = makeCard(PROF.map(([z, y]) => [-z, y]), o(cut ? crumbFace : capCrust, 9230)); capR.position.x = L / 2; capR.rotation.y = Math.PI / 2; capR.name = `${name} end`; body.add(capR);

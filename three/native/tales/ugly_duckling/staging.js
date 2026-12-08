@@ -312,7 +312,7 @@ export function stageTale({ D, H, stage, cast, world, props, life }) {
     const stretch = ease.io(clamp((t - t93.t0 - 0.4) / 1.4)), wide = ease.io(clamp((t - t93.t0 - 1.6) / 1.2)), flap = t > t95.t0 + 0.2 ? 1 : 0, rise = ease.io(clamp((t - t95.t0 - 1.6) / 2.4));
     const fly = clamp((t - tFlyUp) / 4.2), fe = ease.in(fly);
     if (fly >= 1) return hide();
-    const fw = flap ? 55 + 60 * Math.sin(t * (fly > 0 ? 11 : 14)) : lerp(6, 110, wide);
+    const fw = flap ? 72 + 48 * Math.sin(t * (fly > 0 ? 11 : 13)) : lerp(6, 110, wide);
     return { p: [SPOT9[0] + 12 * fe, 0.32 * rise + 10 * fe, SPOT9[1] - 9 * fe], yaw: fly > 0 ? lerpAngleDeg(14, 120, clamp(fly * 3)) : 14, face: t > t94.t0 ? 'joy' : stretch > 0.3 ? 'happy' : 'calm', open: t > t94.t0 && t < t94.t1 && Math.sin(t * 8) > 0.3,
       pose: { lean: -14 * stretch * (1 - flap) + (fly > 0 ? 20 : 0), headPitch: -20 * stretch, neckPitch: -10 * stretch, wingL: [fw, 0], wingR: [fw, 0], tuck: rise } };
   });
@@ -404,7 +404,7 @@ export function stageTale({ D, H, stage, cast, world, props, life }) {
     // the snow and the reflection
     world.snow.visible = t >= snowOn && t < snowOff;
     world.reflection.visible = t > tSee && t < at('R11_family:1', 0, 2.0);
-    world.reflection.position.set(SWAN[0], WATER_Y + 0.004, SWAN[1] + 0.35);
+    world.reflection.position.set(SWAN[0], WATER_Y + 0.004, SWAN[1] + 2.75);   // card y runs away from the lens: head near, body under him
     // ripples under the swimmers
     let r = 0;
     for (const n of ['mom', 'd1', 'd2', 'd3', 'd4', 'heroB', 'heroS', 'swanA', 'swanB', 'g1', 'g2', 'g3']) {
@@ -489,13 +489,13 @@ export function stageTale({ D, H, stage, cast, world, props, life }) {
     { name: 'wide: autumn at the pond', t: SC.R06_autumn.tIn + 0.3, move: 4.4, at: [-0.5, 1.4, -0.5], yaw: -2, pitch: 36, dist: 36, drift: { dist: -0.2, yaw: 0.15 } },
     { name: 'he walks the shore', t: at('R06_autumn:2', 0, -0.4), move: 2.4, at: aAt('heroY', 0.9, 1.0, 1.0), yaw: 10, pitch: 26, dist: 11, band: 0.42, drift: { dist: -0.05, yaw: 0.2 } },
     { name: 'falling leaves', t: at('R06_autumn:3', 0, -0.2), move: 2.2, at: [-3, 2.2, -2], yaw: -4, pitch: 26, dist: 19, band: 0.4, drift: { dist: -0.06, yaw: 0.2 } },
-    { name: 'the swans fly over', t: at('R06_autumn:4', 0, -0.2), move: 2.0, at: [0.0, 3.6, 1.2], yaw: 4, pitch: 14, dist: 21, band: 0.44, focus: [0, 5.6, -6.5], drift: { dist: -0.05, yaw: -0.15 } },
+    { name: 'the swans fly over', t: at('R06_autumn:4', 0, -0.2), move: 2.0, at: [0.0, 4.6, -1.5], yaw: 4, pitch: 9, dist: 21, band: 0.44, focus: [0, 5.6, -6.5], drift: { dist: -0.05, yaw: -0.15 } },
     { name: 'he looks up', t: at('R06_autumn:6', 0, -0.4), move: 1.8, at: [YSPOT[0], 1.0, YSPOT[1]], yaw: 8, pitch: 16, dist: 6.8, band: 0.46, drift: { dist: -0.04, yaw: 0.2 } },
     { name: 'wide: winter comes', t: SC.R07_winter.tIn + 0.2, move: 3.6, at: [0.5, 1.2, 1.0], yaw: 4, pitch: 40, dist: 32, drift: { dist: -0.25, yaw: 0.15 } },
     { name: 'on the ice', t: at('R07_winter:1', 0, 1.4), move: 2.4, at: [ICE[0], 0.7, ICE[1] + 1.0], yaw: 8, pitch: 28, dist: 10, band: 0.42, drift: { dist: -0.06, yaw: 0.2 } },
     { name: 'stuck', t: at('R07_winter:2', 0, 1.6), move: 1.8, at: [ICE[0], 0.5, ICE[1]], yaw: -6, pitch: 26, dist: 6.0, band: 0.46, drift: { dist: -0.04, yaw: 0.2 } },
     { name: 'the farmer', t: at('R07_winter:5', 0, 0.6), move: 2.2, at: [2.3, 1.3, 2.2], yaw: -20, pitch: 20, dist: 10.5, band: 0.44, drift: { dist: -0.05, yaw: 0.15 } },
-    { name: 'tap tap: crack', t: at('R07_winter:6', 0, -0.3), move: 1.6, at: [2.2, 0.7, 2.3], yaw: 30, pitch: 26, dist: 7.6, band: 0.46, drift: { dist: -0.04, yaw: 0.15 } },
+    { name: 'tap tap: crack', t: at('R07_winter:6', 0, -0.3), move: 1.6, at: [2.1, 1.15, 2.3], yaw: -40, pitch: 22, dist: 9.4, band: 0.46, drift: { dist: -0.04, yaw: 0.15 } },
     { name: 'in his arms', t: at('R07_winter:8', 0, 0.2), move: 1.8, at: aAt('farmer', 2.1, 0, 1.0), yaw: 14, pitch: 20, dist: 8.5, band: 0.46, drift: { dist: -0.04, yaw: 0.15 } },
     { name: 'asleep, home', t: at('R07_winter:9', 0, 0.4), move: 2.6, at: aAt('farmer', 1.8, -1.0, 1.4), yaw: 18, pitch: 26, dist: 12, band: 0.44, drift: { dist: 0.05, yaw: 0.1 } },
     { name: 'wide: grandma\'s room', t: SC.R08_cabin.tIn + 0.2, move: 4.6, at: up(C8, 1.6, 0, 0.6), yaw: 0, pitch: 38, dist: 28, drift: { dist: -0.2, yaw: 0.1 } },

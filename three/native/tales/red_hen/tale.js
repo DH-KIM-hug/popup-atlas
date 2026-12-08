@@ -46,8 +46,10 @@
 // CAST      buildCritter (cast.js): one parameterised paper model, presets hen, chick (x3, ribbon colour), cat, dog,
 //           pig; replacement faces calm / happy / up / down / sleepy / wide / sniff; the mouth on the envelope.
 // MOTION    Sets rise and fold on the kit's hinges; walks bob with arm swing; nothing scales or fades.
-// SOUND     Voice leads (톡톡 recordings and its chorus mixes); beds: breeze + day birds; music from the library,
-//           ducked under the voice; paper flaps on set waves.
+// SOUND     Voice leads (톡톡 recordings; a chorus line = its per-role takes started together); beds: breeze + day birds; music.home on the farm and from
+//           the bread on, music.build while she works alone (R02-R06), ducked under the voice; paper flaps on set waves;
+//           small story sounds from the library (seed pop, the sack's rustle, the can's trickle as bubbles, the reaped
+//           wheat's rustle, sheaves and layers patting down, the friends' scurry, the dog's nap snore).
 // BANNED    felt, sticker rims, steam from cold things, taps, counting, the moral.
 // QA        one frame per line (sheets.py lines); stills across the film; check_lines.py; gpu_mem.py.
 import * as THREE from 'three';
@@ -62,13 +64,9 @@ import { buildCritter, FACES } from './cast.js';
 import { buildWorld, C } from './world.js';
 import { stageTale } from './staging.js';
 
-const here = (p) => new URL(p, import.meta.url).href;
-// the chorus lines (segs [] in the read script) take the time of their 톡톡 chorus clip: a pad after the empty line
-const CHORUS = await (await fetch(here('./chorus.json'))).json();
-const SCRIPT = await (await fetch(here('./script.json'))).json();
-const pads = {}, chorusLines = [];
-for (const sc of SCRIPT.scenes) if (sc.staged) for (const ln of sc.lines) if (!ln.segs.length && CHORUS[ln.text]) { pads[ln.id] = { post: CHORUS[ln.text].dur }; chorusLines.push({ id: ln.id, ...CHORUS[ln.text], text: ln.text }); }
-const STAGING = { opening: 3.4, leads: { R02_plant: 3.6, R03_reap: 3.0, R04_mill: 2.6, R05_dough: 4.2, R06_oven: 2.8, R07_nobody: 2.6, R08_sandwich: 4.4, R09_sandwich: 3.0, R10_feast: 3.2 }, pads, tail: 4.0 };
+// the chorus lines (난 싫어!, 샌드위치 완성!, 잘 먹겠습니다!) come from the import as `simultaneous` lines, one seg per voice:
+// the director starts their segs together; staging.js moves every mouth with D.speakingAll and labels the caption's chip
+const STAGING = { opening: 3.4, leads: { R02_plant: 3.6, R03_reap: 3.0, R04_mill: 2.6, R05_dough: 4.2, R06_oven: 2.8, R07_nobody: 2.6, R08_sandwich: 4.4, R09_sandwich: 3.0, R10_feast: 3.2 }, tail: 4.0 };
 const D = await createDirector({ base: import.meta.url, staging: STAGING, speakers: { hen: '암탉', chick: '병아리', cat: '고양이', dog: '개', pig: '돼지' } });
 
 {
@@ -113,9 +111,7 @@ life.motes({ count: 12, colors: ['#fff6da', '#f6e6b0'], size: [0.02, 0.03], heig
 life.flyers({ count: 5, colors: [C.coral, C.cream, C.gold, C.lavender], size: 0.08, roam: 0.6, height: [0.4, 1.0], anchors: [[-4, 11], [5.5, 11.5], [16.5, 0.5], [-24, 6], [14, 9]] });
 life.flock({ size: 5, every: 50, cross: 14, height: 5, span: 34, wing: 0.3, colors: ['#fbf3dc', '#efe2c4'] });
 
-const film = stageTale({ D, H, stage, cast, world, chorusLines });
-// steam: only from the hot loaf (an emitter staging.js stands up while the bread is fresh and lays down otherwise)
-life.puffs({ at: [{ object: film.steamSrc, offset: [0, 0, 0] }], perEmitter: 2, life: 2.2, rise: 0.17, size: [0.03, 0.08], drift: 0.04, wobble: 0.03, spin: 0.6, colors: ['#fbf3e4', '#f3e8d6'] });
+const film = stageTale({ D, H, stage, cast, world });
 const cam = filmCamera(film.shots, { base: film.base });
 if (!TEST) H.setCameraController(cam);
 

@@ -345,8 +345,8 @@ export function buildWorld(H, stage) {
     put(chair(C.wine), hx - 8.8, hz - 2.4, { yaw: 0.5, sway: 0 }); put(chair(C.wine), hx - 0.2, hz - 2.4, { yaw: -0.5, sway: 0 });
     hall.seatL = [hx - 8.4, FLOOR_Y, hz - 1.7]; hall.seatR = [hx - 0.6, FLOOR_Y, hz - 1.7];
     const arm = piece((g, ink) => { g.fillStyle = ink('#7a3a44'); blob(g, [[-1.2, 0], [-1.3, 1.1], [-1.0, 2.3], [0, 2.6], [1.0, 2.3], [1.3, 1.1], [1.2, 0]], 0.6); g.fillStyle = ink('#a8505a'); blob(g, [[-0.8, 0.9], [-0.8, 2.0], [0, 2.25], [0.8, 2.0], [0.8, 0.9]], 0.6); g.fillStyle = ink(C.gold, 'print'); for (const x of [-0.5, 0, 0.5]) D2.ell(g, x, 1.6, 0.05, 0.05); }, 2.8, 2.7, 'armchair', { depth: 0.8 });
-    put(arm, hx - 9.6, hz - 5.0, { yaw: 0.35, sway: 0 });
-    hall.armchair = [hx - 9.3, FLOOR_Y, hz - 4.1];
+    put(arm, hx - 11.0, hz - 1.7, { yaw: 0.6, sway: 0 });                 // the soft armchair by the left wall, clear of the table and its chairs
+    hall.armchair = [hx - 10.5, FLOOR_Y, hz - 0.9];
     // belle's corner: the bed, a bookshelf, the magic mirror on its stand, the small table
     const quilt = (P) => { const { box } = P; P.gradient('#f2c24a', '#f6d27a', 0.5); P.layer((g) => { for (let x = box.x0 + 0.3; x < box.x1; x += 0.7) for (let y = box.y0 + 0.3; y < box.y1; y += 0.7) D2.ell(g, x, y, 0.1, 0.1); }, C.coral, { depth: 0.3 }); P.layer((g) => D2.rect(g, box.x0 + 0.2, box.y1 - 1.0, box.w - 0.4, 0.8, 0.3), C.cloth, { depth: 0.6 }); P.innerShade('#5a3a10', { alpha: 0.18, blurPx: 8 }); };
     const bedSide = (P) => { const { box } = P; P.gradient(C.woodDeep, C.wood, 0); P.layer((g) => D2.rect(g, box.x0, box.y1 - 0.2, box.w, 0.2), '#f6d27a', { depth: 0.4 }); };

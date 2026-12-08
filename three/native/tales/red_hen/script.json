@@ -400,7 +400,42 @@
      "after": [
       "cue:toot_kazoo:.4"
      ],
-     "segs": []
+     "segs": [
+      {
+       "who": "cat",
+       "text": "난 싫어!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/cat_03214de230.mp3",
+       "dur": 1.12,
+       "lead": 0.095,
+       "tail": 0.115,
+       "env": "000389865644455678999778322110000"
+      },
+      {
+       "who": "dog",
+       "text": "난 싫어!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/dog_2f8115401d.mp3",
+       "dur": 1.2,
+       "lead": 0.068,
+       "tail": 0.257,
+       "env": "001798424444554858989765421000000000"
+      },
+      {
+       "who": "pig",
+       "text": "난 싫어!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/pig_daba50ae50.mp3",
+       "dur": 1.2,
+       "lead": 0.091,
+       "tail": 0.292,
+       "env": "001278624687876569996654310000000000"
+      }
+     ],
+     "simultaneous": true
     },
     {
      "id": "R03_reap:3",
@@ -507,7 +542,42 @@
      "after": [
       "cue:toot_kazoo:.4"
      ],
-     "segs": []
+     "segs": [
+      {
+       "who": "cat",
+       "text": "난 싫어!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/cat_03214de230.mp3",
+       "dur": 1.12,
+       "lead": 0.095,
+       "tail": 0.115,
+       "env": "000389865644455678999778322110000"
+      },
+      {
+       "who": "dog",
+       "text": "난 싫어!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/dog_2f8115401d.mp3",
+       "dur": 1.2,
+       "lead": 0.068,
+       "tail": 0.257,
+       "env": "001798424444554858989765421000000000"
+      },
+      {
+       "who": "pig",
+       "text": "난 싫어!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/pig_daba50ae50.mp3",
+       "dur": 1.2,
+       "lead": 0.091,
+       "tail": 0.292,
+       "env": "001278624687876569996654310000000000"
+      }
+     ],
+     "simultaneous": true
     },
     {
      "id": "R04_mill:3",
@@ -616,7 +686,42 @@
      "after": [
       "cue:toot_kazoo:.4"
      ],
-     "segs": []
+     "segs": [
+      {
+       "who": "cat",
+       "text": "난 싫어!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/cat_03214de230.mp3",
+       "dur": 1.12,
+       "lead": 0.095,
+       "tail": 0.115,
+       "env": "000389865644455678999778322110000"
+      },
+      {
+       "who": "dog",
+       "text": "난 싫어!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/dog_2f8115401d.mp3",
+       "dur": 1.2,
+       "lead": 0.068,
+       "tail": 0.257,
+       "env": "001798424444554858989765421000000000"
+      },
+      {
+       "who": "pig",
+       "text": "난 싫어!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/pig_daba50ae50.mp3",
+       "dur": 1.2,
+       "lead": 0.091,
+       "tail": 0.292,
+       "env": "001278624687876569996654310000000000"
+      }
+     ],
+     "simultaneous": true
     },
     {
      "id": "R05_dough:3",
@@ -1789,7 +1894,64 @@
       "cut:hen_cut_sandwich",
       "k9:word:sandwich"
      ],
-     "segs": []
+     "segs": [
+      {
+       "who": "hen",
+       "text": "샌드위치 완성!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/hen_b926b1ddf2.mp3",
+       "dur": 1.68,
+       "lead": 0.089,
+       "tail": 0.075,
+       "env": "00001675454867720036467774100059734514999732211100"
+      },
+      {
+       "who": "chick",
+       "text": "샌드위치 완성!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/chick_d0f9fe73f4.mp3",
+       "dur": 2.0,
+       "lead": 0.063,
+       "tail": 0.265,
+       "env": "000048668838888720002438988510003986686129998632211100000000"
+      },
+      {
+       "who": "cat",
+       "text": "샌드위치 완성!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/cat_57d9336806.mp3",
+       "dur": 1.68,
+       "lead": 0.051,
+       "tail": 0.056,
+       "env": "00008857497873002328988431001897567239978642211100"
+      },
+      {
+       "who": "dog",
+       "text": "샌드위치 완성!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/dog_9cdea34ca7.mp3",
+       "dur": 1.92,
+       "lead": 0.079,
+       "tail": 0.247,
+       "env": "000048645277762000346988410000498534348999765211110000000"
+      },
+      {
+       "who": "pig",
+       "text": "샌드위치 완성!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/pig_bba7bd01ee.mp3",
+       "dur": 1.68,
+       "lead": 0.063,
+       "tail": 0.078,
+       "env": "00247993437777203876766751104998346798665422111100"
+      }
+     ],
+     "simultaneous": true
     }
    ]
   },
@@ -1925,7 +2087,64 @@
       "cut:hen_cut_pizza",
       "k9:word:pizza"
      ],
-     "segs": []
+     "segs": [
+      {
+       "who": "hen",
+       "text": "피자 완성!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/hen_a02048b128.mp3",
+       "dur": 1.44,
+       "lead": 0.082,
+       "tail": 0.087,
+       "env": "0013462157776611000039753421999975321111100"
+      },
+      {
+       "who": "chick",
+       "text": "피자 완성!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/chick_dc90eb88c5.mp3",
+       "dur": 1.52,
+       "lead": 0.087,
+       "tail": 0.101,
+       "env": "000289502876895310003786673059977654221100000"
+      },
+      {
+       "who": "cat",
+       "text": "피자 완성!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/cat_eb72b6d1f6.mp3",
+       "dur": 1.44,
+       "lead": 0.085,
+       "tail": 0.085,
+       "env": "0012573159987742000049854541699774211111000"
+      },
+      {
+       "who": "dog",
+       "text": "피자 완성!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/dog_b79bd444a7.mp3",
+       "dur": 1.44,
+       "lead": 0.097,
+       "tail": 0.095,
+       "env": "0001673057999820000002885232169676521111000"
+      },
+      {
+       "who": "pig",
+       "text": "피자 완성!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/pig_3a1166a095.mp3",
+       "dur": 1.36,
+       "lead": 0.058,
+       "tail": 0.109,
+       "env": "0057732698876421138952354986554211111000"
+      }
+     ],
+     "simultaneous": true
     }
    ]
   },
@@ -2103,7 +2322,64 @@
       "cut:hen_cut_pancake",
       "k9:word:pancake"
      ],
-     "segs": []
+     "segs": [
+      {
+       "who": "hen",
+       "text": "팬케이크 완성!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/hen_80e5b208ba.mp3",
+       "dur": 1.84,
+       "lead": 0.092,
+       "tail": 0.091,
+       "env": "0002663412688840012687663000000059753522999874222201000"
+      },
+      {
+       "who": "chick",
+       "text": "팬케이크 완성!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/chick_817e295672.mp3",
+       "dur": 1.76,
+       "lead": 0.096,
+       "tail": 0.113,
+       "env": "0001686741178888981000000028967862279988776544532000"
+      },
+      {
+       "who": "cat",
+       "text": "팬케이크 완성!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/cat_c63207910d.mp3",
+       "dur": 1.68,
+       "lead": 0.086,
+       "tail": 0.109,
+       "env": "00038766128998993011000004985576189977632111101000"
+      },
+      {
+       "who": "dog",
+       "text": "팬케이크 완성!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/dog_1319cd217c.mp3",
+       "dur": 1.92,
+       "lead": 0.1,
+       "tail": 0.257,
+       "env": "000168341288773003776543000000799545248998754211110000000"
+      },
+      {
+       "who": "pig",
+       "text": "팬케이크 완성!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/pig_69092ca692.mp3",
+       "dur": 1.84,
+       "lead": 0.079,
+       "tail": 0.299,
+       "env": "0037963415986410279557610016983246798653322111000000000"
+      }
+     ],
+     "simultaneous": true
     }
    ]
   },
@@ -2227,7 +2503,64 @@
       "k10:finale"
      ],
      "after": [],
-     "segs": []
+     "segs": [
+      {
+       "who": "hen",
+       "text": "잘 먹겠습니다!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/hen_ad0d877db5.mp3",
+       "dur": 1.44,
+       "lead": 0.059,
+       "tail": 0.237,
+       "env": "0033788789811872112566675599998632100000000"
+      },
+      {
+       "who": "chick",
+       "text": "잘 먹겠습니다!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/chick_e79f3db5ab.mp3",
+       "dur": 1.44,
+       "lead": 0.063,
+       "tail": 0.22,
+       "env": "0012587668930295100367767536998986310000000"
+      },
+      {
+       "who": "cat",
+       "text": "잘 먹겠습니다!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/cat_2c9e6dedcc.mp3",
+       "dur": 1.44,
+       "lead": 0.052,
+       "tail": 0.237,
+       "env": "0014897589307830025667569988886421100000000"
+      },
+      {
+       "who": "dog",
+       "text": "잘 먹겠습니다!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/dog_bb6df463d2.mp3",
+       "dur": 1.44,
+       "lead": 0.096,
+       "tail": 0.25,
+       "env": "0001388836930484001233561989998762100000000"
+      },
+      {
+       "who": "pig",
+       "text": "잘 먹겠습니다!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/pig_3c2a4c7c1d.mp3",
+       "dur": 1.36,
+       "lead": 0.084,
+       "tail": 0.235,
+       "env": "0014566459206933435585499877631100000000"
+      }
+     ],
+     "simultaneous": true
     }
    ]
   }

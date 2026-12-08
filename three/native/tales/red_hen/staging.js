@@ -18,7 +18,7 @@ import { buildProps } from './props.js';
 const rad = (d) => d * Math.PI / 180, deg = (r) => r * 180 / Math.PI;
 const EMO = { happy: 'happy', toneup: 'up', tonedown: 'down' };
 
-export function stageTale({ D, H, stage, cast, world, chorusLines }) {
+export function stageTale({ D, H, stage, cast, world }) {
   const tl = D.timeline, at = D.at, Sc = (k) => tl.byId[k], Y0 = PATCH_Y + 0.005, END = tl.duration;
   const has = (id) => !!tl.byId[id];
   const A = { hen: cast.hen, c0: cast.chicks[0], c1: cast.chicks[1], c2: cast.chicks[2], cat: cast.cat, dog: cast.dog, pig: cast.pig };
@@ -65,27 +65,16 @@ export function stageTale({ D, H, stage, cast, world, chorusLines }) {
     return { p: cur, walking: 0 };
   };
 
-  // ---- the chorus (zero-seg lines played from the tale's own table) -------------------------------------------------
-  const mouthOf = (env) => { const raw = [...env].map((c) => (Number(c) >= 4 ? 1 : 0)), out = raw.slice(); for (let i = 1; i < out.length - 1; i++) if (out[i] !== out[i - 1] && out[i] !== out[i + 1]) out[i] = out[i - 1]; return out; };
-  const CH = chorusLines.filter((c) => has(c.id)).map((c) => ({ ...c, t0: L(c.id).t0, t1: L(c.id).t0 + c.dur, mouth: mouthOf(c.env) }));
-  for (const c of CH) D.plan.push({ url: new URL(c.clip, new URL('./', import.meta.url)).href, key: c.clip, t: c.t0, dur: c.dur, gain: 1, bus: 'Voice' });
-  const baseDucks = D.ducks;
-  D.ducks = () => { const iv = [...baseDucks(), ...CH.map((c) => [c.t0, c.t1])].sort((a, b) => a[0] - b[0]), out = []; for (const v of iv) { const l = out[out.length - 1]; if (l && v[0] - l[1] < 1.1) l[1] = Math.max(l[1], v[1]); else out.push([...v]); } return out; };
-  const chorusAt = (t) => { for (const c of CH) if (t >= c.t0 && t < c.t1) { const i = Math.min(c.mouth.length - 1, Math.floor((t - c.t0) * 30)); return { ...c, open: !!c.mouth[i] }; } return null; };
-  const CHIP = { 'cat,dog,pig': '고양이·개·돼지' };
-  let capChorus = null, chorusUp = null;
+  // ---- the chorus: a `together` line (one seg per voice, started at once by the director) -----------------------------
+  // the director's caption names the first voice still sounding (the chip would read 고양이, then 개, then 돼지 as the
+  // takes end one by one): on a together line the chip names the group instead, rewritten whenever the caption is
+  // rebuilt (the observer runs in the same microtask, before the frame is drawn)
+  const groupName = (Ln) => { const ws = [...new Set(Ln.segs.map((g) => g.who))]; return ws.length > 3 ? '다 같이' : ws.map((w) => D.speakers[w] || w).join('·'); };
   const capEl = typeof document !== 'undefined' ? document.getElementById('cap') : null;
-  // the director's caption pass runs after update(): when its own line ends it takes the panel down, which on a seek straight
-  // into a chorus line would hide the chorus caption; this puts it back in the same microtask (before the frame is drawn)
-  if (capEl && typeof MutationObserver !== 'undefined') new MutationObserver(() => { if (chorusUp && !capEl.classList.contains('on')) capEl.classList.add('on'); }).observe(capEl, { attributes: true, attributeFilter: ['class'] });
-  const chorusCaption = (t) => {
-    const el = capEl; if (!el) return;
-    const c = CH.find((q) => t >= q.t0 && t < q.t1 + 0.45) || null, id = c ? c.id : null; chorusUp = id;
-    if (id === capChorus) return; capChorus = id;
-    if (!c) { if (!D.speaking(t)) el.classList.remove('on'); return; }
-    el.innerHTML = ''; const chip = document.createElement('span'); chip.className = 'chip'; chip.textContent = CHIP[c.who.join(',')] || '다 같이'; el.appendChild(chip);
-    const s = document.createElement('span'); s.className = 'txt'; s.textContent = c.text; el.appendChild(s); el.classList.add('on');
-  };
+  let chipName = null;
+  const relabel = () => { if (!capEl || !chipName) return; const chip = capEl.querySelector('.chip'); if (chip && chip.textContent !== chipName) chip.textContent = chipName; };
+  if (capEl && typeof MutationObserver !== 'undefined') new MutationObserver(relabel).observe(capEl, { childList: true });
+  const chorusCaption = (t) => { const Lc = D.lineAt(t); chipName = Lc && Lc.together && t < Lc.t1 + 0.5 ? groupName(Lc) : null; relabel(); };
 
   // ---- faces ----------------------------------------------------------------------------------------------------------
   const idleOf = (who, S) => (B[S.key]?.idle?.[who]) || 'calm';
@@ -125,9 +114,6 @@ export function stageTale({ D, H, stage, cast, world, chorusLines }) {
   const drops = [0, 1, 2, 3].map(() => props.drop.clone()); for (const d of drops) H.scene.add(d);
   const tW0 = tw('R02_plant:3', 0.45), tW1 = tw('R02_plant:3', 1, 0.3);
   drops.forEach((d, i) => show(d, tW0, tW1, (t) => { const s = handOf('hen', 1, 0.0, -0.1, 0.1)(t), u = ((t - tW0) * 1.6 + i / 4) % 1, yaw = s[3]; return [s[0] + Math.sin(yaw) * 0.55, Math.max(Y0, s[1] + 0.35 - u * 1.1), s[2] + Math.cos(yaw) * 0.55, yaw]; }));
-  // the fresh loaf is hot: steam rises from it out of the oven (R06:4) until she says no (R07:5), and from the next morning's loaf
-  const steamSrc = new THREE.Object3D(); steamSrc.name = 'loaf steam'; H.scene.add(steamSrc);
-  const tSt0 = tw('R06_oven:4', 0, 0.5), tSt1 = tw('R07_nobody:5'), tSt2 = tw('R08_sandwich:1'), tSt3 = tw('R08_sandwich:6');
   const SW = [2.6, 0.97, -1.15], LY = props.layers;
   const stackAt = (dy) => fixed(SW[0], SW[1] + dy, SW[2]);
   show(LY.breadB, tw('R09_sandwich:1', 0.3), tw('R10_feast'), stackAt(0));
@@ -172,21 +158,21 @@ export function stageTale({ D, H, stage, cast, world, chorusLines }) {
   const sceneOf = (t) => { let cur = scenes[0]; for (const S of scenes) { if (t >= S.tIn + S.lead * 0.5) cur = S; else break; } return cur; };
   const _v = new THREE.Vector3();
   const update = (t) => {
-    const S = sceneOf(t), sp = D.speaking(t), ch = chorusAt(t);
+    const S = sceneOf(t), sp = D.speaking(t), all = D.speakingAll(t), together = !!(sp && sp.line.together);
     const speakerName = sp && sp.who !== 'nar' ? sp.who : null;
-    const lookAt = (() => { if (ch) return null; if (!speakerName) return null; const n = speakerName === 'chick' ? 'c1' : speakerName; return posAt(n, t).p; })();
+    const lookAt = (() => { if (together) return null; if (!speakerName) return null; const n = speakerName === 'chick' ? 'c1' : speakerName; return posAt(n, t).p; })();
     for (const n of NAMES) {
       const c = A[n], role = ROLE[n], ps = posAt(n, t), p = ps.p;
       c.group.visible = p !== OFF;
       c.group.position.set(p[0], Y0 + (p[3] ?? 0), p[1]);
       let yaw = ps.walking ? ps.dir * 0.72 : p[2];                    // a walk turns most of the way: the face stays readable
       c.group.rotation.y = rad(yaw);
-      const speaking = sp && sp.who === role, inChorus = ch && ch.who.includes(role);
+      const mine = all.find((g) => g.who === role) || null, speaking = !!mine, inChorus = together && speaking;
       let face = idleOf(n, S);
       for (const [t0, t1, w, f] of FACE_AT) if (w === n && t >= t0 && t < t1) face = f;
-      if (speaking) face = EMO[sp.seg.emotion] || (face === 'sleepy' && role !== 'hen' ? 'down' : face === 'sleepy' ? 'calm' : face);
+      if (speaking) face = EMO[mine.seg.emotion] || (face === 'sleepy' && role !== 'hen' ? 'down' : face === 'sleepy' ? 'calm' : face);
       if (inChorus) face = S.key.startsWith('R0') && Number(S.key[2]) <= 5 ? 'down' : 'up';
-      const open = speaking ? sp.open : inChorus ? ch.open : false;
+      const open = mine ? mine.open : false;
       c.setFace(face, open);
       // head: toward the speaker, else toward the lens
       let hy = 0;
@@ -194,19 +180,17 @@ export function stageTale({ D, H, stage, cast, world, chorusLines }) {
       if (lookAt && !speaking) { const dx = lookAt[0] - p[0], dz = lookAt[1] - p[1], want = ((deg(Math.atan2(dx, dz)) - yaw + 540) % 360) - 180; hy = Math.abs(want) < 75 ? clamp(want, -55, 55) : toLens; }
       else hy = toLens;
       const walkS = ps.walking ? ps.dist / 0.32 : 0, swing = ps.walking ? 26 * Math.sin(Math.PI * walkS) : 0;
-      const talk = speaking || inChorus ? (open ? 1 : 0) : 0;
+      const talk = speaking ? (open ? 1 : 0) : 0;
       const breathe = Math.sin(t * 2.1 + n.length);
       c.pose({
         y: ps.walking ? 0.05 * Math.abs(Math.sin(Math.PI * walkS)) : 0, lean: ps.walking ? 6 : talk * 2,
         headYaw: hy, headPitch: (face === 'sleepy' ? 10 : face === 'sniff' ? -14 : -4) + talk * -3 + breathe, headRoll: face === 'down' ? 6 : 0,
-        armL: [swing + (speaking ? 18 * talk : 0), 0], armR: [-swing + (speaking ? 28 : 0) + (inChorus ? 30 : 0), 6], tail: 8 * Math.sin(t * (role === 'dog' ? 7 : 2)), ear: role === 'dog' ? 0 : 4 * breathe,
+        armL: [swing + (speaking ? 18 * talk : 0), 0], armR: [-swing + (inChorus ? 44 : speaking ? 28 : 0), 6], tail: 8 * Math.sin(t * (role === 'dog' ? 7 : 2)), ear: role === 'dog' ? 0 : 4 * breathe,
       });
     }
     // props
     for (const q of PROPS) q.obj.visible = false;
     for (const q of PROPS) if (t >= q.t0 && t < q.t1) { const w = q.where(t); q.obj.visible = true; q.obj.position.set(w[0], w[1], w[2]); q.obj.rotation.set(0, w[3] || 0, 0); }
-    const hot = props.loaf.visible && ((t >= tSt0 && t < tSt1) || (t >= tSt2 && t < tSt3));
-    if (hot) { steamSrc.position.set(props.loaf.position.x, props.loaf.position.y + 0.5, props.loaf.position.z); steamSrc.rotation.set(0, 0, 0); } else steamSrc.rotation.set(Math.PI / 2, 0, 0);
     // the field and kitchen pieces show only from their first wave on (a flat card would lie in the way before)
     const vis = (hs, on) => { for (const h of hs) h.group.visible = on; };
     vis(world.sprouts, t >= tSprout - 0.05 && t < tGrow + 3);
@@ -252,9 +236,9 @@ export function stageTale({ D, H, stage, cast, world, chorusLines }) {
     const est = { R01_seed: [['hen', 'cat', 'dog', 'pig'], 22], R02_plant: [['hen', 'c1'], 15], R03_reap: [['hen', 'cat'], 20], R04_mill: [['hen', 'dog'], 19], R05_dough: [['hen', 'dog'], 13], R06_oven: [['hen', 'c1'], 12], R07_nobody: [['hen', 'c1'], 12], R08_sandwich: [['hen', 'c1'], 22], R09_sandwich: [['hen', 'cat', 'dog'], 13], R10_feast: [['hen', 'dog', 'c1'], 15] }[S.key];
     if (S.index && est) { shots.push({ name: `${S.key}: the place`, t: S.tIn + 0.1, move: Math.max(1.6, S.lead * 0.85), at: shotAt(est[0], -0.6, S.tIn + S.lead * 0.5 + 0.05, S.tFirst + 1.5), yaw: yaw0, pitch: 34, dist: est[1], band: 0.4, drift: { dist: -0.2, yaw: 0.15 } }); last = null; }
     for (const Ln of S.lines) {
-      const ch = CH.find((c) => c.id === Ln.id), who = ch ? 'chorus' : Ln.segs[0]?.who || 'nar';
+      const who = Ln.together ? 'chorus' : Ln.segs[0]?.who || 'nar';
       let ns, dist, pitch = 27, place = null;
-      if (who === 'chorus') { ns = ch.who.length > 3 ? ['hen', 'cat', 'dog', 'pig'] : ['cat', 'dog', 'pig']; dist = ch.who.length > 3 ? 15 : 11.5; }
+      if (who === 'chorus') { const ws = [...new Set(Ln.segs.map((g) => g.who))]; ns = ws.map((w) => (w === 'chick' ? 'c1' : w)); dist = ws.length > 3 ? 15 : 11.5; }
       else if (who === 'nar') { const v = NAR[Ln.id]; if (typeof v === 'string') place = PLACES[v]; else ns = v || null; dist = NARD[Ln.id] ?? (ns ? (ns.length > 2 ? 14 : 10.5) : 16); pitch = 32; }
       else { ns = [who === 'chick' ? 'c1' : who]; dist = DIST[who]; }
       if (!ns && !place) ns = est ? est[0] : ['hen'];
@@ -301,5 +285,5 @@ export function stageTale({ D, H, stage, cast, world, chorusLines }) {
   const _h = new THREE.Vector3();
   const speakerPoint = (who) => { const c = who === 'chick' ? A.c1 : A[who]; const r = c.headR * 0.5; return [[0, 0], [-r, 0], [r, 0], [0, -r * 0.6]].map(([x, y]) => c.headPoint(x / c.size, (c.headR * 1.12 + y) / c.size, undefined, _h).toArray()); };
   const speakerGroup = (who) => (who === 'chick' ? A.c1.group : A[who].group);
-  return { update, shots, base, speakerPoint, speakerGroup, steamSrc };
+  return { update, shots, base, speakerPoint, speakerGroup };
 }

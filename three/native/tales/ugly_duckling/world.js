@@ -9,7 +9,7 @@
 //                      a rocking chair, a rug, a basket
 import * as THREE from 'three';
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
-import { makeCard, crossCard, boxFold, prismFold, clusterLayout } from 'papercraft/lib/paperkit-3d.js';
+import { makeCard, crossCard, boxFold, prismFold, clusterLayout, cloneMaterial } from 'papercraft/lib/paperkit-3d.js';
 import { blob, ribbon, D2, sym } from '../../lib/actor.js';
 
 export const C = {
@@ -197,20 +197,29 @@ export function buildWorld(H, stage) {
     P.innerShade('#4a5a8a', { alpha: 0.16, blurPx: 16 });
   }, 30, 'snow sheet', { y: WATER_Y + 0.012, rim: false });
   snow.visible = false;
-  // the swan's face in the water (R10): a laid card, the white bird upside down in the ripples
-  const reflection = flat([[-1.3, 0], [1.3, 0], [1.4, 2.6], [-1.4, 2.6]], (P) => {
-    const { box, g } = P;
-    P.fill(C.turq);
-    P.layer((gg) => { const cx = box.x0 + box.w / 2, top = box.y0 + box.h - 0.05; D2.ell(gg, cx, top - 0.5, 0.95, 0.42); ribbon(gg, [[cx + 0.3, top - 0.6], [cx + 0.18, top - 1.3], [cx - 0.05, top - 1.9]], 0.24, 0.2); D2.ell(gg, cx - 0.1, top - 2.08, 0.24, 0.2); }, '#e9f3f2', { depth: 0.3, shade: 0.3 });
-    P.layer((gg) => { const cx = box.x0 + box.w / 2, top = box.y0 + box.h - 0.05; D2.ell(gg, cx - 0.12, top - 2.32, 0.08, 0.12); D2.ell(gg, cx - 0.2, top - 2.06, 0.05, 0.05); }, '#e7955a', { depth: 0.2 });
-    P.draw(() => { g.lineCap = 'round'; for (let i = 0; i < 7; i++) { const y = box.y0 + 0.2 + i * 0.36; g.strokeStyle = P2.rgba(C.aqua, 0.8); g.lineWidth = 0.05; g.beginPath(); g.moveTo(box.x0 + 0.1, y); g.quadraticCurveTo(box.x0 + box.w / 2, y + 0.1, box.x1 - 0.1, y); g.stroke(); } });
-  }, 90, 'reflection', { y: WATER_Y + 0.004, rim: false });
+  // the swan's face in the water (R10): the white bird cut out of paper and laid on the water, upside down (head toward
+  // the lens, body under the swan), ripple lines printed across it in the water's colour
+  const reflection = (() => {
+    const [pts, paint] = piece((g, ink) => {
+      g.fillStyle = ink('#eef4f1');
+      D2.ell(g, 0, 2.15, 0.98, 0.44);                                                       // the body, under the swan
+      ribbon(g, [[0.12, 1.85], [0.42, 1.25], [0.2, 0.7], [-0.02, 0.42]], (u) => 0.26 - 0.08 * u);   // the long neck
+      D2.ell(g, -0.04, 0.3, 0.25, 0.21);                                                     // the head
+      g.fillStyle = ink('#e7955a'); D2.ell(g, -0.12, 0.08, 0.08, 0.12);
+      g.fillStyle = ink('#2b2420', 'print'); D2.ell(g, -0.16, 0.34, 0.035, 0.035);
+      g.strokeStyle = ink(C.aqua, 'print'); g.lineWidth = 0.05; g.lineCap = 'round';
+      for (let k = 0; k < 8; k++) { const y = 0.2 + k * 0.32; g.beginPath(); g.moveTo(-1.1, y); g.quadraticCurveTo(0, y + 0.08, 1.1, y); g.stroke(); }
+    }, 2.3, 2.75, 'reflection', { depth: 0.25, soft: 0.1, lip: 0.15, lipColor: '#f4f7f2', gap: '#cfe2dc', shade: '#3a6a64' });
+    const m = makeCard(pts, { paint, paper: H.paper, thickness: 0.006, edgeWidth: 0, pxPerUnit: 110, seed: 4242, folds: [], contact: null, back: false });
+    m.rotation.x = -Math.PI / 2; m.castShadow = false; m.receiveShadow = true; m.name = 'reflection'; H.scene.add(m); return m;
+  })();
   reflection.visible = false;
   // ripple rings for the swimmers (a pool the staging places): laid rings, a hole in each
   const ringPts = (r0) => Array.from({ length: 28 }, (_, i) => [Math.cos(i / 28 * Math.PI * 2) * r0, Math.sin(i / 28 * Math.PI * 2) * r0]);
   const ripples = Array.from({ length: 10 }, (_, i) => {
     const m = makeCard(ringPts(0.6), { paint: (P) => P.fill(C.aqua), paper: H.paper, thickness: 0.004, edgeWidth: 0, pxPerUnit: 60, seed: 990 + i, folds: [], contact: null, back: false, tone: 0, holes: [ringPts(0.555).reverse()] });
-    m.traverse((o) => { if (o.material) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.42; o.material.depthWrite = false; } o.castShadow = false; o.receiveShadow = false; });
+    const fade = (mt) => { const c = cloneMaterial(mt); c.transparent = true; c.opacity = 0.42; c.depthWrite = false; return c; };
+    m.traverse((o) => { if (o.material) o.material = Array.isArray(o.material) ? o.material.map(fade) : fade(o.material); o.castShadow = false; o.receiveShadow = false; });
     m.rotation.x = -Math.PI / 2; m.position.y = WATER_Y + 0.006; m.name = `ripple ${i}`; m.visible = false; H.scene.add(m); return m;
   });
 

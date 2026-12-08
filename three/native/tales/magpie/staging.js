@@ -122,12 +122,12 @@ export function stageTale({ D, H, stage, world, cast }) {
   const wNight = walker([[-1, Y0, 6.6], [4, Y0, 5.9], [8.4, Y0, 4.6]], S.R05.tIn + 0.8, l('R05_night:2').t1);
   const tLight = at('R05_night:3', 0, 0.55);
   const wHouse = walker([[8.4, Y0, 4.6], [10.6, Y0, 3.8], SH], l('R05_night:3').t1 + 0.1, l('R05_night:4').t1);
-  const wIn = walker([SH, [DOOR[0] - 0.4, Y0, DOOR[2] + 0.9], [DOOR[0] - 0.4, Y0, DOOR[2] - 0.8], SI], l('R05_night:7').t1 + 0.1, l('R05_night:8').t0 + 1.8, { stepLen: 0.5 });
+  const wIn = walker([SH, [DOOR[0] - 0.4, Y0, DOOR[2] + 0.9], [DOOR[0] - 0.4, Y0, DOOR[2] - 0.8], SI], l('R05_night:7').t1 + 0.1, l('R05_night:8').t0 + 1.0, { stepLen: 0.5 });
   st(SCH, S.R05.tIn, (t) => { const w = wNight(t), fear = pulse(t, l('R05_night:2').t0 + 1.5, l('R05_night:2').t1 + 0.5, 0.5, 0.5); return { p: w.p, yaw: w.yaw, face: fear > 0.3 ? 'scared' : 'worried', pose: { ...walkPose(w, { arm: 12 }), headYaw: 40 * Math.sin(t * 1.3) * fear, lean: 2 } }; });
   st(SCH, l('R05_night:2').t1, (t) => { const sp = speak(t, 'sch', 'worried'), seen = t > tLight, k = ease.io(clamp((t - tLight) / 0.5)), hp = pulse(t, l('R05_night:3').t1 - 0.2, l('R05_night:3').t1 + 0.3, 0.15, 0.25);
     return { p: [8.4, Y0 + 0.25 * hp, 4.6], yaw: lerp(110, 140, k), face: seen ? 'surprised' : 'worried', open: sp.open, pose: { headYaw: lerp(-70, -30, k), headPitch: -6 * k, armR: [70 * k, 20 * k], lean: -4 * k } }; });
   st(SCH, l('R05_night:3').t1 + 0.1, (t) => { const w = wHouse(t), sp = speak(t, 'sch', 'calm'), bowK = pulse(t, l('R05_night:7').t0 + 0.3, l('R05_night:7').t1, 0.5, 0.5); return { p: w.p, yaw: w.mv ? w.yaw : 52, face: w.mv ? 'calm' : sp.open ? 'calm' : 'calm', open: sp.open, pose: { ...walkPose(w), lean: 20 * bowK, headPitch: 12 * bowK } }; });
-  st(SCH, l('R05_night:7').t1 + 0.1, (t) => { const w = wIn(t), sit = ease.io(clamp((t - (l('R05_night:8').t0 + 1.8)) / 0.8)), sleep = t > l('R05_night:8').t0 + 2.4; return { p: w.p, yaw: w.mv ? w.yaw : lerp(w.yaw, 24, sit), face: sleep ? 'sleep' : 'calm', pose: { ...walkPose(w), sit, headPitch: sleep ? 14 : 0, headRoll: sleep ? 8 : 0 } }; });
+  st(SCH, l('R05_night:7').t1 + 0.1, (t) => { const w = wIn(t), sit = ease.io(clamp((t - (l('R05_night:8').t0 + 1.0)) / 0.8)), sleep = t > l('R05_night:8').t0 + 1.7; return { p: w.p, yaw: w.mv ? w.yaw : lerp(w.yaw, 24, sit), face: sleep ? 'sleep' : 'calm', pose: { ...walkPose(w), sit, headPitch: sleep ? 14 : 0, headRoll: sleep ? 8 : 0 } }; });
   // R06: midnight in the room
   const tWake = at('R06_house:1', 0, 0.75), tTail = at('R06_house:3', 0, 0.78);
   st(SCH, S.R06.tIn, (t) => {

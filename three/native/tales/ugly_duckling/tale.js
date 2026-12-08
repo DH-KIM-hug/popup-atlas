@@ -53,7 +53,7 @@
 // QA        expressions sheet; one frame per line; stills across the film.
 import * as THREE from 'three';
 import { createHarness } from 'papercraft/templates/popup-3d/harness.js';
-import { setPrintScale } from 'papercraft/lib/paperkit-3d.js';
+import { setPrintScale, cloneMaterial } from 'papercraft/lib/paperkit-3d.js';
 import { neutralTooth, paperSheet, normalMap as sheetNormal } from 'papercraft/lib/paperkit-2d.js';
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
 import { createLife } from 'papercraft/lib/paper-life.js';
@@ -117,6 +117,12 @@ const cast = {
 };
 for (const a of Object.values(cast)) { a.group.visible = false; H.scene.add(a.group); }
 cast.heroY.sc = cast.heroY.group.children[0];
+// white paper under a warm key reads as kraft: the swans' cards get a faint cool glow of their own so they read white
+for (const n of ['heroS', 'swanA', 'swanB']) cast[n].group.traverse((o) => {
+  if (!o.isMesh || !o.material) return;
+  const lift = (m) => { if (!m.emissive || !m.map) return m; const c = cloneMaterial(m); c.emissiveMap = m.map; c.emissive.set('#707070'); c.emissiveIntensity = 1; return c; };   // glow follows the print: eyes stay dark
+  o.material = Array.isArray(o.material) ? o.material.map(lift) : lift(o.material);
+});
 const SIBS = ['d1', 'd2', 'd3', 'd4']; for (const n of SIBS) cast[n].sc = cast[n].group.children[0];   // a year on, the brothers have grown (R11)
 
 // ---- the props and the world ------------------------------------------------------------------------------------------------

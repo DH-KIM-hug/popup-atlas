@@ -118,7 +118,12 @@ export function buildBird(H, o = {}) {
   if (P.neck > 0) {
     const nw = hr * 0.95, nc = P.neckCol || P.headCol || col;
     K.card([[[-nw / 2, -0.04], [nw / 2, -0.04], [nw * 0.42, P.neck + 0.04], [-nw * 0.42, P.neck + 0.04]], fur(nc, 0.04)], { parent: nb, z: 0.02, name: `${g.name} neck`, back: fur(P2.shade(nc, -0.1), 0.02), rim: 0.006 });
-    const NS = [[0, -0.04], [0, P.neck + 0.04], [-nw * 0.55, P.neck + 0.04], [-nw * 0.7, P.neck * 0.5], [-nw * 0.9, -0.04]];
+    // the neck's profile: a wedge; a swan's curves back and up (its S shows from the side and three-quarters)
+    const sNeck = () => { const L = P.neck, n = 14, fr = [], bk = [];
+      for (let i = 0; i <= n; i++) { const u = i / n, x = -0.3 * L * Math.sin(Math.PI * u) * (1 - 0.25 * u) - 0.05 * L * u, w = nw * (1.3 - 0.5 * u), y = -0.04 + u * (L + 0.08);
+        fr.push([x + w / 2, y]); bk.push([x - w / 2, y]); }
+      return [...fr, ...bk.reverse(), [-nw * 1.2, -0.04]]; };
+    const NS = P.kind === 'swan' ? sNeck() : [[0, -0.04], [0, P.neck + 0.04], [-nw * 0.55, P.neck + 0.04], [-nw * 0.7, P.neck * 0.5], [-nw * 0.9, -0.04]];
     const ns = K.card([NS, fur(P2.shade(nc, -0.04), 0.03)], { parent: nb, x: T + GAP, z: 0.02 - T / 2 - GAP, ry: PROFILE, name: `${g.name} neck side`, rim: 0.006 });
     slotted(++SLOT, ns, sideCard);
     neckTop = P.neck;

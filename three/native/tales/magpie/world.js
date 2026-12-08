@@ -274,7 +274,7 @@ export function buildWorld(H, stage) {
     const stoneM = makeCard(P2.shape.roundedRect(1.8, 0.9, 0.3).map(([x, y]) => [x, y - 0.45]), { ...o, paint: (P) => { P.gradient(C.stoneDeep, C.stoneLit, 0.4); P.innerShade('#2a2a18', { alpha: 0.3, blurPx: 6 }); }, folds: [], contact: null, back: false });
     stoneM.rotation.x = -Math.PI / 2; stoneM.position.set(0, 0.06, HD / 2 + 0.75); node.add(stoneM);
     const lampM = makeCard([[-0.12, 0], [0.12, 0], [0.1, 0.5], [0.18, 0.56], [0.06, 0.62], [0.0, 0.9], [-0.06, 0.62], [-0.18, 0.56], [-0.1, 0.5]], { ...o, paint: (P) => { P.fill(C.woodDeep); P.layer((g) => blob(g, [[0, 0.56], [0.07, 0.66], [0, 0.9], [-0.07, 0.66]]), '#ffd27a', { depth: 0.4 }); P.glow((g) => blob(g, [[0, 0.56], [0.07, 0.66], [0, 0.9], [-0.07, 0.66]])); }, folds: [], contact: null, back: 'mirror' });
-    lampM.position.set(-2.2, 0.06, -1.2); node.add(lampM);
+    lampM.position.set(-3.1, 0.06, -2.0); node.add(lampM);
     node.userData.follow = (p) => { walls.userData.follow(p); roof.userData.follow(p); };
     houseNode = H.popup(null, null, { node, height: 7.5, x: HOUSE[0], z: HOUSE[1], yaw: 0, sway: 0, level: true });
     H.glowing(node);

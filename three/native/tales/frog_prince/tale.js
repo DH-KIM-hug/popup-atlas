@@ -20,6 +20,8 @@
 //           + green cape.
 // LIGHT     lion_mouse's: a warm white key from the upper left a little toward the lens, fill ~0.27 of the key,
 //           soft amber shadows; candle flames printed lit (they flicker); at 팡 the exposure flashes and settles.
+//           Evening in the hall: H.mixMood('day','dusk',k) eases to 0.5 at dinner and 0.72 in her room at night (the
+//           candles' H.lamp pools come up with it), back to day for the garden ending (film.mood(t) in staging.js).
 // LENS      fov 26; the garden wide at pitch 30 from 46 units; mediums 12-22 deg at 7-14; the frog's closes at 4.4-5;
 //           the sharp band on whoever speaks; one continuous camera that crosses the page between the sets.
 // FORMAT    iPad landscape 1180x820 @2x (the player's frame). 60 steps a second on one clock; about 5.5 minutes.

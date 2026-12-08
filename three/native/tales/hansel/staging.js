@@ -296,7 +296,7 @@ export function stageTale({ D, H, stage, world, cast, setMood }) {
   key('hans', tCross0, [DK1[0] - 0.35, DK1[1] - 0.1], { look: 0, y: DBACK }); walk('hans', [[DK1[0] - 0.35, DK1[1] - 0.1], [DK2[0] - 0.35, DK2[1] - 0.1]], tCross0, tCross1, { gait: 'ride', y: DBACK });
   key('gret', tCross0, [DK1[0] + 0.45, DK1[1] + 0.25], { look: 0, y: DBACK }); walk('gret', [[DK1[0] + 0.45, DK1[1] + 0.25], [DK2[0] + 0.45, DK2[1] + 0.25]], tCross0, tCross1, { gait: 'ride', y: DBACK });
   walk('hans', [[DK2[0] - 0.35, DK2[1] - 0.1], HN], tOff, tOff + 0.6, { gait: 'hop', y0: DBACK, y: 0 }); walk('gret', [[DK2[0] + 0.45, DK2[1] + 0.25], GN], tOff + 0.4, tOff + 1.0, { gait: 'hop', y0: DBACK, y: 0 });
-  key('hans', tOff + 0.8, HN, { look: 'duck' }); key('gret', tOff + 1.2, GN, { look: 'duck' }); key('duck', tOff + 1.2, DK2, { look: 180 });
+  key('hans', tOff + 0.8, HN, { look: 'duck' }); key('gret', tOff + 1.2, GN, { look: 'duck' }); key('duck', tOff + 1.2, DK2, { look: 180 }); key('duck', l10(7).t0 + 0.6, DK2, { look: 'lens' });  // turns to the girl stroking it
   const GS10 = [DK2[0] + 0.8, DK2[1] + 2.0];
   walk('gret', [GN, GS10], l10(7).t0, l10(7).t0 + 0.9); key('gret', l10(7).t0 + 1.0, GS10, { look: 'duck' });
   act('gret', l10(7).t0 + 0.9, l10(7).t1 + 0.3, (t) => ({ pose: { armR: [70 + 12 * Math.sin(t * 5), -6], lean: 10 } }));
@@ -442,10 +442,10 @@ export function stageTale({ D, H, stage, world, cast, setMood }) {
   // R01
   shot('wide: the room at night', 0, [RM[0] + 4.5, 1.6, RM[2] + 3.6], { move: 0, yaw: 4, pitch: 34, dist: 23, band: 0.4 });
   shot('the empty cupboard', at('R01_night:2', 0, -0.6), [RM[1] - 0.5, 1.9, RM[2] + 3.2], { yaw: -32, pitch: 22, dist: 12, band: 0.44 });
-  shot('Hansel at the door', at('R01_night:3', 0, -0.6), sm('hans', -0.3), { yaw: 24, pitch: 22, dist: 9.5, band: 0.46 });
+  shot('Hansel at the door', at('R01_night:3', 0, -0.6), sm('hans', -0.3), { yaw: 24, pitch: 45, dist: 8.8, band: 0.46 });
   med('step', at('R01_night:4', 0, -1.9), { yaw: 14, dist: 10.5, move: 1.6 });
   med('father', at('R01_night:5', 0, -1.9), { yaw: -16, dist: 10.5, move: 1.6 });
-  close('hans', at('R01_night:6', 0, -0.6), { yaw: 26, dist: 7.6 });
+  close('hans', at('R01_night:6', 0, -0.6), { yaw: 26, dist: 7.6, pitch: 46 });
   // R02
   shot('wide: the cottage at night', r2.tIn + 0.2, [-33, 2.4, 1.5], { move: 3.0, yaw: 6, pitch: 30, dist: 26, band: 0.4 });
   shot('Hansel slips out', t22.t0 - 0.4, sm('hans', -0.5), { yaw: 10, pitch: 26, dist: 13, band: 0.46 });
@@ -513,7 +513,7 @@ export function stageTale({ D, H, stage, world, cast, setMood }) {
   close('duck', l10(4).t0 - 1.6, { yaw: 10, dist: 8.5, move: 1.4 });
   shot('across the river', l10(5).t0 + 0.4, (t) => { const d = headAt('duck', t); return [d[0], 1.4, d[2]]; }, { yaw: 14, pitch: 26, dist: 12, band: 0.46 });
   close('gret', at('R10_river:6', 's1', -0.6), { yaw: -10 });
-  shot('soft feathers', l10(7).t0 + 0.4, mid('gret', 'duck', -0.6), { yaw: -12, pitch: 24, dist: 9.5, band: 0.48 });
+  shot('soft feathers', l10(7).t0 + 0.4, mid('gret', 'duck', 0.0), { yaw: 48, pitch: 24, dist: 12.5, band: 0.48 });
   // R11
   shot('wide: home in sight', r11.tIn + 0.4, [-27.5, 1.4, 4.4], { move: 3.4, yaw: 16, pitch: 28, dist: 22, band: 0.42 });
   med('father', l11(3).t0 - 1.8, { yaw: 16, dist: 12, move: 1.5 });
