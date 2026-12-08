@@ -62,7 +62,9 @@ def check_source(tale, script, src):
         for w, h in zip(want, have):
             kept += 1
             if w['text'] != h['text']: bad.append(f"{h['id']}: the line differs from the source")
-            if [g[1] for g in w['segs']] != [g['text'] for g in h['segs']]: bad.append(f"{h['id']}: the segs differ from the source")
+            # a chorus line listed with no segs gets one seg per voice from the importer (each says the line's text)
+            want_segs = [g[1] for g in w['segs']] if w['segs'] else [w['text']] * len(h['segs'])
+            if want_segs != [g['text'] for g in h['segs']]: bad.append(f"{h['id']}: the segs differ from the source")
     if sorted(dropped) != sorted(cut_lines): bad.append(f'cut lines not found in the source: {sorted(cut_lines - set(dropped))}')
     return {'lines': kept, 'cutScenes': sorted(cut_scenes), 'cutLines': len(dropped), 'bad': bad, 'ok': not bad}
 

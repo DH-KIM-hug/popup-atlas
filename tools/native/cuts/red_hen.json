@@ -1,0 +1,54 @@
+{
+ "_note": "red_hen: 톡톡 plays ONE second dish per reading (variants rule: sandwich|pizza|pancake, rounds 1); the book stages the sandwich (build) and keeps the other two in script.json unstaged. The closing moral (R10_feast:6) is cut. The five chorus lines (난 싫어! x3, ~완성!, 잘 먹겠습니다!) have no segs in read_script_el.json (src chorus); they map to 톡톡's per-role recordings of the same words (narration_el.js VOICE_LINES ch_C2, ch_I_done_*, ch_J8, the ones tales/red_hen/mix_chorus_el.py mixes into chorus_el.js): one seg per voice, started together by the director.",
+ "build": [
+  "R01_seed",
+  "R02_plant",
+  "R03_reap",
+  "R04_mill",
+  "R05_dough",
+  "R06_oven",
+  "R07_nobody",
+  "R08_sandwich",
+  "R09_sandwich",
+  "R10_feast"
+ ],
+ "scenes": [],
+ "lines": [
+  "일할 때 같이 하면 먹을 때도 같이 먹어요. 같이 만들면 더 맛있어요."
+ ],
+ "clips": {
+  "난 싫어!": [
+   "audio/el/red_hen/cat_03214de230.mp3",
+   "audio/el/red_hen/dog_2f8115401d.mp3",
+   "audio/el/red_hen/pig_daba50ae50.mp3"
+  ],
+  "샌드위치 완성!": [
+   "audio/el/red_hen/hen_b926b1ddf2.mp3",
+   "audio/el/red_hen/chick_d0f9fe73f4.mp3",
+   "audio/el/red_hen/cat_57d9336806.mp3",
+   "audio/el/red_hen/dog_9cdea34ca7.mp3",
+   "audio/el/red_hen/pig_bba7bd01ee.mp3"
+  ],
+  "피자 완성!": [
+   "audio/el/red_hen/hen_a02048b128.mp3",
+   "audio/el/red_hen/chick_dc90eb88c5.mp3",
+   "audio/el/red_hen/cat_eb72b6d1f6.mp3",
+   "audio/el/red_hen/dog_b79bd444a7.mp3",
+   "audio/el/red_hen/pig_3a1166a095.mp3"
+  ],
+  "팬케이크 완성!": [
+   "audio/el/red_hen/hen_80e5b208ba.mp3",
+   "audio/el/red_hen/chick_817e295672.mp3",
+   "audio/el/red_hen/cat_c63207910d.mp3",
+   "audio/el/red_hen/dog_1319cd217c.mp3",
+   "audio/el/red_hen/pig_69092ca692.mp3"
+  ],
+  "잘 먹겠습니다!": [
+   "audio/el/red_hen/hen_ad0d877db5.mp3",
+   "audio/el/red_hen/chick_e79f3db5ab.mp3",
+   "audio/el/red_hen/cat_2c9e6dedcc.mp3",
+   "audio/el/red_hen/dog_bb6df463d2.mp3",
+   "audio/el/red_hen/pig_3c2a4c7c1d.mp3"
+  ]
+ }
+}
