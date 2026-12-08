@@ -2718,3 +2718,20 @@ User: "탑에 있는 라푼젤...뭔가 이상한디", "탑 위에서 만나는�
   - the edge before/after
 - **Open:** the user chooses (1) code sets + GPT-drawn characters (recommended: matches the 8 tales; slower) or
   (2) all code. No R06–R08 or other tales until then.
+
+### 2026-12-08 (afternoon) — all 30 remaining tales built in code, on the shelf, deployed
+
+- User: "코드로 만든거 완전 괜찮은데? 용량은요?" then "나머지도 코드로 만들어서 다 만들어주세용" with about an hour of usage left.
+- Size answer: a code tale is about 4 MB (almost all voice) against 35.6 MB for an exported tale; GPU memory is about
+  the same (lion_mouse Phase A 676 MB). Written into docs/NATIVE_TALES.md.
+- Imported all 29 read scripts (import_read.py: per-tale cuts files, scripts without directions or sets, --allow-missing,
+  chorus lines from simultaneous / src: chorus, clip overrides), then 30 agents in parallel (29 new tales + lion_mouse
+  R06-R08), each writing only its own tale folder and cuts file. 13:10 -> 14:02 KST.
+- Shared changes by the main session: lib/director.js plays chorus lines together (speakingAll), &embed mode on the
+  player's AudioContext; shoot.py server backlog 256 (connection resets under load); check_lines.py chorus spans and
+  per-tale cuts; gpu_mem.py; covers.py + native/shelf.json; app.js shows native books after the exported ones and
+  opens them in an iframe that starts on the shelf tap (no second tap; checked in WebKit).
+- Result: 30/30 play straight through, check_lines passes on all, GPU 457-694 MB, no page errors; 158 MB for all 30.
+  Deployed four times as tales finished; the last deploy has all 30 at https://dh-kim-hug.github.io/popup-atlas/three/
+- Not done: christmas (no script or recordings), films, the sounds every tale wished for, the lib camera aim bug,
+  per-scene set build/dispose.

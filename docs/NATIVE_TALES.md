@@ -84,6 +84,25 @@ a sticker rim, which the user's rules forbid.
   `play_ipad.json`.
   - Phase A: 154.4 s, 31 segs in order (worst start error 28 ms), median 58.8 fps (p5 55.6), no page errors.
 
+## Cuts and imports per tale
+
+`tools/native/import_read.py <tale>` reads `tools/native/tale_cuts.json` and then `tools/native/cuts/<tale>.json`, whose
+keys win: `scenes` and `lines` (exact texts) left out (quizzes, counting, morals), `build` (the scenes staged so far;
+absent = all), `clips` (a line text -> a 톡톡 clip path, or a list with one per seg, for a line the narration table
+lacks). One file per tale, so tales built at the same time never edit one table. `--allow-missing` drops a line with
+no recording and prints it as SKIPPED (elves_shoemaker 2, gingerbread 2, red_hen 7 on the first import). Some 톡톡
+scripts leave out a seg's direction or a scene's set or card; the importer fills them with null (card: the key).
+
+## On the shelf
+
+`build/native_venv/bin/python tools/native/covers.py [TALE[@SECONDS] ...]` shoots each tale's cover (a frame of the
+film, by default the middle of its first scene, cropped to the board's 1217:1293) to `tales/<id>/cover.webp` and
+writes `native/shelf.json`. `threejs/src/app.js` appends those books after the exported tales; a native book opens
+`native/index.html?tale=<id>&embed` in an iframe over the shelf. The shelf tap resumes the player's AudioContext (the
+one gesture iOS needs) and the native director plays on it (`&embed`: the bytes are copied into the parent's realm
+before decoding), so the film starts with no second tap, as the user asked (no taps from the shelf tap to the end).
+책장 and 다른 동화 close the iframe and stop its sound. Opened on its own (no `&embed`), the page keeps its start card.
+
 ## Size and memory (measured 2026-12-08, lion_mouse Phase A)
 
 Download per tale, against the 8 exported tales (`threejs/public/data/tales/*.size.json`, wire bytes):
@@ -106,11 +125,29 @@ set when its scene comes and dispose it after it folds, and consider a 2048² sh
 Measured with a read-only Playwright walk of `__papercraft.scene` / `post` (textures by size with mipmaps, attribute
 buffers, render targets); the script is not kept.
 
+## The 30 tales (2026-12-08)
+
+Built in one afternoon by 30 parallel agents, one tale each, from the brief in this doc's sections above (the
+lion_mouse files as the template; each agent wrote only its own tale folder and cuts file; the main session committed,
+shot covers and deployed). Every tale plays straight through, check_lines passes on all 30, GPU memory 457-694 MB,
+no page errors. Download per tale 2.0-9.7 MB, 158 MB for all 30 (almost all voice). Each agent's report listed what
+still looks off and the sounds it wished for; the common ones:
+
+- People are flat paper models: seen edge-on they read as thin strips (walks across the frame, turns), and a back is a
+  plain card. Sitting and lying poses are rough in several tales.
+- Some narration lines frame the place, not the person they name; a few heads are cut by the frame edge on lines
+  where that person is not speaking (check_lines only checks speakers).
+- Doors in some sets are printed, so people appear at them; between sets some characters jump instead of walking.
+- The sound manifest has 26 ids: every tale wished for its own animal calls, door knocks and creaks, water, bells,
+  fire, footsteps in snow, crowd cheers. tools/native/copy_sounds.py is where they go (from game/audio or new sources).
+- lib/camera.js: a shot aimed at a character keeps following it after the next shot starts, so a character parked
+  off stage pulls the lens (princess_pea worked round it in its staging). Worth fixing in lib.
+- Alternate versions in 톡톡 (byeoljubu's three doors, red_hen's three dishes) keep one version.
+
 ## Known limits
 
-- Phase A only. R05 is cut (a counting scene) and R06–R08 are not staged yet. The page is not on the player's shelf
-  (`threejs/src` is untouched).
-- `threejs/public` is copied into the vite build, so the next `tools/threejs/deploy.sh` publishes this page unlinked at
-  `/three/native/`.
-- The characters are simple, toy-like paper models. Whether to keep them or use GPT-drawn character cards is the
-  user's open decision (above).
+- christmas has no read-aloud script or recordings: not built (it needs new recording, the user's call).
+- Every set is built at load and stays resident, so memory grows with sets (the largest tale is 694 MB). Building a set
+  when its scene comes and disposing it after would leave more room on older iPads.
+- Old voice clips stay in a tale's voice/ after a re-import that cut lines (import_read.py copies, never deletes).
+- Films (render.py) were not rendered for the new tales; the deployed shelf is the way to watch them.
