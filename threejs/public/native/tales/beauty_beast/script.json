@@ -1,0 +1,2392 @@
+{
+ "tale": "beauty_beast",
+ "title": "미녀와 야수",
+ "source": "톡톡 동화극장 tales/beauty_beast/read_script_el.json (voices: audio/el/beauty_beast/)",
+ "gaps": {
+  "line": 0.7,
+  "scene": 1.5,
+  "seg": 0.12
+ },
+ "envHz": 30,
+ "scenes": [
+  {
+   "key": "R01_cottage",
+   "card": "가난해진 가족",
+   "set": "cottage",
+   "enter": [
+    "father:at:330,505:stand",
+    "belle:at:560,505:broom",
+    "sisters:at:760,870",
+    "sisa:look:pout",
+    "sisb:look:pout",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R01_cottage:1",
+     "text": "옛날에 상인에게 딸이 셋 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "옛날에 상인에게 딸이 셋 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, once upon a time]",
+       "clip": "voice/nar_3631c06956.mp3",
+       "dur": 3.04,
+       "lead": 0.0,
+       "tail": 0.069,
+       "env": "0476678999877578874332111337655689993169986330004755145411111355144111231100122111221111000"
+      }
+     ]
+    },
+    {
+     "id": "R01_cottage:2",
+     "text": "막내 벨은 마음이 고와서 모두 '미녀'라고 불렀어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "막내 벨은 마음이 고와서 모두 '미녀'라고 불렀어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, once upon a time]",
+       "clip": "voice/nar_8c3e84509b.mp3",
+       "dur": 4.08,
+       "lead": 0.024,
+       "tail": 0.072,
+       "env": "13954589998123332247878522111013554467899710323322100222222210001233201222211123489889656623220231011222100001111111110000"
+      }
+     ]
+    },
+    {
+     "id": "R01_cottage:3",
+     "text": "언니들은 예쁜 옷과 반짝반짝 보석을 좋아했어요.",
+     "before": [
+      "sisters:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "언니들은 예쁜 옷과 반짝반짝 보석을 좋아했어요.",
+       "emotion": null,
+       "direction": "[calm, a little playful, storytelling]",
+       "clip": "voice/nar_961cdef2eb.mp3",
+       "dur": 4.16,
+       "lead": 0.052,
+       "tail": 0.072,
+       "env": "0066799998359769998879644543986100167898610000278677640156412101540001887317620011487535985188651216755554110014433322211100"
+      }
+     ]
+    },
+    {
+     "id": "R01_cottage:4",
+     "text": "어느 날 배들이 가라앉아, 가족은 시골 작은 집으로 갔어요.",
+     "before": [
+      "father:wiggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "어느 날 배들이 가라앉아, 가족은 시골 작은 집으로 갔어요.",
+       "emotion": "sad",
+       "direction": "[gentle, a little sad, storytelling]",
+       "clip": "voice/nar_bd612be868.mp3",
+       "dur": 4.8,
+       "lead": 0.054,
+       "tail": 0.092,
+       "env": "017778989988998886463004689259758723466546665555421377665321000000000157821982189999745234462598831255663299983375166562133111103443333221110000"
+      }
+     ]
+    },
+    {
+     "id": "R01_cottage:5",
+     "text": "집은 작고, 바람이 휘휘 새어 들어왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "집은 작고, 바람이 휘휘 새어 들어왔어요.",
+       "emotion": null,
+       "direction": "[gentle, a little sad]",
+       "clip": "voice/nar_5eb56ba5cc.mp3",
+       "dur": 3.6,
+       "lead": 0.03,
+       "tail": 0.059,
+       "env": "001359229999724544200000246555543321010000025774887789895345426665445599611236787318377543111004433333221100"
+      }
+     ]
+    },
+    {
+     "id": "R01_cottage:6",
+     "text": "벨이 아버지에게 다정하게 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "벨이 아버지에게 다정하게 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_d027cfa66b.mp3",
+       "dur": 2.88,
+       "lead": 0.07,
+       "tail": 0.119,
+       "env": "00268974999997406573199812288765014556772036663158979761454443325311102332221111100000"
+      }
+     ]
+    },
+    {
+     "id": "R01_cottage:7",
+     "text": "괜찮아요, 제가 집안일을 할게요.",
+     "before": [
+      "belle:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "belle",
+       "text": "괜찮아요, 제가 집안일을 할게요.",
+       "emotion": "happy",
+       "direction": "[bright, kind, cheerful, reassuring]",
+       "clip": "voice/belle_00a9ea4962.mp3",
+       "dur": 2.88,
+       "lead": 0.115,
+       "tail": 0.26,
+       "env": "00012798737999999788888966544210000001279397215675988899849765773004766656532100000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_cottage:8",
+     "text": "벨은 싹싹 빗자루질을 하며 콧노래를 흥얼거렸어요.",
+     "before": [],
+     "after": [
+      "sisters:hop",
+      "pop:815,275,힝…",
+      "fx:womp"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "벨은 싹싹 빗자루질을 하며 콧노래를 흥얼거렸어요.",
+       "emotion": null,
+       "direction": "[bright, warm]",
+       "clip": "voice/nar_dc4038d58d.mp3",
+       "dur": 4.0,
+       "lead": 0.053,
+       "tail": 0.071,
+       "env": "013899399888954210075510110009821005720019985972278266523433334576620002215777667488659972387988617625311000322211111000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R02_rose",
+   "card": "장미 한 송이",
+   "set": "cottage_front",
+   "enter": [
+    "sisters:at:200,300",
+    "sisa:look:plead",
+    "sisb:look:plead",
+    "belle:at:430,505:point:right",
+    "horse:at:640,505",
+    "father:at:560,505:stand",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R02_rose:1",
+     "text": "작은 집 앞에 아버지와 세 딸이 모였어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "작은 집 앞에 아버지와 세 딸이 모였어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_65b4b7c3ff.mp3",
+       "dur": 3.36,
+       "lead": 0.038,
+       "tail": 0.093,
+       "env": "0125687249999324817971000136655666543211367519992137788776412476100598846984366554111103332222221000"
+      }
+     ]
+    },
+    {
+     "id": "R02_rose:2",
+     "text": "배 한 척이 돌아왔대요! 아버지가 도시로 떠나요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "배 한 척이 돌아왔대요! 아버지가 도시로 떠나요.",
+       "emotion": "toneup",
+       "direction": "[excited, bright news, storytelling]",
+       "clip": "voice/nar_273200e1c0.mp3",
+       "dur": 3.92,
+       "lead": 0.055,
+       "tail": 0.083,
+       "env": "013789889773248737612359799999810039966765565533210000000000000378169821462287776420238744583872057665765332221110000"
+      }
+     ]
+    },
+    {
+     "id": "R02_rose:3",
+     "text": "언니들은 아버지에게 선물을 부탁했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "언니들은 아버지에게 선물을 부탁했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_d7fa0d18b5.mp3",
+       "dur": 3.04,
+       "lead": 0.069,
+       "tail": 0.129,
+       "env": "0057689998368679988797444205571598312788721885222455556557611310243011311001433222211100000"
+      }
+     ]
+    },
+    {
+     "id": "R02_rose:4",
+     "text": "비단옷이요! 반지랑 리본도요!",
+     "before": [
+      "sisters:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "sisa",
+       "text": "비단옷이요!",
+       "emotion": "toneup",
+       "direction": "[demanding, prim, whiny, comic]",
+       "clip": "voice/sisa_2b39b86f76.mp3",
+       "dur": 1.52,
+       "lead": 0.066,
+       "tail": 0.262,
+       "env": "002346764299635994566588789979886433210000000"
+      },
+      {
+       "who": "sisb",
+       "text": "반지랑 리본도요!",
+       "emotion": "toneup",
+       "direction": "[eager, whiny, cute, comic]",
+       "clip": "voice/sisb_029be7be38.mp3",
+       "dur": 1.68,
+       "lead": 0.061,
+       "tail": 0.141,
+       "env": "00378877624869977666462388439899735677877533110000"
+      }
+     ]
+    },
+    {
+     "id": "R02_rose:5",
+     "text": "벨도 아버지에게 조용히 부탁했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "벨도 아버지에게 조용히 부탁했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_21a270b1ef.mp3",
+       "dur": 3.04,
+       "lead": 0.04,
+       "tail": 0.247,
+       "env": "0158899515988897555045771899213899941598301332323567767710220035303221101232222111000000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_rose:6",
+     "text": "저는 장미 한 송이면 돼요.",
+     "before": [
+      "belle:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "belle",
+       "text": "저는 장미 한 송이면 돼요.",
+       "emotion": null,
+       "direction": "[gentle, modest, warm smile]",
+       "clip": "voice/belle_e3e5b6c961.mp3",
+       "dur": 2.24,
+       "lead": 0.067,
+       "tail": 0.116,
+       "env": "0043688888887877642200256688899999999649999887876312444445553210000"
+      }
+     ]
+    },
+    {
+     "id": "R02_rose:7",
+     "text": "그래, 다녀오마.",
+     "before": [
+      "father:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "father",
+       "text": "그래, 다녀오마.",
+       "emotion": null,
+       "direction": "[warm, kind, fatherly, slow]",
+       "clip": "voice/father_e91fd40a69.mp3",
+       "dur": 1.68,
+       "lead": 0.099,
+       "tail": 0.277,
+       "env": "00018798888775211000000035779999966988521000000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_rose:8",
+     "text": "아버지는 말 등에 훌쩍 올라탔어요.",
+     "before": [
+      "horse:hide",
+      "father:at:640,505:ride:right",
+      "fx:paper_up"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아버지는 말 등에 훌쩍 올라탔어요.",
+       "emotion": null,
+       "direction": "[light, storytelling]",
+       "clip": "voice/nar_cf7e4469ea.mp3",
+       "dur": 2.8,
+       "lead": 0.073,
+       "tail": 0.08,
+       "env": "000796299514888886787433356688823879895123348300179617998885013421002544333221100000"
+      }
+     ]
+    },
+    {
+     "id": "R02_rose:9",
+     "text": "따각따각, 아버지가 도시로 떠났어요.",
+     "before": [
+      "father:ride_off",
+      "pop:640,155,따각따각"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "따각따각, 아버지가 도시로 떠났어요.",
+       "emotion": null,
+       "direction": "[light, rhythmic, storytelling]",
+       "clip": "voice/nar_1f5ff25c5a.mp3",
+       "dur": 3.52,
+       "lead": 0.068,
+       "tail": 0.09,
+       "env": "007781697400000005530244210000000000000000001782399512961898877304278556875961188899841111464443322210000"
+      }
+     ]
+    },
+    {
+     "id": "R02_rose:10",
+     "text": "벨은 아버지가 보이지 않을 때까지 손을 흔들흔들 했어요.",
+     "before": [
+      "belle:hop",
+      "sisters:wiggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "벨은 아버지가 보이지 않을 때까지 손을 흔들흔들 했어요.",
+       "emotion": null,
+       "direction": "[warm, gentle, a touch wistful]",
+       "clip": "voice/nar_2301d4a6ae.mp3",
+       "dur": 4.08,
+       "lead": 0.059,
+       "tail": 0.091,
+       "env": "01388829988984432014592698238379611388995139875446620384003655201135565312217889883422676288864689737344211003322121110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R03_snow",
+   "card": "눈보라 속 궁전",
+   "set": "snow_forest",
+   "enter": [
+    "snowfall",
+    "father:at:-150,505:ride:right",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R03_snow:1",
+     "text": "그런데 배의 짐은 남의 것이 되었어요.",
+     "before": [
+      "fx:blow_long"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그런데 배의 짐은 남의 것이 되었어요.",
+       "emotion": "sad",
+       "direction": "[gentle, worried, storytelling, slow]",
+       "clip": "voice/nar_1aa7313827.mp3",
+       "dur": 3.2,
+       "lead": 0.054,
+       "tail": 0.124,
+       "env": "011259999747555544221100011236998851126665665553111131232687235311320122110000111111111110000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_snow:2",
+     "text": "아버지는 빈손으로 돌아오다 눈보라에 길을 잃었어요.",
+     "before": [],
+     "after": [
+      "father:move:480,505,3200"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아버지는 빈손으로 돌아오다 눈보라에 길을 잃었어요.",
+       "emotion": "sad",
+       "direction": "[gentle, worried, storytelling, slow]",
+       "clip": "voice/nar_29d0e0fafa.mp3",
+       "dur": 3.92,
+       "lead": 0.043,
+       "tail": 0.073,
+       "env": "005862997127788889995121699941566799387310222222121012222221000000234466535635543441011151788555121010001111111110000"
+      }
+     ]
+    },
+    {
+     "id": "R03_snow:3",
+     "text": "아버지가 말을 타고 지나던 숲은 어두워졌어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아버지가 말을 타고 지나던 숲은 어두워졌어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_e6d8c48698.mp3",
+       "dur": 3.68,
+       "lead": 0.069,
+       "tail": 0.135,
+       "env": "00577199921771799998447477489610479618851257777217653113300001144455554321465632689994263111113432222221100000"
+      }
+     ]
+    },
+    {
+     "id": "R03_snow:4",
+     "text": "눈이 펑펑 쏟아지고, 바람이 쌩쌩 불었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "눈이 펑펑 쏟아지고, 바람이 쌩쌩 불었어요.",
+       "emotion": null,
+       "direction": "[gentle, worried, storytelling]",
+       "clip": "voice/nar_1dce03dd62.mp3",
+       "dur": 3.92,
+       "lead": 0.069,
+       "tail": 0.097,
+       "env": "004568899920014544555410157994118638994125511157887442111100014675587799511025657411119689611477411114543333222111000"
+      }
+     ]
+    },
+    {
+     "id": "R03_snow:5",
+     "text": "멀리 불빛!",
+     "before": [
+      "father:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "멀리 불빛!",
+       "emotion": "toneup",
+       "direction": "[hushed wonder, relieved, storytelling]",
+       "clip": "voice/nar_edb5fd9299.mp3",
+       "dur": 1.44,
+       "lead": 0.024,
+       "tail": 0.246,
+       "env": "0237758977756664001499500012321000000000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_snow:6",
+     "text": "커다란 궁전에 아무도 없고, 따뜻한 저녁상만 차려져 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "커다란 궁전에 아무도 없고, 따뜻한 저녁상만 차려져 있었어요.",
+       "emotion": "toneup",
+       "direction": "[hushed wonder, relieved, storytelling]",
+       "clip": "voice/nar_e5da69e43c.mp3",
+       "dur": 5.04,
+       "lead": 0.0,
+       "tail": 0.105,
+       "env": "1112662688699993147652144444333333320223322453164331000001145542100000000000054200463001389994111445991103899994333111124741332110121100121111111110000"
+      }
+     ]
+    },
+    {
+     "id": "R03_snow:7",
+     "text": "커다란 문이 저절로 스르르 열렸어요.",
+     "before": [
+      "snd:door_heavy_1:.5"
+     ],
+     "after": [
+      "set:dining",
+      "father:at:560,505:eat",
+      "table:long"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "커다란 문이 저절로 스르르 열렸어요.",
+       "emotion": null,
+       "direction": "[hushed wonder]",
+       "clip": "voice/nar_df352a510c.mp3",
+       "dur": 3.36,
+       "lead": 0.134,
+       "tail": 0.179,
+       "env": "0000422234515994994553454267674200000001545726897656433346866845566776774899957845333443222110000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_snow:8",
+     "text": "아버지는 궁전 안 식탁 앞으로 들어갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아버지는 궁전 안 식탁 앞으로 들어갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_a6bc3eedda.mp3",
+       "dur": 2.96,
+       "lead": 0.03,
+       "tail": 0.053,
+       "env": "0057619982288998989874411139997597889995243000258367610013377601236542531000133221111000"
+      }
+     ]
+    },
+    {
+     "id": "R03_snow:9",
+     "text": "누구 계세요? …고맙게 먹겠습니다.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "father",
+       "text": "누구 계세요? …고맙게 먹겠습니다.",
+       "emotion": null,
+       "direction": "=[calling out, cautious] 누구 계세요? [pause, humble, grateful] …고맙게 먹겠습니다.",
+       "clip": "voice/father_fd5e2ca213.mp3",
+       "dur": 4.0,
+       "lead": 0.25,
+       "tail": 0.261,
+       "env": "000000012222446885896599866898899997400000000000000000000000000011001100003148888310776761016443224665245545410000000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_snow:10",
+     "text": "냠냠, 쩝쩝! 따뜻한 수프와 빵이 정말 맛있었어요.",
+     "before": [
+      "fx:chomp",
+      "father:hop",
+      "pop:560,175,냠냠!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "냠냠, 쩝쩝! 따뜻한 수프와 빵이 정말 맛있었어요.",
+       "emotion": null,
+       "direction": "[cheerful, cozy]",
+       "clip": "voice/nar_b42999b5d8.mp3",
+       "dur": 4.72,
+       "lead": 0.073,
+       "tail": 0.07,
+       "env": "002565344334887322100001930000784100000000000000000775105910379972245100017887100755566798997210233234367899997863226311641100354333222211000"
+      }
+     ]
+    },
+    {
+     "id": "R03_snow:11",
+     "text": "아버지는 배불리 먹고, 푹신한 의자에서 잠이 들었어요.",
+     "before": [
+      "father:fade:out",
+      "father:at:300,505:sleep",
+      "father:fade:in",
+      "tint:#1F2A56,.25",
+      "pop:300,275,쿨쿨"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아버지는 배불리 먹고, 푹신한 의자에서 잠이 들었어요.",
+       "emotion": "tonedown",
+       "direction": "[soft, sleepy, calm storytelling]",
+       "clip": "voice/nar_b41dd77bc8.mp3",
+       "dur": 4.4,
+       "lead": 0.073,
+       "tail": 0.06,
+       "env": "005782999217899888885512457305899879756642000001424346652100000224122222788999975661167666641125551125465688217254210002332211111000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04_garden",
+   "card": "장미 정원과 야수",
+   "set": "garden",
+   "enter": [
+    "bushes:set",
+    "father:at:880,505:stand:left",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04_garden:1",
+     "text": "잠에서 깬 아버지는 궁전 정원으로 나왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "잠에서 깬 아버지는 궁전 정원으로 나왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_023c98ab96.mp3",
+       "dur": 3.36,
+       "lead": 0.053,
+       "tail": 0.118,
+       "env": "0024777999349410698966742885127666787885323201259998398776223554588789857544433331100033222221110000"
+      }
+     ]
+    },
+    {
+     "id": "R04_garden:2",
+     "text": "아침이 되자 눈 속에 장미가 활짝 피어 있었어요!",
+     "before": [],
+     "after": [
+      "bush5:hop",
+      "bush2:hop"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아침이 되자 눈 속에 장미가 활짝 피어 있었어요!",
+       "emotion": "toneup",
+       "direction": "[bright, amazed, cheerful]",
+       "clip": "voice/nar_712916522e.mp3",
+       "dur": 3.84,
+       "lead": 0.03,
+       "tail": 0.063,
+       "env": "0056500258999837992148777775543123699861266347840236656678727862113765530002951002629898851184110166444444542211000"
+      }
+     ]
+    },
+    {
+     "id": "R04_garden:3",
+     "text": "덤불 하나엔 장미 다섯 송이, 다른 덤불엔 두 송이가 반짝반짝 빛났어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "덤불 하나엔 장미 다섯 송이, 다른 덤불엔 두 송이가 반짝반짝 빛났어요.",
+       "emotion": null,
+       "direction": "[bright, amazed]",
+       "clip": "voice/nar_26ad51a252.mp3",
+       "dur": 6.16,
+       "lead": 0.053,
+       "tail": 0.067,
+       "env": "0138898965899779799888888986676224555666895145453147421223443222211000000000000001588497897997852584777887330122785259988984189887101442352002640001886201740002676555310004433332221100"
+      }
+     ]
+    },
+    {
+     "id": "R04_garden:4",
+     "text": "벨에게 줄 장미 한 송이만.",
+     "before": [
+      "follow:330",
+      "father:move:440,505,1200"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "father",
+       "text": "벨에게 줄 장미 한 송이만.",
+       "emotion": null,
+       "direction": "[soft, tender, to himself]",
+       "clip": "voice/father_cd0f9f88db.mp3",
+       "dur": 2.96,
+       "lead": 0.242,
+       "tail": 0.079,
+       "env": "0000000224899499726983166367777765442110000000001566645688899734765761155433322222100000"
+      }
+     ]
+    },
+    {
+     "id": "R04_garden:5",
+     "text": "아버지는 장미 한 송이를 똑 꺾었어요.",
+     "before": [
+      "rose:pick",
+      "father:look:rose",
+      "fx:pop",
+      "pop:440,265,톡!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아버지는 장미 한 송이를 똑 꺾었어요.",
+       "emotion": null,
+       "direction": "[soft, a tiny pause]",
+       "clip": "voice/nar_00d77148a9.mp3",
+       "dur": 3.28,
+       "lead": 0.072,
+       "tail": 0.061,
+       "env": "00378549961489999978733201366678999959985248888825775100000385100000000002730036411002432211110000"
+      }
+     ]
+    },
+    {
+     "id": "R04_garden:6",
+     "text": "그때 덤불 뒤에서 커다란 야수가 천천히 나왔어요.",
+     "before": [
+      "father:at:700,505:rose:left",
+      "beast:at:430,505:stand",
+      "beast:appear",
+      "pop:430,175,쿵"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그때 덤불 뒤에서 커다란 야수가 천천히 나왔어요.",
+       "emotion": "tonedown",
+       "direction": "[hushed, slow, a little tense but gentle]",
+       "clip": "voice/nar_fc9136a6ee.mp3",
+       "dur": 4.24,
+       "lead": 0.064,
+       "tail": 0.109,
+       "env": "0028300099998776442001458789669984189997511566100021112255077569899544421112236664310132212442044368995554543110023322221100000"
+      }
+     ]
+    },
+    {
+     "id": "R04_garden:7",
+     "text": "쿵, 쿵! 발소리에 땅이 흔들흔들했어요.",
+     "before": [
+      "fx:thud",
+      "shake"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "쿵, 쿵! 발소리에 땅이 흔들흔들했어요.",
+       "emotion": null,
+       "direction": "[hushed, slow, a little tense but gentle]",
+       "clip": "voice/nar_4c36902bdd.mp3",
+       "dur": 4.16,
+       "lead": 0.067,
+       "tail": 0.146,
+       "env": "0035999432110000000003689942210000000000000000000014666411178727778777643100059567888332246629948989473441110133222211100000"
+      }
+     ]
+    },
+    {
+     "id": "R04_garden:8",
+     "text": "내 장미를 꺾었구나. 재워 주고 먹여 줬는데.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "beast",
+       "text": "내 장미를 꺾었구나. 재워 주고 먹여 줬는데.",
+       "emotion": "sad",
+       "direction": "[deep, slow, hurt, sad, not angry]",
+       "clip": "voice/beast_cd9f9a0c37.mp3",
+       "dur": 4.08,
+       "lead": 0.061,
+       "tail": 0.233,
+       "env": "00578765966645678858500751017510036555544332100000000000000000002976899995596423887765445564698387777665422433222110000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_garden:9",
+     "text": "죄송해요, 나리. 막내딸이 부탁한 거예요.",
+     "before": [
+      "father:look:shock",
+      "hat:drop",
+      "pop:740,465,툭!"
+     ],
+     "after": [
+      "father:wiggle"
+     ],
+     "segs": [
+      {
+       "who": "father",
+       "text": "죄송해요, 나리. 막내딸이 부탁한 거예요.",
+       "emotion": "sad",
+       "direction": "[startled, apologetic, trembling a little, sincere]",
+       "clip": "voice/father_6a6c4d9e38.mp3",
+       "dur": 3.44,
+       "lead": 0.03,
+       "tail": 0.104,
+       "env": "0135887779999988887787766533544443111000000000000033676789991059949711341275134877556654332334442110000"
+      }
+     ]
+    },
+    {
+     "id": "R04_garden:10",
+     "text": "놀란 아버지의 모자가 바닥에 툭 떨어졌어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "놀란 아버지의 모자가 바닥에 툭 떨어졌어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_b62147157c.mp3",
+       "dur": 3.36,
+       "lead": 0.061,
+       "tail": 0.054,
+       "env": "0046989989988864752996115787755561155421456642210026641661472000232710000197487417421112443222111000"
+      }
+     ]
+    },
+    {
+     "id": "R04_garden:11",
+     "text": "나리가 아니라 야수라고 불러라. 장미를 꺾었으니 벌을 받아야 해.",
+     "before": [
+      "beast:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "beast",
+       "text": "나리가 아니라 야수라고 불러라. 장미를 꺾었으니 벌을 받아야 해.",
+       "emotion": null,
+       "direction": "[deep, firm, loud but not growling]",
+       "clip": "voice/beast_2753b1ead7.mp3",
+       "dur": 5.04,
+       "lead": 0.019,
+       "tail": 0.158,
+       "env": "1369998398289987556699753221100014688993565599537202343431212210000000000000000000015375666868820693028454456863210000001268699935782766632212111000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_garden:12",
+     "text": "네가 돌아오든지, 딸 하나가 스스로 오든지.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "beast",
+       "text": "네가 돌아오든지, 딸 하나가 스스로 오든지.",
+       "emotion": null,
+       "direction": "[deep, firm, loud but not growling]",
+       "clip": "voice/beast_e22c728c31.mp3",
+       "dur": 3.68,
+       "lead": 0.026,
+       "tail": 0.165,
+       "env": "02379539991134659998762465542453322211100000000000000199876544444442156543135534455335653221122211321110000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_garden:13",
+     "text": "아버지는 덜덜 떨며 고개를 끄덕끄덕했어요.",
+     "before": [
+      "father:wiggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아버지는 덜덜 떨며 고개를 끄덕끄덕했어요.",
+       "emotion": null,
+       "direction": "[quiet, worried]",
+       "clip": "voice/nar_078005ae88.mp3",
+       "dur": 3.76,
+       "lead": 0.061,
+       "tail": 0.096,
+       "env": "0005843996138888888898530133235677169973118655444567664320022362499369820047157400027255102121100144332211110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R05_resolve",
+   "card": "벨의 결심",
+   "set": "cottage",
+   "enter": [
+    "father:at:380,505:rose",
+    "belle:at:560,505:resolve",
+    "sisters:at:740,850",
+    "sisa:look:gasp",
+    "sisb:look:gasp",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R05_resolve:1",
+     "text": "아버지는 장미를 들고 집으로 돌아왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아버지는 장미를 들고 집으로 돌아왔어요.",
+       "emotion": "sad",
+       "direction": "[quiet, gentle, storytelling]",
+       "clip": "voice/nar_50c3c670a4.mp3",
+       "dur": 3.2,
+       "lead": 0.052,
+       "tail": 0.102,
+       "env": "004982899217999998889541256668899974887338666205777610235712757851225365444311000442222211100000"
+      }
+     ]
+    },
+    {
+     "id": "R05_resolve:2",
+     "text": "작은 집에서 세 딸이 아버지의 이야기를 들었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "작은 집에서 세 딸이 아버지의 이야기를 들었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_f7b2693c6b.mp3",
+       "dur": 3.76,
+       "lead": 0.03,
+       "tail": 0.016,
+       "env": "0126778259898258359861157777776641236871001987617488743210055822998113899975567662055354111233211003332222211100"
+      }
+     ]
+    },
+    {
+     "id": "R05_resolve:3",
+     "text": "아버지는 짐을 챙기며 말했어요. \"내가 궁전으로 돌아가야 한단다.\"",
+     "before": [
+      "father:wiggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아버지는 짐을 챙기며 말했어요.",
+       "emotion": null,
+       "direction": "[quiet, heavy, slow]",
+       "clip": "voice/nar_305691678e.mp3",
+       "dur": 2.4,
+       "lead": 0.072,
+       "tail": 0.095,
+       "env": "002784399414988877996420244989996121788646444444423233110013322211110000"
+      },
+      {
+       "who": "father",
+       "text": "내가 궁전으로 돌아가야 한단다.",
+       "emotion": "sad",
+       "direction": "[heavy, sad, brave, fatherly]",
+       "clip": "voice/father_dae6ad7560.mp3",
+       "dur": 2.48,
+       "lead": 0.067,
+       "tail": 0.075,
+       "env": "00458763888766421101348999599978859812246666357667657763343321333221100000"
+      }
+     ]
+    },
+    {
+     "id": "R05_resolve:4",
+     "text": "언니들은 깜짝 놀라 입을 떡 벌렸어요.",
+     "before": [
+      "sisters:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "언니들은 깜짝 놀라 입을 떡 벌렸어요.",
+       "emotion": null,
+       "direction": "[comic, surprised]",
+       "clip": "voice/nar_8194a18f5b.mp3",
+       "dur": 3.12,
+       "lead": 0.069,
+       "tail": 0.111,
+       "env": "005778999618849878630005844320004856899776676675314772685100076420105989982111144332222210000"
+      }
+     ]
+    },
+    {
+     "id": "R05_resolve:5",
+     "text": "제 장미 때문이에요. 제가 갈게요.",
+     "before": [
+      "belle:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "belle",
+       "text": "제 장미 때문이에요. 제가 갈게요.",
+       "emotion": null,
+       "direction": "[calm, brave, gentle, resolved]",
+       "clip": "voice/belle_0259b896dd.mp3",
+       "dur": 2.88,
+       "lead": 0.062,
+       "tail": 0.093,
+       "env": "00246981365899999600897898898888776666765432100000000000012487795257763003976555421000"
+      }
+     ]
+    },
+    {
+     "id": "R05_resolve:6",
+     "text": "안 된다, 벨.",
+     "before": [
+      "father:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "father",
+       "text": "안 된다, 벨.",
+       "emotion": "sad",
+       "direction": "[firm but sad, protective]",
+       "clip": "voice/father_242aa1afbd.mp3",
+       "dur": 1.84,
+       "lead": 0.134,
+       "tail": 0.167,
+       "env": "0000024667995998984988666653321100110377655442100000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_resolve:7",
+     "text": "괜찮아요. 제가 가고 싶어요.",
+     "before": [
+      "belle:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "belle",
+       "text": "괜찮아요. 제가 가고 싶어요.",
+       "emotion": null,
+       "direction": "[warm, steady, reassuring smile]",
+       "clip": "voice/belle_36d2313a1b.mp3",
+       "dur": 2.88,
+       "lead": 0.066,
+       "tail": 0.105,
+       "env": "00110002688875599789887877676655433210000000000337977972266772696631001277755443221000"
+      }
+     ]
+    },
+    {
+     "id": "R05_resolve:8",
+     "text": "벨은 아버지의 손을 꼭 잡고 방긋 웃었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "벨은 아버지의 손을 꼭 잡고 방긋 웃었어요.",
+       "emotion": null,
+       "direction": "[warm, steady, tender]",
+       "clip": "voice/nar_575201bf26.mp3",
+       "dur": 3.92,
+       "lead": 0.03,
+       "tail": 0.08,
+       "env": "001798579898995434201667349961189984249899851002665300002551000013776510000014654445200298112752263110014332211111000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06_guest",
+   "card": "궁전의 손님",
+   "set": "garden",
+   "enter": [
+    "beast:at:300,505:stand",
+    "father:at:1100,505:stand",
+    "belle:at:1100,505:stand",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06_guest:1",
+     "text": "아버지는 벨을 궁전까지 데려다주었어요.",
+     "before": [
+      "father:move:650,505,1800",
+      "belle:move:520,505,1800",
+      "follow:500"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아버지는 벨을 궁전까지 데려다주었어요.",
+       "emotion": null,
+       "direction": "[calm, storytelling]",
+       "clip": "voice/nar_1dd923fc5b.mp3",
+       "dur": 3.04,
+       "lead": 0.066,
+       "tail": 0.098,
+       "env": "0048828992289999988864310558938873122888729968606982175124447618641145311100332222221110000"
+      }
+     ]
+    },
+    {
+     "id": "R06_guest:2",
+     "text": "정원에서는 야수가 두 사람을 기다리고 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "정원에서는 야수가 두 사람을 기다리고 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_6db72c3041.mp3",
+       "dur": 3.44,
+       "lead": 0.037,
+       "tail": 0.075,
+       "env": "0135976998898962798899997884443338656321362798720113542468598899960345177647306531123110014322222111000"
+      }
+     ]
+    },
+    {
+     "id": "R06_guest:3",
+     "text": "벨의 가슴이 두근두근 뛰었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "벨의 가슴이 두근두근 뛰었어요.",
+       "emotion": null,
+       "direction": "[soft, a little tense]",
+       "clip": "voice/nar_4c019c4f20.mp3",
+       "dur": 2.64,
+       "lead": 0.068,
+       "tail": 0.079,
+       "env": "0015786999526553111635788886400032441499678852641655401476531111243222111100000"
+      }
+     ]
+    },
+    {
+     "id": "R06_guest:4",
+     "text": "스스로 온 거니?",
+     "before": [
+      "beast:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "beast",
+       "text": "스스로 온 거니?",
+       "emotion": null,
+       "direction": "[deep, slow, gentle, curious]",
+       "clip": "voice/beast_a3a7e31fa6.mp3",
+       "dur": 1.04,
+       "lead": 0.053,
+       "tail": 0.091,
+       "env": "0137978887899997663665798410000"
+      }
+     ]
+    },
+    {
+     "id": "R06_guest:5",
+     "text": "네.",
+     "before": [
+      "belle:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "belle",
+       "text": "네.",
+       "emotion": null,
+       "direction": "[small but brave, clear]",
+       "clip": "voice/belle_b6611c2705.mp3",
+       "dur": 0.88,
+       "lead": 0.199,
+       "tail": 0.065,
+       "env": "00000035899988875311000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_guest:6",
+     "text": "착하구나. 아버지는 내일 아침 집으로 가거라.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "beast",
+       "text": "착하구나. 아버지는 내일 아침 집으로 가거라.",
+       "emotion": null,
+       "direction": "[deep, kind, slow, warm]",
+       "clip": "voice/beast_7dedd46983.mp3",
+       "dur": 3.68,
+       "lead": 0.03,
+       "tail": 0.102,
+       "env": "07877305677245644444432110000000000000000058769657888865421100000013799886984098578529954586942665165343420000"
+      }
+     ]
+    },
+    {
+     "id": "R06_guest:7",
+     "text": "벨은 궁전 안에 마련된 자기 방으로 갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "벨은 궁전 안에 마련된 자기 방으로 갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_578dcbabeb.mp3",
+       "dur": 3.2,
+       "lead": 0.057,
+       "tail": 0.053,
+       "env": "002788299977634331022999838978987888776644654431457676512456612861877666455123110001332221111000"
+      }
+     ]
+    },
+    {
+     "id": "R06_guest:8",
+     "text": "방 문에 '벨의 방'이라고 쓰여 있어요. 책도 많고, 장미도 있어요.",
+     "before": [
+      "set:room",
+      "belle:at:230,505:stand",
+      "table:small",
+      "vases:set",
+      "plate:show"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "방 문에 '벨의 방'이라고 쓰여 있어요. 책도 많고, 장미도 있어요.",
+       "emotion": "happy",
+       "direction": "[bright, delighted, storytelling]",
+       "clip": "voice/nar_de2c06a9dc.mp3",
+       "dur": 5.84,
+       "lead": 0.035,
+       "tail": 0.126,
+       "env": "0258789999888988885543210000145688769999207655443322220364675154111377654110024333332221100000000000000001373000977987545301213766655543110013667789985178631100443332221110000"
+      }
+     ]
+    },
+    {
+     "id": "R06_guest:9",
+     "text": "탁자 위에도, 아래에도, 옆에도 장미가 활짝활짝 피어 있었어요.",
+     "before": [
+      "vases:set"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "탁자 위에도, 아래에도, 옆에도 장미가 활짝활짝 피어 있었어요.",
+       "emotion": null,
+       "direction": "[bright, delighted]",
+       "clip": "voice/nar_6d05dd9e4c.mp3",
+       "dur": 5.84,
+       "lead": 0.057,
+       "tail": 0.083,
+       "env": "0037410017999754567998961166545654210000005577769998774003431100000001499710002688116777610100110015666669846975212665331000286204359930058510034689886115611000544332222111000"
+      }
+     ]
+    },
+    {
+     "id": "R06_guest:10",
+     "text": "벨은 폭신한 침대에 풀썩 누워 책을 펼쳤어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "벨은 폭신한 침대에 풀썩 누워 책을 펼쳤어요.",
+       "emotion": null,
+       "direction": "[warm, cozy]",
+       "clip": "voice/nar_05a2d90557.mp3",
+       "dur": 3.92,
+       "lead": 0.084,
+       "tail": 0.054,
+       "env": "001488929997974443011641333368999851346889778778940012246322111987975443566666410033475088501276122431101232221111000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R07_evenings",
+   "card": "저녁마다",
+   "set": "dining",
+   "enter": [
+    "belle:at:440,505:sit",
+    "beast:at:700,505:sit",
+    "table:long",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R07_evenings:1",
+     "text": "다음 날 아침, 아버지는 집으로 돌아갔어요.",
+     "before": [
+      "classical:pachelbel_canon"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다음 날 아침, 아버지는 집으로 돌아갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_82ce33acd1.mp3",
+       "dur": 3.52,
+       "lead": 0.055,
+       "tail": 0.092,
+       "env": "013698899999876753000133443321100000000000027843993158788888975114593376697122657743531111343322221110000"
+      }
+     ]
+    },
+    {
+     "id": "R07_evenings:2",
+     "text": "궁전에 남은 벨은 저녁이면 식탁에 앉았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "궁전에 남은 벨은 저녁이면 식탁에 앉았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_29d5c46f0e.mp3",
+       "dur": 3.52,
+       "lead": 0.056,
+       "tail": 0.06,
+       "env": "011699984997997897788787335563357778533222111247649985288788776873255000247517764443163110004322111110000"
+      }
+     ]
+    },
+    {
+     "id": "R07_evenings:3",
+     "text": "저녁마다 야수가 찾아왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "저녁마다 야수가 찾아왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_516180a8c9.mp3",
+       "dur": 2.56,
+       "lead": 0.059,
+       "tail": 0.229,
+       "env": "0023676899888999627877765348456512263796123561565442110035433332222100000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_evenings:4",
+     "text": "야수는 조심조심, 벨의 맞은편에 살며시 앉았어요.",
+     "before": [
+      "beast:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "야수는 조심조심, 벨의 맞은편에 살며시 앉았어요.",
+       "emotion": null,
+       "direction": "[calm, warm]",
+       "clip": "voice/nar_1d8ee8d570.mp3",
+       "dur": 4.64,
+       "lead": 0.057,
+       "tail": 0.079,
+       "env": "0067872229999998996441122244333428778972454222245446531000001013685798546466017886021453356766410124325744776533455454424411011221111000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_evenings:5",
+     "text": "벨, 잘 지냈니? 나와 결혼해 줄래?",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "beast",
+       "text": "벨, 잘 지냈니? 나와 결혼해 줄래?",
+       "emotion": null,
+       "direction": "[deep, shy, gentle, hopeful, slow]",
+       "clip": "voice/beast_1d922c9248.mp3",
+       "dur": 3.44,
+       "lead": 0.072,
+       "tail": 0.16,
+       "env": "0039999654532100000000007599588678778998620000000000000000035666888766432100002546688887464555885100000"
+      }
+     ]
+    },
+    {
+     "id": "R07_evenings:6",
+     "text": "아니요, 야수님. 하지만 친구로 좋아해요.",
+     "before": [
+      "belle:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "belle",
+       "text": "아니요, 야수님. 하지만 친구로 좋아해요.",
+       "emotion": null,
+       "direction": "[kind, gentle, honest, warm]",
+       "clip": "voice/belle_dff1603655.mp3",
+       "dur": 3.68,
+       "lead": 0.059,
+       "tail": 0.124,
+       "env": "00135878899989888887653324766777777654321000000000000268148899887678742003565999398897352577766555433343210000"
+      }
+     ]
+    },
+    {
+     "id": "R07_evenings:7",
+     "text": "그럼 내일 저녁에 또 올게.",
+     "before": [
+      "beast:wiggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "beast",
+       "text": "그럼 내일 저녁에 또 올게.",
+       "emotion": "sad",
+       "direction": "[deep, a little sad but accepting, gentle]",
+       "clip": "voice/beast_a87e844688.mp3",
+       "dur": 1.92,
+       "lead": 0.057,
+       "tail": 0.079,
+       "env": "014699886663311000002487798447777774761029978510367431000"
+      }
+     ]
+    },
+    {
+     "id": "R07_evenings:8",
+     "text": "벨은 날마다 친절하게 대답했고, 둘은 친구가 되었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "벨은 날마다 친절하게 대답했고, 둘은 친구가 되었어요.",
+       "emotion": null,
+       "direction": "[warm, gentle storytelling]",
+       "clip": "voice/nar_508b1144be.mp3",
+       "dur": 4.4,
+       "lead": 0.069,
+       "tail": 0.083,
+       "env": "001799589979997444666665798568710232466299778835951451563001520000147656210000000000148568878882243665296298516654110003432221111000"
+      }
+     ]
+    },
+    {
+     "id": "R07_evenings:9",
+     "text": "창밖은 아침, 낮, 밤으로 바뀌고, 날들이 술술 흘러갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "창밖은 아침, 낮, 밤으로 바뀌고, 날들이 술술 흘러갔어요.",
+       "emotion": null,
+       "direction": "[calm, gentle, passing of time]",
+       "clip": "voice/nar_370e7f849a.mp3",
+       "dur": 5.52,
+       "lead": 0.053,
+       "tail": 0.067,
+       "env": "002599987861003699999997533025641000223788999886556556520000025555665627513430001243005457641000000000027888727948986222326777762227888325988751541100033322221111000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R08_mirror",
+   "card": "거울과 반지",
+   "set": "room",
+   "enter": [
+    "tint:#1F2A56,.35",
+    "mirror:set",
+    "belle:at:470,505:worry:left",
+    "beast:at:700,505:ring:left",
+    "table:small",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R08_mirror:1",
+     "text": "어느 저녁, 야수는 벨의 방에 함께 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "어느 저녁, 야수는 벨의 방에 함께 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_42e03460a7.mp3",
+       "dur": 3.76,
+       "lead": 0.11,
+       "tail": 0.057,
+       "env": "0004888997123454454420000000000000000004886322788888999644203668789971877778874546420177841124211102322222111000"
+      }
+     ]
+    },
+    {
+     "id": "R08_mirror:2",
+     "text": "어느 날, 벨은 거울로 집을 보았어요.",
+     "before": [
+      "fx:sparkle",
+      "mirror:face:show"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "어느 날, 벨은 거울로 집을 보았어요.",
+       "emotion": "tonedown",
+       "direction": "[soft, mysterious, gentle wonder]",
+       "clip": "voice/nar_688024e47c.mp3",
+       "dur": 3.2,
+       "lead": 0.069,
+       "tail": 0.091,
+       "env": "006779998988888875443211000026893898898644201424788889878831234672589821465431011133222221110000"
+      }
+     ]
+    },
+    {
+     "id": "R08_mirror:3",
+     "text": "그 거울은 멀리 있는 집도 보여 주는 신기한 거울이었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그 거울은 멀리 있는 집도 보여 주는 신기한 거울이었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_54a5383c5f.mp3",
+       "dur": 4.32,
+       "lead": 0.055,
+       "tail": 0.093,
+       "env": "012797155777866379889844333233677899998788888998614610049610266765211444346865312254144552598999944456664564311101433333222110000"
+      }
+     ]
+    },
+    {
+     "id": "R08_mirror:4",
+     "text": "거울 속에서 아버지가 콜록콜록 기침을 했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "거울 속에서 아버지가 콜록콜록 기침을 했어요.",
+       "emotion": null,
+       "direction": "[soft, worried]",
+       "clip": "voice/nar_2449db0437.mp3",
+       "dur": 3.84,
+       "lead": 0.058,
+       "tail": 0.101,
+       "env": "0123899986213873995226677776534211110785289612732986100004643476300042397452000001467002658889675211015433332110000"
+      }
+     ]
+    },
+    {
+     "id": "R08_mirror:5",
+     "text": "아버지가 아파요…",
+     "before": [
+      "belle:wiggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "belle",
+       "text": "아버지가 아파요…",
+       "emotion": "sad",
+       "direction": "[worried, soft, trembling]",
+       "clip": "voice/belle_1c79130c73.mp3",
+       "dur": 2.88,
+       "lead": 0.064,
+       "tail": 0.344,
+       "env": "00001111111100000210000477994179849970689765422223456820001338988765521110000000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_mirror:6",
+     "text": "야수가 걱정하는 벨에게 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "야수가 걱정하는 벨에게 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_3c9223292f.mp3",
+       "dur": 2.4,
+       "lead": 0.067,
+       "tail": 0.078,
+       "env": "004767412453984125500016988997998942346446623644434234110003322211110000"
+      }
+     ]
+    },
+    {
+     "id": "R08_mirror:7",
+     "text": "다녀와요. 하지만 일주일 뒤엔 꼭 돌아와요.",
+     "before": [
+      "beast:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "beast",
+       "text": "다녀와요. 하지만 일주일 뒤엔 꼭 돌아와요.",
+       "emotion": "sad",
+       "direction": "[deep, gentle, caring, a little sad, slow]",
+       "clip": "voice/beast_c79a85ccfb.mp3",
+       "dur": 3.92,
+       "lead": 0.04,
+       "tail": 0.178,
+       "env": "013877999999999876764321000000000000000003737668885663221100027993167999972257877765321002571002344656442222221000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_mirror:8",
+     "text": "안 오면 나는 너무 슬플 거예요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "beast",
+       "text": "안 오면 나는 너무 슬플 거예요.",
+       "emotion": "sad",
+       "direction": "[deep, gentle, caring, a little sad, slow]",
+       "clip": "voice/beast_62e2e147da.mp3",
+       "dur": 2.8,
+       "lead": 0.069,
+       "tail": 0.173,
+       "env": "003367589989999988755332210000223443445431323344446632410224410177434333222211000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_mirror:9",
+     "text": "자기 전에 이 반지를 탁자에 놓아요.",
+     "before": [
+      "ring:show"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "beast",
+       "text": "자기 전에 이 반지를 탁자에 놓아요.",
+       "emotion": null,
+       "direction": "[deep, calm, explaining kindly]",
+       "clip": "voice/beast_e6d3cd8153.mp3",
+       "dur": 2.8,
+       "lead": 0.023,
+       "tail": 0.116,
+       "env": "054595496489788887532110000003775133455526648998531002330007597665334554422111100000"
+      }
+     ]
+    },
+    {
+     "id": "R08_mirror:10",
+     "text": "그러면 아침에 여기로 돌아와요.",
+     "before": [],
+     "after": [
+      "ring:give",
+      "glow:ring",
+      "sparkle"
+     ],
+     "segs": [
+      {
+       "who": "beast",
+       "text": "그러면 아침에 여기로 돌아와요.",
+       "emotion": null,
+       "direction": "[deep, calm, explaining kindly]",
+       "clip": "voice/beast_00b4f047d5.mp3",
+       "dur": 2.4,
+       "lead": 0.072,
+       "tail": 0.135,
+       "env": "002599778878675311110000000169319943777689934868721465977643223321100000"
+      }
+     ]
+    },
+    {
+     "id": "R08_mirror:11",
+     "text": "작은 금반지가 반짝반짝 빛났어요.",
+     "before": [],
+     "after": [
+      "mirror:face:hide"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "작은 금반지가 반짝반짝 빛났어요.",
+       "emotion": null,
+       "direction": "[gentle wonder]",
+       "clip": "voice/nar_0e50d71890.mp3",
+       "dur": 3.68,
+       "lead": 0.124,
+       "tail": 0.271,
+       "env": "00001467773299997456888579878412711677763100011000167222001145520006984129410359877973110165443332211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_mirror:12",
+     "text": "꼭 돌아올게요, 약속해요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "belle",
+       "text": "꼭 돌아올게요, 약속해요.",
+       "emotion": null,
+       "direction": "[sincere, warm, promising]",
+       "clip": "voice/belle_c374918c17.mp3",
+       "dur": 2.56,
+       "lead": 0.077,
+       "tail": 0.136,
+       "env": "0059940001259889888850029887777665321000000000000764223396003587766543210000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R09_home",
+   "card": "집에서",
+   "set": "cottage",
+   "enter": [
+    "father:at:330,505:well",
+    "belle:at:520,505:stand",
+    "sisters:at:700,800",
+    "sisa:look:plead",
+    "sisb:look:plead",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R09_home:1",
+     "text": "다음 날 아침, 벨은 집에 와 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다음 날 아침, 벨은 집에 와 있었어요.",
+       "emotion": "happy",
+       "direction": "[bright, gentle storytelling]",
+       "clip": "voice/nar_09849fec0c.mp3",
+       "dur": 3.28,
+       "lead": 0.071,
+       "tail": 0.068,
+       "env": "00168888889997765100123254332110000000000000014889289789954201448278998766521143110024333222111000"
+      }
+     ]
+    },
+    {
+     "id": "R09_home:2",
+     "text": "벨은 아픈 아버지를 정성껏 돌보았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "벨은 아픈 아버지를 정성껏 돌보았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_8a2490c263.mp3",
+       "dur": 3.52,
+       "lead": 0.034,
+       "tail": 0.095,
+       "env": "002588769988995442111111466101399978723975116735777630222456662279871037600115652036542000023322211111000"
+      }
+     ]
+    },
+    {
+     "id": "R09_home:3",
+     "text": "네 덕분에 다 나았다.",
+     "before": [
+      "father:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "father",
+       "text": "네 덕분에 다 나았다.",
+       "emotion": "happy",
+       "direction": "[warm, happy, relieved, fatherly]",
+       "clip": "voice/father_6875b8493f.mp3",
+       "dur": 2.08,
+       "lead": 0.114,
+       "tail": 0.237,
+       "env": "00035997697101699888876312102677889579667741029866521000000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_home:4",
+     "text": "아버지가 나아지자 언니들이 벨을 붙잡았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아버지가 나아지자 언니들이 벨을 붙잡았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_c232e5fca0.mp3",
+       "dur": 3.28,
+       "lead": 0.05,
+       "tail": 0.017,
+       "env": "00787199724828987865567513630188877443111114878995846858998201668949971261027515311001433222221000"
+      }
+     ]
+    },
+    {
+     "id": "R09_home:5",
+     "text": "조금만 더 있다 가. 응? 조금만 더.",
+     "before": [
+      "sisters:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "sisa",
+       "text": "조금만 더 있다 가.",
+       "emotion": null,
+       "direction": "[coaxing, pleading, sweet, comic]",
+       "clip": "voice/sisa_9bb43a097d.mp3",
+       "dur": 2.32,
+       "lead": 0.198,
+       "tail": 0.277,
+       "env": "000000141256129778898960342466773000799505878876555444332221100000000"
+      },
+      {
+       "who": "sisb",
+       "text": "응? 조금만 더.",
+       "emotion": null,
+       "direction": "[cute, pleading, comic]",
+       "clip": "voice/sisb_8825465912.mp3",
+       "dur": 1.76,
+       "lead": 0.075,
+       "tail": 0.103,
+       "env": "0058799510000000000000014387499999778423354442210000"
+      }
+     ]
+    },
+    {
+     "id": "R09_home:6",
+     "text": "그럴까…",
+     "before": [
+      "belle:wiggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "belle",
+       "text": "그럴까…",
+       "emotion": null,
+       "direction": "[hesitant, soft, torn]",
+       "clip": "voice/belle_b2bfbabdda.mp3",
+       "dur": 1.6,
+       "lead": 0.238,
+       "tail": 0.211,
+       "env": "000000012123334799960000057688876421100000000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_home:7",
+     "text": "해가 뜨고 지고, 일주일이 훌쩍 지났어요. 어느 밤, 벨은 꿈을 꾸었어요.",
+     "before": [
+      "sun:cycle"
+     ],
+     "after": [
+      "belle:at:520,511:sleep",
+      "pop:460,355,새근새근",
+      "dream:show",
+      "fx:xylo_down"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "해가 뜨고 지고, 일주일이 훌쩍 지났어요. 어느 밤, 벨은 꿈을 꾸었어요.",
+       "emotion": "tonedown",
+       "direction": "[calm, slow, storytelling, a touch of worry]",
+       "clip": "voice/nar_9d18261fab.mp3",
+       "dur": 6.88,
+       "lead": 0.059,
+       "tail": 0.096,
+       "env": "00139918991000298611599998886102444620103322111000000000000698720238878449973222374101672011335554210004332222211000000000000000000058889723889997544210000000045783999997510049999884123864211113221111000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_home:8",
+     "text": "꿈속에서 야수가 샘가에 축 늘어져 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꿈속에서 야수가 샘가에 축 늘어져 있었어요.",
+       "emotion": null,
+       "direction": "[soft, worried, slow]",
+       "clip": "voice/nar_a6d715e225.mp3",
+       "dur": 3.76,
+       "lead": 0.067,
+       "tail": 0.09,
+       "env": "0039997128865994127677876553247567522264288861124467663777785101222221121079559669942788411352211244333332211000"
+      }
+     ]
+    },
+    {
+     "id": "R09_home:9",
+     "text": "야수님! 약속을 어겼어요. 돌아가야 해요.",
+     "before": [
+      "dream:hide",
+      "belle:at:560,505:worry:right"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "belle",
+       "text": "야수님! 약속을 어겼어요. 돌아가야 해요.",
+       "emotion": "toneup",
+       "direction": "[waking with a gasp, worried, urgent but soft]",
+       "clip": "voice/belle_4c44b34553.mp3",
+       "dur": 3.6,
+       "lead": 0.08,
+       "tail": 0.089,
+       "env": "003977533999987787552110000000000756132297399987853965332887666665432100000000024979871777886434444332211000"
+      }
+     ]
+    },
+    {
+     "id": "R09_home:10",
+     "text": "벨은 반지를 탁자에 놓고 다시 잠이 들었어요.",
+     "before": [
+      "ring:table",
+      "belle:at:520,511:sleep"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "벨은 반지를 탁자에 놓고 다시 잠이 들었어요.",
+       "emotion": "tonedown",
+       "direction": "[soft, calm, sleepy storytelling]",
+       "clip": "voice/nar_40cf254f3d.mp3",
+       "dur": 3.68,
+       "lead": 0.067,
+       "tail": 0.11,
+       "env": "00289939999996444204676886277697126520003988888753000020345665300001355224502455557841634421101233222211100000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R10_spring",
+   "card": "샘가의 야수",
+   "set": "garden",
+   "enter": [
+    "bush5:hop",
+    "beast:at:720,505:lie",
+    "spring:set",
+    "belle:at:-120,505:run:right",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R10_spring:1",
+     "text": "아침이 되자 벨은 궁전 정원에 있었어요. 야수는 샘가에 힘없이 누워 있었어요.",
+     "before": [
+      "fx:step_grass"
+     ],
+     "after": [
+      "belle:move:430,505,2000"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아침이 되자 벨은 궁전 정원에 있었어요. 야수는 샘가에 힘없이 누워 있었어요.",
+       "emotion": "sad",
+       "direction": "[gentle, worried, slow storytelling]",
+       "clip": "voice/nar_2b2cb76837.mp3",
+       "dur": 6.64,
+       "lead": 0.051,
+       "tail": 0.059,
+       "env": "0076301359999529861168877654343101689489898631122999947987833246557877985421124210002221111110000000000000000006775322377666677754311226899402887768723433799612333355443557776411133111112322111110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_spring:2",
+     "text": "벨은 후다닥 달려가 야수 곁에 털썩 무릎을 꿇었어요.",
+     "before": [
+      "belle:look:kneel:right"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "벨은 후다닥 달려가 야수 곁에 털썩 무릎을 꿇었어요.",
+       "emotion": null,
+       "direction": "[urgent but soft, caring]",
+       "clip": "voice/nar_1027f67bf9.mp3",
+       "dur": 4.0,
+       "lead": 0.057,
+       "tail": 0.052,
+       "env": "014898499898444133357971951026677677416766420000000597631262894001671003548611118520000166986931189312756211003222111000"
+      }
+     ]
+    },
+    {
+     "id": "R10_spring:3",
+     "text": "야수님, 일어나요!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "belle",
+       "text": "야수님, 일어나요!",
+       "emotion": "toneup",
+       "direction": "[worried, calling, urgent, caring]",
+       "clip": "voice/belle_44f78a2203.mp3",
+       "dur": 2.08,
+       "lead": 0.074,
+       "tail": 0.229,
+       "env": "00686634798999886642100000000005969977988787788877542100000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_spring:4",
+     "text": "벨은 샘물을 두 손으로 떠서 야수에게 똑똑 떨어뜨려 주었어요.",
+     "before": [
+      "drops",
+      "fx:splash",
+      "pop:660,335,똑똑!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "벨은 샘물을 두 손으로 떠서 야수에게 똑똑 떨어뜨려 주었어요.",
+       "emotion": null,
+       "direction": "[gentle, hopeful]",
+       "clip": "voice/nar_00f8d174db.mp3",
+       "dur": 4.8,
+       "lead": 0.068,
+       "tail": 0.078,
+       "env": "002799699998984454311278889885888402268732999789699200576311357663100078751116776227850000284000000187200005986961026296411454210002321111100000"
+      }
+     ]
+    },
+    {
+     "id": "R10_spring:5",
+     "text": "벨… 돌아왔구나.",
+     "before": [
+      "beast:look:eyes",
+      "glow:beast",
+      "fx:sparkle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "beast",
+       "text": "벨… 돌아왔구나.",
+       "emotion": null,
+       "direction": "[deep, weak, soft, relieved, slow]",
+       "clip": "voice/beast_20e30fe45e.mp3",
+       "dur": 3.92,
+       "lead": 0.165,
+       "tail": 0.212,
+       "env": "000001299998875421110000000000000000000000000125998866421100000000000000000000000053117799768410004354776421000000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_spring:6",
+     "text": "사랑해요, 야수님. 제 남편이 되어 주세요.",
+     "before": [
+      "belle:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "belle",
+       "text": "사랑해요, 야수님. 제 남편이 되어 주세요.",
+       "emotion": null,
+       "direction": "[tender, sincere, warm, gentle]",
+       "clip": "voice/belle_53065c20ca.mp3",
+       "dur": 3.76,
+       "lead": 0.075,
+       "tail": 0.132,
+       "env": "0000278898879988999998776422256853526776567776433210000000000000348968976760269899832588886134332555443322110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_spring:7",
+     "text": "그러자 반짝! 야수가 멋진 왕자님으로 변했어요.",
+     "before": [
+      "shine",
+      "sparkle"
+     ],
+     "after": [
+      "beast:transform",
+      "prince:at:680,505",
+      "glow:prince"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그러자 반짝! 야수가 멋진 왕자님으로 변했어요.",
+       "emotion": "toneup",
+       "direction": "[amazed, bright, magical]",
+       "clip": "voice/nar_13162c7e87.mp3",
+       "dur": 4.48,
+       "lead": 0.068,
+       "tail": 0.076,
+       "env": "00136688411877631000000497342002764100000000000000000288662115439989642778810000485687995588199566788996961245768951100654433332211000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R11_prince",
+   "card": "왕자님",
+   "set": "garden",
+   "enter": [
+    "bush5:hop",
+    "spring:set",
+    "shine",
+    "prince:at:680,505",
+    "belle:at:480,505:joy",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R11_prince:1",
+     "text": "같은 정원에서 벨은 왕자님을 바라보았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "같은 정원에서 벨은 왕자님을 바라보았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_e9ae24a305.mp3",
+       "dur": 3.68,
+       "lead": 0.068,
+       "tail": 0.283,
+       "env": "00268302499965987799888763116666667531024674578799732158667845988999999821454366304654110002322211111000000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_prince:2",
+     "text": "벨은 눈을 비비고 또 비볐어요. 야수가 정말 왕자님이 된 거예요!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "벨은 눈을 비비고 또 비볐어요. 야수가 정말 왕자님이 된 거예요!",
+       "emotion": null,
+       "direction": "[amazed, bright]",
+       "clip": "voice/nar_791cd04087.mp3",
+       "dur": 5.52,
+       "lead": 0.054,
+       "tail": 0.063,
+       "env": "012788399879744223476899961152550397301576630000788811542274111013322111100000000000000000786761145397103348776558978799668459845656841599676599988778777666753211100"
+      }
+     ]
+    },
+    {
+     "id": "R11_prince:3",
+     "text": "고마워요, 벨. 겉모습만 보지 않고 내 마음을 봐 줬어요.",
+     "before": [
+      "prince:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "prince",
+       "text": "고마워요, 벨. 겉모습만 보지 않고 내 마음을 봐 줬어요.",
+       "emotion": "happy",
+       "direction": "[warm, bright, grateful, gentle young prince]",
+       "clip": "voice/prince_6e26e668a2.mp3",
+       "dur": 4.88,
+       "lead": 0.068,
+       "tail": 0.136,
+       "env": "00138699999999998995227655554432110000000000000000000448898997855789767248737788655202158875531110000014873235545676888622453354676454223222100000"
+      }
+     ]
+    },
+    {
+     "id": "R11_prince:4",
+     "text": "요정이 건 마법이 이제 풀렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "prince",
+       "text": "요정이 건 마법이 이제 풀렸어요.",
+       "emotion": "happy",
+       "direction": "[relieved, gentle, happy]",
+       "clip": "voice/prince_0cb00011b2.mp3",
+       "dur": 2.56,
+       "lead": 0.058,
+       "tail": 0.108,
+       "env": "0138996798789738866887784399327887533100000026557540044596976777663333321000"
+      }
+     ]
+    },
+    {
+     "id": "R11_prince:5",
+     "text": "두 사람은 손을 꼭 잡고 빙글빙글 돌았어요.",
+     "before": [
+      "belle:hop",
+      "prince:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "두 사람은 손을 꼭 잡고 빙글빙글 돌았어요.",
+       "emotion": null,
+       "direction": "[joyful, warm]",
+       "clip": "voice/nar_b9f442c865.mp3",
+       "dur": 3.92,
+       "lead": 0.069,
+       "tail": 0.091,
+       "env": "001474179969966788879644412169898610001458676200158400001377764100014488787289899319986299822346553100014322221111000"
+      }
+     ]
+    },
+    {
+     "id": "R11_prince:6",
+     "text": "아버지와 언니들도 달려왔어요.",
+     "before": [
+      "family:run"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아버지와 언니들도 달려왔어요.",
+       "emotion": "happy",
+       "direction": "[bright, cheerful storytelling]",
+       "clip": "voice/nar_7d89797edc.mp3",
+       "dur": 2.4,
+       "lead": 0.034,
+       "tail": 0.071,
+       "env": "005684399512777989996696688986378864971565575776653110044433333221100000"
+      }
+     ]
+    },
+    {
+     "id": "R11_prince:7",
+     "text": "모두 함께 궁전에서 행복하게 살았어요.",
+     "before": [
+      "confetti",
+      "finale"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "모두 함께 궁전에서 행복하게 살았어요.",
+       "emotion": "happy",
+       "direction": "[warm, happy ending, storytelling]",
+       "clip": "voice/nar_3600e4ec2f.mp3",
+       "dur": 3.36,
+       "lead": 0.06,
+       "tail": 0.226,
+       "env": "0058998259966877860005988998754201268763798556741177752455875195044882762145354100004322211110000000"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vo": {},
+ "cut": {
+  "scenes": [],
+  "lines": [
+   "겉모습이 아니라 마음을 봐요."
+  ]
+ }
+}
