@@ -1,0 +1,1860 @@
+{
+ "tale": "goldilocks",
+ "title": "골디락스와 곰 세 마리",
+ "source": "톡톡 동화극장 tales/goldilocks/read_script_el.json (voices: audio/el/goldilocks/)",
+ "gaps": {
+  "line": 0.7,
+  "scene": 1.5,
+  "seg": 0.12
+ },
+ "envHz": 30,
+ "scenes": [
+  {
+   "key": "R01_bears",
+   "card": "곰 세 식구",
+   "set": "kitchen",
+   "enter": [
+    "bears:show",
+    "goldi:hide",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R01_bears:1",
+     "text": "숲속 통나무집에 곰 세 식구가 살았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "숲속 통나무집에 곰 세 식구가 살았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, once upon a time]",
+       "clip": "voice/nar_3d14a2f40e.mp3",
+       "dur": 3.76,
+       "lead": 0.05,
+       "tail": 0.287,
+       "env": "0001274011139600022999998889763445414788764320000005188699861115966765000364345541135466321003433344321100000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_bears:2",
+     "text": "아빠 곰은 커다랗고 뚱뚱, 엄마 곰은 날씬, 아기 곰은 조그맣고 귀여워요.",
+     "before": [
+      "bear:dad:wave",
+      "vo:hi_dad",
+      "bear:mom:wave",
+      "vo:hi_mom",
+      "bear:baby:wave",
+      "vo:hi_baby"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아빠 곰은 커다랗고 뚱뚱, 엄마 곰은 날씬, 아기 곰은 조그맣고 귀여워요.",
+       "emotion": null,
+       "direction": "[playful, warm, rhythmic]",
+       "clip": "voice/nar_8f1f611ffc.mp3",
+       "dur": 7.44,
+       "lead": 0.082,
+       "tail": 0.174,
+       "env": "0005920008983378698878887710422332891599587300002218880000034676100023332210000000000000000486899987515745557899854356656575455643321000000000000000048863378329869998888884141285237899740002176202265898987785433333221100000"
+      }
+     ]
+    },
+    {
+     "id": "R01_bears:3",
+     "text": "아빠 곰은 굵은 목소리, 아기 곰은 가느다란 목소리예요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아빠 곰은 굵은 목소리, 아기 곰은 가느다란 목소리예요.",
+       "emotion": null,
+       "direction": "[playful, gentle, contrasting voices]",
+       "clip": "voice/nar_96ce9c27be.mp3",
+       "dur": 5.04,
+       "lead": 0.083,
+       "tail": 0.13,
+       "env": "0026830009982298899999975431013326778836999998521222143222221000000000000000056652267415754567789410000225666888817977878963202227735644333333543210000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R02_hot",
+   "card": "앗 뜨거!",
+   "set": "kitchen",
+   "enter": [
+    "bears:show",
+    "bowls:steam:3",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R02_hot:1",
+     "text": "어느 날 아침, 곰 세 식구는 부엌에 모였어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "어느 날 아침, 곰 세 식구는 부엌에 모였어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_c966a06860.mp3",
+       "dur": 3.92,
+       "lead": 0.103,
+       "tail": 0.255,
+       "env": "000488899899999764100367378876432110000000149989854228957671001358877887620112996971587544555532221333333332110000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_hot:2",
+     "text": "엄마 곰이 맛있는 죽을 끓였어요. 그런데 너무 뜨거워요!",
+     "before": [
+      "pop:500,250,후~"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "엄마 곰이 맛있는 죽을 끓였어요. 그런데 너무 뜨거워요!",
+       "emotion": "toneup:1.2",
+       "direction": "[excited, surprised]",
+       "clip": "voice/nar_d95c9d72c0.mp3",
+       "dur": 5.2,
+       "lead": 0.051,
+       "tail": 0.245,
+       "env": "037698999942676777777887654222566556559998961532533995037466322114444333433221000000000001325778948988887542122676989985000485189899987766656655321100000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_hot:3",
+     "text": "후후, 후후! 곰 세 식구가 김이 모락모락 나는 죽을 불었어요.",
+     "before": [
+      "bear:dad:blow",
+      "bear:mom:blow",
+      "bear:baby:blow"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "후후, 후후! 곰 세 식구가 김이 모락모락 나는 죽을 불었어요.",
+       "emotion": null,
+       "direction": "[playful, cheerful]",
+       "clip": "voice/nar_42ccbd3e10.mp3",
+       "dur": 5.84,
+       "lead": 0.053,
+       "tail": 0.306,
+       "env": "0011197115763100000221971008865322000111111000011000358899971279967650014533997875332100243899886531343445666688898879667775455677400145257389960025752421133222222221000000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_hot:4",
+     "text": "김이 줄었지만, 아직 뜨거워요.",
+     "before": [
+      "bowls:steam:1"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "김이 줄었지만, 아직 뜨거워요.",
+       "emotion": null,
+       "direction": "[gentle, patient]",
+       "clip": "voice/nar_36bd5a8a56.mp3",
+       "dur": 2.8,
+       "lead": 0.052,
+       "tail": 0.247,
+       "env": "001369999971323667630025467877666666543211111114541451001662598877544333332200000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_hot:5",
+     "text": "아빠 곰: \"죽이 식을 동안 산책 다녀오자!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "dad",
+       "text": "죽이 식을 동안 산책 다녀오자!",
+       "emotion": "happy:1.2",
+       "direction": "[warm, jolly, fatherly]",
+       "clip": "voice/dad_9b65ac0993.mp3",
+       "dur": 2.32,
+       "lead": 0.043,
+       "tail": 0.265,
+       "env": "013397599657959962098789886673100000149985851097687765235431100000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_hot:6",
+     "text": "곰 가족은 뚜벅뚜벅, 사이좋게 숲으로 나갔어요.",
+     "before": [
+      "bears:walk:1200,2500"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "곰 가족은 뚜벅뚜벅, 사이좋게 숲으로 나갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_792cab44b5.mp3",
+       "dur": 4.8,
+       "lead": 0.063,
+       "tail": 0.244,
+       "env": "001799998679952477525888888774420003651598899400000135203433200000000000000015799993366200043788774222217101175987755413531111444333332100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R03_path",
+   "card": "숲길",
+   "set": "forest",
+   "enter": [
+    "bears:hide",
+    "goldi:at:150,480",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R03_path:1",
+     "text": "숲속에는 금빛 머리 골디락스가 살았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "숲속에는 금빛 머리 골디락스가 살았어요.",
+       "emotion": null,
+       "direction": "[bright, storytelling, introducing]",
+       "clip": "voice/nar_e844211578.mp3",
+       "dur": 3.6,
+       "lead": 0.055,
+       "tail": 0.157,
+       "env": "000227132229962888997987643221016499940198999988847886203316888529948611101342444112535421001333332221000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_path:2",
+     "text": "골디락스는 콧노래를 흥얼흥얼, 깡충깡충 숲길을 걸었어요.",
+     "before": [
+      "goldi:walk:450,2000"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "골디락스는 콧노래를 흥얼흥얼, 깡충깡충 숲길을 걸었어요.",
+       "emotion": "happy:1.1",
+       "direction": "[bright, cheerful]",
+       "clip": "voice/nar_2834db4c71.mp3",
+       "dur": 5.92,
+       "lead": 0.061,
+       "tail": 0.138,
+       "env": "011899953988950211178888878865322100215899988769972788877313316688888888741168644432220000000000054587204436776675125544301334677720000112282000397699503244443221123333332100000"
+      }
+     ]
+    },
+    {
+     "id": "R03_path:3",
+     "text": "꽃향기가 솔솔, 나비가 팔랑팔랑 날아다녔어요.",
+     "before": [
+      "flowers:pick:3"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꽃향기가 솔솔, 나비가 팔랑팔랑 날아다녔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_df5d24c33d.mp3",
+       "dur": 4.96,
+       "lead": 0.076,
+       "tail": 0.148,
+       "env": "0029700239999837634988743312555677554324444433221000000000000015756513861298887710025548878999860135767798767765476658961977875221024433333442210000"
+      }
+     ]
+    },
+    {
+     "id": "R03_path:4",
+     "text": "꽃을 세 송이 땄어요. 어? 저기 통나무집이 있어요!",
+     "before": [
+      "pop:300,250,꽃 셋!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꽃을 세 송이 땄어요.",
+       "emotion": null,
+       "direction": "[cheerful]",
+       "clip": "voice/nar_999d120896.mp3",
+       "dur": 2.16,
+       "lead": 0.15,
+       "tail": 0.248,
+       "env": "0000289100363999998853213797127889840395210006544345443210000000"
+      },
+      {
+       "who": "goldi",
+       "text": "어? 저기 통나무집이 있어요!",
+       "emotion": "toneup:1.3",
+       "direction": "[excited, curious]",
+       "clip": "voice/goldi_d73a660911.mp3",
+       "dur": 2.64,
+       "lead": 0.117,
+       "tail": 0.215,
+       "env": "0002798611000000000101457516986410112777996295027539742210387777799744210000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04_knock",
+   "card": "똑똑똑",
+   "set": "door",
+   "enter": [
+    "goldi:at:400,480",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04_knock:1",
+     "text": "골디락스는 통나무집 문 앞으로 다가갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "골디락스는 통나무집 문 앞으로 다가갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_bd27c04840.mp3",
+       "dur": 3.6,
+       "lead": 0.066,
+       "tail": 0.286,
+       "env": "002699852967850211167878876643210002179999989985248522345698877300115453211554165135211012332222111000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_knock:2",
+     "text": "우와, 커다란 문이에요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "goldi",
+       "text": "우와, 커다란 문이에요.",
+       "emotion": "toneup:1.3",
+       "direction": "[awed, wide-eyed]",
+       "clip": "voice/goldi_8cfc7601fe.mp3",
+       "dur": 2.72,
+       "lead": 0.154,
+       "tail": 0.178,
+       "env": "000002455666666544433211110000211122487099979956645545468998766666788654542000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_knock:3",
+     "text": "똑똑, 똑똑! 골디락스가 문을 두드렸어요.",
+     "before": [
+      "goldi:knock",
+      "fx:knock",
+      "pop:560,250,똑똑!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "똑똑, 똑똑! 골디락스가 문을 두드렸어요.",
+       "emotion": null,
+       "direction": "[hushed, curious]",
+       "clip": "voice/nar_88a8d0d3db.mp3",
+       "dur": 4.4,
+       "lead": 0.116,
+       "tail": 0.24,
+       "env": "000185000299999850000000000771004999998400000000000000000002188763877740110451666765432124677899972225426465322113333334432110000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_knock:4",
+     "text": "골디락스: \"계세요?\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "goldi",
+       "text": "계세요?",
+       "emotion": null,
+       "direction": "[polite, soft, calling out, shy]",
+       "clip": "voice/goldi_fafaa353a9.mp3",
+       "dur": 1.2,
+       "lead": 0.243,
+       "tail": 0.138,
+       "env": "000000010267312689988899996321000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_knock:5",
+     "text": "아무 대답이 없어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아무 대답이 없어요.",
+       "emotion": "tonedown:1.2",
+       "direction": "[hushed, quiet, waiting]",
+       "clip": "voice/nar_a9f00c37e2.mp3",
+       "dur": 2.64,
+       "lead": 0.258,
+       "tail": 0.226,
+       "env": "0000000001243221110000000001235999989952756259941599500335545765454210000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_knock:6",
+     "text": "문이 삐걱 열렸어요. 골디락스가 살짝 들어가 봤어요.",
+     "before": [
+      "door:open",
+      "fx:creak",
+      "pop:560,250,삐걱~"
+     ],
+     "after": [
+      "goldi:tiptoe"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "문이 삐걱 열렸어요. 골디락스가 살짝 들어가 봤어요.",
+       "emotion": "whisper:1.2",
+       "direction": "[whispers, tiptoeing, suspense]",
+       "clip": "voice/nar_f5e0844f52.mp3",
+       "dur": 5.04,
+       "lead": 0.07,
+       "tail": 0.126,
+       "env": "0047899999950000078100009641000156666685432235433332210000000000000000000427998386883111116168877420001244364000044820000226797378426421111333223110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R05_bowls",
+   "card": "죽 세 그릇",
+   "set": "table",
+   "enter": [
+    "goldi:at:300,480",
+    "bowls:steam:2",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R05_bowls:1",
+     "text": "집 안으로 들어온 골디락스는 식탁으로 다가갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "집 안으로 들어온 골디락스는 식탁으로 다가갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_b5a9e07607.mp3",
+       "dur": 3.68,
+       "lead": 0.068,
+       "tail": 0.1,
+       "env": "00257773999799657751175998877871337884392652011013456777541100002561000389607564320364166315421101333333221000"
+      }
+     ]
+    },
+    {
+     "id": "R05_bowls:2",
+     "text": "식탁 위에 죽이 세 그릇 있어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "식탁 위에 죽이 세 그릇 있어요.",
+       "emotion": null,
+       "direction": "[curious, gentle]",
+       "clip": "voice/nar_85fa1100e6.mp3",
+       "dur": 2.64,
+       "lead": 0.038,
+       "tail": 0.133,
+       "env": "0158720002999334678898888943321026637534876212479629959832742111344333332110000"
+      }
+     ]
+    },
+    {
+     "id": "R05_bowls:3",
+     "text": "골디락스는 제일 큰 그릇을 한 입 호록!",
+     "before": [
+      "goldi:eat:big"
+     ],
+     "after": [
+      "vo:cut_hot",
+      "cut:hot"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "골디락스는 제일 큰 그릇을 한 입 호록!",
+       "emotion": null,
+       "direction": "[playful, curious]",
+       "clip": "voice/nar_dd6e70d334.mp3",
+       "dur": 3.76,
+       "lead": 0.056,
+       "tail": 0.058,
+       "env": "0218998549587301113798999864321004523567777991002456458888838577411267774000000025665557730000000134998200000020"
+      }
+     ]
+    },
+    {
+     "id": "R05_bowls:4",
+     "text": "펄펄 너무 뜨거워요!",
+     "before": [
+      "goldi:face:hot",
+      "fx:giggle"
+     ],
+     "after": [
+      "goldi:face:smile"
+     ],
+     "segs": [
+      {
+       "who": "goldi",
+       "text": "펄펄 너무 뜨거워요!",
+       "emotion": "toneup:1.5",
+       "direction": "[gasps, hot, fanning mouth]",
+       "clip": "voice/goldi_85d1aea9e5.mp3",
+       "dur": 4.64,
+       "lead": 0.095,
+       "tail": 0.263,
+       "env": "0000112332211100000002356875422100011100000001237910139866531001111110000000137970019956643201311896535600049711899896667665422100000000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_bowls:5",
+     "text": "이번엔 중간 그릇을 한 입 호록!",
+     "before": [
+      "goldi:eat:mid"
+     ],
+     "after": [
+      "vo:cut_cold",
+      "cut:cold"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "이번엔 중간 그릇을 한 입 호록!",
+       "emotion": null,
+       "direction": "[playful, curious]",
+       "clip": "voice/nar_67d469395d.mp3",
+       "dur": 2.96,
+       "lead": 0.069,
+       "tail": 0.22,
+       "env": "0058489868998987421115459988599899637557411168885100144888888400000000239751000010000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_bowls:6",
+     "text": "얼음처럼 너무 차가워요!",
+     "before": [
+      "goldi:face:brr",
+      "pop:500,250,부르르!"
+     ],
+     "after": [
+      "goldi:face:smile"
+     ],
+     "segs": [
+      {
+       "who": "goldi",
+       "text": "얼음처럼 너무 차가워요!",
+       "emotion": "toneup:1.4",
+       "direction": "[shivering, cold, brr]",
+       "clip": "voice/goldi_fa4bbdf9a5.mp3",
+       "dur": 3.52,
+       "lead": 0.094,
+       "tail": 0.215,
+       "env": "000011232211110001111111111100054577666330334846532132100113114479535930134574299999887667666421100000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_bowls:7",
+     "text": "김이 살짝 나는 작은 그릇이에요!",
+     "before": [
+      "goldi:eat:small"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "김이 살짝 나는 작은 그릇이에요!",
+       "emotion": "happy:1.1",
+       "direction": "[delighted, discovering]",
+       "clip": "voice/nar_dcc790e422.mp3",
+       "dur": 3.04,
+       "lead": 0.054,
+       "tail": 0.251,
+       "env": "0023499999873125547510028668888767766678764204456676338899638656556635444332333332100000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_bowls:8",
+     "text": "딱 좋아요! 냠냠, 작은 그릇을 다 먹어 버렸어요.",
+     "before": [
+      "pop:500,250,냠냠!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "goldi",
+       "text": "딱 좋아요!",
+       "emotion": "happy:1.4",
+       "direction": "[delighted, content, relieved]",
+       "clip": "voice/goldi_9abf9a5288.mp3",
+       "dur": 1.92,
+       "lead": 0.069,
+       "tail": 0.286,
+       "env": "001344442100000000289700000139999987766644443200000000000"
+      },
+      {
+       "who": "nar",
+       "text": "냠냠, 작은 그릇을 다 먹어 버렸어요.",
+       "emotion": null,
+       "direction": "[playful, munching, warm]",
+       "clip": "voice/nar_e5bf73fd81.mp3",
+       "dur": 3.84,
+       "lead": 0.069,
+       "tail": 0.304,
+       "env": "0056767999998655555555433211000000000346773589994774762115766753003456777897674298279455332125444333333211000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06_chairs",
+   "card": "의자 세 개",
+   "set": "living",
+   "enter": [
+    "goldi:at:300,480",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06_chairs:1",
+     "text": "죽을 먹은 골디락스는 거실로 갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "죽을 먹은 골디락스는 거실로 갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_ad9c6e194d.mp3",
+       "dur": 3.04,
+       "lead": 0.037,
+       "tail": 0.146,
+       "env": "0154475699999982297872317886258476201001456677763321010414766747866742532111223222321100000"
+      }
+     ]
+    },
+    {
+     "id": "R06_chairs:2",
+     "text": "이번엔 의자가 세 개 있어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "이번엔 의자가 세 개 있어요.",
+       "emotion": null,
+       "direction": "[curious, gentle]",
+       "clip": "voice/nar_e6f9f8ebee.mp3",
+       "dur": 2.56,
+       "lead": 0.07,
+       "tail": 0.246,
+       "env": "0047659767899965432100577774259841787311212699427987421111233233322100000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_chairs:3",
+     "text": "영차! 골디락스는 제일 큰 의자에 기어올랐어요.",
+     "before": [
+      "goldi:sit:big"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "영차! 골디락스는 제일 큰 의자에 기어올랐어요.",
+       "emotion": null,
+       "direction": "[playful]",
+       "clip": "voice/nar_44ffb92d99.mp3",
+       "dur": 4.56,
+       "lead": 0.122,
+       "tail": 0.184,
+       "env": "0000399576300368997555200000000000000011898746959711100567987764210143345679998100455488778777345866796203558887687754210022222332100000"
+      }
+     ]
+    },
+    {
+     "id": "R06_chairs:4",
+     "text": "너무 높아요! 다리가 달랑달랑.",
+     "before": [
+      "pop:400,300,달랑달랑~"
+     ],
+     "after": [
+      "fx:giggle"
+     ],
+     "segs": [
+      {
+       "who": "goldi",
+       "text": "너무 높아요!",
+       "emotion": "toneup:1.4",
+       "direction": "[wobbly, struggling, whiny]",
+       "clip": "voice/goldi_12af423366.mp3",
+       "dur": 2.48,
+       "lead": 0.102,
+       "tail": 0.216,
+       "env": "00000001157677744379952100155550000012447889898776799998764332110000000000"
+      },
+      {
+       "who": "nar",
+       "text": "다리가 달랑달랑.",
+       "emotion": "happy:1.2",
+       "direction": "[playful, giggling]",
+       "clip": "voice/nar_2e3430c0d5.mp3",
+       "dur": 3.52,
+       "lead": 0.076,
+       "tail": 0.179,
+       "env": "003411139505100158988654013119941605101026667553000024768827532888664006899779799654438978975532122200000"
+      }
+     ]
+    },
+    {
+     "id": "R06_chairs:5",
+     "text": "중간 의자에는 털썩! 앉아 보았어요.",
+     "before": [
+      "goldi:sit:mid"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "중간 의자에는 털썩! 앉아 보았어요.",
+       "emotion": null,
+       "direction": "[playful]",
+       "clip": "voice/nar_dd254974ed.mp3",
+       "dur": 3.44,
+       "lead": 0.117,
+       "tail": 0.28,
+       "env": "0001334998869978877426977666777774100366998222119321000000000000456787599417974211124332223211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_chairs:6",
+     "text": "너무 푹신해서 쏙 파묻혔어요!",
+     "before": [
+      "pop:500,300,폭신~"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "너무 푹신해서 쏙 파묻혔어요!",
+       "emotion": "happy:1.2",
+       "direction": "[comedic, sinking, playful]",
+       "clip": "voice/nar_df5f0753b9.mp3",
+       "dur": 3.04,
+       "lead": 0.068,
+       "tail": 0.286,
+       "env": "0034655788999101251266557999832257899974231111679100003446776052632221754333333222000000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_chairs:7",
+     "text": "골디락스는 작은 의자에도 사뿐 앉아 보았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "골디락스는 작은 의자에도 사뿐 앉아 보았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_cade37c7dc.mp3",
+       "dur": 4.0,
+       "lead": 0.038,
+       "tail": 0.155,
+       "env": "026998639789501001688998875331115366873389999874459777751155675311102352000000468987235444347731564421100223223221100000"
+      }
+     ]
+    },
+    {
+     "id": "R06_chairs:8",
+     "text": "딱 맞아요! 그런데…",
+     "before": [
+      "goldi:sit:small"
+     ],
+     "after": [
+      "vo:cut_crack",
+      "cut:crack"
+     ],
+     "segs": [
+      {
+       "who": "goldi",
+       "text": "딱 맞아요!",
+       "emotion": "happy:1.4",
+       "direction": "[delighted, content]",
+       "clip": "voice/goldi_b945049d3e.mp3",
+       "dur": 1.6,
+       "lead": 0.276,
+       "tail": 0.265,
+       "env": "000000005766657867999129867765444433321000000000"
+      },
+      {
+       "who": "nar",
+       "text": "그런데…",
+       "emotion": "whisper:1.2",
+       "direction": "[whispers, building suspense, ominous but gentle]",
+       "clip": "voice/nar_ba60981052.mp3",
+       "dur": 1.19,
+       "lead": 0.165,
+       "tail": 0.12,
+       "env": "00000559876322127699887643211000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_chairs:9",
+     "text": "뿌지직! 작은 의자가 부서져서 엉덩방아를 찧었어요.",
+     "before": [
+      "chair:crack",
+      "fx:pow",
+      "pop:600,300,뿌지직!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "뿌지직! 작은 의자가 부서져서 엉덩방아를 찧었어요.",
+       "emotion": "toneup:1.4",
+       "direction": "[comedic, crash, startled, playful]",
+       "clip": "voice/nar_721cf0d4a4.mp3",
+       "dur": 4.56,
+       "lead": 0.066,
+       "tail": 0.29,
+       "env": "0038948943673000000000000000000000144687417999887428952981012422562374222378754310015789968979779668754541045586222224433223222100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R07_beds",
+   "card": "침대 세 개",
+   "set": "bed_side",
+   "enter": [
+    "goldi:at:300,480",
+    "goldi:face:sleepy",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R07_beds:1",
+     "text": "하암, 졸려요. 위층에 침대가 세 개 있어요.",
+     "before": [
+      "pop:300,250,하암~"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "goldi",
+       "text": "하암, 졸려요.",
+       "emotion": "tonedown:1.4",
+       "direction": "[yawning, sleepy]",
+       "clip": "voice/goldi_85ce1fa9df.mp3",
+       "dur": 3.76,
+       "lead": 0.117,
+       "tail": 0.239,
+       "env": "0000001764455554333222101000000000000000000001135556554322100000000000000111014787765599999987765333210000000000"
+      },
+      {
+       "who": "nar",
+       "text": "위층에 침대가 세 개 있어요.",
+       "emotion": null,
+       "direction": "[curious, hushed]",
+       "clip": "voice/nar_31395fae99.mp3",
+       "dur": 2.72,
+       "lead": 0.072,
+       "tail": 0.177,
+       "env": "002686201453888888887542101462999839961598887421123799439875522112333233321100000"
+      }
+     ]
+    },
+    {
+     "id": "R07_beds:2",
+     "text": "골디락스는 계단을 올라가 침대 곁에 섰어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "골디락스는 계단을 올라가 침대 곁에 섰어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_80f17bd1a9.mp3",
+       "dur": 3.84,
+       "lead": 0.052,
+       "tail": 0.293,
+       "env": "0117998539789501111658899875432110325872998999887778777623576654410036526996697136310134332422111432222211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_beds:3",
+     "text": "큰 침대에 벌렁 누웠더니 등이 딱딱, 쿵!",
+     "before": [
+      "goldi:lie:big",
+      "fx:thud"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "큰 침대에 벌렁 누웠더니 등이 딱딱, 쿵!",
+       "emotion": null,
+       "direction": "[playful, wincing]",
+       "clip": "voice/nar_a4bfbfe78d.mp3",
+       "dur": 4.08,
+       "lead": 0.053,
+       "tail": 0.101,
+       "env": "02465799962662998569577861011224688898889623477610027555555566532100001323665200007520000065431220000000000277699653321000"
+      }
+     ]
+    },
+    {
+     "id": "R07_beds:4",
+     "text": "너무 딱딱해요!",
+     "before": [
+      "pop:400,300,딱딱해!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "goldi",
+       "text": "너무 딱딱해요!",
+       "emotion": "toneup:1.2",
+       "direction": "[wincing, uncomfortable, whiny]",
+       "clip": "voice/goldi_b33deee0fb.mp3",
+       "dur": 2.24,
+       "lead": 0.089,
+       "tail": 0.216,
+       "env": "0000012645883448600006862000198200228999998888778776432100000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_beds:5",
+     "text": "중간 침대는 푹신푹신, 몸이 쑥 파묻혔어요.",
+     "before": [
+      "goldi:lie:mid",
+      "pop:500,300,푹신푹신~"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "중간 침대는 푹신푹신, 몸이 쑥 파묻혔어요.",
+       "emotion": null,
+       "direction": "[playful, sinking]",
+       "clip": "voice/nar_e6b283cf14.mp3",
+       "dur": 4.8,
+       "lead": 0.056,
+       "tail": 0.162,
+       "env": "004369997999983648887598788899966420001110037766635455101111566554433220000000000000035665778732111111245894000255589640525333213333332222100000"
+      }
+     ]
+    },
+    {
+     "id": "R07_beds:6",
+     "text": "너무 푹신해요!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "goldi",
+       "text": "너무 푹신해요!",
+       "emotion": "toneup:1.2",
+       "direction": "[sinking, uncomfortable, whiny]",
+       "clip": "voice/goldi_c8e50fdc33.mp3",
+       "dur": 2.32,
+       "lead": 0.074,
+       "tail": 0.266,
+       "env": "000011114888994568710001247015898679657976655565444332211000000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_beds:7",
+     "text": "작은 침대는 포근포근, 딱 좋았어요.",
+     "before": [
+      "goldi:lie:small"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "작은 침대는 포근포근, 딱 좋았어요.",
+       "emotion": "whisper:1.2",
+       "direction": "[whispers, soft, cozy]",
+       "clip": "voice/nar_571f314903.mp3",
+       "dur": 3.84,
+       "lead": 0.041,
+       "tail": 0.164,
+       "env": "0235777359996263999858779987889876410011164039988988840113522344431000000000000347640003517666411004554444322100000"
+      }
+     ]
+    },
+    {
+     "id": "R07_beds:8",
+     "text": "골디락스는 쿨쿨 잠이 들었어요.",
+     "before": [
+      "goldi:sleep",
+      "fx:snore",
+      "pop:600,250,쿨쿨"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "골디락스는 쿨쿨 잠이 들었어요.",
+       "emotion": "whisper:1.2",
+       "direction": "[whispers, sleepy, fading]",
+       "clip": "voice/nar_40a7896162.mp3",
+       "dur": 3.76,
+       "lead": 0.03,
+       "tail": 0.265,
+       "env": "0000005244422053356513656752678999976630000000000523443334000654221113949888999405351269868646655431110000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R08_home",
+   "card": "곰 가족이 왔어요",
+   "set": "table",
+   "enter": [
+    "bears:show",
+    "goldi:hide",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R08_home:1",
+     "text": "그때 곰 가족이 산책에서 돌아왔어요.",
+     "before": [
+      "bears:walk:500,2000"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그때 곰 가족이 산책에서 돌아왔어요.",
+       "emotion": "tonedown:1.2",
+       "direction": "[hushed, building suspense, gentle]",
+       "clip": "voice/nar_d4d64f148c.mp3",
+       "dur": 3.2,
+       "lead": 0.051,
+       "tail": 0.15,
+       "env": "021830001998875322100032889875899235652267776421146871529609722840203466664221112322333221100000"
+      }
+     ]
+    },
+    {
+     "id": "R08_home:2",
+     "text": "곰 세 식구는 식탁에 놓인 그릇들을 살펴보았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "곰 세 식구는 식탁에 놓인 그릇들을 살펴보았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_73b397c3c9.mp3",
+       "dur": 4.16,
+       "lead": 0.103,
+       "tail": 0.291,
+       "env": "0003698999525995664000367888887876542224676000169418988877878844347575000154235785421134820159401764321111333222211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_home:3",
+     "text": "아빠 곰: \"누가 내 죽을 먹었지?\"",
+     "before": [
+      "bear:dad:grumble"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "dad",
+       "text": "누가 내 죽을 먹었지?",
+       "emotion": "angry:1.2",
+       "direction": "[grumbling, puzzled, deep voice, gently stern]",
+       "clip": "voice/dad_007f651af0.mp3",
+       "dur": 3.2,
+       "lead": 0.119,
+       "tail": 0.264,
+       "env": "000000013211323423787642100122130000001113431599889950025553214999998516200134368621100000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_home:4",
+     "text": "엄마 곰도 그릇을 들여다보며 고개를 갸웃갸웃 기울였어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "엄마 곰도 그릇을 들여다보며 고개를 갸웃갸웃 기울였어요.",
+       "emotion": null,
+       "direction": "[hushed, curious]",
+       "clip": "voice/nar_ef99627e01.mp3",
+       "dur": 5.28,
+       "lead": 0.055,
+       "tail": 0.277,
+       "env": "01588999999715989995277788873034496785429961255697418731355545577764211000001123235533433100223554542222000000265555300000124456555563222223333232211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_home:5",
+     "text": "아기 곰: \"내 죽을 다 먹어 버렸어!\"",
+     "before": [
+      "bear:baby:cry"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "baby",
+       "text": "내 죽을 다 먹어 버렸어!",
+       "emotion": "sad:1.7",
+       "direction": "[sad, trembling, tearful, childlike, baby voice, lisping, very young child, giggly]",
+       "clip": "voice/baby_d3d4099c7b.mp3",
+       "dur": 3.24,
+       "lead": 0.083,
+       "tail": 0.223,
+       "env": "0011111011111677531011253210678645310013433969623577952699415987658872211001797788876553310000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_home:6",
+     "text": "곰 가족은 식탁을 떠나 거실로 갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "곰 가족은 식탁을 떠나 거실로 갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_7bdb11251e.mp3",
+       "dur": 3.36,
+       "lead": 0.059,
+       "tail": 0.107,
+       "env": "0128999985998116752498778765421125771001398168510285454467663000522764764898785154211112333333221000"
+      }
+     ]
+    },
+    {
+     "id": "R08_home:7",
+     "text": "의자도 뒤죽박죽! 아빠 곰이 으음, 눈살을 찌푸렸어요.",
+     "before": [
+      "set:living",
+      "bears:show",
+      "bear:dad:grumble"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "의자도 뒤죽박죽! 아빠 곰이 으음, 눈살을 찌푸렸어요.",
+       "emotion": null,
+       "direction": "[hushed, puzzled]",
+       "clip": "voice/nar_f0a1d2f872.mp3",
+       "dur": 5.92,
+       "lead": 0.062,
+       "tail": 0.272,
+       "env": "006999973799922789996302686946890006921000756867755211100000000000000045300068842576776878787431000001222333333211100000000111234776211873342035320022275221125432222221000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_home:8",
+     "text": "아기 곰: \"으앙, 내 의자가 부서졌어!\"",
+     "before": [
+      "bear:baby:cry",
+      "pop:600,250,으앙!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "baby",
+       "text": "으앙, 내 의자가 부서졌어!",
+       "emotion": "sad:1.7",
+       "direction": "=[baby voice, lisping, very young child, giggly] [childlike] [gasps] 으앙, [sobbing, crying] 내 의자가 부서졌어!",
+       "clip": "voice/baby_2b7c51ece0.mp3",
+       "dur": 5.68,
+       "lead": 0.099,
+       "tail": 0.227,
+       "env": "00001123210001222310000000001234332101243331000000000000134543300000000012255689999898776320012233201334678887666893029972984101176623998179942111068777788877664310000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_home:9",
+     "text": "엄마 곰이 아기 곰을 꼭 안아 주었어요.",
+     "before": [
+      "bear:mom:hug"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "엄마 곰이 아기 곰을 꼭 안아 주었어요.",
+       "emotion": "tonedown:1.1",
+       "direction": "[tender, comforting, soft]",
+       "clip": "voice/nar_c29e599a6c.mp3",
+       "dur": 3.76,
+       "lead": 0.055,
+       "tail": 0.286,
+       "env": "0178899999932897999899998865310047875147622687997777400000267887884003025776887634256533111134333322321100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R09_bed",
+   "card": "누가 내 침대에?",
+   "set": "bed_side",
+   "enter": [
+    "goldi:sleep",
+    "bear:baby:at:200,480",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R09_bed:1",
+     "text": "그런데 위층에서 쿨쿨 소리가 나요.",
+     "before": [
+      "fx:snore",
+      "pop:600,250,쿨쿨"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그런데 위층에서 쿨쿨 소리가 나요.",
+       "emotion": "whisper:1.2",
+       "direction": "[whispers, hushed, curious]",
+       "clip": "voice/nar_64243d4721.mp3",
+       "dur": 3.52,
+       "lead": 0.079,
+       "tail": 0.257,
+       "env": "002227889867877778764332100035794016479997237830000111211461034379422311359816879977665544553211100000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_bed:2",
+     "text": "곰 세 식구는 소리를 따라 위층으로 올라갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "곰 세 식구는 소리를 따라 위층으로 올라갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_f6fbbb8e0e.mp3",
+       "dur": 3.92,
+       "lead": 0.063,
+       "tail": 0.296,
+       "env": "002698999622996667000156788986543222331197895597200786557876762124772025538987466545567676415311101333333211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_bed:3",
+     "text": "아기 곰이 살금살금 가 보니, 누가 자고 있어요!",
+     "before": [
+      "bear:baby:walk:450,2000",
+      "bear:baby:peek"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아기 곰이 살금살금 가 보니, 누가 자고 있어요!",
+       "emotion": "whisper:1.3",
+       "direction": "[whispers, tiptoeing, suspense]",
+       "clip": "voice/nar_d0b8c9aac6.mp3",
+       "dur": 4.56,
+       "lead": 0.228,
+       "tail": 0.209,
+       "env": "0000000026992334305243237654310001114764422004245543223432142143447511256557877200000000000000027857971668997159995554696667798631000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_bed:4",
+     "text": "아기 곰이 이불을 살짝 들추자…",
+     "before": [
+      "blanket:lift"
+     ],
+     "after": [
+      "vo:cut_eyes",
+      "cut:eyes"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아기 곰이 이불을 살짝 들추자…",
+       "emotion": "whisper:1.2",
+       "direction": "[whispers, suspense]",
+       "clip": "voice/nar_e97e06746a.mp3",
+       "dur": 3.36,
+       "lead": 0.135,
+       "tail": 0.318,
+       "env": "0000029992666409443437764321000000257614577254234235665420000183510006312104978078599852100000000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_bed:5",
+     "text": "골디락스와 곰 세 마리 눈이 딱 마주쳤어요!",
+     "before": [
+      "goldi:wake",
+      "bears:show",
+      "pop:500,250,깜짝!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "골디락스와 곰 세 마리 눈이 딱 마주쳤어요!",
+       "emotion": "toneup:1.5",
+       "direction": "[surprised, dramatic, wide-eyed]",
+       "clip": "voice/nar_522035b417.mp3",
+       "dur": 4.16,
+       "lead": 0.059,
+       "tail": 0.236,
+       "env": "0114988737959721111255688889753200426889996222478998764632200000000027779993000007860001386626603575322288887767653110000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_bed:6",
+     "text": "깜짝! 골디락스는 후다닥 창문으로 달려갔어요.",
+     "before": [
+      "goldi:run"
+     ],
+     "after": [
+      "vo:cut_skirt",
+      "cut:skirt"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "깜짝! 골디락스는 후다닥 창문으로 달려갔어요.",
+       "emotion": "toneup:1.3",
+       "direction": "[panicked, quick]",
+       "clip": "voice/nar_ea4b13b409.mp3",
+       "dur": 3.92,
+       "lead": 0.066,
+       "tail": 0.127,
+       "env": "005798960016964310000000000000000229886395961110168987743200013517745730000456576698997483256576862742111543223220000"
+      }
+     ]
+    },
+    {
+     "id": "R09_bed:7",
+     "text": "창문으로 나가려다 치마가 딱 걸렸어요!",
+     "before": [
+      "pop:700,300,앗, 치마가!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "창문으로 나가려다 치마가 딱 걸렸어요!",
+       "emotion": "toneup:1.3",
+       "direction": "[panicked, comedic, hurried]",
+       "clip": "voice/nar_7ce5191cb6.mp3",
+       "dur": 3.36,
+       "lead": 0.039,
+       "tail": 0.254,
+       "env": "0144589988999996986775643775676228765565421003776288961950000457200069897853332365555565433100000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_bed:8",
+     "text": "골디락스가 돌아서서 말했어요. \"미안해요.\"",
+     "before": [
+      "goldi:turn",
+      "goldi:face:sorry"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "골디락스가 돌아서서 말했어요.",
+       "emotion": null,
+       "direction": "[gentle]",
+       "clip": "voice/nar_21188d937d.mp3",
+       "dur": 2.56,
+       "lead": 0.147,
+       "tail": 0.194,
+       "env": "0000239998389597122111624887775420329788963284426654554443211133332221100000"
+      },
+      {
+       "who": "goldi",
+       "text": "미안해요.",
+       "emotion": "sad",
+       "direction": "[sad, sincere, apologetic, soft]",
+       "clip": "voice/goldi_bdf44429d1.mp3",
+       "dur": 1.52,
+       "lead": 0.305,
+       "tail": 0.136,
+       "env": "000000000000204667789978999765443222100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R10_sorry",
+   "card": "미안해요",
+   "set": "living",
+   "enter": [
+    "bears:show",
+    "goldi:at:400,480",
+    "goldi:face:sorry",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R10_sorry:1",
+     "text": "골디락스는 걸린 치마를 살살 빼냈어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "골디락스는 걸린 치마를 살살 빼냈어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_a4bf5e34d5.mp3",
+       "dur": 3.6,
+       "lead": 0.058,
+       "tail": 0.119,
+       "env": "012799856979611111689999775322100523898799972564688775478776311113333344432225552007876874222124322221100000"
+      }
+     ]
+    },
+    {
+     "id": "R10_sorry:2",
+     "text": "골디락스와 곰 가족은 아래층 거실로 내려왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "골디락스와 곰 가족은 아래층 거실로 내려왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_ca75e33771.mp3",
+       "dur": 4.08,
+       "lead": 0.053,
+       "tail": 0.303,
+       "env": "02199986397896011125489995022779875776145541278877643210003676797104669864345556457669844554777654211123333233211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_sorry:3",
+     "text": "골디락스: \"허락 없이 들어와서 미안해요.\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "goldi",
+       "text": "허락 없이 들어와서 미안해요.",
+       "emotion": "sad",
+       "direction": "[sad, sincere, apologetic, soft]",
+       "clip": "voice/goldi_60783db57f.mp3",
+       "dur": 2.4,
+       "lead": 0.044,
+       "tail": 0.0,
+       "env": "001288998099124557401343655665322134443311000223586887779975432222210000"
+      }
+     ]
+    },
+    {
+     "id": "R10_sorry:4",
+     "text": "아빠 곰: \"괜찮아. 다음엔 똑똑 하고 기다려 줘.\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "dad",
+       "text": "괜찮아. 다음엔 똑똑 하고 기다려 줘.",
+       "emotion": "tonedown:1.0",
+       "direction": "[deep, kind, forgiving, warm]",
+       "clip": "voice/dad_f9a1fe6d3d.mp3",
+       "dur": 3.28,
+       "lead": 0.107,
+       "tail": 0.099,
+       "env": "00013888558997978877663100000000000000005878877978878896104941009820428837951233775666221434442000"
+      }
+     ]
+    },
+    {
+     "id": "R10_sorry:5",
+     "text": "골디락스: \"아기 곰 의자, 같이 고칠래?\"",
+     "before": [
+      "goldi:face:smile"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "goldi",
+       "text": "아기 곰 의자, 같이 고칠래?",
+       "emotion": "happy:1.2",
+       "direction": "[hopeful, bright, kind]",
+       "clip": "voice/goldi_36c116e142.mp3",
+       "dur": 2.4,
+       "lead": 0.037,
+       "tail": 0.245,
+       "env": "038972198249856899630123221100000000002353015751153003245457975100000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_sorry:6",
+     "text": "뚝딱뚝딱, 쿵쿵! 골디락스와 곰 가족이 함께 의자를 고쳤어요.",
+     "before": [
+      "fx:hammer",
+      "chair:fix",
+      "pop:500,250,뚝딱!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "뚝딱뚝딱, 쿵쿵! 골디락스와 곰 가족이 함께 의자를 고쳤어요.",
+       "emotion": "happy:1.1",
+       "direction": "[cheerful, busy, rhythmic]",
+       "clip": "voice/nar_7a6835cfca.mp3",
+       "dur": 6.08,
+       "lead": 0.068,
+       "tail": 0.139,
+       "env": "00592000066100025200006432000000000469981279988753221000000000000000000279764496973010017799981024678774874325411146653200000127883002988862478983389759712363153441114543333332110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_sorry:7",
+     "text": "짠! 의자가 다 고쳐졌어요.",
+     "before": [
+      "fx:ding",
+      "pop:500,250,짠!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "짠! 의자가 다 고쳐졌어요.",
+       "emotion": "happy:1.4",
+       "direction": "[triumphant, delighted]",
+       "clip": "voice/nar_9a921fb358.mp3",
+       "dur": 2.901,
+       "lead": 0.096,
+       "tail": 0.27,
+       "env": "000199989579996563200000000004699428941980036797834983058828831008898788776522100000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_sorry:8",
+     "text": "아기 곰: \"고마워! 우리 친구 하자!\"",
+     "before": [
+      "bear:baby:hug"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "baby",
+       "text": "고마워! 우리 친구 하자!",
+       "emotion": "happy:1.5",
+       "direction": "[delighted, joyful, childlike, baby voice, lisping, very young child, giggly]",
+       "clip": "voice/baby_d1981ec888.mp3",
+       "dur": 2.31,
+       "lead": 0.061,
+       "tail": 0.139,
+       "env": "002178664699888887766532002234311566494002568577299978741147542100000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R11_eat",
+   "card": "다 함께 냠냠",
+   "set": "table",
+   "enter": [
+    "bears:show",
+    "goldi:at:300,480",
+    "bowls:steam:3",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R11_eat:1",
+     "text": "의자를 고친 뒤, 모두 다시 식탁에 모였어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "의자를 고친 뒤, 모두 다시 식탁에 모였어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_4c05de9ff4.mp3",
+       "dur": 3.84,
+       "lead": 0.067,
+       "tail": 0.29,
+       "env": "0059997379957973378304546989722666686433200000257897515777840247546556567410024951996665666322213333322221000000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_eat:2",
+     "text": "엄마 곰이 새 죽을 끓였어요. 다 함께 먹어요!",
+     "before": [
+      "pop:500,250,보글보글"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "엄마 곰이 새 죽을 끓였어요. 다 함께 먹어요!",
+       "emotion": "happy:1.2",
+       "direction": "[warm, cozy, happy]",
+       "clip": "voice/nar_07a6592218.mp3",
+       "dur": 3.84,
+       "lead": 0.064,
+       "tail": 0.117,
+       "env": "0068798998626977887788875422111569237839993027487232005545434465321000000000002679668875089788973199889988875221000"
+      }
+     ]
+    },
+    {
+     "id": "R11_eat:3",
+     "text": "작은 그릇, 중간 그릇, 큰 그릇! 차례대로 담았어요.",
+     "before": [
+      "bowls:fill"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "작은 그릇, 중간 그릇, 큰 그릇! 차례대로 담았어요.",
+       "emotion": "happy:1.3",
+       "direction": "[proud, delighted, counting]",
+       "clip": "voice/nar_fdc7fb4ad1.mp3",
+       "dur": 4.8,
+       "lead": 0.058,
+       "tail": 0.147,
+       "env": "003367873488887745865999600000000000255999859986785264343100000000000478699898398563200000000000000024487699608956771354456511005433324432100000"
+      }
+     ]
+    },
+    {
+     "id": "R11_eat:4",
+     "text": "골디락스 그릇도 하나 더! 다 함께 냠냠.",
+     "before": [
+      "pop:500,250,냠냠!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "골디락스 그릇도 하나 더! 다 함께 냠냠.",
+       "emotion": "happy:1.3",
+       "direction": "[joyful, warm]",
+       "clip": "voice/nar_24a15e1d88.mp3",
+       "dur": 3.76,
+       "lead": 0.063,
+       "tail": 0.145,
+       "env": "0017877459595110074255541000687813676797104789974110000000000000446544421110058974211226873345679775456664320000"
+      }
+     ]
+    },
+    {
+     "id": "R11_eat:5",
+     "text": "호록호록, 냠냠! 식구 넷이 둘러앉아 맛있게 먹었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "호록호록, 냠냠! 식구 넷이 둘러앉아 맛있게 먹었어요.",
+       "emotion": "happy:1.2",
+       "direction": "[warm, cozy, joyful]",
+       "clip": "voice/nar_c9723ff397.mp3",
+       "dur": 5.12,
+       "lead": 0.085,
+       "tail": 0.137,
+       "env": "000017896200033355433100000000558865766999986443100000000000000000166710049966888986568314688998765464236898532000035685562007978864254110043333332210000"
+      }
+     ]
+    },
+    {
+     "id": "R11_eat:6",
+     "text": "골디락스와 곰 가족은 사이좋은 친구가 되었답니다.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "골디락스와 곰 가족은 사이좋은 친구가 되었답니다.",
+       "emotion": "happy:1.3",
+       "direction": "[tender, happy ending, gently triumphant]",
+       "clip": "voice/nar_42720c5162.mp3",
+       "dur": 3.92,
+       "lead": 0.102,
+       "tail": 0.14,
+       "env": "000259987379497301113769997022657664675135421588887642100001348778924978998826647758719951155541015344332123332210000"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vo": {
+  "hi_dad": {
+   "clip": "voice/dad_721384d069.mp3",
+   "dur": 4.64,
+   "lead": 0.047,
+   "tail": 0.2,
+   "env": "0001124953216951100134467147562199898899989995676300000122113428621168410067410001223462035685889999998998665110001111871106871001562000000"
+  },
+  "hi_mom": {
+   "clip": "voice/mom_7b64506f32.mp3",
+   "dur": 2.08,
+   "lead": 0.138,
+   "tail": 0.179,
+   "env": "00004667776799998887534463100006974449989987777666654422100000"
+  },
+  "hi_baby": {
+   "clip": "voice/baby_fd8fc13c22.mp3",
+   "dur": 2.0,
+   "lead": 0.082,
+   "tail": 0.246,
+   "env": "000165344455898889888966420018634445699999999887655310000000"
+  },
+  "cut_hot": {
+   "clip": "voice/goldi_7ec66dbf44.mp3",
+   "dur": 2.48,
+   "lead": 0.081,
+   "tail": 0.284,
+   "env": "00017710000742953443100000000000012349539502669459411118843443210000000000"
+  },
+  "cut_cold": {
+   "clip": "voice/goldi_71684e76b0.mp3",
+   "dur": 3.04,
+   "lead": 0.088,
+   "tail": 0.286,
+   "env": "0000112343311244433201211233111232321211000004569998977965520003358728997996433100000000000"
+  },
+  "cut_crack": {
+   "clip": "voice/goldi_980206ea47.mp3",
+   "dur": 2.16,
+   "lead": 0.149,
+   "tail": 0.289,
+   "env": "0000132179668997522310000000000000000057966998766544321000000000"
+  },
+  "cut_eyes": {
+   "clip": "voice/goldi_457da9d548.mp3",
+   "dur": 2.72,
+   "lead": 0.104,
+   "tail": 0.228,
+   "env": "000035455444210000000004576699386655420011100000000000006773699459555453100000000"
+  },
+  "cut_skirt": {
+   "clip": "voice/goldi_8143a38d3f.mp3",
+   "dur": 2.32,
+   "lead": 0.054,
+   "tail": 0.28,
+   "env": "008510000002545455300003657439925920075979997321109885653211000000000"
+  }
+ },
+ "cut": {
+  "scenes": [],
+  "lines": [
+   "\"미안해요\" 하면 다시 친구가 될 수 있답니다."
+  ]
+ }
+}
