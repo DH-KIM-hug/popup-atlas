@@ -3,43 +3,51 @@
 import * as THREE from 'three';
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
 import { actorKit, blob, sym, ribbon, D2 } from '../../lib/actor.js';
+import { paperKit, facet, pivot } from '../../cast/paper.js';
+import { garment } from '../../cast/parts.js';
 
 const flat = (col, k = 0.05) => (P) => { P.gradient(P2.shade(col, -k), P2.shade(col, k), 0); P.innerShade('#4a3020', { alpha: 0.16, blurPx: 6 }); };
 
-/** basket({ wicker }): { group, items: { bread, milk, apple } } (the group's origin at the handle's top: hang it on a hand). */
-export function buildBasket(H, { wicker = '#c99a5a', cloth = '#e86a5a' } = {}) {
-  const K = actorKit(H, { T: 0.02, ppu: 260, edge: 0.008, edgeColor: '#e8cfa0', depth: 0.3 });
-  const g = new THREE.Group(); g.name = 'basket';
-  const body = K.piece((c, ink) => {
-    c.fillStyle = ink(wicker); blob(c, [[-0.3, 0.26], [-0.26, 0.06], [-0.16, 0], [0.16, 0], [0.26, 0.06], [0.3, 0.26]], 0.4);
-    c.fillStyle = ink(P2.shade(wicker, -0.14), 'print'); for (let y = 0.05; y < 0.25; y += 0.06) D2.rect(c, -0.27, y, 0.54, 0.018);
-    c.fillStyle = ink(cloth); blob(c, [[-0.31, 0.27], [-0.2, 0.31], [0, 0.3], [0.2, 0.31], [0.31, 0.27], [0.2, 0.23], [-0.2, 0.23]]);
-  }, 0.7, 0.36, 'basket', { layer: { depth: 0.6 } });
-  K.card(body, { y: -0.62, z: 0.02, parent: g, name: 'basket', back: flat(P2.shade(wicker, -0.1)) });
-  K.card([[[-0.3, 0], [-0.26, 0.26], [-0.12, 0.4], [0.12, 0.4], [0.26, 0.26], [0.3, 0], [0.24, 0], [0.2, 0.22], [0.1, 0.33], [-0.1, 0.33], [-0.2, 0.22], [-0.24, 0]], flat(wicker)], { y: -0.36, z: 0.0, parent: g, name: 'basket handle', rim: 0.004 });
-  const item = (draw, w, h, nm, x) => { const m = K.card(K.piece(draw, w, h, nm, { layer: { depth: 0.5 }, soft: 0.1 }), { x, y: -0.4, z: 0.005, parent: g, name: nm, back: flat('#d8c8a8') }); m.visible = false; return m; };
+/** basket({ wicker, cloth, scale }): { group, items: { bread, milk, apple } } (the group's origin at the handle's top: hang it on a hand).
+ *  A small folded model, a basket from every side: an open tub of wicker with a cloth folded over its rim, a strip bent
+ *  over it for a handle, and the things in it little rolled sheets of their own. */
+export function buildBasket(H, { wicker = '#c99a5a', cloth = '#e86a5a', scale = 1 } = {}) {
+  const K = paperKit(H, { T: 0.024, ppu: 240, seed: 7300 }), g = new THREE.Group(), V = (x, y, z) => new THREE.Vector3(x, y, z); g.name = 'basket';
+  const y0 = -0.55, y1 = -0.36, weave = P2.shade(wicker, -0.14), deep = P2.shade(wicker, -0.28);
+  const tub = K.tube('basket', [[y0, 0.19, 0.125, 0.055], [y0 + 0.045, 0.23, 0.15, 0.07], [y1, 0.3, 0.2, 0.09]], { parent: g, capBottom: true, tint: wicker, inside: deep,
+    paint: garment({ color: wicker, cap: weave, stripes: { color: weave, gap: 0.055, w: 0.018 }, yoke: { y: y1 - 0.05, color: cloth, scallop: 0.07 } }) });
+  // the handle: one strip bent over the tub (five facets), its feet inside the rim
+  const hz = 0.03, arch = [[-0.268, y1 - 0.04], [-0.25, -0.13], [-0.12, 0.014], [0.12, 0.014], [0.25, -0.13], [0.268, y1 - 0.04]];
+  const handle = K.sheet('basket handle', arch.slice(1).map((q, i) => { const p = arch[i]; return facet([V(p[0], p[1], hz), V(q[0], q[1], hz), V(q[0], q[1], -hz), V(p[0], p[1], -hz)], { cut: [true, i === arch.length - 2, true, i === 0] }); }),
+    { parent: g, tint: wicker, inside: weave, thick: 0.02, paint: (P, S) => { S.fill(P, wicker); S.print(P, (c) => { c.fillStyle = weave; for (let x = 0.02; x < 0.6; x += 0.05) c.fillRect(x, -9, 0.014, 18); }); } });
+  K.glue(K.slot(), tub, handle);
+  g.scale.setScalar(scale);
+  const put = (m) => { m.visible = false; return m; }, ring = (y, r, k = 0.42) => [y, r, r, r * k];
   const items = {
-    bread: item((c, ink) => { c.fillStyle = ink('#d9a050'); blob(c, [[-0.13, 0], [-0.14, 0.08], [-0.06, 0.15], [0.08, 0.15], [0.14, 0.08], [0.13, 0]]); c.fillStyle = ink('#b07830', 'print'); for (const x of [-0.06, 0, 0.06]) D2.rect(c, x - 0.01, 0.06, 0.02, 0.07); }, 0.32, 0.2, 'bread', -0.13),
-    milk: item((c, ink) => { c.fillStyle = ink('#fbf8f0'); blob(c, [[-0.05, 0], [-0.05, 0.16], [-0.03, 0.22], [-0.03, 0.27], [0.03, 0.27], [0.03, 0.22], [0.05, 0.16], [0.05, 0]], 0.3); c.fillStyle = ink('#6f8fd0', 'print'); D2.rect(c, -0.05, 0.06, 0.1, 0.05); }, 0.14, 0.3, 'milk', 0.03),
-    apple: item((c, ink) => { c.fillStyle = ink('#d94a3c'); D2.ell(c, 0, 0.08, 0.08, 0.075); c.fillStyle = ink('#6f9a4a'); P2.fillLeaf(c, 0.02, 0.16, 0.06, 0.6, 0.4); }, 0.2, 0.22, 'apple', 0.16),
+    bread: put(K.tube('bread', [ring(0, 0.03), ring(0.035, 0.056), ring(0.2, 0.056), ring(0.245, 0.03)], { parent: g, x: -0.14, y: y1 - 0.11, z: 0.03, rz: 0.4, capTop: true, capBottom: true, tint: '#d9a050',
+      paint: garment({ color: '#d9a050', cap: '#d9a050', stripes: { color: '#b07830', gap: 0.05, w: 0.013 } }) })),
+    milk: put(K.tube('milk', [ring(0, 0.046), ring(0.15, 0.046), ring(0.2, 0.024), ring(0.26, 0.024)], { parent: g, x: 0.03, y: y1 - 0.13, z: -0.04, capTop: true, capBottom: true, tint: '#fbf8f0',
+      paint: garment({ color: '#fbf8f0', cap: '#6f8fd0', blocks: [[-9, '#fbf8f0'], [0.05, '#6f8fd0'], [0.105, '#fbf8f0'], [0.235, '#6f8fd0']] }) })),
+    apple: put(K.tube('apple', [ring(0, 0.03), ring(0.04, 0.072), ring(0.105, 0.076), ring(0.145, 0.04)], { parent: g, x: 0.165, y: y1 - 0.07, z: 0.035, capTop: true, tint: '#d94a3c', paint: (P, S) => S.fill(P, '#d94a3c') })),
   };
+  K.card(K.piece((c, ink) => { c.fillStyle = ink('#6f9a4a'); P2.fillLeaf(c, 0, 0.005, 0.075, 0.5, 0.42); }, 0.14, 0.1, 'apple leaf', { layer: { depth: 0.15 }, soft: 0 }), { parent: items.apple, x: 0.01, y: 0.14, ry: 0.6, thick: 0.014, name: 'apple leaf', tint: '#6f9a4a', rim: 0.003 });
   return { group: g, items };
 }
 
-/** bouquet({ cols }): { group, show(n) } n flowers (0..5) in a little bunch (origin at the hand). */
+/** bouquet({ cols }): { group, show(n) } n flowers (0..5) in a little bunch (origin at the hand). Each flower is a cut card
+ *  of its own, turned round the bunch and leaning out of it: a bunch from every side, never one flat fan. */
 export function buildBouquet(H, { cols = ['#d94a3c', '#f0c44e', '#6f8fd0', '#ef9fb0', '#d94a3c'] } = {}) {
-  const K = actorKit(H, { T: 0.02, ppu: 260, edge: 0.008, edgeColor: '#dfe8b0', depth: 0.3 });
-  const g = new THREE.Group(); g.name = 'bouquet';
-  const cards = [];
-  for (let n = 1; n <= 5; n++) {
-    const F = cols.slice(0, n).map((col, i) => ({ col, x: (i - (n - 1) / 2) * 0.08 + (i % 2 ? 0.02 : -0.02), y: 0.28 + (i % 2) * 0.06 }));
+  const K = paperKit(H, { T: 0.02, ppu: 260, seed: 7400 }), g = new THREE.Group(); g.name = 'bouquet';
+  const cards = cols.map((col, i) => {
+    const h = 0.27 + (i % 2) * 0.05 + (i === 2 ? 0.03 : 0), p = pivot(g, 0, -0.05, 0, `flower ${i}`); p.rotation.y = (180 + i * 35) * Math.PI / 180;      // a fan that opens away from the arm that holds it (the left hand)
     const m = K.card(K.piece((c, ink) => {
-      for (const f of F) { c.fillStyle = ink('#5f8a40'); ribbon(c, [[0, 0], [f.x, f.y]], 0.025, 0.02); }
-      for (const f of F) { c.fillStyle = ink(f.col); for (let k = 0; k < 5; k++) P2.fillLeaf(c, f.x, f.y, 0.06, k * 1.256, 0.45); c.fillStyle = ink('#f6d860'); D2.ell(c, f.x, f.y, 0.022, 0.022); }
-    }, 0.5, 0.42, `bouquet ${n}`, { layer: { depth: 0.5 }, soft: 0.1 }), { y: -0.05, z: 0.03, parent: g, name: `bouquet ${n}`, back: flat('#5f8a40') });
-    m.visible = false; cards.push(m);
-  }
-  return { group: g, show(n) { cards.forEach((m, i) => { m.visible = i === Math.round(n) - 1; }); } };
+      c.fillStyle = ink('#5f8a40'); ribbon(c, [[0, 0], [0.012, h * 0.5], [0, h]], 0.024, 0.018); P2.fillLeaf(c, 0.004, h * 0.42, 0.07, 0.5, 0.4);
+      c.fillStyle = ink(col); for (let k = 0; k < 5; k++) D2.ell(c, 0.052 * Math.sin(k * 1.2566), h + 0.052 * Math.cos(k * 1.2566), 0.042, 0.042);      // five round petals: a flower at a glance
+      c.fillStyle = ink('#f6d860', 'print'); D2.ell(c, 0, h, 0.03, 0.03);
+    }, 0.26, h + 0.11, `bouquet ${i}`, { layer: { depth: 0.25 }, soft: 0.05 }), { parent: p, rz: -(0.2 + 0.05 * (i % 2)), name: `bouquet ${i}`, tint: col });
+    m.visible = false; return m;
+  });
+  return { group: g, show(n) { cards.forEach((m, i) => { m.visible = i < Math.round(n); }); } };
 }
 
 /** quilt({ w, h, col }): a quilt card standing across the bed (the tale raises it to the sleeper's nose). */
@@ -68,4 +76,18 @@ export function buildTea(H) {
     apple: treat((c, ink) => { c.fillStyle = ink('#d94a3c'); D2.ell(c, 0, 0.09, 0.09, 0.085); c.fillStyle = ink('#6f9a4a'); P2.fillLeaf(c, 0.02, 0.18, 0.06, 0.6, 0.4); }, 'apple', 1.05, 0.15),
   };
   return { group: g, cups, treats };
+}
+
+/** stool({ h, r, top }): a stump stool for the tea table: one rolled sheet (bark outside, the sawn top with its rings). -> { group } */
+export function buildStool(H, { h = 0.6, r = 0.26, top = 0.8, bark = '#9a6a42', wood = '#ecd3a0', seed = 7100 } = {}) {
+  const K = paperKit(H, { T: 0.03, ppu: 200, seed }), g = new THREE.Group(), rt = r * top; g.name = 'stool';
+  K.tube('stool', [[0, r * 1.12, r * 1.12, r * 0.47], [h * 0.14, r, r, r * 0.42], [h * 0.8, rt, rt, rt * 0.42], [h, rt * 0.97, rt * 0.97, rt * 0.41]], { parent: g, capTop: true, tint: bark, paint: (P, S) => {
+    S.fill(P, (f) => (f.kind === 'cap' ? wood : bark));
+    S.print(P, (c, f) => {
+      if (f.kind === 'cap') { c.strokeStyle = P2.shade(wood, -0.22); c.lineWidth = 0.008; for (const k of [0.3, 0.55, 0.8]) { c.beginPath(); c.ellipse(0, 0, rt * k, rt * k, 0, 0, 7); c.stroke(); } return; }
+      c.strokeStyle = P2.shade(bark, -0.2); c.lineWidth = 0.012; c.lineCap = 'round'; c.globalAlpha = 0.6;
+      for (const x of [-0.5, 0.35]) { c.beginPath(); c.moveTo(x * f.hw, f.L * 0.15); c.lineTo(x * f.hw * 0.9, f.L * 0.8); c.stroke(); }
+    });
+  } });
+  return { group: g };
 }

@@ -102,11 +102,11 @@
   {
    "id": "red_hood",
    "name": "빨간 모자",
-   "cloth": "#806a26",
-   "cloth_dark": "#57481a",
+   "cloth": "#806326",
+   "cloth_dark": "#57431a",
    "art_img": "native/tales/red_hood/cover.webp",
-   "t": 23.04,
-   "bytes": 5200789
+   "t": 27.4,
+   "bytes": 5199434
   },
   {
    "id": "red_hen",

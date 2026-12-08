@@ -52,7 +52,7 @@ import { createDirector } from '../../lib/director.js';
 import { createStage } from '../../lib/stage.js';
 import { filmCamera } from '../../lib/camera.js';
 import { buildFigure, CAST, HUMAN_FACES, WOLF_FACES } from './figure.js';
-import { buildBasket, buildBouquet, buildQuilt, buildTea } from './props.js';
+import { buildBasket, buildBouquet, buildQuilt, buildTea, buildStool } from './props.js';
 import { buildWorld, C } from './world.js';
 import { STAGING, stageTale } from './staging.js';
 
@@ -86,7 +86,8 @@ const TEST = H.flags.TEST;
 const stage = createStage(H);
 const cast = {}; for (const [k, o] of Object.entries(CAST)) { cast[k] = buildFigure(H, o); H.scene.add(cast[k].group); }
 const world = buildWorld(H, stage);
-const props = { basket: buildBasket(H), bouquet: buildBouquet(H), quilt: buildQuilt(H), tea: buildTea(H) };
+const props = { basket: buildBasket(H), bouquet: buildBouquet(H), quilt: buildQuilt(H), tea: buildTea(H), stools: [buildStool(H, { h: 0.74, r: 0.22, top: 0.78 }), buildStool(H, { h: 0.56, r: 0.28, seed: 7200 })] };
+for (const s of props.stools) H.scene.add(s.group);
 cast.hood.hands[0].add(props.bouquet.group);
 H.scene.add(props.quilt.group);
 props.tea.group.position.set(world.ROOM.table[0], 1.28, world.ROOM.table[1]); props.tea.group.scale.setScalar(0.75); H.scene.add(props.tea.group);
@@ -101,9 +102,11 @@ const cam = filmCamera(film.shots, { base: film.base });
 if (!TEST) H.setCameraController(cam);
 
 let still = null;
+// review only (__tale.still({ t, cam, cast })): put figures where the review wants them, in any pose and face
+const posed = (spec) => { for (const [k, o] of Object.entries(spec)) { const f = cast[k]; if (!f) continue; f.group.visible = o.visible !== false; if (o.at) f.group.position.set(o.at[0], o.y ?? 0, o.at[1]); if (o.yaw != null) f.group.rotation.y = o.yaw * Math.PI / 180; for (const [part, on] of Object.entries(o.wear || {})) f.wear(part, on); if (o.face) f.setFace(o.face, !!o.open, o.level ?? 1); if (o.pose) f.pose(o.pose); } };
 const openAll = (sets) => { for (const [name, hs] of Object.entries(stage.sets)) for (const h of hs) h.reset(sets && sets[name] === 0 ? 0 : 1); };
 D.attach(H, {
-  update(t, dt) { film.update(still ? (still.t ?? 1) : t, dt); life.update(dt, H.target); },
+  update(t, dt) { film.update(still ? (still.t ?? 1) : t, dt); if (still && still.cast) posed(still.cast); life.update(dt, H.target); },
   restart() { life.reset(H.target); if (still || TEST) openAll(still && still.sets); },
   speakerPoint: film.speakerPoint,
   speakerGroup: (who) => cast[who]?.group,
@@ -112,6 +115,8 @@ D.attach(H, {
     spots: film.spots,
     still(spec) { still = spec || null; cam.hold(spec && spec.cam ? spec.cam : null); window.__papercraft.restart(); return window.__papercraft.step(spec ? 0.4 : 1e-6, 60); },
     seek(t) { still = null; cam.hold(null); window.__papercraft.restart(); return window.__papercraft.step(Math.max(1e-6, t), 60); },
+    where: (k) => { const g = cast[k].group; return { at: [g.position.x, g.position.z], y: g.position.y, yaw: g.rotation.y * 180 / Math.PI, visible: g.visible }; },      // review only: where a figure stands now
+    cast: () => Object.fromEntries(Object.entries(cast).map(([k, f]) => [k, { height: f.spec.height, faces: f.faces, wear: f.wearables }])),      // review only: who is in the cast (cast/tools)
     clips: () => { const f = (c) => `${c.a} x ${c.b} (${c.kind} ${c.depth})`; const o = {}; for (const [k, v] of Object.entries(cast)) if (v.group.visible) o[k] = v.clips().map(f); return o; },
     continuity: () => cam.continuity(D.timeline.duration),
     shots: () => cam.shots.map((s) => ({ t: +s.t.toFixed(2), move: s.move, name: s.name || '' })),

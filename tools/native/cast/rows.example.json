@@ -1,0 +1,30 @@
+{
+  "hood":        { "who": "hood", "face": "happy", "wear": { "hood": true }, "pose": { "armR": [26, 26, 72] } },
+  "hood_flowers": { "who": "hood", "face": "happy", "wear": { "hood": true }, "t": 146, "pose": { "armL": [40, 24, 22], "armR": [26, 26, 72] } },
+  "hood_bare":   { "who": "hood", "face": "joy", "wear": { "hood": false }, "pose": { "armR": [26, 26, 72] } },
+  "mama":        { "who": "mama", "face": "kind" },
+  "granny":      { "who": "granny", "face": "joy" },
+  "hunter":      { "who": "hunter", "face": "happy" },
+  "wolf":        { "who": "wolf", "face": "sly", "wear": { "gown": false, "cap": false } },
+  "wolf_gown":   { "who": "wolf", "face": "grin", "wear": { "gown": true, "cap": true } },
+
+  "walk_hood":   { "who": "hood", "face": "happy", "wear": { "hood": true }, "pose": { "gait": { "s": 2.3, "total": 6, "T": 4 }, "armR": [26, 26, 72] } },
+  "walk_mama":   { "who": "mama", "face": "kind", "pose": { "gait": { "s": 1.9, "total": 6, "T": 5 } } },
+  "walk_hunter": { "who": "hunter", "face": "happy", "pose": { "gait": { "s": 2.6, "total": 6, "T": 4 } } },
+  "run_wolf":    { "who": "wolf", "face": "grin", "wear": { "gown": false, "cap": false }, "pose": { "gait": { "s": 9.2, "total": 30, "T": 12, "run": true } } },
+  "sneak_wolf":  { "who": "wolf", "face": "sly", "wear": { "gown": false, "cap": false }, "pose": { "sneak": 1, "gait": { "s": 1.6, "total": 4, "T": 4 } } },
+  "lick_wolf":   { "who": "wolf", "face": "lick", "wear": { "gown": false, "cap": false }, "pose": { "lick": 0.8 } },
+  "leap_wolf":   { "who": "wolf", "face": "roar", "open": true, "wear": { "gown": true, "cap": true }, "y": 0.9, "pose": { "leap": 0.5 } },
+
+  "sit_hood":    { "who": "hood", "face": "happy", "wear": { "hood": true }, "t": 300, "pose": { "sit": 1, "seat": 0.74 } },
+  "sit_hunter":  { "who": "hunter", "face": "happy", "pose": { "sit": 1, "seat": 0.56 } },
+  "bow_hood":    { "who": "hood", "face": "sad", "wear": { "hood": true }, "t": 300, "pose": { "sit": 1, "seat": 0.74, "headPitch": 22 } },
+  "lie_wolf":    { "who": "wolf", "face": "sleep", "wear": { "gown": true, "cap": true }, "y": 0.336,
+                   "pose": { "sit": 1, "seat": 0.664, "lean": -58, "dz": -0.25, "legs": [[135, 93, 24], [128, 88, 24]], "tucked": "tail", "armL": [76, 24, 22], "armR": [76, 24, 22], "headPitch": 6 } },
+  "situp_wolf":  { "who": "wolf", "face": "sly", "wear": { "gown": true, "cap": true }, "y": 0.336,
+                   "pose": { "sit": 1, "seat": 1.114, "lean": -20, "legs": [[88, 83, 0], [84, 80, 0]], "tucked": "tail", "armL": [34, 16, 86], "armR": [34, 16, 86], "headPitch": -4 } },
+  "lie_granny":  { "who": "granny", "face": "joy", "y": 0.3, "pose": { "recline": 1, "seat": 0.3, "lean": -22, "tucked": true, "armL": [58, 22, 24], "armR": [58, 22, 24] } },
+  "hug":         { "wide": 1.25, "t": 300, "figs": [
+                     { "who": "granny", "x": -0.55, "z": 0, "yaw": 80, "face": "joy", "pose": { "dz": 0.14, "dx": -0.24, "lean": 12, "armL": [72, -2, 24], "armR": [72, -2, 24], "headYaw": -30, "headPitch": 8 } },
+                     { "who": "hood", "x": 0.55, "z": 0, "yaw": -80, "face": "joy", "wear": { "hood": true }, "pose": { "dz": 0.14, "dx": -0.24, "lean": 8, "armL": [80, 2, 14], "armR": [80, 2, 14], "headYaw": 34, "headPitch": -6 } } ] }
+}
