@@ -2735,3 +2735,25 @@ User: "탑에 있는 라푼젤...뭔가 이상한디", "탑 위에서 만나는�
   Deployed four times as tales finished; the last deploy has all 30 at https://dh-kim-hug.github.io/popup-atlas/three/
 - Not done: christmas (no script or recordings), films, the sounds every tale wished for, the lib camera aim bug,
   per-scene set build/dispose.
+
+## 2026-12-09 — 톡톡's sound and lines in all 30 native tales
+
+- User (2026-12-08): "톡톡그림동화에서 배경음 효과음 대사 다 가져오는거지? 톡톡그림동화에서 조금씩 바뀌고 있거든" — lines,
+  music and effects all from 톡톡, kept in step as it changes. Character recasts and the 8 picture-tale rebuilds wait for
+  the Fable limit (user: resume Tuesday 2026-12-15 after 14:00, 4-5 agents at a time).
+- tools/native/tt_capture.py / tt_sound.py / tt_sync.py: 톡톡 read-aloud captured headless for 38 tales; the sounds are
+  pinned to the voice clips they played with and written to tales/<id>/sound.json, files to native/sound/tt/ (459
+  files, 35 MB, 1-4 MB a tale). lib/director.js plays them in place of the tale's own D.sound/D.loop (?ownsound).
+- Bugs found on the way: the capture server's backlog of 5 reset most of 톡톡's preloads (read button hidden, music
+  asked again every second, 12 stacked copies in frog_prince); elves_shoemaker never sets window.__READ (end screen
+  now ends a capture); a music call ending by its own length crashed tt_sound.
+- 톡톡 had re-trimmed 12 recordings (_t1) and re-recorded one line in 9 tales: re-imported (ids unchanged);
+  check_lines --source now reports such lines (newClips).
+- Mix: quick runs of effects keep 톡톡's rhythm when a gap here is shorter (bremen's thuds had been squeezed into
+  0.1 s), at most 2.5 s under the next line; a doubled effect plays once; piles at one instant are turned down
+  together. Before: 3 tales clipped (bremen +3.3 dBFS). After: none, highest -0.3 dBFS, -17.3..-18.2 LUFS.
+- 30/30 check_lines --source pass; deployed fbfa7eac, live check: tales.json lists 30, 3 tales plan their 톡톡 sounds
+  with no page errors. Sent the user bremen's full mix (m4a).
+- Open: the pop-up's own paper flaps and steps are off in tales with sound.json (offer to bring them back); synth-only
+  톡톡 sounds (jingle, roll, fanfare ...) are not played; the 8 picture tales get their sound.json when their native
+  rebuild is accepted.
