@@ -2757,3 +2757,7 @@ User: "탑에 있는 라푼젤...뭔가 이상한디", "탑 위에서 만나는�
 - Open: the pop-up's own paper flaps and steps are off in tales with sound.json (offer to bring them back); synth-only
   톡톡 sounds (jingle, roll, fanfare ...) are not played; the 8 picture tales get their sound.json when their native
   rebuild is accepted.
+- Later the same day, user: "네 넣어주게요" — the pop-up's own paper (flap_up, fold_down, pat, paper_rustle; 3 dB down)
+  and footsteps (foot.pig.grass, tiptoe, scurry) play again under 톡톡's sound, about 12 and 24 dB below its effects;
+  steps inside a run of 톡톡's own footsteps are left out (16 of 323; all 968 paper sounds kept). 30/30 check_lines,
+  no clipping, deployed 8c13ffd5; sent bremen with them.
