@@ -73,12 +73,14 @@ export async function createDirector({ base, staging = {}, speakers = {} }) {
   // sound/tt/tales.json): they replace the tale's D.sound / D.loop calls. ?ownsound plays the tale's own instead.
   const ttList = Q.has('ownsound') ? [] : await fetch(new URL('sound/tt/tales.json', lib)).then((r) => (r.ok ? r.json() : [])).catch(() => []);
   const tt = ttList.includes(script.tale) ? await fetch(url('sound.json')).then((r) => (r.ok ? r.json() : null)).catch(() => null) : null;
+  const OWN = { 'paper.flap_up': 'paper', 'paper.fold_down': 'paper', 'paper.pat': 'paper', 'sm.paper_rustle': 'paper', 'foot.pig.grass': 'step', 'wg.tiptoe': 'step', 'sm.scurry': 'step' };
+  const OWN_DB = { paper: -3, step: 0 };                  // under 톡톡's effects (paper ~12 dB, steps ~24 dB below them)
   const tl = buildTimeline(script, staging);
   const plan = [];                                       // every sound of the film: { url, key, t, dur, gain, bus, loop, stop, fadeIn, fadeOut, rate }
   for (const g of tl.segs) plan.push({ url: url(g.clip), key: g.clip, t: g.t0, dur: g.dur, gain: g.line.together ? 1 / Math.sqrt(g.line.segs.length) : 1, bus: 'Voice', seg: g });
   const picks = {};
   const D = {
-    script, timeline: tl, capture: CAPTURE, flags: Q, plan, log: [], speakers, tt, ownSounds: [],
+    script, timeline: tl, capture: CAPTURE, flags: Q, plan, log: [], speakers, tt, ownSounds: [], ttSteps: [],
     /** The line with this id ('R02_walk:3'): { t0, t1, segs: [{ who, t0, t1, mouth }] }; D.S(key) the scene. */
     L: (id) => tl.byId[id] || (() => { throw new Error(`director: no line or scene "${id}" in the timeline`); })(),
     /** A time inside a line: at('R02_walk:3', 0.5) = halfway through; at(id, 's1') = the start of its 2nd seg; + offset. */
@@ -90,9 +92,12 @@ export async function createDirector({ base, staging = {}, speakers = {} }) {
     /** One effect from the sound library (sound/manifest.json) at time t. opts: gain_db (added to the catalog's), rate. */
     sound(id, t, { gain_db = 0, rate = 1, pick = null } = {}) {
       const m = manifest[id]; if (!m) throw new Error(`director: no sound "${id}" in sound/manifest.json (tools/native/copy_sounds.py)`);
-      if (tt) { D.ownSounds.push({ id, t }); return; }
+      // with 톡톡's sound (sound.json) the pop-up keeps only its own paper and footsteps, under it (user 2026-12-09:
+      // "네 넣어주게요"); a step inside a run of 톡톡's own footsteps is left out, so nobody walks twice
+      const own = tt ? OWN[id] : null;
+      if (tt && (!own || (own === 'step' && D.ttSteps.some(([a, b]) => t > a - 0.5 && t < b + 0.5)))) { D.ownSounds.push({ id, t }); return; }
       const i = pick ?? ((picks[id] = (picks[id] ?? -1) + 1) % m.files.length);
-      plan.push({ url: new URL('sound/' + m.files[i], lib).href, key: 'sound/' + m.files[i], t, dur: m.dur[i] / rate, gain: dB(m.gain_db + gain_db), bus: m.bus === 'Ambience' ? 'Ambience' : m.bus === 'Music' ? 'Music' : 'SFX', rate });
+      plan.push({ url: new URL('sound/' + m.files[i], lib).href, key: 'sound/' + m.files[i], t, dur: m.dur[i] / rate, gain: dB(m.gain_db + gain_db + (own ? OWN_DB[own] : 0)), bus: m.bus === 'Ambience' ? 'Ambience' : m.bus === 'Music' ? 'Music' : 'SFX', rate });
     },
     /** A looping bed or a music track from t0 to t1, faded in and out. */
     loop(id, t0, t1, { gain_db = 0, fadeIn = 1.5, fadeOut = 2.0 } = {}) {
@@ -181,6 +186,10 @@ export async function createDirector({ base, staging = {}, speakers = {} }) {
     }
     if (lost) console.warn(`director: ${lost} 톡톡 sounds lost their line (script changed since tools/native/tt_sound.py)`);
     if (spilled) console.info(`director: ${spilled} 톡톡 sounds left out at the end of runs longer than their gap`);
+    // 톡톡's own footsteps (step_grass, tiptoe, a sneak): runs of them, so the pop-up's steps stay out (D.sound)
+    for (const x of plan.filter((p) => p.tt && /step|tiptoe|sneak|footstep/.test(p.key)).map((p) => p.t).sort((a, b) => a - b)) {
+      const w = D.ttSteps[D.ttSteps.length - 1]; if (w && x - w[1] < 1.0) w[1] = x; else D.ttSteps.push([x, x]);
+    }
   }
 
   // ---- the page: captions, the scene tab, the two chip buttons, the start card --------------------------------------
