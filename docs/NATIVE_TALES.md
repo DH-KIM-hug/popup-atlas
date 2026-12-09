@@ -174,8 +174,10 @@ still looks off and the sounds it wished for; the common ones:
 - Some narration lines frame the place, not the person they name; a few heads are cut by the frame edge on lines
   where that person is not speaking (check_lines only checks speakers).
 - Doors in some sets are printed, so people appear at them; between sets some characters jump instead of walking.
-- With a `sound.json` a tale plays only 톡톡's sounds: the pop-up's own paper flaps and footsteps (the 26-id
-  manifest) are off unless `?ownsound`.
+- With a `sound.json` a tale plays 톡톡's music and effects and, of its own 26-id manifest, only the pop-up's paper
+  (flap_up, fold_down, pat, paper_rustle; 3 dB down) and footsteps (foot.pig.grass, tiptoe, scurry), about 12 and 24 dB
+  under 톡톡's effects; a step inside a run of 톡톡's own footsteps is left out (user 2026-12-09: "네 넣어주게요").
+  `?ownsound` plays the tale's own sounds only, as before 톡톡's.
 - lib/camera.js: a shot aimed at a character keeps following it after the next shot starts, so a character parked
   off stage pulls the lens (princess_pea worked round it in its staging). Worth fixing in lib.
 - Alternate versions in 톡톡 (byeoljubu's three doors, red_hen's three dishes) keep one version.
