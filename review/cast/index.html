@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>동화 속 종이 인형</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#153f41;background:#edf5f3;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:1280px;margin:auto;padding:20px 4% 54px}
+header,nav,.label,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1,h2,p{margin:0}h1{font-size:clamp(18px,2.1vw,26px);letter-spacing:-.055em}
+h1:before{content:"";display:inline-block;width:.9em;height:.88em;margin-right:.35em;background:#d56a44;clip-path:polygon(0 0,28% 26%,72% 26%,100% 0,97% 68%,50% 100%,3% 68%)}
+h2{font-size:clamp(23px,3vw,36px);letter-spacing:-.04em;text-align:center}
+nav{margin:24px 0 16px}
+button,select{font:inherit;color:inherit;border:0;cursor:pointer;border-radius:6px;min-height:44px;font-weight:650}
+button{background:#d8e9e6;padding:8px 16px}
+button:hover{background:#c6e1dc}button:disabled{opacity:.35;cursor:default}
+select{background:#153f41;color:white;padding:7px 12px;max-width:49%}
+.pair{display:grid;grid-template-columns:1fr 1fr;background:#fffdf6;padding:10px 14px 14px;gap:22px;position:relative;border-radius:9px;box-shadow:0 3px #ccd8cf,0 5px #fffdf6,0 7px #bacdc6}
+.pair:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:20px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#ded7c5 49%,#f4efdf 55%,transparent)}
+figure{margin:0;min-width:0}
+figcaption{text-align:center;padding:2px 0 9px;font-weight:750;font-size:15px}
+figure+figure figcaption{color:#00674e}
+img{display:block;width:100%;height:auto;aspect-ratio:118/82;object-fit:contain;border-radius:3px}
+a{display:block;background:#e6dfcf}
+.label{margin:20px 0 12px;font-size:15px;font-weight:650}
+#number{font-variant-numeric:tabular-nums;white-space:nowrap}
+#strip{display:flex;gap:8px;overflow:auto;padding:3px 2px 10px;scrollbar-width:thin}
+#strip button{position:relative;padding:0;min-width:104px;width:10%;flex-shrink:0;overflow:hidden;border:3px solid transparent}
+#strip button[aria-current=true]{border-color:#00705b}
+#strip span{position:absolute;bottom:0;left:0;border-radius:0 5px 0 0;background:#123b3be8;color:white;font-size:12px;padding:0 6px}
+#strip button[aria-current=true] span{background:#f2cd63;color:#183f3d}
+footer{margin-top:10px;font-size:14px;color:#395e5c;flex-wrap:wrap}
+@media(max-width:700px){
+ main{padding:10px 12px 28px}nav{margin:12px 0 9px}button{padding:5px 10px}nav button{font-size:20px;min-width:44px}nav span{display:none}
+ select{font-size:14px;max-width:47%}h1{font-size:17px}h2{font-size:21px}
+ .pair{grid-template-columns:1fr;gap:6px;padding:6px}.pair:after{display:none}
+ figure{position:relative}figcaption{position:absolute;bottom:5px;left:5px;background:#163e3ff2;color:white;padding:2px 8px;border-radius:4px;font-size:12px}
+ figure+figure figcaption{background:#f2cd63;color:#143b39}
+ #strip button{min-width:79px}.label{font-size:14px;margin:15px 0 6px}
+}
+</style>
+<main>
+<header><h1>동화 속 종이 인형</h1><select id="book" aria-label="동화 선택"></select></header>
+<nav aria-label="장면 이동">
+<button id="prev" aria-label="이전 장면">‹ <span>이전 장면</span></button>
+<h2 id="name"></h2>
+<button id="next" aria-label="다음 장면"><span>다음 장면</span> ›</button>
+</nav>
+<div class="pair">
+<figure><figcaption>변경 전</figcaption><a target="_blank" rel="noopener"><img alt="변경 전"></a></figure>
+<figure><figcaption>변경 후</figcaption><a target="_blank" rel="noopener"><img alt="변경 후"></a></figure>
+</div>
+<div class="label" aria-live="polite"><p id="caption"></p><p id="number"></p></div>
+<div id="strip" aria-label="장면 목록"></div>
+<footer><p id="method"></p><p>그림을 누르면 크게 열립니다.</p></footer>
+</main>
+<script>
+const books = [{"id": "frog_prince", "name": "개구리 왕자", "count": 16, "pick": 2, "captions": ["금공을 든 공주", "말하는 공주 (가까이)", "공을 높이 던지는 공주", "엉엉 우는 공주 (가까이)", "샘가에 주저앉은 공주", "물에서 나온 개구리 (가까이)", "개구리와 공주의 약속", "성으로 달려가는 공주", "혼자 남은 개구리", "문턱을 넘어온 개구리 (가까이)", "팔짱 끼고 돌아선 공주", "걸어 들어오는 임금님", "임금님과 공주", "식탁 위에서 빵 먹는 개구리", "왕자 (가까이)", "공놀이하는 공주와 왕자"], "recorded": false}, {"id": "ant_grasshopper", "name": "개미와 베짱이", "count": 16, "pick": 1, "captions": ["줄지어 곡식을 나르는 개미들", "풀잎에 누운 베짱이", "노래하는 베짱이 (가까이)", "곡식을 번쩍 든 개미들 (개미 눈높이)", "\"우린 겨울 준비해야 해!\" 개미들", "잎 우산을 든 개미들", "흠뻑 젖은 베짱이, 에취!", "도토리를 굴리는 개미들", "목도리와 털모자를 쓴 개미들", "눈길을 걷는 베짱이", "\"먹을 것 좀 나눠 줄 수 있니?\" (베짱이 가까이)", "\"여름엔 뭘 했니?\" (개미 가까이)", "아기 개미", "수프를 마시는 베짱이", "겨울 음악회", "함께 곡식을 나르는 베짱이"], "recorded": false}, {"id": "goldilocks", "name": "골디락스와 곰 세 마리", "count": 16, "pick": 2, "captions": ["식탁 앞의 곰 세 식구", "아빠 곰 (가까이)", "숲으로 나가는 곰 가족 (걷기)", "숲길을 걷는 골디락스", "골디락스 (가까이): 저기 통나무집이 있어요", "문을 두드리는 골디락스 (뒷모습)", "펄펄 너무 뜨거워요", "큰 의자 위, 다리가 달랑달랑", "의자가 부서져 엉덩방아", "큰 침대에 누운 골디락스", "엄마 곰 (가까이)", "우는 아기 곰", "아기 곰을 안아 주는 엄마 곰", "눈이 마주친 골디락스와 곰 세 마리", "거실에 모인 넷: 괜찮아", "아기 곰과 골디락스: 우리 친구 하자"], "recorded": false}, {"id": "elves_shoemaker", "name": "구두장이와 요정", "count": 16, "pick": 1, "captions": ["가게로 걸어 들어오는 구두장이", "구두장이 (가까이)", "침대에서 잠든 구두장이", "구두를 들고 살펴보는 구두장이", "아내 (가까이)", "손님 신사 (가까이)", "손님 아주머니와 할아버지", "선반 앞의 구두장이 (뒷모습)", "옷 뒤에 숨은 부부", "쪼르르 들어오는 요정들", "탁자에서 구두 짓는 요정들", "뜨개질하는 아내", "깜짝 놀란 요정 (가까이)", "새 옷 입고 노래하는 요정들", "의자를 넘으며 춤추는 요정들", "창가에서 손 흔드는 부부"], "recorded": false}, {"id": "kkultteok", "name": "구름 공장", "count": 16, "pick": 1, "captions": ["다현 (가까이)", "킁킁 냄새 맡는 꿀떡이", "쪼르르 달려가는 꿀떡이", "언덕을 오르는 아이들", "언덕 위의 아이들과 꿀떡이", "문틈에 코를 넣는 꿀떡이", "이현 (가까이)", "강아지 구름과 코를 맞댄 꿀떡이", "단추를 누르는 은우", "물 마시는 먹구름들", "아기 먹구름 (가까이)", "아기 먹구름을 쓰다듬는 은우", "꼭 껴안은 아이들", "물웅덩이에서 뛰는 은우와 꿀떡이", "하얗게 변한 아기 구름", "이불 속의 아이들"], "recorded": false}, {"id": "red_car", "name": "나의 빨간 자동차", "count": 16, "pick": 1, "captions": ["자동차를 꼭 쥔 이현이", "\"어! 나비다!\" 이현이 (가까이)", "나비를 따라 달리는 이현이", "자동차를 놓친 이현이", "우는 이현이 (가까이)", "빨간 자동차 (가까이)", "경찰차 (가까이)", "두 손 든 도둑 장난감들", "소방차 (가까이)", "구급차 문이 열리고 인형들이 내림", "나란히 달리는 네 친구", "지친 빨간 자동차", "견인차와 고리에 걸린 빨간 자동차", "\"와아!\" 이현이 (가까이)", "자동차를 품에 안은 이현이", "침대의 이현이와 빨간 자동차"], "recorded": false}, {"id": "beauty_beast", "name": "미녀와 야수", "count": 16, "pick": 1, "captions": ["한자리에 모인 가족", "시골집으로 걸어가는 가족", "벨 (가까이)", "빗자루질하는 벨", "언니들 (가까이)", "아버지 (가까이)", "눈보라 속, 말을 탄 아버지", "의자에서 잠든 아버지", "야수가 나타남", "야수 (가까이)", "아버지의 손을 잡은 벨", "침대에 누워 책을 펼친 벨", "식탁에 마주 앉은 벨과 야수", "샘가에 누운 야수와 무릎 꿇은 벨", "왕자 (가까이)", "손을 잡고 빙글빙글"], "recorded": false}, {"id": "ugly_duckling", "name": "미운 아기 오리", "count": 16, "pick": 1, "captions": ["둥지에서 알을 품는 엄마 오리", "갓 나온 노란 아기 오리 넷", "알껍데기 모자를 쓴 회색 아기 오리", "엄마 오리 (가까이)", "물장구치는 아기 오리들", "마당으로 뒤뚱뒤뚱 걸어오는 아기 오리", "수탉 (가까이)", "눈물을 흘리는 아기 오리", "아기 오리를 안아 주는 엄마 오리", "늪의 기러기들", "하늘을 올려다보는 어린 새", "농부 할아버지와 얼음에 붙은 어린 새", "고양이 (가까이)", "할머니 집, 모두 깔깔", "날개를 활짝 편 어린 새", "백조가 된 아기 오리와 백조들"], "recorded": false}, {"id": "snow_white", "name": "백설공주", "count": 16, "pick": 3, "captions": ["창가의 백설공주", "거울 앞의 왕비", "화난 왕비 (가까이)", "사냥꾼과 성을 떠나는 백설공주", "숲속의 사냥꾼과 백설공주", "숲을 달리는 백설공주", "작은 집 앞의 백설공주", "작은 의자에 앉은 백설공주", "작은 침대에 누운 백설공주", "등불을 들고 돌아온 난쟁이들", "난쟁이 (가까이)", "난쟁이들과 백설공주의 약속", "사과 할머니", "유리관의 백설공주와 난쟁이들", "왕자", "깡충깡충 뛰는 난쟁이들"], "recorded": false}, {"id": "byeoljubu", "name": "별주부전", "count": 16, "pick": 1, "captions": ["아픈 용왕님 (가까이)", "잉어 의원 (가까이)", "뽐내는 문어", "토끼 그림을 든 자라", "갈매기", "산길을 오르는 자라 (걷기)", "다람쥐", "멧돼지", "바위 뒤에서 나온 토끼", "토끼를 업고 바다 속으로", "문지기 게", "벌러덩 넘어진 토끼", "바위 위의 토끼와 자라", "바닷가에 엎드린 자라", "산신령", "웃음이 돌아온 용궁"], "recorded": false}, {"id": "bremen", "name": "브레멘 음악대", "count": 16, "pick": 1, "captions": ["당나귀 (가까이)", "방앗간 주인", "길을 걷는 당나귀", "혀를 내민 강아지", "담장 위의 고양이", "친구들 곁에 선 고양이", "지붕 위의 닭", "친구 넷이 모였어요", "노래 연습", "탑 쌓기", "도둑 두목", "달아나는 도둑들", "짚더미에서 자는 당나귀", "당나귀의 뒷발차기", "폴짝폴짝 뛰는 친구들", "아침의 당나귀"], "recorded": false}, {"id": "red_hood", "name": "빨간 모자", "count": 16, "pick": 1, "captions": [], "recorded": false}, {"id": "red_hen", "name": "빨간 암탉", "count": 16, "pick": 1, "captions": [], "recorded": false}, {"id": "lion_mouse", "name": "사자와 생쥐", "count": 16, "pick": 2, "captions": ["나무 그늘에서 낮잠 자는 사자", "사자 얼굴과 콧방울 (가까이)", "산책 나온 생쥐", "앞발을 발견한 생쥐", "갈기 위에 올라간 생쥐", "앞발로 꼬리를 누른 사자", "하품하는 사자", "두 손 모은 생쥐 (가까이)", "껄껄 웃는 사자", "풀숲으로 달려가는 생쥐", "그물에 걸려 버둥대는 사자", "슬프게 우는 사자 (가까이)", "그물을 갉는 생쥐", "고마워하는 사자와 생쥐", "생쥐를 태우고 달리는 사자", "신난 생쥐 (가까이)"], "recorded": false}, {"id": "cinderella", "name": "신데렐라", "count": 17, "pick": 3, "captions": ["재를 쓰는 신데렐라", "새엄마와 두 언니가 들어옴", "새엄마 (가까이)", "놀리는 두 언니", "언니 머리를 땋아 주는 신데렐라", "혼자 우는 신데렐라", "요정 대모 (가까이)", "텃밭으로 걸어가는 둘", "하얀 말 여섯 마리", "마부와 시종", "은빛 드레스의 신데렐라", "왕자님 (가까이)", "춤추는 둘", "달려 나가는 신데렐라", "유리 구두를 줍는 왕자님", "구두가 쏙 맞는 순간", "언니들을 안아 주는 신데렐라"], "recorded": false}, {"id": "fox_crane", "name": "여우와 두루미", "count": 16, "pick": 1, "captions": ["여우 (가까이)", "두루미 (가까이)", "초대장을 가져오는 여우와 마중 나온 두루미", "폴짝 뛰는 두루미", "콧노래를 부르며 수프를 끓이는 여우", "납작 접시를 든 여우", "접시를 콕콕 쪼는 두루미", "접시를 핥는 여우", "터덜터덜 돌아가는 두루미", "총총 달려가는 여우", "코가 병에 낀 여우", "엉덩방아를 찧은 여우", "긴 병으로 먹는 두루미", "뒤뚱뒤뚱 걸어오는 오리", "미안해하는 여우", "다 함께 먹는 잔치"], "recorded": false}, {"id": "princess_pea", "name": "완두콩 공주", "count": 16, "pick": 1, "captions": ["부두에 선 왕자 (가까이)", "배에 훌쩍 올라타는 왕자", "한숨 쉬는 왕자", "성문을 두드리는 공주 (뒷모습)", "등불을 들고 나온 왕과 왕비", "왕 (가까이)", "\"저는 진짜 공주예요!\" 비에 젖은 공주", "찡긋하는 왕비 (가까이)", "두리번두리번 살금살금 걷는 왕비", "사다리를 오르는 공주", "높은 침대에 누운 공주", "하품하는 공주", "공주를 꼬옥 안아 주는 왕비", "기뻐서 폴짝 뛰는 왕자", "손을 꼭 잡은 왕자와 공주", "안녕! (네 사람)"], "recorded": false}, {"id": "magic_jar", "name": "요술 항아리", "count": 16, "pick": 1, "captions": ["괭이를 메고 밭으로 가는 농부", "땀 흘리며 괭이질하는 농부 (가까이)", "고개를 갸웃하는 농부", "엉덩방아를 찧은 농부와 항아리", "항아리를 두드려 보는 아내", "\"어머나!\" 놀란 아내", "깡충깡충 뛰는 아이들과 강아지, 농부", "부자 (가까이)", "대문 앞의 농부와 부자", "항아리를 안고 달리는 부자", "금 더미에 파묻힌 부자", "항아리를 들여다보는 아버지", "서로 진짜라고 우기는 아버지들", "항아리를 번쩍 든 부자", "아들의 어깨를 토닥이는 아버지", "다 함께 잔치"], "recorded": false}, {"id": "unicorn", "name": "유니콘을 찾아서", "count": 16, "pick": 2, "captions": ["언덕 위의 다현", "\"진짜 유니콘을 만나고 싶어요\" (말하는 다현)", "꽃을 줍는 다현", "언덕을 오르는 다현 (걷기)", "구름 섬에서 훌쩍이는 양", "다현 품에 안긴 양", "구름 길을 걷는 다현과 양", "아픈 사슴", "가시를 뽑는 다현", "사슴의 작은 뿔", "배고픈 말", "간식을 먹는 말", "터벅터벅 걷는 다현", "다가오는 유니콘", "\"나는 계속 여기 있었어\" (유니콘)", "유니콘을 꼭 안은 다현"], "recorded": false}, {"id": "magpie", "name": "은혜 갚은 까치", "count": 16, "pick": 1, "captions": ["먼 길을 떠나는 선비 (걷기)", "까치 소리에 놀란 선비", "둥지 위의 엄마 까치", "소나무를 오르는 구렁이", "\"안 돼!\" 나서는 선비 (가까이)", "활시위를 당기는 선비", "고맙다고 인사하는 까치 부부", "짹짹 노래하는 아기 까치들", "외딴집 여인과 선비", "치마 밑으로 꼬리가 삐죽", "방 안에 앉아 비는 선비", "달밤 둥지의 까치 가족", "머리로 종을 치는 까치들", "구렁이로 변한 여인", "까치에게 물을 먹여 주는 선비", "다시 만난 가족"], "recorded": false}, {"id": "little_mermaid", "name": "인어공주", "count": 16, "pick": 1, "captions": ["바다 밑 궁전의 할머니와 언니들", "막내 인어공주 (가까이)", "할머니 (가까이)", "위로 헤엄쳐 오르는 인어공주", "물 밖으로 고개를 내민 인어공주", "왕자님을 받쳐 든 인어공주", "모래밭에 누운 왕자님", "하얀 옷 아가씨 (가까이)", "할머니 곁에 앉은 인어공주", "바다 마녀 (가까이)", "계단에서 약을 마시는 인어공주", "계단을 내려오는 왕자님과 다리가 생긴 인어공주", "정원을 걷는 두 사람", "춤추는 두 사람", "머리가 짧아진 언니들", "바닷바람이 된 인어공주 (작별)"], "recorded": false}, {"id": "sleeping_beauty", "name": "잠자는 숲속의 공주", "count": 16, "pick": 1, "captions": ["왕과 왕비, 요람의 아기", "요람을 둘러싼 여섯 요정", "늙은 요정 (가까이)", "막내 요정 (가까이)", "빨강 요정의 축복", "왕과 왕비 (가까이)", "계단을 오르는 공주", "공주와 물레 앞의 할머니", "졸린 공주 (가까이)", "침대에 누운 공주, 잠든 왕과 왕비, 강아지", "할아버지와 왕자", "왕자 (가까이) \"쉿\"", "잠든 요리사와 꼬마 요리사", "무릎 꿇은 왕자와 눈을 뜬 공주", "늙은 요정 (가까이) \"고마워\"", "모두 손을 흔들며 인사"], "recorded": false}, {"id": "gingerbread", "name": "진저브레드맨", "count": 16, "pick": 1, "captions": ["부엌의 할머니와 할아버지", "할머니 (가까이)", "할아버지 (가까이)", "쟁반 위의 진저브레드맨 (꾸미기 끝)", "오븐에서 뛰어나온 진저브레드맨", "마당: 쫓아가는 할머니와 할아버지", "탈곡하는 사람들", "\"달려라 달려\" 진저브레드맨", "풀 베는 사람들", "소", "돼지", "긴 줄", "나무 아래 누운 여우", "기지개 켜는 여우", "여우에게 잡힌 진저브레드맨 (한 입)", "숲가에서 헐떡이는 사람들"], "recorded": false}, {"id": "kongjwi", "name": "콩쥐팥쥐", "count": 16, "pick": 3, "captions": ["새엄마 (가까이)", "마당을 쓰는 콩쥐", "검은 소 (가까이)", "밭을 가는 소", "물동이를 든 콩쥐", "울상이 된 콩쥐", "폴짝 나타난 두꺼비", "구멍을 막은 두꺼비", "콕콕 쪼는 참새들", "손을 흔드는 콩쥐 (가까이)", "선녀 (가까이)", "징검다리를 건너는 콩쥐", "부채 뒤의 새엄마와 팥쥐", "꽃신을 내미는 원님", "신부 콩쥐와 원님", "떡을 나눠 먹는 모두"], "recorded": false}, {"id": "night_before", "name": "크리스마스 전날 밤", "count": 16, "pick": 1, "captions": ["이불 속에서 잠든 아이들과 엄마", "머릿수건 쓴 엄마와 잠 모자 쓴 나", "쿵쾅 소리에 깬 나", "창가로 달려가는 나", "창밖을 내다보는 나", "썰매를 몰고 온 산타와 순록들", "순록 이름을 부르는 산타 (가까이)", "지붕 위의 썰매와 순록 여덟 마리", "굴뚝에서 내려온 산타", "산타 할아버지의 모습 (온몸)", "등에 진 장난감 꾸러미", "반짝이는 눈 (얼굴 가까이)", "산타와 나", "웃음이 난 나 (가까이)", "코 옆에 손가락을 댄 산타", "달 앞을 날아가는 썰매"], "recorded": false}, {"id": "rabbit", "name": "토끼와 거북이", "count": 16, "pick": 1, "captions": ["엉금엉금 걷는 거북이", "거북이 (가까이)", "깡충깡충 토끼가 와요", "토끼 (가까이)", "\"느림보야\" 놀리는 토끼", "초대장을 받은 친구들", "응원석의 친구들", "귀를 쭉~", "목을 쭉~", "너구리 심판과 북", "폴짝폴짝 달리는 토끼", "낮잠 자는 토끼와 부엉이", "꿈속의 당근", "돌멩이를 넘는 거북이", "벌떡 일어난 토끼", "금메달을 건 거북이"], "recorded": false}, {"id": "hansel", "name": "헨젤과 그레텔", "count": 16, "pick": 2, "captions": ["새엄마와 문 뒤에서 엿듣는 헨젤", "조약돌을 주운 헨젤 (가까이)", "숲으로 걸어 들어가는 셋", "빵 부스러기를 떨어뜨리며 걷는 헨젤과 그레텔", "산딸기를 먹는 둘", "나무 밑에서 잠든 둘과 떠나는 아빠", "무서워하는 그레텔 (가까이)", "빵 부스러기를 먹은 작은 새", "과자 집에서 나온 마녀", "열쇠를 든 그레텔과 새장 속 헨젤", "쾅! 깜짝 놀란 마녀와 날아가는 모자", "빗자루를 타고 날아가는 마녀", "흰 오리 (가까이)", "오리 등에 탄 둘", "두 아이를 안고 빙글빙글 도는 아빠", "미안해하는 아빠 (가까이)"], "recorded": false}, {"id": "nutcracker", "name": "호두까기 인형", "count": 16, "pick": 1, "captions": ["대부님을 반기는 클라라와 프리츠", "문 앞의 대부님", "선물 상자 앞의 세 사람", "상자에서 나온 호두까기 인형", "턱이 빠진 인형, 놀란 클라라와 프리츠", "파란 손수건을 맨 인형", "인형을 안고 가는 클라라", "바구니의 인형, 의자에서 잠든 클라라", "깨어난 인형 \"클라라, 나야!\"", "생쥐 왕 (가까이)", "줄 맞춰 선 병정들과 인형", "슬리퍼가 톡, 생쥐들과 인형과 클라라", "왕자가 된 인형", "손잡고 다리를 건너는 왕자와 클라라", "춤추는 요정", "아침, 클라라와 호두까기 인형"], "recorded": false}, {"id": "frog", "name": "황소와 개구리", "count": 16, "pick": 1, "captions": ["기지개 켜는 아기 개구리들", "엄마 개구리 (가까이)", "풀밭으로 폴짝폴짝", "멈춰 선 아기 개구리들", "황소의 뿔", "커다란 황소", "\"괴물을 봤어요!\" 아기 개구리", "\"흥, 얼마나 컸는데?\" 엄마 개구리", "배가 볼록해진 엄마", "양만큼 커진 엄마", "풍선처럼 날아가는 엄마", "어지러운 엄마", "몸을 낮춘 황소", "쿵! 뛰지 못한 황소", "삼촌 개구리", "노래하는 개구리 가족"], "recorded": false}, {"id": "heungbu", "name": "흥부와 놀부", "count": 16, "pick": 2, "captions": ["인사하는 흥부네 가족", "콧방귀 뀌는 놀부 (가까이)", "밥을 청하는 흥부", "화난 형수 (가까이)", "주걱을 휘두르는 형수", "빈손으로 돌아가는 흥부 (걷기)", "둥지의 아기 제비들", "아기 제비를 감싼 흥부", "지붕 위를 도는 제비 가족", "박씨를 심은 흥부", "톱질하는 흥부 부부", "천을 감는 놀부 (가까이)", "도깨비", "고개 숙인 놀부", "손을 꼭 잡은 형제", "둘러앉은 저녁 밥상"], "recorded": false}, {"id": "sun_wind", "name": "해와 바람", "count": 6, "pick": 1, "captions": [], "recorded": true}, {"id": "three_pigs", "name": "아기 돼지 삼형제", "count": 9, "pick": 1, "captions": [], "recorded": true}, {"id": "witch_candy", "name": "사탕 마녀의 핼러윈", "count": 8, "pick": 1, "captions": [], "recorded": true}, {"id": "sunmoon", "name": "해님 달님", "count": 11, "pick": 1, "captions": [], "recorded": true}, {"id": "wolf_goats", "name": "늑대와 일곱 아기염소", "count": 10, "pick": 1, "captions": [], "recorded": true}, {"id": "patjuk", "name": "팥죽할멈과 호랑이", "count": 8, "pick": 1, "captions": [], "recorded": true}, {"id": "turnip", "name": "커다란 순무", "count": 10, "pick": 1, "captions": [], "recorded": true}, {"id": "rapunzel", "name": "라푼젤", "count": 12, "pick": 1, "captions": [], "recorded": true}];
+const el = id => document.getElementById(id);
+const select = el('book'), strip = el('strip');
+let book, index;
+for(const item of books) select.add(new Option(item.name,item.id));
+function link(id,n){return '#'+id+'/'+n}
+function display(){
+ const [id,n]=location.hash.slice(1).split('/');
+ const b=books.find(v=>v.id===id)||books.find(v=>v.id==='cinderella');
+ index=Math.max(1,Math.min(b.count,parseInt(n,10)||b.pick));
+ const src=(side,num)=>b.id+'/'+side+num+'.webp';
+ if(b!==book){
+  book=b;select.value=b.id;el('name').textContent=b.name;
+  document.title=b.name+' · 동화 속 종이 인형';
+  el('method').textContent=b.recorded?'기존 그림을 접힌 종이 모형에 입혔습니다.':'입체 종이 인형으로 바꾼 장면입니다.';
+  strip.replaceChildren();
+  for(let i=1;i<=b.count;i++){
+   const button=document.createElement('button');
+   button.setAttribute('aria-label',i+'번째 장면');
+   button.innerHTML='<img loading="lazy" alt="" src="'+src('after',i)+'"><span>'+i+'</span>';
+   button.onclick=()=>location.hash=link(b.id,i);
+   strip.append(button);
+  }
+ }
+ for(const [i,a] of document.querySelectorAll('.pair a').entries()){
+  a.href=src(i?'after':'before',index);
+  a.firstElementChild.src=a.href;
+ }
+ el('caption').textContent=b.captions[index-1]||'장면 '+index;
+ el('number').textContent=index+' / '+b.count;
+ el('prev').disabled=index===1;el('next').disabled=index===b.count;
+ const active=strip.children[index-1];
+ for(const btn of strip.children)btn.setAttribute('aria-current',String(btn===active));
+ strip.scrollLeft=active.offsetLeft-strip.offsetLeft-(strip.clientWidth-active.offsetWidth)/2;
+}
+select.onchange=()=>location.hash=link(select.value,books.find(b=>b.id===select.value).pick);
+el('prev').onclick=()=>location.hash=link(book.id,index-1);
+el('next').onclick=()=>location.hash=link(book.id,index+1);
+addEventListener('keydown',e=>{
+ if(e.target===select)return;
+ if(e.key==='ArrowLeft')el('prev').click();
+ if(e.key==='ArrowRight')el('next').click();
+});
+addEventListener('hashchange',display);display();
+</script>
+</html>
