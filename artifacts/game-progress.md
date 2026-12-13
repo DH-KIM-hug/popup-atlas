@@ -2761,3 +2761,20 @@ User: "탑에 있는 라푼젤...뭔가 이상한디", "탑 위에서 만나는�
   and footsteps (foot.pig.grass, tiptoe, scurry) play again under 톡톡's sound, about 12 and 24 dB below its effects;
   steps inside a run of 톡톡's own footsteps are left out (16 of 323; all 968 paper sounds kept). 30/30 check_lines,
   no clipping, deployed 8c13ffd5; sent bremen with them.
+
+## 2026-12-13 — the owl is heard, backgrounds under every scene, the pop-up's own effects mixed in (commit 78609334)
+
+- User: "부엉이 부엉부엉 울때 ... 부엉이 소리가 들린다던지 그런게 하나도 없네?" — 톡톡 starts such sounds with the line,
+  where the narration hides them (bremen, hansel), or has none (snow_white, rabbit). tt_sound.py now puts a sound the
+  narration names (부엉부엉, 꼬끼오, 멍멍, 짹짹, 댕댕, 첨벙, 휘잉 ...) right after the word, overlapping the next line
+  (user: "쉬지 않고 겹치게"), from 톡톡's files: 21 moved, 44 added, 23 already in place. No 톡톡 file for 까악 (magpie).
+- User: "팝업 자체의 배경음도 넣어야할거같은데" — 톡톡's place beds run to the scene's end (93 lengthened); night
+  scenes without one get crickets (2; none in snowy tales).
+- User: "효과음 좀 섞여도되지 않나..?" / "동시에 나오는 곳은 조정해야지.. 문소리 같은건 그런데 나머진 다 넣어줘" — the
+  pop-up's own sounds play under 톡톡's, all but its music; an own effect within 0.3 s of a 톡톡 effect (or 1 s of the
+  same kind) is left out. About 180 left out over 30 tales, plus the music.
+- check_lines --source 30/30 (lion_mouse and red_car failed once while the 톡톡 session was editing them, then passed
+  unchanged); no clipping (highest -0.24 dBFS); deployed and checked live. Sent owl_and_named_sounds.m4a (6 moments).
+- A fleet agent from 2026-12-08 ("Build native bremen") finished today and had edited lib/director.js (foldCast from
+  cast/fold.js, uncommitted). It overwrote my first bed edit once; I re-applied it and committed director.js without
+  its two foldCast lines (they stay in the working tree for Tuesday's character work).
