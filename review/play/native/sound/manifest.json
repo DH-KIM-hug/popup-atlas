@@ -1,0 +1,414 @@
+{
+ "amb.breeze": {
+  "files": [
+   "amb_breeze_grass_1.mp3"
+  ],
+  "dur": [
+   30.0
+  ],
+  "gain_db": 0,
+  "bus": "Ambience",
+  "loop": true,
+  "source": [
+   "game/audio/sfx/amb_breeze_grass_1.ogg"
+  ]
+ },
+ "amb.birds_day": {
+  "files": [
+   "amb_birds_day_1.mp3"
+  ],
+  "dur": [
+   28.5
+  ],
+  "gain_db": -2,
+  "bus": "Ambience",
+  "loop": true,
+  "source": [
+   "game/audio/sfx/amb_birds_day_1.ogg"
+  ]
+ },
+ "amb.gust": {
+  "files": [
+   "amb_gust_1.mp3",
+   "amb_gust_2.mp3"
+  ],
+  "dur": [
+   3.83,
+   2.345
+  ],
+  "gain_db": -2,
+  "bus": "Ambience",
+  "loop": false,
+  "source": [
+   "game/audio/sfx/amb_gust_1.ogg",
+   "game/audio/sfx/amb_gust_2.ogg"
+  ]
+ },
+ "spk.bird_finch": {
+  "files": [
+   "spk_bird_finch_1.mp3"
+  ],
+  "dur": [
+   2.555
+  ],
+  "gain_db": -5,
+  "bus": "Ambience",
+  "loop": false,
+  "source": [
+   "game/audio/sfx/spk_bird_finch_1.ogg"
+  ]
+ },
+ "spk.bird_robin": {
+  "files": [
+   "spk_bird_robin_1.mp3"
+  ],
+  "dur": [
+   2.575
+  ],
+  "gain_db": -4,
+  "bus": "Ambience",
+  "loop": false,
+  "source": [
+   "game/audio/sfx/spk_bird_robin_1.ogg"
+  ]
+ },
+ "foot.pig.grass": {
+  "files": [
+   "foot_pig_grass_1.mp3",
+   "foot_pig_grass_2.mp3",
+   "foot_pig_grass_3.mp3",
+   "foot_pig_grass_4.mp3"
+  ],
+  "dur": [
+   0.545,
+   0.545,
+   0.545,
+   0.545
+  ],
+  "gain_db": -16,
+  "bus": "SFX",
+  "loop": false,
+  "source": [
+   "game/audio/sfx/foot_pig_grass_1.ogg",
+   "game/audio/sfx/foot_pig_grass_2.ogg",
+   "game/audio/sfx/foot_pig_grass_3.ogg",
+   "game/audio/sfx/foot_pig_grass_4.ogg"
+  ]
+ },
+ "ui.pop": {
+  "files": [
+   "ui_pop_toy_1.mp3"
+  ],
+  "dur": [
+   1.0
+  ],
+  "gain_db": -10,
+  "bus": "SFX",
+  "loop": false,
+  "source": [
+   "game/audio/sfx/ui_pop_toy_1.ogg"
+  ]
+ },
+ "wc.bubble": {
+  "files": [
+   "wc_bubble_1.mp3"
+  ],
+  "dur": [
+   0.1891
+  ],
+  "gain_db": -10,
+  "bus": "SFX",
+  "loop": false,
+  "source": [
+   "game/audio/sfx/wc_bubble_1.wav"
+  ]
+ },
+ "wc.boing": {
+  "files": [
+   "wc_boing_1.mp3"
+  ],
+  "dur": [
+   0.32
+  ],
+  "gain_db": -10,
+  "bus": "SFX",
+  "loop": false,
+  "source": [
+   "game/audio/sfx/wc_boing_1.wav"
+  ]
+ },
+ "tn.squeak": {
+  "files": [
+   "tn_squeak.mp3"
+  ],
+  "dur": [
+   0.1231
+  ],
+  "gain_db": -8,
+  "bus": "SFX",
+  "loop": false,
+  "source": [
+   "game/audio/sfx/tn_squeak.mp3"
+  ]
+ },
+ "rp.slide": {
+  "files": [
+   "rp_slide.mp3"
+  ],
+  "dur": [
+   0.75
+  ],
+  "gain_db": -10,
+  "bus": "SFX",
+  "loop": false,
+  "source": [
+   "game/audio/sfx/rp_slide.mp3"
+  ]
+ },
+ "house.brick_hold": {
+  "files": [
+   "house_brick_hold_thud_1.mp3"
+  ],
+  "dur": [
+   0.585
+  ],
+  "gain_db": -9,
+  "bus": "SFX",
+  "loop": false,
+  "source": [
+   "game/audio/sfx/house_brick_hold_thud_1.ogg"
+  ]
+ },
+ "wolf.flop": {
+  "files": [
+   "wolf_flop_1.mp3"
+  ],
+  "dur": [
+   1.26
+  ],
+  "gain_db": -6,
+  "bus": "SFX",
+  "loop": false,
+  "source": [
+   "game/audio/sfx/wolf_flop_1.ogg"
+  ]
+ },
+ "build.brick": {
+  "files": [
+   "build_brick_thunk_1.mp3",
+   "build_brick_thunk_2.mp3",
+   "build_brick_thunk_3.mp3"
+  ],
+  "dur": [
+   0.545,
+   0.52,
+   0.525
+  ],
+  "gain_db": -8,
+  "bus": "SFX",
+  "loop": false,
+  "source": [
+   "game/audio/sfx/build_brick_thunk_1.ogg",
+   "game/audio/sfx/build_brick_thunk_2.ogg",
+   "game/audio/sfx/build_brick_thunk_3.ogg"
+  ]
+ },
+ "sm.scurry": {
+  "files": [
+   "sm_scurry_1.mp3"
+  ],
+  "dur": [
+   0.66
+  ],
+  "gain_db": -10,
+  "bus": "SFX",
+  "loop": false,
+  "source": [
+   "game/audio/sfx/sm_scurry_1.wav"
+  ]
+ },
+ "tn.rustle": {
+  "files": [
+   "tn_rustle.mp3"
+  ],
+  "dur": [
+   3.7966
+  ],
+  "gain_db": -8,
+  "bus": "SFX",
+  "loop": false,
+  "source": [
+   "game/audio/sfx/tn_rustle.mp3"
+  ]
+ },
+ "wg.snore": {
+  "files": [
+   "wg_snore.mp3"
+  ],
+  "dur": [
+   1.7103
+  ],
+  "gain_db": -10,
+  "bus": "SFX",
+  "loop": false,
+  "source": [
+   "game/audio/sfx/wg_snore.mp3"
+  ]
+ },
+ "wg.tiptoe": {
+  "files": [
+   "wg_tiptoe.mp3"
+  ],
+  "dur": [
+   5.0
+  ],
+  "gain_db": -14,
+  "bus": "SFX",
+  "loop": false,
+  "source": [
+   "game/audio/sfx/wg_tiptoe.mp3"
+  ]
+ },
+ "wg.pop": {
+  "files": [
+   "wg_pop.mp3"
+  ],
+  "dur": [
+   0.5535
+  ],
+  "gain_db": -8,
+  "bus": "SFX",
+  "loop": false,
+  "source": [
+   "game/audio/sfx/wg_pop.mp3"
+  ]
+ },
+ "sm.paper_rustle": {
+  "files": [
+   "sm_paper_rustle_1.mp3"
+  ],
+  "dur": [
+   0.6
+  ],
+  "gain_db": -12,
+  "bus": "SFX",
+  "loop": false,
+  "source": [
+   "game/audio/sfx/sm_paper_rustle_1.wav"
+  ]
+ },
+ "music.home": {
+  "files": [
+   "music_home_1.mp3"
+  ],
+  "dur": [
+   38.4
+  ],
+  "gain_db": 0,
+  "bus": "Music",
+  "loop": true,
+  "source": [
+   "game/audio/music/music_home_1.ogg"
+  ]
+ },
+ "music.wolf": {
+  "files": [
+   "music_wolf_1.mp3"
+  ],
+  "dur": [
+   31.36
+  ],
+  "gain_db": 0,
+  "bus": "Music",
+  "loop": true,
+  "source": [
+   "game/audio/music/music_wolf_1.ogg"
+  ]
+ },
+ "music.build": {
+  "files": [
+   "music_build_1.mp3"
+  ],
+  "dur": [
+   34.7626
+  ],
+  "gain_db": 0,
+  "bus": "Music",
+  "loop": true,
+  "source": [
+   "game/audio/music/music_build_1.ogg"
+  ]
+ },
+ "paper.flap_up": {
+  "files": [
+   "flap_up_1.mp3",
+   "flap_up_2.mp3",
+   "flap_up_3.mp3",
+   "flap_up_4.mp3",
+   "flap_up_5.mp3",
+   "flap_up_6.mp3"
+  ],
+  "dur": [
+   0.1737,
+   0.1324,
+   0.1468,
+   0.1731,
+   0.1396,
+   0.1469
+  ],
+  "gain_db": -8,
+  "bus": "SFX",
+  "loop": false,
+  "source": [
+   "game/audio/paper/flap_up_1.wav",
+   "game/audio/paper/flap_up_2.wav",
+   "game/audio/paper/flap_up_3.wav",
+   "game/audio/paper/flap_up_4.wav",
+   "game/audio/paper/flap_up_5.wav",
+   "game/audio/paper/flap_up_6.wav"
+  ]
+ },
+ "paper.fold_down": {
+  "files": [
+   "fold_down_1.mp3",
+   "fold_down_2.mp3",
+   "fold_down_3.mp3",
+   "fold_down_4.mp3"
+  ],
+  "dur": [
+   0.2007,
+   0.2431,
+   0.2025,
+   0.2077
+  ],
+  "gain_db": -8,
+  "bus": "SFX",
+  "loop": false,
+  "source": [
+   "game/audio/paper/fold_down_1.wav",
+   "game/audio/paper/fold_down_2.wav",
+   "game/audio/paper/fold_down_3.wav",
+   "game/audio/paper/fold_down_4.wav"
+  ]
+ },
+ "paper.pat": {
+  "files": [
+   "pat_1.mp3",
+   "pat_2.mp3",
+   "pat_3.mp3"
+  ],
+  "dur": [
+   0.0978,
+   0.0682,
+   0.0731
+  ],
+  "gain_db": -8,
+  "bus": "SFX",
+  "loop": false,
+  "source": [
+   "game/audio/paper/pat_1.wav",
+   "game/audio/paper/pat_2.wav",
+   "game/audio/paper/pat_3.wav"
+  ]
+ }
+}

@@ -1,0 +1,1259 @@
+{
+ "tale": "princess_pea",
+ "title": "완두콩 공주",
+ "source": "톡톡 동화극장 tales/princess_pea/read_script_el.json (voices: audio/el/princess_pea/)",
+ "gaps": {
+  "line": 0.7,
+  "scene": 1.5,
+  "seg": 0.12
+ },
+ "envHz": 30,
+ "scenes": [
+  {
+   "key": "R01_search",
+   "card": "진짜 공주를 찾아서",
+   "set": "pp_bg_room_day",
+   "enter": [
+    "lands:set",
+    "boat:set",
+    "queen:at:410,505:smile",
+    "prince:at:300,505:sigh",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R01_search:1",
+     "text": "옛날에 진짜 공주와 결혼하고 싶은 왕자가 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "옛날에 진짜 공주와 결혼하고 싶은 왕자가 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, once upon a time]",
+       "clip": "voice/nar_551347d80a.mp3",
+       "dur": 4.4,
+       "lead": 0.066,
+       "tail": 0.284,
+       "env": "004879999988678777887754210046645678300035992238999744569983233465789876165563000136875466678957951865311232100123333333211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_search:2",
+     "text": "왕자는 커다란 배에 훌쩍 올라탔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕자는 커다란 배에 훌쩍 올라탔어요.",
+       "emotion": null,
+       "direction": "[light, storytelling, slow]",
+       "clip": "voice/nar_229595be76.mp3",
+       "dur": 3.6,
+       "lead": 0.075,
+       "tail": 0.297,
+       "env": "003787898649878898964321033223269459868778721555567753011211994000014971023777664002321111422233211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_search:3",
+     "text": "왕자는 배를 타고 온 세상을 돌아다녔어요.",
+     "before": [
+      "fx:swish",
+      "pop:754,200,출렁출렁"
+     ],
+     "after": [
+      "boat:sail"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕자는 배를 타고 온 세상을 돌아다녔어요.",
+       "emotion": null,
+       "direction": "[gentle, steady, a little wistful, slow]",
+       "clip": "voice/nar_026703c93f.mp3",
+       "dur": 3.84,
+       "lead": 0.074,
+       "tail": 0.287,
+       "env": "0048978997498689999764332013578567740125651148777483100777899983358621456444412155773465654221112332233211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_search:4",
+     "text": "파도가 출렁출렁, 배는 이 나라 저 나라로 둥실둥실 떠갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "파도가 출렁출렁, 배는 이 나라 저 나라로 둥실둥실 떠갔어요.",
+       "emotion": null,
+       "direction": "[gentle, rhythmic, slow]",
+       "clip": "voice/nar_31b1df9931.mp3",
+       "dur": 6.16,
+       "lead": 0.057,
+       "tail": 0.303,
+       "env": "0146892488539999840165322577899878988326423765544332100000000000000014897998889997531027999989698899533356787746553377542000111787657527885346885463333105881573222244432222211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_search:5",
+     "text": "온 세상을 다 가 봤지만, 진짜 공주인지 알 수 없었어요.",
+     "before": [
+      "follow:300",
+      "prince:wiggle",
+      "pop:205,255,휴우"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "prince",
+       "text": "온 세상을 다 가 봤지만, 진짜 공주인지 알 수 없었어요.",
+       "emotion": "sad",
+       "direction": "[young man, sighing, disappointed but gentle, slow]",
+       "clip": "voice/prince_98ab37580c.mp3",
+       "dur": 4.48,
+       "lead": 0.064,
+       "tail": 0.126,
+       "env": "00699999986897769779861037687884796477403756787655554311100000000038848951658711587752378766444566532345543327410245454326521111110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R02_storm",
+   "card": "폭풍우 밤",
+   "set": "pp_bg_gate_night",
+   "enter": [
+    "storm:set",
+    "rain:on",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R02_storm:1",
+     "text": "여행을 마친 왕자는 자기 성으로 돌아왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "여행을 마친 왕자는 자기 성으로 돌아왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_30da5461da.mp3",
+       "dur": 3.6,
+       "lead": 0.07,
+       "tail": 0.252,
+       "env": "005999668989998897511655886655565326557789675321000425773359521798887478622136576675311113332343221100000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_storm:2",
+     "text": "그날 밤, 비가 쏟아지고 천둥이 우르릉!",
+     "before": [],
+     "after": [
+      "lightning",
+      "pop:480,60,번쩍",
+      "shake",
+      "pop:250,40,우르릉"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그날 밤, 비가 쏟아지고 천둥이 우르릉!",
+       "emotion": null,
+       "direction": "[storytelling, a little dramatic but not scary, rumble on 우르릉]",
+       "clip": "voice/nar_58b0dfd6fe.mp3",
+       "dur": 3.84,
+       "lead": 0.067,
+       "tail": 0.27,
+       "env": "0033899876100264443322110000000000007475386421167276623452038677532000055334999943688997322778899758755443100000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_storm:3",
+     "text": "주룩주룩, 쏴아쏴아, 빗줄기가 성문을 두드렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "주룩주룩, 쏴아쏴아, 빗줄기가 성문을 두드렸어요.",
+       "emotion": null,
+       "direction": "[storytelling, a little dramatic but not scary]",
+       "clip": "voice/nar_3ef05f502a.mp3",
+       "dur": 5.28,
+       "lead": 0.037,
+       "tail": 0.165,
+       "env": "02533776761000033442221001000000000001011127677788766632112575554332110000000000000000014840146987346624987776333234999999998614245276485232113333233322200000"
+      }
+     ]
+    },
+    {
+     "id": "R02_storm:4",
+     "text": "누가 성문을 똑똑, 두드려요.",
+     "before": [
+      "door:knock",
+      "pop:700,150,똑똑",
+      "door:knock",
+      "pop:740,150,똑똑"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "누가 성문을 똑똑, 두드려요.",
+       "emotion": null,
+       "direction": "[curious, soft, a tiny pause before 똑똑]",
+       "clip": "voice/nar_29c9311ee9.mp3",
+       "dur": 3.6,
+       "lead": 0.241,
+       "tail": 0.246,
+       "env": "000000000343245423787766532222215998999999998764100000164000002663000000000022245137567544444334320000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R03_gate",
+   "card": "문 앞의 아가씨",
+   "set": "pp_bg_gate_night",
+   "enter": [
+    "storm:set",
+    "rain:on",
+    "pea:at:500,505:wet:right",
+    "pop:415,465,뚝뚝",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R03_gate:1",
+     "text": "성문이 끼익 열리고, 왕과 왕비가 등불을 들고 나왔어요.",
+     "before": [
+      "door:open",
+      "fx:creak",
+      "pop:700,150,끼익",
+      "king:fade:in",
+      "glow:king"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "성문이 끼익 열리고, 왕과 왕비가 등불을 들고 나왔어요.",
+       "emotion": null,
+       "direction": "[curious, soft]",
+       "clip": "voice/nar_affe93deb1.mp3",
+       "dur": 5.04,
+       "lead": 0.056,
+       "tail": 0.09,
+       "env": "0011259988988899873000002068755473000011655543453116787531000000000005998678849999768556642672267775320002499820278697534886244544445411113333333221000"
+      }
+     ]
+    },
+    {
+     "id": "R03_gate:2",
+     "text": "이 밤에 누구지?",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "king",
+       "text": "이 밤에 누구지?",
+       "emotion": null,
+       "direction": "[old king, kind, a little surprised, slow]",
+       "clip": "voice/king_b9cfc6caeb.mp3",
+       "dur": 1.92,
+       "lead": 0.182,
+       "tail": 0.194,
+       "env": "000000156834999899988864221111122332113632653359761000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_gate:3",
+     "text": "문 앞에는 비에 흠뻑 젖은 아가씨가 서 있었어요. 머리에서 물이 뚝뚝 떨어졌어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "문 앞에는 비에 흠뻑 젖은 아가씨가 서 있었어요. 머리에서 물이 뚝뚝 떨어졌어요.",
+       "emotion": null,
+       "direction": "[gentle, a little surprised]",
+       "clip": "voice/nar_42d0cc197f.mp3",
+       "dur": 7.04,
+       "lead": 0.073,
+       "tail": 0.296,
+       "env": "0047899999600178799888878874320045378998435527960000971002487346787454265556653354321365432464322234333332210000000000000000002798976899973326899862234686761000032510000028500029868974563532244433333221000000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_gate:4",
+     "text": "비를 맞았지만 괜찮아요. 저는 진짜 공주예요!",
+     "before": [
+      "pea:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "pea",
+       "text": "비를 맞았지만 괜찮아요. 저는 진짜 공주예요!",
+       "emotion": "happy",
+       "direction": "[young woman, brave and bright, cheerful despite being soaked, clear]",
+       "clip": "voice/pea_08b352e98a.mp3",
+       "dur": 4.48,
+       "lead": 0.067,
+       "tail": 0.092,
+       "env": "00338689968986178300126997777768863212357784259679755444332100000000000000247964774354100013555831000000299224998876469997656675421000"
+      }
+     ]
+    },
+    {
+     "id": "R03_gate:5",
+     "text": "어서 들어와 몸을 말리렴.",
+     "before": [
+      "queen:wiggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "queen",
+       "text": "어서 들어와 몸을 말리렴.",
+       "emotion": null,
+       "direction": "[old queen, warm, motherly, smiling]",
+       "clip": "voice/queen_556c310116.mp3",
+       "dur": 2.48,
+       "lead": 0.102,
+       "tail": 0.195,
+       "env": "00000798338951575988999887667654321106899579865775665476134322222221000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_gate:6",
+     "text": "공주가 성 안으로 들어오자 왕비는 곰곰 생각했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공주가 성 안으로 들어오자 왕비는 곰곰 생각했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_5e69a3b05b.mp3",
+       "dur": 4.56,
+       "lead": 0.06,
+       "tail": 0.132,
+       "env": "0127999974353599984122288899989873664112366555431469755332100000026757762476877876630013112566665236578763212274551032333322332222110000"
+      }
+     ]
+    },
+    {
+     "id": "R03_gate:7",
+     "text": "진짜 공주인지는… 살짝 알아볼까?",
+     "before": [
+      "queen:look:wink",
+      "pop:815,255,찡긋"
+     ],
+     "after": [
+      "rain:off"
+     ],
+     "segs": [
+      {
+       "who": "queen",
+       "text": "진짜 공주인지는… 살짝 알아볼까?",
+       "emotion": "whisper",
+       "direction": "[old queen, playful, mischievous wink, half whispering, warm]",
+       "clip": "voice/queen_391fa502f9.mp3",
+       "dur": 3.92,
+       "lead": 0.06,
+       "tail": 0.237,
+       "env": "001344776101498311488776314999999712797776654543333221110000000000000014313200011751000000146547501540004683100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04_pea",
+   "card": "왕비의 완두콩",
+   "set": "pp_bg_guest_day",
+   "enter": [
+    "queen:at:690,505:place:right",
+    "compare:set",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04_pea:1",
+     "text": "왕비님은 손님방에 완두콩 한 알, 베개, 매트리스 한 장을 가져왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕비님은 손님방에 완두콩 한 알, 베개, 매트리스 한 장을 가져왔어요.",
+       "emotion": null,
+       "direction": "[calm, clear, slow, listing the three things]",
+       "clip": "voice/nar_18e32e2f71.mp3",
+       "dur": 6.16,
+       "lead": 0.064,
+       "tail": 0.139,
+       "env": "0069879847889988788889877753322421599999997798566488877425665787344103157764345543446765200000000012466610554431000000003698301276951005933479943986678886135543466652100123222333210000"
+      }
+     ]
+    },
+    {
+     "id": "R04_pea:2",
+     "text": "완두콩은 콩알만큼 조그맣고, 매트리스는 커다랗고 푹신푹신했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "완두콩은 콩알만큼 조그맣고, 매트리스는 커다랗고 푹신푹신했어요.",
+       "emotion": null,
+       "direction": "[calm, clear, slow]",
+       "clip": "voice/nar_b1c1ae37c8.mp3",
+       "dur": 6.24,
+       "lead": 0.072,
+       "tail": 0.119,
+       "env": "0058989937600279889888899973032179998789987403279724213423678652000218987521000000000004896102648831111798877887400232222227439868720002128876000002201677648401105875875221013333232110000"
+      }
+     ]
+    },
+    {
+     "id": "R04_pea:3",
+     "text": "왕비님은 두리번두리번, 아무도 없는지 살폈어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕비님은 두리번두리번, 아무도 없는지 살폈어요.",
+       "emotion": null,
+       "direction": "[playful, half whispering]",
+       "clip": "voice/nar_800675d8af.mp3",
+       "dur": 4.56,
+       "lead": 0.069,
+       "tail": 0.289,
+       "env": "0059899859899988998778888754320032254563045555544531131330134322100000000000001378899882899746788788354531446300263432243333211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_pea:4",
+     "text": "요 조그만 완두콩 한 알을 침대 판자에 톡. 아무도 못 본 척!",
+     "before": [
+      "follow:700"
+     ],
+     "after": [
+      "pea:place",
+      "fx:poke",
+      "pop:760,335,톡"
+     ],
+     "segs": [
+      {
+       "who": "queen",
+       "text": "요 조그만 완두콩 한 알을 침대 판자에 톡. 아무도 못 본 척!",
+       "emotion": "whisper",
+       "direction": "[old queen, playful, conspiratorial, giggling softly, 톡 short and light]",
+       "clip": "voice/queen_451ff0a6a7.mp3",
+       "dur": 4.72,
+       "lead": 0.075,
+       "tail": 0.2,
+       "env": "004898312348714997998985985686461038997598787851675553100132677377100347863144346530000002472000000000000000003777789769447200496211662000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R05_mattress",
+   "card": "매트리스 스무 장",
+   "set": "pp_bg_guest_day",
+   "enter": [
+    "tower:build",
+    "pile:set",
+    "queen:at:350,505:lift",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R05_mattress:1",
+     "text": "왕비는 손님방 침대 앞에서 준비를 계속했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕비는 손님방 침대 앞에서 준비를 계속했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_73197bcc52.mp3",
+       "dur": 4.08,
+       "lead": 0.078,
+       "tail": 0.147,
+       "env": "00389778855778888887442222216999999976977832763888568874200023322155433100342776437435630213456422402242111133322221100000"
+      }
+     ]
+    },
+    {
+     "id": "R05_mattress:2",
+     "text": "완두콩 위에 매트리스를 쌓아 볼까?",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "queen",
+       "text": "완두콩 위에 매트리스를 쌓아 볼까?",
+       "emotion": null,
+       "direction": "[old queen, cheerful, inviting, clear, slow]",
+       "clip": "voice/queen_7aa3cbb644.mp3",
+       "dur": 2.58,
+       "lead": 0.071,
+       "tail": 0.151,
+       "env": "00576788382124889899999987776223665001263941114539511064431023200035530000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_mattress:3",
+     "text": "왕비님은 매트리스를 한 장, 또 한 장, 차곡차곡 쌓았어요.",
+     "before": [],
+     "after": [
+      "tower:stack:0,10"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕비님은 매트리스를 한 장, 또 한 장, 차곡차곡 쌓았어요.",
+       "emotion": null,
+       "direction": "[cheerful, rhythmic]",
+       "clip": "voice/nar_64bc501b2a.mp3",
+       "dur": 5.44,
+       "lead": 0.069,
+       "tail": 0.156,
+       "env": "0059789859899988998898787753223687101374842100454899853566588774445433221100000000689645678743433221000000000004356502999910027236126403114866531111333332222100000"
+      }
+     ]
+    },
+    {
+     "id": "R05_mattress:4",
+     "text": "영차, 영차! 매트리스가 점점 높이높이 올라갔어요.",
+     "before": [],
+     "after": [
+      "tower:stack:10,20"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "영차, 영차! 매트리스가 점점 높이높이 올라갔어요.",
+       "emotion": null,
+       "direction": "[effortful, playful]",
+       "clip": "voice/nar_9047f46f02.mp3",
+       "dur": 5.44,
+       "lead": 0.099,
+       "tail": 0.291,
+       "env": "0002888898500147986654421006999993015599744310000000000000000699201397941113626888775311412688873596954347630000521889930014797767868842632221444233443211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_mattress:5",
+     "text": "스물! 매트리스가 스무 장이에요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "queen",
+       "text": "스물! 매트리스가 스무 장이에요.",
+       "emotion": "happy",
+       "direction": "[old queen, delighted, clear, slow on 스무 장]",
+       "clip": "voice/queen_505c417c16.mp3",
+       "dur": 3.34,
+       "lead": 0.115,
+       "tail": 0.266,
+       "env": "0000011232576677895674221001499920029568411017226777887421134247777419878899755543333333211100000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_mattress:6",
+     "text": "그 위에 이불도 폭신폭신 덮었어요.",
+     "before": [
+      "duvets",
+      "pop:560,150,푹신푹신"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그 위에 이불도 폭신폭신 덮었어요.",
+       "emotion": "happy",
+       "direction": "[warm, cozy, playful rhythm on 폭신폭신]",
+       "clip": "voice/nar_f5990ade67.mp3",
+       "dur": 3.6,
+       "lead": 0.068,
+       "tail": 0.302,
+       "env": "003489997777778899864432000017996349985278860001470156677276776111511655588424420126321125433323211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_mattress:7",
+     "text": "침대는 성의 지붕만큼 높아져서, 사다리가 필요했어요.",
+     "before": [],
+     "after": [
+      "ladder"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "침대는 성의 지붕만큼 높아져서, 사다리가 필요했어요.",
+       "emotion": null,
+       "direction": "[amazed, slow]",
+       "clip": "voice/nar_b243f16d80.mp3",
+       "dur": 4.48,
+       "lead": 0.055,
+       "tail": 0.109,
+       "env": "01464799957997888777887522322459899981167473478885976242687553200245334332216876320000000000155734984862573034336765322112322222211000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06_tall",
+   "card": "높은 침대",
+   "set": "pp_bg_guest_day",
+   "enter": [
+    "tower:build",
+    "ladder",
+    "pea:at:740,505:stand",
+    "queen:at:330,505:smile",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06_tall:1",
+     "text": "잠잘 시간이 되자 왕비가 공주를 손님방으로 데려왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "잠잘 시간이 되자 왕비가 공주를 손님방으로 데려왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_8b41664ab5.mp3",
+       "dur": 4.48,
+       "lead": 0.051,
+       "tail": 0.099,
+       "env": "02457899699855767379787741676224688654321000005766876267429977784103238999743443677532211799989985965643232114436555311111343332211000"
+      }
+     ]
+    },
+    {
+     "id": "R06_tall:2",
+     "text": "완두콩은 맨 아래, 공주님은 맨 위에서 자요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "queen",
+       "text": "완두콩은 맨 아래, 공주님은 맨 위에서 자요.",
+       "emotion": null,
+       "direction": "[old queen, warm, clear, slow]",
+       "clip": "voice/queen_5e70b2b7d9.mp3",
+       "dur": 4.0,
+       "lead": 0.072,
+       "tail": 0.077,
+       "env": "005876873730349989987896599888851545524533211000000000000237774157876554457886653259888864334799997118611222322211111000"
+      }
+     ]
+    },
+    {
+     "id": "R06_tall:3",
+     "text": "공주는 사다리를 영차영차, 한 칸 한 칸 올라갔어요.",
+     "before": [
+      "pea:look:climb:left",
+      "follow:600"
+     ],
+     "after": [
+      "pea:climb"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공주는 사다리를 영차영차, 한 칸 한 칸 올라갔어요.",
+       "emotion": null,
+       "direction": "[light, effortful, playful]",
+       "clip": "voice/nar_7de6ee4068.mp3",
+       "dur": 5.76,
+       "lead": 0.062,
+       "tail": 0.152,
+       "env": "0018999944679878887644321145833997477357777764100256676541000363555432211012545542000273353210000000000000013699820325999899457764032367687511767888744731111333223322110000"
+      }
+     ]
+    },
+    {
+     "id": "R06_tall:4",
+     "text": "와, 높다! 잘 자요.",
+     "before": [
+      "pea:lie",
+      "fx:paper_down"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "pea",
+       "text": "와, 높다! 잘 자요.",
+       "emotion": "happy",
+       "direction": "[young woman, amazed then sleepy and content, soft at the end]",
+       "clip": "voice/pea_fe1de9dc4c.mp3",
+       "dur": 3.04,
+       "lead": 0.094,
+       "tail": 0.093,
+       "env": "0003556765443321100003426550000000789989755432100011000000000000003575413999667999887410000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R07_night",
+   "card": "잠 못 든 밤",
+   "set": "pp_bg_guest_night",
+   "enter": [
+    "tower:build",
+    "ladder",
+    "pea:lie",
+    "rig:up",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R07_night:1",
+     "text": "공주는 높은 침대 위에 혼자 누웠어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공주는 높은 침대 위에 혼자 누웠어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_97dc5ec699.mp3",
+       "dur": 3.52,
+       "lead": 0.071,
+       "tail": 0.17,
+       "env": "002489997436898777888633212397410025997156369972957555555666654310115888549743223553222223332222211100000"
+      }
+     ]
+    },
+    {
+     "id": "R07_night:2",
+     "text": "밤이 깊었는데… 공주는 이리 뒤척, 저리 뒤척.",
+     "before": [
+      "pea:toss",
+      "pop:380,36,뒤척뒤척"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "밤이 깊었는데… 공주는 이리 뒤척, 저리 뒤척.",
+       "emotion": null,
+       "direction": "[quiet, slow, night-time storytelling, rhythmic on 이리 뒤척 저리 뒤척]",
+       "clip": "voice/nar_0ef0618807.mp3",
+       "dur": 5.52,
+       "lead": 0.242,
+       "tail": 0.386,
+       "env": "000000016778678961453100338877776652355445532100000000000000000021399974549999999986310000000115683697123610003632454200000000000006434443231121000054111000000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_night:3",
+     "text": "뭔가 딱딱한 게 있는 것 같아…",
+     "before": [],
+     "after": [
+      "rig:down",
+      "glow:peaB",
+      "fx:poke"
+     ],
+     "segs": [
+      {
+       "who": "pea",
+       "text": "뭔가 딱딱한 게 있는 것 같아…",
+       "emotion": null,
+       "direction": "[young woman, sleepy, puzzled, murmuring, soft]",
+       "clip": "voice/pea_ab1eafe5fc.mp3",
+       "dur": 3.84,
+       "lead": 0.115,
+       "tail": 0.0,
+       "env": "0000012695686557756999400000000000000375100000561004346997499989877998433000063100004222431000000000000000000000002"
+      }
+     ]
+    },
+    {
+     "id": "R07_night:4",
+     "text": "매트리스 스무 장 아래, 완두콩 한 알이 콕콕 배겼어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "매트리스 스무 장 아래, 완두콩 한 알이 콕콕 배겼어요.",
+       "emotion": null,
+       "direction": "[quiet, slow, a little playful]",
+       "clip": "voice/nar_e2e6ec75af.mp3",
+       "dur": 4.96,
+       "lead": 0.082,
+       "tail": 0.153,
+       "env": "0035993001394973111167643224999963597666544233321100000000000000068769845610339874577887644687741000032170000000329300001245426633211444333332110000"
+      }
+     ]
+    },
+    {
+     "id": "R07_night:5",
+     "text": "공주는 밤새 뒤척뒤척, 한숨도 자지 못했어요.",
+     "before": [
+      "rig:up",
+      "pea:toss"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공주는 밤새 뒤척뒤척, 한숨도 자지 못했어요.",
+       "emotion": null,
+       "direction": "[quiet, slow, night-time]",
+       "clip": "voice/nar_80688a0763.mp3",
+       "dur": 4.88,
+       "lead": 0.072,
+       "tail": 0.296,
+       "env": "00128999854699988889986520355556641145300144340003512322200013520014135300000000000000002548983219993762624416422232012543232443333332211000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R08_morning",
+   "card": "아침 인사",
+   "set": "pp_bg_guest_day",
+   "enter": [
+    "tower:build",
+    "ladder",
+    "queen:at:290,505:smile",
+    "prince:at:400,505:stand",
+    "pea:at:720,505:sleepy",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R08_morning:1",
+     "text": "아침이 되었어요. 공주가 사다리를 내려왔어요.",
+     "before": [
+      "amb:birds_chirp_2:.2:4",
+      "pea:wiggle",
+      "pop:720,215,하암",
+      "classical:morning_mood_flute"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아침이 되었어요. 공주가 사다리를 내려왔어요.",
+       "emotion": null,
+       "direction": "[calm, bright morning, slow]",
+       "clip": "voice/nar_4b02661a94.mp3",
+       "dur": 4.0,
+       "lead": 0.09,
+       "tail": 0.138,
+       "env": "000786103559999628876532122444445554221000000000000003589996335349988874211145822996595487556545776641111133322321100000"
+      }
+     ]
+    },
+    {
+     "id": "R08_morning:2",
+     "text": "공주의 눈은 게슴츠레, 하품이 하암 나왔어요.",
+     "before": [
+      "snd:sleepy_tuba:.6"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공주의 눈은 게슴츠레, 하품이 하암 나왔어요.",
+       "emotion": null,
+       "direction": "[sleepy, playful]",
+       "clip": "voice/nar_8c6f02da6b.mp3",
+       "dur": 4.08,
+       "lead": 0.056,
+       "tail": 0.158,
+       "env": "02179999955599998988998889885325431248740344213432211000000000000001267000147887764333444456666787544532222333232322200000"
+      }
+     ]
+    },
+    {
+     "id": "R08_morning:3",
+     "text": "침대 아래에서 왕비와 왕자가 공주를 기다렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "침대 아래에서 왕비와 왕자가 공주를 기다렸어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_bc6954a1d2.mp3",
+       "dur": 4.32,
+       "lead": 0.078,
+       "tail": 0.274,
+       "env": "001563999949998766537777652113688842221127777897346667998748544442345302566552000316998742554653025226744523321232333221100000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_morning:4",
+     "text": "왕비가 공주에게 다정하게 물었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕비가 공주에게 다정하게 물었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_fa654defc9.mp3",
+       "dur": 3.28,
+       "lead": 0.03,
+       "tail": 0.272,
+       "env": "00499799983874289888875300315999955359886136767300366641567677773574432255332222333233311000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_morning:5",
+     "text": "잘 잤니?",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "queen",
+       "text": "잘 잤니?",
+       "emotion": null,
+       "direction": "[old queen, warm, gently curious]",
+       "clip": "voice/queen_56fcede530.mp3",
+       "dur": 0.88,
+       "lead": 0.029,
+       "tail": 0.001,
+       "env": "01247777125666666589941000"
+      }
+     ]
+    },
+    {
+     "id": "R08_morning:6",
+     "text": "아니요, 솔직히 한숨도 못 잤어요. 뭔가 딱딱한 게 있어서 몸이 뻐근하고 졸려요.",
+     "before": [
+      "pea:look:honest",
+      "pea:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "pea",
+       "text": "아니요, 솔직히 한숨도 못 잤어요. 뭔가 딱딱한 게 있어서 몸이 뻐근하고 졸려요.",
+       "emotion": null,
+       "direction": "[young woman, honest and clear, a little tired, not whining, steady]",
+       "clip": "voice/pea_deb3d98216.mp3",
+       "dur": 7.6,
+       "lead": 0.081,
+       "tail": 0.127,
+       "env": "000146879999988777642200000000011149802693003349888764322222368411187578524610136444213444332211000000000000000000000046989597000750006910425899887544327742167777765310002564566300045694129999985013322100011156776665432211100000"
+      }
+     ]
+    },
+    {
+     "id": "R08_morning:7",
+     "text": "공주의 대답을 듣고 왕비가 깜짝 놀랐어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공주의 대답을 듣고 왕비가 깜짝 놀랐어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_db010c1348.mp3",
+       "dur": 3.68,
+       "lead": 0.078,
+       "tail": 0.118,
+       "env": "00227999975369984136661774377415710000247776421000000177588738339600001666761059779776776533224433344443210000"
+      }
+     ]
+    },
+    {
+     "id": "R08_morning:8",
+     "text": "매트리스 스무 장 아래 완두콩을 느끼다니! 진짜 공주로구나!",
+     "before": [
+      "prince:look:surprise",
+      "prince:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "queen",
+       "text": "매트리스 스무 장 아래 완두콩을 느끼다니! 진짜 공주로구나!",
+       "emotion": "happy",
+       "direction": "[old queen, overjoyed, warm, bright on 진짜 공주]",
+       "clip": "voice/queen_68f81ec7f2.mp3",
+       "dur": 4.96,
+       "lead": 0.114,
+       "tail": 0.214,
+       "env": "0003796710149696113721256568359737988748774499754418803466697658510297175554455421000134444440001469762019861496345316959871463498986755543210000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_morning:9",
+     "text": "왕비님은 공주를 꼬옥 안아 주었어요.",
+     "before": [
+      "queen:hug",
+      "pop:540,265,꼬옥"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕비님은 공주를 꼬옥 안아 주었어요.",
+       "emotion": null,
+       "direction": "[warm, happy]",
+       "clip": "voice/nar_8dff240ee9.mp3",
+       "dur": 3.76,
+       "lead": 0.075,
+       "tail": 0.287,
+       "env": "0048889977889999899888888886422102237888443526863000002366787899951001036655677443255432111233332332211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_morning:10",
+     "text": "왕자는 기뻐서 폴짝폴짝 뛰었어요.",
+     "before": [
+      "prince:look:joy",
+      "prince:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕자는 기뻐서 폴짝폴짝 뛰었어요.",
+       "emotion": null,
+       "direction": "[bright, joyful]",
+       "clip": "voice/nar_50e9a68157.mp3",
+       "dur": 3.44,
+       "lead": 0.08,
+       "tail": 0.276,
+       "env": "0037977897298688784225300047541138875310000016992000383000137720024750000189996211014533233211000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R09_true",
+   "card": "진짜 공주",
+   "set": "pp_bg_yard_day",
+   "enter": [
+    "case:set",
+    "prince:at:430,505:hold:right",
+    "pea:at:520,505:hold:left",
+    "cam:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R09_true:1",
+     "text": "그 뒤, 성 마당에 왕자와 공주가 나란히 섰어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그 뒤, 성 마당에 왕자와 공주가 나란히 섰어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_0901dd98f9.mp3",
+       "dur": 4.48,
+       "lead": 0.055,
+       "tail": 0.138,
+       "env": "00249951267776775321000000000012359898999719977887888875221267767897379869993134655522121346764410125766677788733352111154333333100000"
+      }
+     ]
+    },
+    {
+     "id": "R09_true:2",
+     "text": "왕자와 공주는 손을 꼭 잡았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕자와 공주는 손을 꼭 잡았어요.",
+       "emotion": null,
+       "direction": "[warm, happy, slow]",
+       "clip": "voice/nar_954d00f081.mp3",
+       "dur": 3.28,
+       "lead": 0.075,
+       "tail": 0.282,
+       "env": "00488789983999899942168888332678788766431112221999985000033667872003454325421111333232211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_true:3",
+     "text": "진짜 공주님을 드디어 찾았어요!",
+     "before": [
+      "prince:hop",
+      "pea:hop"
+     ],
+     "after": [
+      "petals"
+     ],
+     "segs": [
+      {
+       "who": "prince",
+       "text": "진짜 공주님을 드디어 찾았어요!",
+       "emotion": "happy",
+       "direction": "[young man, joyful, bright, relieved]",
+       "clip": "voice/prince_58016be14c.mp3",
+       "dur": 3.2,
+       "lead": 0.108,
+       "tail": 0.201,
+       "env": "000027669713798774100111006867861389313978546789868885003597179781766658532399999876654210000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_true:4",
+     "text": "꽃잎이 팔랑팔랑 날리고, 모두 활짝 웃었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꽃잎이 팔랑팔랑 날리고, 모두 활짝 웃었어요.",
+       "emotion": null,
+       "direction": "[warm, happy]",
+       "clip": "voice/nar_8b6e3d13a8.mp3",
+       "dur": 4.48,
+       "lead": 0.069,
+       "tail": 0.138,
+       "env": "00689999960000368888500474988899787312498879667885544444312387776310000000002588862388863125664871000389723433286210026444444432210000"
+      }
+     ]
+    },
+    {
+     "id": "R09_true:5",
+     "text": "완두콩은 박물관에 갔대요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "완두콩은 박물관에 갔대요.",
+       "emotion": null,
+       "direction": "[warm, a little playful, slow]",
+       "clip": "voice/nar_1f3589bb4d.mp3",
+       "dur": 2.4,
+       "lead": 0.075,
+       "tail": 0.138,
+       "env": "003876888266002178887788986421056678899881997786134200023432344431100000"
+      }
+     ]
+    },
+    {
+     "id": "R09_true:6",
+     "text": "유리 상자 속 완두콩이 반짝반짝 빛났어요.",
+     "before": [
+      "glow:peaM",
+      "sparkle",
+      "pop:800,315,반짝!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "유리 상자 속 완두콩이 반짝반짝 빛났어요.",
+       "emotion": null,
+       "direction": "[warm, a little playful]",
+       "clip": "voice/nar_b6c840f108.mp3",
+       "dur": 3.84,
+       "lead": 0.069,
+       "tail": 0.129,
+       "env": "0036998799616999849833225831884467525200315777788874310001555366100537100068563057610023799987411114543343332110000"
+      }
+     ]
+    },
+    {
+     "id": "R09_true:7",
+     "text": "안녕!",
+     "before": [
+      "pea:look:wave",
+      "prince:look:joy",
+      "confetti",
+      "pop:475,215,안녕!",
+      "snd:applause_1:.4:1500",
+      "finale"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "안녕!",
+       "emotion": "happy",
+       "direction": "[bright, waving goodbye, warm]",
+       "clip": "voice/nar_0cdd28ea4f.mp3",
+       "dur": 1.2,
+       "lead": 0.085,
+       "tail": 0.263,
+       "env": "001047545779878899999854511000000000"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vo": {},
+ "cut": {
+  "scenes": [],
+  "lines": [
+   "느낀 것을 솔직하게 말하는 마음이, 바로 진짜 공주의 마음이랍니다."
+  ]
+ }
+}

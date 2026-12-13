@@ -1,0 +1,2813 @@
+{
+ "tale": "kkultteok",
+ "title": "구름 공장",
+ "source": "톡톡 동화극장 tales/kkultteok/read_script_el.json (voices: audio/el/kkultteok/)",
+ "gaps": {
+  "line": 0.7,
+  "scene": 1.5,
+  "seg": 0.12
+ },
+ "envHz": 30,
+ "scenes": [
+  {
+   "key": "R01_walk",
+   "card": "산책",
+   "set": "01_road",
+   "enter": [
+    "kids:look:walk",
+    "dog:look:nose",
+    "sky:drift",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R01_walk:1",
+     "text": "해가 쨍쨍한 날, 다현이와 이현이와 은우는 꿀떡이랑 산책을 나가요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "해가 쨍쨍한 날, 다현이와 이현이와 은우는 꿀떡이랑 산책을 나가요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/c7d67ee2f3.mp3",
+       "dur": 6.158,
+       "lead": 0.033,
+       "tail": 0.0,
+       "env": "0128926996003797861039978878865554331110000000000000000001457767998788778799998888512344247876776556777632333433234578663200000000168960079941362977666640025784347826976754312443333432"
+      }
+     ]
+    },
+    {
+     "id": "R01_walk:2",
+     "text": "하늘에 구름이 둥실둥실.",
+     "before": [
+      "kid:nuna:look:point",
+      "kid:oppa:look:lookup",
+      "kid:agi:look:lookup"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "하늘에 구름이 둥실둥실.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_11350b9eb0.mp3",
+       "dur": 3.04,
+       "lead": 0.056,
+       "tail": 0.302,
+       "env": "0014698998599998873012247478899988988301122766676665524555556652134444434412221100000000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_walk:3",
+     "text": "햇살은 따끈따끈, 바람은 살랑살랑 기분 좋은 날이에요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "햇살은 따끈따끈, 바람은 살랑살랑 기분 좋은 날이에요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_e93750a9f0.mp3",
+       "dur": 5.6,
+       "lead": 0.06,
+       "tail": 0.135,
+       "env": "002751000998379879984006510000488888897005520000033222100000000000013553554445777775101337778777777741366544442210000000001249548897352698888999976377654433344442210000"
+      }
+     ]
+    },
+    {
+     "id": "R01_walk:4",
+     "text": "\"구름은 어디서 올까?\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nuna",
+       "text": "구름은 어디서 올까?",
+       "emotion": null,
+       "direction": "[cheerful]",
+       "clip": "voice/nuna_60fc75115a.mp3",
+       "dur": 2.08,
+       "lead": 0.112,
+       "tail": 0.236,
+       "env": "00011267798345766433367310446726982499766410036985442100000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_walk:5",
+     "text": "꿀떡이는 땅에 코를 대고 킁킁.",
+     "before": [
+      "dog:look:nose",
+      "fx:sniff"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꿀떡이는 땅에 코를 대고 킁킁.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/73d5a49e87.mp3",
+       "dur": 3.287,
+       "lead": 0.044,
+       "tail": 0.0,
+       "env": "02577400598423778766677664221003997689999950032219929987216653111356654200000034326430022434432211"
+      }
+     ]
+    },
+    {
+     "id": "R01_walk:6",
+     "text": "아이들과 꿀떡이는 작은 언덕 아래에 왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아이들과 꿀떡이는 작은 언덕 아래에 왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/25bbcff003.mp3",
+       "dur": 3.537,
+       "lead": 0.038,
+       "tail": 0.0,
+       "env": "0587898841887628984004786003984246666888864211003466762479898555678978983299866767777554411100454333454431"
+      }
+     ]
+    },
+    {
+     "id": "R01_walk:7",
+     "text": "킁킁킁! 꿀떡이가 무슨 냄새를 맡았어요.",
+     "before": [
+      "set:02_hill",
+      "kids:look:walk",
+      "dog:look:nose"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "킁킁킁! 꿀떡이가 무슨 냄새를 맡았어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/3525ffd29d.mp3",
+       "dur": 3.856,
+       "lead": 0.037,
+       "tail": 0.0,
+       "env": "0443683233236313332444443100000000000000368600297503521465556554203667512699999798219737767742013421102554445775532"
+      }
+     ]
+    },
+    {
+     "id": "R01_walk:8",
+     "text": "꿀떡이 꼬리가 살랑살랑, 귀가 쫑긋!",
+     "before": [
+      "dog:look:wag"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꿀떡이 꼬리가 살랑살랑, 귀가 쫑긋!",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/7d0e72ba6d.mp3",
+       "dur": 3.727,
+       "lead": 0.043,
+       "tail": 0.0,
+       "env": "027884000998313677720027885873159877510016799999878994156666555432110000000000001255652268852100000498666100584"
+      }
+     ]
+    },
+    {
+     "id": "R01_walk:9",
+     "text": "냄새를 따라 쪼르르 달려가요.",
+     "before": [
+      "dog:look:run:right",
+      "dog:walk:900,470,1200"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "냄새를 따라 쪼르르 달려가요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_63e2df2e8f.mp3",
+       "dur": 2.96,
+       "lead": 0.062,
+       "tail": 0.295,
+       "env": "0147789985289669610098757777655422001467838988999947954321157667689834643333321100000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_walk:10",
+     "text": "\"같이 가자!\"",
+     "before": [
+      "kid:nuna:look:wave"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nuna",
+       "text": "같이 가자!",
+       "emotion": null,
+       "direction": "[cheerful, calling out]",
+       "clip": "voice/nuna_8ba025e990.mp3",
+       "dur": 1.2,
+       "lead": 0.055,
+       "tail": 0.248,
+       "env": "001562002761996017779754321000000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_walk:11",
+     "text": "아이들은 영차, 영차 언덕을 올라요.",
+     "before": [
+      "kids:look:walk",
+      "kids:walk:700,2000"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아이들은 영차, 영차 언덕을 올라요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_bafc21d73c.mp3",
+       "dur": 3.84,
+       "lead": 0.049,
+       "tail": 0.259,
+       "env": "0277777741775789987643210002898887400036357767655346654431025369764100000377799839961987965666665553334432100000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_walk:12",
+     "text": "다현이는 성큼성큼, 이현이는 씩씩하게, 은우는 아장아장 따라가요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이는 성큼성큼, 이현이는 씩씩하게, 은우는 아장아장 따라가요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_0ff57ae7f5.mp3",
+       "dur": 6.56,
+       "lead": 0.054,
+       "tail": 0.123,
+       "env": "0025876899888889999788961232773004589993257730034433210000000000000256647866754557899731357750177793004364123211000000000000000599999889988889873014666246777777754223654564106895983186433333321000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R02_chimney",
+   "card": "굴뚝",
+   "set": "03_chimney",
+   "enter": [
+    "kids:look:lookup",
+    "dog:look:lookup",
+    "chimney:steam",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R02_chimney:1",
+     "text": "언덕 꼭대기에 올라, 아이들과 꿀떡이가 걸음을 멈췄어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "언덕 꼭대기에 올라, 아이들과 꿀떡이가 걸음을 멈췄어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/13f2440e2a.mp3",
+       "dur": 5.154,
+       "lead": 0.035,
+       "tail": 0.0,
+       "env": "0377999579700029700008995127789877667655567665432200000000168688763476752499998730001799400597314520475665321000013269779989987557546624474432155443344432"
+      }
+     ]
+    },
+    {
+     "id": "R02_chimney:2",
+     "text": "언덕 너머에 커다란 굴뚝 하나.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "언덕 너머에 커다란 굴뚝 하나.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_996af454c0.mp3",
+       "dur": 2.96,
+       "lead": 0.065,
+       "tail": 0.272,
+       "env": "0067899986995878987998776777787100132112139419867877751031487400144004235543322100000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_chimney:3",
+     "text": "굴뚝에서 하얀 김이 폴폴.",
+     "before": [
+      "chimney:steam"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "굴뚝에서 하얀 김이 폴폴.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_ced5bbe6f4.mp3",
+       "dur": 3.12,
+       "lead": 0.067,
+       "tail": 0.276,
+       "env": "002289850036747984213899997623356768789989983266766787400011112211488940001115532211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_chimney:4",
+     "text": "아이들은 눈을 동그랗게 뜨고 굴뚝을 올려다봐요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아이들은 눈을 동그랗게 뜨고 굴뚝을 올려다봐요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_9565e61569.mp3",
+       "dur": 4.16,
+       "lead": 0.051,
+       "tail": 0.277,
+       "env": "0278878751867899899854333589999851221599896889830046400047211877640000001128862003872798892788876992695115433222221000000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_chimney:5",
+     "text": "김이 뭉치고, 뭉치고… 퐁! 구름이 됐어요.",
+     "before": [
+      "chimney:cloud",
+      "fx:pong",
+      "pop:500,200,퐁!",
+      "sfx:pop_appear:.5"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "김이 뭉치고, 뭉치고… 퐁! 구름이 됐어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_a5559d15ff.mp3",
+       "dur": 5.28,
+       "lead": 0.035,
+       "tail": 0.131,
+       "env": "02236999999976444688572024553520135555554433221100000222233310123432100112222212100000000000000053879853222000000000000000113477999998267422115544333432210000"
+      }
+     ]
+    },
+    {
+     "id": "R02_chimney:6",
+     "text": "\"구름이 여기서 오는구나!\"",
+     "before": [
+      "kid:oppa:look:clap",
+      "kid:nuna:look:point"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nuna",
+       "text": "구름이 여기서 오는구나!",
+       "emotion": null,
+       "direction": "[cheerful]",
+       "clip": "voice/nuna_f1e6c654b7.mp3",
+       "dur": 2.16,
+       "lead": 0.129,
+       "tail": 0.206,
+       "env": "0001015658734565543631666621881499986563323468888975464211000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_chimney:7",
+     "text": "\"퐁!\" 은우가 따라 해요.",
+     "before": [
+      "kid:agi:look:jump",
+      "kid:agi:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "agi",
+       "text": "퐁!",
+       "emotion": null,
+       "direction": "[baby voice]",
+       "clip": "voice/agi_6ace82461c.mp3",
+       "dur": 1.04,
+       "lead": 0.104,
+       "tail": 0.261,
+       "env": "0000149977544344311101100000000"
+      },
+      {
+       "who": "nar",
+       "text": "은우가 따라 해요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/2aaf69451d.mp3",
+       "dur": 1.342,
+       "lead": 0.036,
+       "tail": 0.0,
+       "env": "0788887642887787100998779974366554435432"
+      }
+     ]
+    },
+    {
+     "id": "R02_chimney:8",
+     "text": "구름이 쏙! 토끼, 물고기, 자동차로 바뀌어요.",
+     "before": [
+      "clouds:shapes",
+      "sfx:chime_up:.45"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "구름이 쏙! 토끼, 물고기, 자동차로 바뀌어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_0d7247397b.mp3",
+       "dur": 4.72,
+       "lead": 0.044,
+       "tail": 0.169,
+       "env": "012278898799993332124995100000000000000000278100001257766762000000005678872002699533158997300000001367836999443894961453200368764334221100000"
+      }
+     ]
+    },
+    {
+     "id": "R02_chimney:9",
+     "text": "꿀떡이는 구름을 보고 멍멍! 짖었어요.",
+     "before": [
+      "dog:look:lookup",
+      "fx:woof"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꿀떡이는 구름을 보고 멍멍! 짖었어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/780898f9c2.mp3",
+       "dur": 3.901,
+       "lead": 0.041,
+       "tail": 0.0,
+       "env": "026871049852577777788766530024687899999853377412577788973111349856776777995677632110000000015556478423212754432333321"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R03_door",
+   "card": "커다란 문",
+   "set": "04_door",
+   "enter": [
+    "kids:look:lookup",
+    "dog:look:nose",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R03_door:1",
+     "text": "아이들과 꿀떡이는 굴뚝 아래로 내려갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아이들과 꿀떡이는 굴뚝 아래로 내려갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/3ee77ff4fa.mp3",
+       "dur": 3.374,
+       "lead": 0.04,
+       "tail": 0.0,
+       "env": "04786777348773499600489500886125777787763211000269851028976956748883688983445568927632111454434444421"
+      }
+     ]
+    },
+    {
+     "id": "R03_door:2",
+     "text": "굴뚝 아래 커다란 문.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "굴뚝 아래 커다란 문.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_3ad067a53c.mp3",
+       "dur": 2.32,
+       "lead": 0.03,
+       "tail": 0.297,
+       "env": "022699630006983797656899975100432222494188677788975354333211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_door:3",
+     "text": "여기는… 어떤 공장일까요?",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "여기는… 어떤 공장일까요?",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_10907a692e.mp3",
+       "dur": 3.04,
+       "lead": 0.073,
+       "tail": 0.233,
+       "env": "0037886335999998899888877653100000000000002351000598876743899856555432103334488654210000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_door:4",
+     "text": "꿀떡이가 문틈에 코를 쏙 밀어 넣어요.",
+     "before": [
+      "dog:look:nose:right"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꿀떡이가 문틈에 코를 쏙 밀어 넣어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/8e72b7db49.mp3",
+       "dur": 3.459,
+       "lead": 0.043,
+       "tail": 0.0,
+       "env": "0268820099741662169778776533204799940337888888998741002139579854221113368960015668679978875555333334431"
+      }
+     ]
+    },
+    {
+     "id": "R03_door:5",
+     "text": "꿀떡이 코가 문틈에서 킁킁, 꼬리가 흔들흔들.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꿀떡이 코가 문틈에서 킁킁, 꼬리가 흔들흔들.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/ed22637a12.mp3",
+       "dur": 5.162,
+       "lead": 0.041,
+       "tail": 0.0,
+       "env": "0158840009984115667777642111101231823787200678999302369999621189972000452376410245454231110000000000000000036886874228766664234632999617877752238753233211"
+      }
+     ]
+    },
+    {
+     "id": "R03_door:6",
+     "text": "스르르… 문이 열려요.",
+     "before": [
+      "door:open"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "스르르… 문이 열려요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_9b99a6309e.mp3",
+       "dur": 2.72,
+       "lead": 0.059,
+       "tail": 0.243,
+       "env": "000111222663665245443332111101000000000000002668999999865556668765433322100000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_door:7",
+     "text": "아이들은 살금살금 따라 들어가요.",
+     "before": [
+      "kids:look:tiptoe:right",
+      "kids:walk:900,2000"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아이들은 살금살금 따라 들어가요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_2b6e137ecf.mp3",
+       "dur": 2.88,
+       "lead": 0.042,
+       "tail": 0.085,
+       "env": "01687788525846999975321111355687129989997224556324678874100756488503544322433222221000"
+      }
+     ]
+    },
+    {
+     "id": "R03_door:8",
+     "text": "안에서 쿵덕쿵덕, 신기한 소리가 들려와요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "안에서 쿵덕쿵덕, 신기한 소리가 들려와요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_4934c28646.mp3",
+       "dur": 4.08,
+       "lead": 0.054,
+       "tail": 0.275,
+       "env": "01679999973457899950000133169983961000133686425420000000000000001458617886199888324858367422367687655544345554321000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04_belt",
+   "card": "벨트와 나팔",
+   "set": "05_belt_v2",
+   "enter": [
+    "kids:look:lookup",
+    "dog:look:lookup",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04_belt:1",
+     "text": "공장 안으로 들어와, 아이들과 꿀떡이는 벨트 앞에 섰어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공장 안으로 들어와, 아이들과 꿀떡이는 벨트 앞에 섰어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/8a12eec726.mp3",
+       "dur": 4.706,
+       "lead": 0.041,
+       "tail": 0.0,
+       "env": "025899866986797777467411437776687787653322100000000477787731766622989600168830089611465667777421100013799630036998600057432643321176544434421"
+      }
+     ]
+    },
+    {
+     "id": "R04_belt:2",
+     "text": "기다란 벨트 위로 물방울이 똑, 똑, 똑.",
+     "before": [
+      "belt:drops"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "기다란 벨트 위로 물방울이 똑, 똑, 똑.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_2e6a92d5f0.mp3",
+       "dur": 4.88,
+       "lead": 0.036,
+       "tail": 0.587,
+       "env": "01246999519997988982257894102266556772665785321000014898500797688655766553000000006960000000000000000000077300000000000000000342100000000000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_belt:3",
+     "text": "물방울들이 벨트를 따라 또르르, 또르르 굴러가요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "물방울들이 벨트를 따라 또르르, 또르르 굴러가요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_dfa6c3f275.mp3",
+       "dur": 4.72,
+       "lead": 0.075,
+       "tail": 0.135,
+       "env": "004799830598899875456657777779510045677400245465300464335777410000000006773785266665554332000166424433345655410000022598799932755433322110000"
+      }
+     ]
+    },
+    {
+     "id": "R04_belt:4",
+     "text": "이현이가 물방울에 손을 살짝 대 봐요.",
+     "before": [
+      "kid:oppa:look:reach"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "이현이가 물방울에 손을 살짝 대 봐요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/8f460bf5c2.mp3",
+       "dur": 3.246,
+       "lead": 0.039,
+       "tail": 0.0,
+       "env": "0368647887876217788765420076996206998888578788986322112219999998421134424101484000246415676443222"
+      }
+     ]
+    },
+    {
+     "id": "R04_belt:5",
+     "text": "\"앗, 차가워! 진짜 물방울이야!\"",
+     "before": [
+      "pop:400,300,앗, 차가워!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "oppa",
+       "text": "앗, 차가워! 진짜 물방울이야!",
+       "emotion": null,
+       "direction": "[excited]",
+       "clip": "voice/oppa_d1d1aae43d.mp3",
+       "dur": 2.88,
+       "lead": 0.073,
+       "tail": 0.207,
+       "env": "00048741000014468389989965310000000000420023553212892446750099646865698788763221000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_belt:6",
+     "text": "다현이는 후우— 바람을 불어 줘요.",
+     "before": [
+      "kid:nuna:look:blow",
+      "horn:blow"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이는 후우— 바람을 불어 줘요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/197a0716a1.mp3",
+       "dur": 3.067,
+       "lead": 0.043,
+       "tail": 0.0,
+       "env": "01246667777666766777655321100133333232211000000000000014678599999995101557774237765554444322"
+      }
+     ]
+    },
+    {
+     "id": "R04_belt:7",
+     "text": "뭉게, 뭉게뭉게, 뭉게뭉게뭉게! 퐁!",
+     "before": [
+      "cloud:grow:1",
+      "cloud:grow:2",
+      "cloud:grow:3",
+      "fx:pong"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "뭉게, 뭉게뭉게, 뭉게뭉게뭉게! 퐁!",
+       "emotion": "happy:0.9",
+       "direction": "[playful, bouncy, building up with excitement, each 뭉게 a little bigger and rounder, bubbly, then a happy pop at the end]",
+       "clip": "voice/nar_efe9c72c3f.mp3",
+       "dur": 4.24,
+       "lead": 0.105,
+       "tail": 0.142,
+       "env": "0004661567888836978887632210000023116778967965667838989975211000012068887599657667955667489988832110000000000164994454211100000"
+      }
+     ]
+    },
+    {
+     "id": "R04_belt:8",
+     "text": "하얀 구름이 둥실, 벨트 위로 떠올라요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "하얀 구름이 둥실, 벨트 위로 떠올라요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_4984ae7b4b.mp3",
+       "dur": 3.84,
+       "lead": 0.059,
+       "tail": 0.279,
+       "env": "0013598999989844565889998711225888876666345444433110000000000013588620228846775497610098766665564433332221000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_belt:9",
+     "text": "\"여기는 구름 공장이야!\"",
+     "before": [
+      "kid:nuna:look:jump",
+      "kid:nuna:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nuna",
+       "text": "여기는 구름 공장이야!",
+       "emotion": null,
+       "direction": "[cheerful]",
+       "clip": "voice/nuna_dffccf3cee.mp3",
+       "dur": 2.08,
+       "lead": 0.093,
+       "tail": 0.239,
+       "env": "00169852274376754353011485965629944316952358644554331100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R05_press",
+   "card": "모양 틀",
+   "set": "06_press_v2",
+   "enter": [
+    "kids:look:lookup",
+    "dog:look:lookup",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R05_press:1",
+     "text": "아이들과 꿀떡이는 구름 모양을 만드는 기계 앞으로 갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아이들과 꿀떡이는 구름 모양을 만드는 기계 앞으로 갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/6ac4749cb9.mp3",
+       "dur": 4.157,
+       "lead": 0.041,
+       "tail": 0.0,
+       "env": "0277877635865269830167730188423667787664321000135768899999999886888566445524756667886001337526887650011245213321110343333321"
+      }
+     ]
+    },
+    {
+     "id": "R05_press:2",
+     "text": "이현이가 모양 틀을 힘껏, 쿵! 내리찍어요.",
+     "before": [
+      "kid:oppa:look:press",
+      "press:rabbit"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "이현이가 모양 틀을 힘껏, 쿵! 내리찍어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/c7ff8899d2.mp3",
+       "dur": 4.111,
+       "lead": 0.041,
+       "tail": 0.0,
+       "env": "025764577777632798777533117899898788201274688851123676793000973100000000000597899953222100000000000357886961025543764322211"
+      }
+     ]
+    },
+    {
+     "id": "R05_press:3",
+     "text": "퐁! 토끼 구름. 퐁! 고래 구름.",
+     "before": [
+      "fx:pong",
+      "press:whale",
+      "pop:600,250,퐁!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "퐁! 토끼 구름. 퐁! 고래 구름.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_eaa1d72712.mp3",
+       "dur": 4.0,
+       "lead": 0.059,
+       "tail": 0.119,
+       "env": "001599875432111000000000000138500025952255343222100000000000000229997854221100000000000000022699777999612553332322110000"
+      }
+     ]
+    },
+    {
+     "id": "R05_press:4",
+     "text": "퐁! 이번엔 강아지 구름.",
+     "before": [
+      "press:puppy",
+      "fx:pong"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "퐁! 이번엔 강아지 구름.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_f8e04affb8.mp3",
+       "dur": 2.8,
+       "lead": 0.082,
+       "tail": 0.266,
+       "env": "001399888544221100000000000000376397568997532100036777798895259611353332221100000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_press:5",
+     "text": "토끼 구름은 깡충, 고래 구름은 출렁, 강아지 구름은 멍멍!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토끼 구름은 깡충, 고래 구름은 출렁, 강아지 구름은 멍멍!",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_45466fee9e.mp3",
+       "dur": 6.08,
+       "lead": 0.067,
+       "tail": 0.273,
+       "env": "00179100498227768878888876400008657740016745533211000000000000003168789851243443567786410014432899999522221000000000000000146867899525922355754477885100000049994443399747511100000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_press:6",
+     "text": "구름들이 둥실둥실, 공장 안을 떠다녀요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "구름들이 둥실둥실, 공장 안을 떠다녀요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_a0bfcec442.mp3",
+       "dur": 4.24,
+       "lead": 0.057,
+       "tail": 0.138,
+       "env": "0122888999973765777776630021278887566425556664125776455533332111000000000000004399997499878876877751089617767765443333333110000"
+      }
+     ]
+    },
+    {
+     "id": "R05_press:7",
+     "text": "꿀떡이가 강아지 구름과 코를 맞대요.",
+     "before": [
+      "dog:look:nose:left",
+      "dog:walk:640,470,900"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꿀떡이가 강아지 구름과 코를 맞대요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/3df1e835a3.mp3",
+       "dur": 3.279,
+       "lead": 0.041,
+       "tail": 0.0,
+       "env": "02678200797326521677777665300467779999513583011155668766269878776400223196898676432000176664333321"
+      }
+     ]
+    },
+    {
+     "id": "R05_press:8",
+     "text": "에취! 구름 조각이 사르르 날려요.",
+     "before": [
+      "dog:look:sneeze:left",
+      "fx:sneeze",
+      "dog:sneeze"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "에취! 구름 조각이 사르르 날려요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_c3aa4741b8.mp3",
+       "dur": 3.68,
+       "lead": 0.069,
+       "tail": 0.232,
+       "env": "00299202479983110000000000000000012477889972772598511355655642111114655378638877746545445566654333322110000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06_button",
+   "card": "빨간 단추",
+   "set": "07_button_v2",
+   "enter": [
+    "kids:look:lookup",
+    "dog:look:lookup",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06_button:1",
+     "text": "강아지 구름을 따라, 아이들과 꿀떡이가 공장 구석으로 갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "강아지 구름을 따라, 아이들과 꿀떡이가 공장 구석으로 갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/5bce1d69fc.mp3",
+       "dur": 5.294,
+       "lead": 0.038,
+       "tail": 0.0,
+       "env": "02468689999145961223566879876300664434776543210000000000000067677773176662199982005885006974115204776542100218999954988971213531787238578515421110354333344431"
+      }
+     ]
+    },
+    {
+     "id": "R06_button:2",
+     "text": "구석에 커다란 빨간 단추가 있어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "구석에 커다란 빨간 단추가 있어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_e90d9010cc.mp3",
+       "dur": 3.28,
+       "lead": 0.044,
+       "tail": 0.159,
+       "env": "01127526984168889973320003411227914987687778500086789619979824444662563429965321112333323321100000"
+      }
+     ]
+    },
+    {
+     "id": "R06_button:3",
+     "text": "\"저 빨간 단추는 뭘까? 궁금해!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nuna",
+       "text": "저 빨간 단추는 뭘까? 궁금해!",
+       "emotion": null,
+       "direction": "[cheerful]",
+       "clip": "voice/nuna_eb9abd1239.mp3",
+       "dur": 3.28,
+       "lead": 0.163,
+       "tail": 0.267,
+       "env": "00000224345564000889936975399621534344595343310006986563100000011001186533159746788665310000000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_button:4",
+     "text": "은우가 아장아장 단추 앞으로 다가가요.",
+     "before": [
+      "kid:agi:look:press:left"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "은우가 아장아장 단추 앞으로 다가가요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/23a657ec8c.mp3",
+       "dur": 3.276,
+       "lead": 0.042,
+       "tail": 0.0,
+       "env": "03688987641776676655321001678328999999713888767765202565687236379970011337630355623872376543333231"
+      }
+     ]
+    },
+    {
+     "id": "R06_button:5",
+     "text": "은우가 꾹! 눌렀어요.",
+     "before": [
+      "button:push",
+      "pop:300,300,쿵!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "은우가 꾹! 눌렀어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/f6c8b4d78e.mp3",
+       "dur": 2.124,
+       "lead": 0.037,
+       "tail": 0.0,
+       "env": "024678865329761002489996425202420000054578875941222285443343332"
+      }
+     ]
+    },
+    {
+     "id": "R06_button:6",
+     "text": "슈웅— 강아지 구름이 굴뚝으로 올라가요.",
+     "before": [
+      "sfx:zip_away:.5",
+      "flue:up:puppy",
+      "fx:whoosh",
+      "dog:look:lookup:right",
+      "kids:look:lookup:right"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "슈웅— 강아지 구름이 굴뚝으로 올라가요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_f6ed49fbbc.mp3",
+       "dur": 4.08,
+       "lead": 0.062,
+       "tail": 0.294,
+       "env": "00123456644421111000000000000000000000014677899942594146557677899863100121687200299519959877967877774055543222211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_button:7",
+     "text": "퐁! 하늘로 나갔어요.",
+     "before": [
+      "fx:pong"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "퐁! 하늘로 나갔어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_e3508e4221.mp3",
+       "dur": 2.48,
+       "lead": 0.051,
+       "tail": 0.279,
+       "env": "01149999765433210000000000001568899999986574541751222365433333321100000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_button:8",
+     "text": "아이들은 짝짝짝, 손뼉을 쳤어요.",
+     "before": [
+      "kids:look:clap"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아이들은 짝짝짝, 손뼉을 쳤어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_9d279ac0e7.mp3",
+       "dur": 3.44,
+       "lead": 0.067,
+       "tail": 0.269,
+       "env": "0047877773477689976532200003870000484000024442000000000000000116997009981973343422113433333221000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R07_tank",
+   "card": "먹구름 방",
+   "set": "08_tank_room",
+   "enter": [
+    "kids:look:lookup",
+    "dog:look:nose",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R07_tank:1",
+     "text": "옆방은 어두컴컴한 먹구름 방.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "옆방은 어두컴컴한 먹구름 방.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_a0222a5033.mp3",
+       "dur": 2.96,
+       "lead": 0.064,
+       "tail": 0.08,
+       "env": "0039950000898788888899864310024587325720152139830052899877899655410013657886415532221100"
+      }
+     ]
+    },
+    {
+     "id": "R07_tank:2",
+     "text": "먹구름들이 커다란 물통에서 물을 마셔요.",
+     "before": [
+      "tank:drink"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "먹구름들이 커다란 물통에서 물을 마셔요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_269ba7719d.mp3",
+       "dur": 3.68,
+       "lead": 0.071,
+       "tail": 0.28,
+       "env": "00478610026777888467377777793002332225719977989862776202167765422246765412556765999798544733333322211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_tank:3",
+     "text": "꿀꺽, 꿀꺽, 꿀꺽. 배가 빵빵해졌어요.",
+     "before": [
+      "pop:600,250,꿀꺽!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꿀꺽, 꿀꺽, 꿀꺽. 배가 빵빵해졌어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_de122a2aa5.mp3",
+       "dur": 4.72,
+       "lead": 0.083,
+       "tail": 0.263,
+       "env": "002799930000699710000000000004776200004653200000000000037861000664310000000000000000000267836830048577200987899529453224755544334212100000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_tank:4",
+     "text": "물통 속 물은 출렁출렁, 먹구름 배는 볼록볼록.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "물통 속 물은 출렁출렁, 먹구름 배는 볼록볼록.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_618b4a9768.mp3",
+       "dur": 4.8,
+       "lead": 0.076,
+       "tail": 0.257,
+       "env": "004699851039897106858898764887998720374217899999899822653466454321100000000000000587200168586762444456787530000111456677874000037543222100000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_tank:5",
+     "text": "\"비를 만들려나 봐.\"",
+     "before": [
+      "kid:nuna:look:whisper:right"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nuna",
+       "text": "비를 만들려나 봐.",
+       "emotion": null,
+       "direction": "[whispers]",
+       "clip": "voice/nuna_38f220e308.mp3",
+       "dur": 1.84,
+       "lead": 0.154,
+       "tail": 0.239,
+       "env": "0000094444553204751004322247613892029997953221000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_tank:6",
+     "text": "꿀떡이는 축축한 바닥을 킁킁.",
+     "before": [
+      "dog:look:sniff",
+      "fx:sniff"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꿀떡이는 축축한 바닥을 킁킁.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/f81a158be6.mp3",
+       "dur": 3.073,
+       "lead": 0.044,
+       "tail": 0.0,
+       "env": "01588300599423678766676643221015391001646000669999614465156631377986410003343974002441543231"
+      }
+     ]
+    },
+    {
+     "id": "R07_tank:7",
+     "text": "아이들과 꿀떡이는 종이 있는 방으로 갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아이들과 꿀떡이는 종이 있는 방으로 갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/7d6715a2ad.mp3",
+       "dur": 3.351,
+       "lead": 0.04,
+       "tail": 0.0,
+       "env": "0377666741776624998400278600197312656667665331100142887999988888875634455455467422321100243333344422"
+      }
+     ]
+    },
+    {
+     "id": "R07_tank:8",
+     "text": "땡, 땡, 땡! 종이 울려요.",
+     "before": [
+      "set:09_bell_room",
+      "bell:ring",
+      "fx:ding",
+      "pop:792,200,땡!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "땡, 땡, 땡! 종이 울려요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_c9f6ad7d50.mp3",
+       "dur": 3.36,
+       "lead": 0.112,
+       "tail": 0.245,
+       "env": "0004987778998882007977778888400099888865321100000000000000002338889998866677669977667655642210000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_tank:9",
+     "text": "먹구름들이 줄을 서서 밖으로 나가요.",
+     "before": [
+      "darks:lineout"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "먹구름들이 줄을 서서 밖으로 나가요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_a454eef101.mp3",
+       "dur": 2.96,
+       "lead": 0.061,
+       "tail": 0.083,
+       "env": "0059950003979999947758996226427769875434653333678863311677300159699897553255543333222100"
+      }
+     ]
+    },
+    {
+     "id": "R07_tank:10",
+     "text": "먹구름들은 뭉게뭉게, 줄줄이 굴뚝으로 올라가요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "먹구름들은 뭉게뭉게, 줄줄이 굴뚝으로 올라가요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_c7c3c38985.mp3",
+       "dur": 4.72,
+       "lead": 0.089,
+       "tail": 0.285,
+       "env": "001898300068699998486698889998544458999994687777887765432333210000000000000443987535674888300235972006971875995345667741444433333221000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R08_baby",
+   "card": "아기 먹구름",
+   "set": "09_bell_room",
+   "enter": [
+    "kids:look:lookup:left",
+    "dog:look:nose",
+    "baby:curl",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R08_baby:1",
+     "text": "아이들과 꿀떡이는 먹구름들이 떠난 방에 잠깐 남아 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아이들과 꿀떡이는 먹구름들이 떠난 방에 잠깐 남아 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/709d93a6ff.mp3",
+       "dur": 5.106,
+       "lead": 0.041,
+       "tail": 0.247,
+       "env": "036877762576631999700168820078522567676666542210000698400079799995574762019979888857866776677653200013454443136657445445667664225432112333332333110000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_baby:2",
+     "text": "구석에 아기 먹구름 하나가 혼자 웅크리고 있어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "구석에 아기 먹구름 하나가 혼자 웅크리고 있어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_2ec94b7ecc.mp3",
+       "dur": 4.16,
+       "lead": 0.073,
+       "tail": 0.27,
+       "env": "0013375329941498887776642121125786138999970002756888655787751366554100011599548763458820443794045753332233333333321100000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_baby:3",
+     "text": "아기 먹구름이 작은 목소리로 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아기 먹구름이 작은 목소리로 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_9130c69d7d.mp3",
+       "dur": 3.36,
+       "lead": 0.098,
+       "tail": 0.279,
+       "env": "0003777334999971001354677777677765431000043566643479999611211643533233344433322221233222211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_baby:4",
+     "text": "\"나는 안 나갈래. 다들 비를 싫어하잖아.\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "dark",
+       "text": "나는 안 나갈래. 다들 비를 싫어하잖아.",
+       "emotion": null,
+       "direction": "[sad, small shy voice]",
+       "clip": "voice/dark_0538aaf9a5.mp3",
+       "dur": 3.92,
+       "lead": 0.082,
+       "tail": 0.235,
+       "env": "002376777677787864556799518966555654333322100000000000000123740577300354745873565361999885139856765544333322110000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_baby:5",
+     "text": "혼자 웅크리고 있어요. 슬픈 것 같아요.",
+     "before": [
+      "kid:nuna:look:crouch:left",
+      "kid:oppa:look:lookup:left",
+      "kid:agi:look:crouch:left"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "혼자 웅크리고 있어요. 슬픈 것 같아요.",
+       "emotion": null,
+       "direction": "[gentle, encouraging, cheerful]",
+       "clip": "voice/nar_50b94c3f6e.mp3",
+       "dur": 3.6,
+       "lead": 0.079,
+       "tail": 0.109,
+       "env": "000029999667998766896163348732578644321355554443322210000000000000012214400229755500134000111333222111110000"
+      }
+     ]
+    },
+    {
+     "id": "R08_baby:6",
+     "text": "아기 먹구름 눈에서 눈물이 또르르.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아기 먹구름 눈에서 눈물이 또르르.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_e1d87e8003.mp3",
+       "dur": 3.52,
+       "lead": 0.068,
+       "tail": 0.15,
+       "env": "001689623799997000136647688898752100000024468998874415777665310035648888866355300002563233325321111100000"
+      }
+     ]
+    },
+    {
+     "id": "R08_baby:7",
+     "text": "꿀떡이가 살금살금 다가가요.",
+     "before": [
+      "dog:look:sniff:left",
+      "dog:walk:600,470,1600"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꿀떡이가 살금살금 다가가요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/93bd1b7de8.mp3",
+       "dur": 2.889,
+       "lead": 0.042,
+       "tail": 0.0,
+       "env": "01678400599412641266655543210011448883399998215666622486888865103465326872255543333322"
+      }
+     ]
+    },
+    {
+     "id": "R08_baby:8",
+     "text": "은우가 아기 먹구름을 살살 쓰다듬어요.",
+     "before": [
+      "set:10_corner_close",
+      "kid:agi:look:pet",
+      "baby:pet"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "은우가 아기 먹구름을 살살 쓰다듬어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/96f4404d07.mp3",
+       "dur": 3.589,
+       "lead": 0.041,
+       "tail": 0.0,
+       "env": "02678997742787677755310478862379999810015648879878888888753211111344555553213566431165198821679755433434332"
+      }
+     ]
+    },
+    {
+     "id": "R08_baby:9",
+     "text": "토닥토닥, 쓰담쓰담. 아기 먹구름이 조금씩 고개를 들어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토닥토닥, 쓰담쓰담. 아기 먹구름이 조금씩 고개를 들어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_ecb4692b45.mp3",
+       "dur": 5.92,
+       "lead": 0.052,
+       "tail": 0.137,
+       "env": "002164287300002133134563000000000000000001221057666766532110023343322100000000000000000000168854499999100255678999888999853102425527998355659200233864687587511424444344323210000"
+      }
+     ]
+    },
+    {
+     "id": "R08_baby:10",
+     "text": "\"비 좋아! 장화 신고 첨벙첨벙!\"",
+     "before": [
+      "kid:nuna:look:splash:left",
+      "kid:nuna:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nuna",
+       "text": "비 좋아! 장화 신고 첨벙첨벙!",
+       "emotion": null,
+       "direction": "[cheerful]",
+       "clip": "voice/nuna_93e4c6740a.mp3",
+       "dur": 3.28,
+       "lead": 0.13,
+       "tail": 0.164,
+       "env": "00001598014477899998533310000000010001357648962454310015887531000268532189555125543319833211100000"
+      }
+     ]
+    },
+    {
+     "id": "R08_baby:11",
+     "text": "\"첨벙첨벙!\" 이현이도 폴짝 뛰어요.",
+     "before": [
+      "kid:oppa:look:splash:left",
+      "kid:oppa:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "oppa",
+       "text": "첨벙첨벙!",
+       "emotion": null,
+       "direction": "[excited]",
+       "clip": "voice/oppa_edb0b764af.mp3",
+       "dur": 1.44,
+       "lead": 0.059,
+       "tail": 0.232,
+       "env": "0013475222892423492210996666754334100000000"
+      },
+      {
+       "who": "nar",
+       "text": "이현이도 폴짝 뛰어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/d647c6c691.mp3",
+       "dur": 1.995,
+       "lead": 0.042,
+       "tail": 0.0,
+       "env": "05788448878986424677887310117996003972000047899998855455432"
+      }
+     ]
+    },
+    {
+     "id": "R08_baby:12",
+     "text": "꿀떡이는 아기 먹구름 볼을 할짝.",
+     "before": [
+      "dog:look:lick:left",
+      "pop:560,320,할짝!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꿀떡이는 아기 먹구름 볼을 할짝.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/bf46c901c0.mp3",
+       "dur": 2.81,
+       "lead": 0.043,
+       "tail": 0.0,
+       "env": "026871009961477777777766532100479852379999810014646688831024432567763246477300025632"
+      }
+     ]
+    },
+    {
+     "id": "R08_baby:13",
+     "text": "아기 먹구름 눈이 동그래졌어요.",
+     "before": [
+      "baby:eyes"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아기 먹구름 눈이 동그래졌어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_838b8f3642.mp3",
+       "dur": 3.28,
+       "lead": 0.083,
+       "tail": 0.297,
+       "env": "00037773369999810013444667766775443210002346799840021116767857949813621221133333333332211000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R09_storm",
+   "card": "번쩍!",
+   "set": "07_button_v2",
+   "enter": [
+    "kids:look:wave",
+    "dog:look:lookup",
+    "baby:up",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R09_storm:1",
+     "text": "기운을 낸 아기 먹구름이 단추 방으로 둥실 왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "기운을 낸 아기 먹구름이 단추 방으로 둥실 왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_bde0b33483.mp3",
+       "dur": 4.24,
+       "lead": 0.051,
+       "tail": 0.137,
+       "env": "0123699999999988789977874356641267986400025434335667763210000013566871444728866666366652001113766766625666532111123333322110000"
+      }
+     ]
+    },
+    {
+     "id": "R09_storm:2",
+     "text": "\"정말? 그럼 나, 갈게!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "dark",
+       "text": "정말? 그럼 나, 갈게!",
+       "emotion": null,
+       "direction": "[excited, hopeful]",
+       "clip": "voice/dark_cbe4f70c8c.mp3",
+       "dur": 2.44,
+       "lead": 0.083,
+       "tail": 0.21,
+       "env": "0013545565679975100000001100368985675997655310010048898102998776210000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_storm:3",
+     "text": "슈웅— 아기 먹구름이 굴뚝으로 올라가요. 퐁!",
+     "before": [
+      "sfx:zip_away:.5",
+      "flue:up:baby",
+      "fx:whoosh",
+      "fx:pong"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "슈웅— 아기 먹구름이 굴뚝으로 올라가요. 퐁!",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_8a3c6d24c2.mp3",
+       "dur": 5.12,
+       "lead": 0.055,
+       "tail": 0.332,
+       "env": "000135765599666554333222110000000000000000006687336999960003655677777997520123487300289359777866676675144433334432110000000000000454986554322100000000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_storm:4",
+     "text": "아이들도 손을 흔들며 밖으로 달려 나가요.",
+     "before": [
+      "kids:look:run",
+      "kids:walk:1100,1500"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아이들도 손을 흔들며 밖으로 달려 나가요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_a9084e2b77.mp3",
+       "dur": 3.44,
+       "lead": 0.092,
+       "tail": 0.28,
+       "env": "0005797887438765347778621213999989549985467787678765310045630045789513665668779875234332243321000000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_storm:5",
+     "text": "꿀떡이도 아이들을 따라 공장 밖으로 나왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꿀떡이도 아이들을 따라 공장 밖으로 나왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/e21be7c9b0.mp3",
+       "dur": 3.737,
+       "lead": 0.042,
+       "tail": 0.0,
+       "env": "0169930079841364226677776654107779885188377510697558888775310003289998599784255300026667544454664211133333333221"
+      }
+     ]
+    },
+    {
+     "id": "R09_storm:6",
+     "text": "꿀떡이는 하늘을 보고 멍! 멍!",
+     "before": [
+      "set:12_storm",
+      "kids:look:lookup",
+      "dog:look:lookup",
+      "fx:woof"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꿀떡이는 하늘을 보고 멍! 멍!",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/4de47458c2.mp3",
+       "dur": 3.246,
+       "lead": 0.038,
+       "tail": 0.0,
+       "env": "0278720099415778777778765322101377898747764317741259877963100003898875542100000000004899987744321"
+      }
+     ]
+    },
+    {
+     "id": "R09_storm:7",
+     "text": "하늘에서 아기 먹구름이 큰 먹구름과 쿵!",
+     "before": [
+      "storm:bump",
+      "pop:500,150,쿵!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "하늘에서 아기 먹구름이 큰 먹구름과 쿵!",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_e4460e4a1a.mp3",
+       "dur": 3.92,
+       "lead": 0.063,
+       "tail": 0.092,
+       "env": "001377998489831267887871256543377876200124244355656642100002446746799998742000363433321379631000000000187499553221000"
+      }
+     ]
+    },
+    {
+     "id": "R09_storm:8",
+     "text": "번쩍! 우르릉 쾅!",
+     "before": [
+      "storm:flash",
+      "fx:thunder"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "번쩍! 우르릉 쾅!",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_e73bf45a5a.mp3",
+       "dur": 2.48,
+       "lead": 0.056,
+       "tail": 0.254,
+       "env": "00489898100269411000000000000002678789759885421110002847996633211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_storm:9",
+     "text": "하늘은 우르릉, 아이들은 가슴이 두근두근.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "하늘은 우르릉, 아이들은 가슴이 두근두근.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_f5a2552a3e.mp3",
+       "dur": 4.08,
+       "lead": 0.062,
+       "tail": 0.142,
+       "env": "00157899996789999992066665765455443221000000000000000276667612635779752000000246531116878875000224327988873232222221000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_storm:10",
+     "text": "\"으악!\" 아이들은 서로 꼭 껴안아요.",
+     "before": [
+      "kids:look:eek",
+      "cut:hug"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "oppa",
+       "text": "으악!",
+       "emotion": null,
+       "direction": "[excited]",
+       "clip": "voice/oppa_1099b29c7c.mp3",
+       "dur": 0.96,
+       "lead": 0.167,
+       "tail": 0.183,
+       "env": "0000026999899745300221000000"
+      },
+      {
+       "who": "nar",
+       "text": "아이들은 서로 꼭 껴안아요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_34a16f1aab.mp3",
+       "dur": 2.72,
+       "lead": 0.041,
+       "tail": 0.284,
+       "env": "027877875168679999998754333242584883000023898410001698899988664433332221000000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_storm:11",
+     "text": "하늘의 먹구름이 아이들에게 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "하늘의 먹구름이 아이들에게 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_2409d79246.mp3",
+       "dur": 3.04,
+       "lead": 0.059,
+       "tail": 0.299,
+       "env": "0013699996699677541000365665666677653321003567677626658732866544434321111332233211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_storm:12",
+     "text": "\"미안, 미안! 인사한 거야!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "dark",
+       "text": "미안, 미안! 인사한 거야!",
+       "emotion": null,
+       "direction": "[sheepish, giggling]",
+       "clip": "voice/dark_7c9333baa0.mp3",
+       "dur": 4.48,
+       "lead": 0.118,
+       "tail": 0.219,
+       "env": "00006653228721720000156655422002329822500013344320144578799898799767777777666655431000000100058888731899998998398877765566432211000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_storm:13",
+     "text": "아이들은 휴우, 가슴을 쓸어내리고 까르르 웃었어요.",
+     "before": [
+      "kids:look:clap"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아이들은 휴우, 가슴을 쓸어내리고 까르르 웃었어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_208ee05599.mp3",
+       "dur": 4.64,
+       "lead": 0.079,
+       "tail": 0.164,
+       "env": "0006787987277689998888552124657443221111000000000136664111899984111759977886286101696764100000457766996387778744754247311105543333321100000"
+      }
+     ]
+    },
+    {
+     "id": "R09_storm:14",
+     "text": "꿀떡이는 꼬리를 살랑살랑 흔들어요.",
+     "before": [
+      "dog:look:wag"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꿀떡이는 꼬리를 살랑살랑 흔들어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/6dd152252f.mp3",
+       "dur": 3.254,
+       "lead": 0.044,
+       "tail": 0.0,
+       "env": "0178740079932578877777665321015898499638888786321237887888887414664444565774116999469687544333321"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R10_rain",
+   "card": "비와 새싹",
+   "set": "13_rain",
+   "enter": [
+    "kids:look:lookup",
+    "dog:look:lookup",
+    "rain:start",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R10_rain:1",
+     "text": "공장 밖에 나오자, 아이들과 꿀떡이에게 빗방울이 떨어졌어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "공장 밖에 나오자, 아이들과 꿀떡이에게 빗방울이 떨어졌어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/a79cfebb23.mp3",
+       "dur": 5.014,
+       "lead": 0.042,
+       "tail": 0.0,
+       "env": "023999958979668200586775554422377766431000000016778878517776218998988410037970069951136776620267755210027710009898885467610597578527634321444434454421"
+      }
+     ]
+    },
+    {
+     "id": "R10_rain:2",
+     "text": "톡.",
+     "before": [
+      "rain:drops",
+      "pop:300,200,톡!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "톡.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_85fe8ac902.mp3",
+       "dur": 0.8,
+       "lead": 0.065,
+       "tail": 0.222,
+       "env": "004399621000512100000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_rain:3",
+     "text": "토독.",
+     "before": [
+      "rain:drops"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토독.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_f5546b9a66.mp3",
+       "dur": 0.88,
+       "lead": 0.051,
+       "tail": 0.201,
+       "env": "00536970896510001311000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_rain:4",
+     "text": "토도독.",
+     "before": [
+      "rain:drops"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토도독.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_e9a4bdf0a4.mp3",
+       "dur": 1.12,
+       "lead": 0.066,
+       "tail": 0.293,
+       "env": "002269749972365100042100000000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_rain:5",
+     "text": "비가 내려요!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "비가 내려요!",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_fa3094f826.mp3",
+       "dur": 1.44,
+       "lead": 0.052,
+       "tail": 0.292,
+       "env": "0152685399889877477766766566533211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_rain:6",
+     "text": "아이들은 꿀떡이랑 물웅덩이에서 첨벙첨벙!",
+     "before": [
+      "kids:look:splash",
+      "dog:look:run:left",
+      "puddle:splash",
+      "pop:500,420,첨벙!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아이들은 꿀떡이랑 물웅덩이에서 첨벙첨벙!",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/66f3de73e8.mp3",
+       "dur": 3.978,
+       "lead": 0.038,
+       "tail": 0.0,
+       "env": "02578677427648888766544100256840029962484898767730467776898998299657777676210699874100055434566429756720654689948822211"
+      }
+     ]
+    },
+    {
+     "id": "R10_rain:7",
+     "text": "\"첨벙!\" 은우가 제일 높이 뛰어요.",
+     "before": [
+      "kid:agi:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "agi",
+       "text": "첨벙!",
+       "emotion": null,
+       "direction": "[baby voice]",
+       "clip": "voice/agi_e35549a871.mp3",
+       "dur": 1.28,
+       "lead": 0.081,
+       "tail": 0.286,
+       "env": "00022248344321399957532111111000000000"
+      },
+      {
+       "who": "nar",
+       "text": "은우가 제일 높이 뛰어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/c7bc898899.mp3",
+       "dur": 2.203,
+       "lead": 0.035,
+       "tail": 0.0,
+       "env": "057887763298777764025477897899734398510069910039879887765666544211"
+      }
+     ]
+    },
+    {
+     "id": "R10_rain:8",
+     "text": "장화 속까지 철벅철벅, 그래도 신이 나요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "장화 속까지 철벅철벅, 그래도 신이 나요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_f54bd11911.mp3",
+       "dur": 4.4,
+       "lead": 0.069,
+       "tail": 0.132,
+       "env": "004456878999733261003986125478987653104523455510545432000342345305422111000000000000000577999216888984355576689889984334334443210000"
+      }
+     ]
+    },
+    {
+     "id": "R10_rain:9",
+     "text": "비 맞은 땅에서 새싹이 쑥!",
+     "before": [
+      "set:14_soil_v2",
+      "soil:sprout",
+      "pop:400,380,쑥!",
+      "sfx:whistle_up:.45"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "비 맞은 땅에서 새싹이 쑥!",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_75b52f50c2.mp3",
+       "dur": 2.56,
+       "lead": 0.049,
+       "tail": 0.252,
+       "env": "0253999988714787205655676522168876200000156100008531236542022122249820000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_rain:10",
+     "text": "꽃이 활짝!",
+     "before": [
+      "soil:flower",
+      "pop:520,360,활짝!",
+      "sfx:pop_appear:.5"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꽃이 활짝!",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_4eba70e1c1.mp3",
+       "dur": 1.6,
+       "lead": 0.073,
+       "tail": 0.204,
+       "env": "004992000245499975112798861000048543100000000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_rain:11",
+     "text": "딸기가 빨갛게!",
+     "before": [
+      "soil:berry",
+      "pop:640,380,빨갛게!",
+      "sfx:ding_glock:.45"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "딸기가 빨갛게!",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_9bf428d65c.mp3",
+       "dur": 1.84,
+       "lead": 0.054,
+       "tail": 0.298,
+       "env": "0099998524851598895000087789837740002335323210000000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_rain:12",
+     "text": "새싹은 쑥쑥, 꽃은 방긋, 딸기는 반질반질 윤이 나요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "새싹은 쑥쑥, 꽃은 방긋, 딸기는 반질반질 윤이 나요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_e727167b24.mp3",
+       "dur": 6.16,
+       "lead": 0.056,
+       "tail": 0.256,
+       "env": "0002496100089951599899853236600232223343200000000000000048610026468888881046654776202453100000000000000019999523889989988753200356468864899539878845578764356899988855443333443110000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_rain:13",
+     "text": "꿀떡이는 딸기 냄새를 킁킁.",
+     "before": [
+      "dog:look:sniff",
+      "fx:sniff"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꿀떡이는 딸기 냄새를 킁킁.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/e2567a76cf.mp3",
+       "dur": 2.836,
+       "lead": 0.038,
+       "tail": 0.0,
+       "env": "0267720059941377877777775432007989882299999878621366246667763000142124310032213433321"
+      }
+     ]
+    },
+    {
+     "id": "R10_rain:14",
+     "text": "아기 먹구름이 내려다봐요. \"어? 다들 웃고 있네!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아기 먹구름이 내려다봐요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_cc1c08315e.mp3",
+       "dur": 2.48,
+       "lead": 0.051,
+       "tail": 0.305,
+       "env": "00767623799998100155467788777777765354435773597403654443333332111000000000"
+      },
+      {
+       "who": "dark",
+       "text": "어? 다들 웃고 있네!",
+       "emotion": null,
+       "direction": "[surprised, delighted]",
+       "clip": "voice/dark_9c339c783f.mp3",
+       "dur": 2.32,
+       "lead": 0.1,
+       "tail": 0.247,
+       "env": "000000056798710000000000001557741987544410002998998766766677520000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R11_rainbow",
+   "card": "무지개",
+   "set": "15_rainbow_v2",
+   "enter": [
+    "kids:look:lookup",
+    "dog:look:lookup",
+    "sky:drift",
+    "rainbow:show",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R11_rainbow:1",
+     "text": "비가 그치자, 아이들과 꿀떡이는 하늘을 올려다봤어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "비가 그치자, 아이들과 꿀떡이는 하늘을 올려다봤어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/d9708c7535.mp3",
+       "dur": 4.521,
+       "lead": 0.039,
+       "tail": 0.0,
+       "env": "033773898414720254541378776432210000000067678774176642699710167720198422655656765321015788998458887785076877799619716631110044333334321"
+      }
+     ]
+    },
+    {
+     "id": "R11_rainbow:2",
+     "text": "하늘에 커다란 무지개! \"우와!\"",
+     "before": [
+      "kids:look:point"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "하늘에 커다란 무지개!",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_89a3e28d1d.mp3",
+       "dur": 2.24,
+       "lead": 0.059,
+       "tail": 0.296,
+       "env": "0014798987399995000253333369909986987888557752557256443210000000000"
+      },
+      {
+       "who": "nuna",
+       "text": "우와!",
+       "emotion": null,
+       "direction": "[amazed]",
+       "clip": "voice/nuna_7c7e27ea0d.mp3",
+       "dur": 1.2,
+       "lead": 0.122,
+       "tail": 0.02,
+       "env": "000023566899999997666654321000000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_rainbow:3",
+     "text": "빨강, 주황, 노랑, 초록, 파랑, 남색, 보라. 일곱 색이 반짝반짝 빛나요.",
+     "before": [
+      "sfxs:marimba_1,marimba_2,marimba_3,marimba_4,marimba_5,marimba_6,marimba_7:380:.5",
+      "rainbow:count"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "빨강, 주황, 노랑, 초록, 파랑, 남색, 보라. 일곱 색이 반짝반짝 빛나요.",
+       "emotion": null,
+       "direction": "[bright, clear, cheerful]",
+       "clip": "voice/nar_259bc164b2.mp3",
+       "dur": 8.56,
+       "lead": 0.07,
+       "tail": 0.245,
+       "env": "0078988972598888888764100133145411357667776310000234876766877667654100000014118768431000000000000243688599877777653100004454444432016995000000000158977533210000000000000000007899559702216972259997320002476572002694000697730596000459999977664445543210000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_rainbow:4",
+     "text": "비를 다 내린 아기 먹구름은 하얗게 변했어요.",
+     "before": [
+      "baby:white"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "비를 다 내린 아기 먹구름은 하얗게 변했어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_392a054eb3.mp3",
+       "dur": 3.84,
+       "lead": 0.061,
+       "tail": 0.155,
+       "env": "0064799599971026667888889999679897557742279997200135444455787875320000123357898400359112456775332223333333321100000"
+      }
+     ]
+    },
+    {
+     "id": "R11_rainbow:5",
+     "text": "하얀 아기 구름이 방긋 웃어요. 퐁!",
+     "before": [
+      "fx:pong"
+     ],
+     "after": [
+      "cut:rainbow"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "하얀 아기 구름이 방긋 웃어요. 퐁!",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_4a98cdc4b8.mp3",
+       "dur": 3.76,
+       "lead": 0.059,
+       "tail": 0.281,
+       "env": "0013698999989965643685236637544578888630002566666410016862114653216666533331100000000000000533999642111000000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_rainbow:6",
+     "text": "\"구름은 여기서 오는 거였어!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nuna",
+       "text": "구름은 여기서 오는 거였어!",
+       "emotion": null,
+       "direction": "[cheerful]",
+       "clip": "voice/nuna_4663758d7c.mp3",
+       "dur": 2.56,
+       "lead": 0.079,
+       "tail": 0.301,
+       "env": "0001265687446667763474210389871394199897365439988631110586778643211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_rainbow:7",
+     "text": "꿀떡이는 젖은 흙에 코를 대고 킁킁.",
+     "before": [
+      "dog:look:nose",
+      "fx:sniff"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꿀떡이는 젖은 흙에 코를 대고 킁킁.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/8d1af49c7c.mp3",
+       "dur": 3.669,
+       "lead": 0.044,
+       "tail": 0.0,
+       "env": "01576200598413677666676542210153698355799835862386888995100221495898851265310237766420000032317530003524532211"
+      }
+     ]
+    },
+    {
+     "id": "R11_rainbow:8",
+     "text": "아이들은 꿀떡이랑 왔던 길로 집에 가요.",
+     "before": [
+      "set:01_road",
+      "kids:look:walk:left",
+      "dog:look:run:left",
+      "kids:walk:200,2500"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아이들은 꿀떡이랑 왔던 길로 집에 가요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/a606b77be5.mp3",
+       "dur": 3.191,
+       "lead": 0.043,
+       "tail": 0.0,
+       "env": "02777776316657888876432000389810399717869877008983001998994667777888776114656378942665443444542"
+      }
+     ]
+    },
+    {
+     "id": "R11_rainbow:9",
+     "text": "멀리 굴뚝에서 작은 구름이 퐁! 퐁!",
+     "before": [
+      "fx:pong",
+      "pop:860,160,퐁!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "멀리 굴뚝에서 작은 구름이 퐁! 퐁!",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/nar_ad9e266930.mp3",
+       "dur": 4.48,
+       "lead": 0.071,
+       "tail": 0.295,
+       "env": "00558888988879961122886201344398622168877432004467775278998414457788898620000000245996643221000000000000000000043399557421100000000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_rainbow:10",
+     "text": "은우가 뒤를 돌아보며 손을 흔들어요. \"퐁!\"",
+     "before": [
+      "kid:agi:look:lookback",
+      "kid:agi:look:wave"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "은우가 뒤를 돌아보며 손을 흔들어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/39ed91c347.mp3",
+       "dur": 3.461,
+       "lead": 0.041,
+       "tail": 0.462,
+       "env": "0268887651398777651003399949986226878885248666667878873311221199999862289961857565432222110000000000000"
+      },
+      {
+       "who": "agi",
+       "text": "퐁!",
+       "emotion": null,
+       "direction": "[baby voice]",
+       "clip": "voice/agi_6ace82461c.mp3",
+       "dur": 1.04,
+       "lead": 0.104,
+       "tail": 0.261,
+       "env": "0000149977544344311101100000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_rainbow:11",
+     "text": "\"또 놀러 와, 아기 구름아!\"",
+     "before": [
+      "kid:nuna:look:wave"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nuna",
+       "text": "또 놀러 와, 아기 구름아!",
+       "emotion": null,
+       "direction": "[cheerful, calling out]",
+       "clip": "voice/nuna_cee2988994.mp3",
+       "dur": 2.08,
+       "lead": 0.083,
+       "tail": 0.087,
+       "env": "00289713686656999989888875422100017652145103524555543443221000"
+      }
+     ]
+    },
+    {
+     "id": "R11_rainbow:12",
+     "text": "꿀떡이는 굴뚝 쪽 바람을 마지막으로 킁킁.",
+     "before": [
+      "dog:look:nose:right",
+      "finale"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꿀떡이는 굴뚝 쪽 바람을 마지막으로 킁킁.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller]",
+       "clip": "voice/d3bcd4255c.mp3",
+       "dur": 4.014,
+       "lead": 0.044,
+       "tail": 0.0,
+       "env": "015761007984147677777876431100037998300892000399200055877877998888886212466416469865312224687630000044317520004441443211"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R_bed",
+   "card": "잘 자요",
+   "set": null,
+   "enter": [
+    "bed:open"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R_bed:1",
+     "text": "밤이 되었어요. 아이들은 이불 속에 쏙 들어갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "밤이 되었어요. 아이들은 이불 속에 쏙 들어갔어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller, slow, sleepy, soft]",
+       "clip": "voice/nar_7b44210a83.mp3",
+       "dur": 4.4,
+       "lead": 0.053,
+       "tail": 0.15,
+       "env": "013478899983889743221444444455432100000000000000257888841884799997642101687478532136524762232115782000001367862742110123322221100000"
+      }
+     ]
+    },
+    {
+     "id": "R_bed:2",
+     "text": "\"아기 구름도 자?\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "agi",
+       "text": "아기 구름도 자?",
+       "emotion": null,
+       "direction": "[baby voice, sleepy, whispering]",
+       "clip": "voice/agi_3bf8e4e667.mp3",
+       "dur": 2.15,
+       "lead": 0.231,
+       "tail": 0.076,
+       "env": "0000000013796033898776321000000022224754441423218646889997420000"
+      }
+     ]
+    },
+    {
+     "id": "R_bed:3",
+     "text": "창밖에서 하얀 아기 구름이 둥실 날아와 달님 앞에 폭신하게 누웠어요.",
+     "before": [
+      "bed:cloud"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "창밖에서 하얀 아기 구름이 둥실 날아와 달님 앞에 폭신하게 누웠어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller, slow, sleepy, soft]",
+       "clip": "voice/nar_dca0da78c6.mp3",
+       "dur": 6.4,
+       "lead": 0.049,
+       "tail": 0.1,
+       "env": "014589967940028852116888888523333456667899999427765147741574676777777840011157888876726778865545543588753100000000002587888989996100027777620001241036665528996575244332447853211143434332211000"
+      }
+     ]
+    },
+    {
+     "id": "R_bed:4",
+     "text": "\"잘 자, 아기 구름!\" 다현이와 이현이가 소곤소곤 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nuna",
+       "text": "잘 자, 아기 구름!",
+       "emotion": null,
+       "direction": "[whispering, sleepy, gentle]",
+       "clip": "voice/nuna_453da90266.mp3",
+       "dur": 2.0,
+       "lead": 0.057,
+       "tail": 0.291,
+       "env": "001235667510599998886310000026561145102551478886332000000000"
+      },
+      {
+       "who": "nar",
+       "text": "다현이와 이현이가 소곤소곤 말했어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller, slow, sleepy, soft]",
+       "clip": "voice/4745418fce.mp3",
+       "dur": 3.688,
+       "lead": 0.035,
+       "tail": 0.0,
+       "env": "02458876898898887898777873134562377676431356665522000000010021961899995138611877898743566545631100354433343432"
+      }
+     ]
+    },
+    {
+     "id": "R_bed:5",
+     "text": "꿀떡이도 새근새근, 모두 꿈나라로 갔어요.",
+     "before": [
+      "bed:dim"
+     ],
+     "after": [
+      "bed:end"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꿀떡이도 새근새근, 모두 꿈나라로 갔어요.",
+       "emotion": null,
+       "direction": "[gentle, warm storyteller, slow, sleepy, soft, fading]",
+       "clip": "voice/bbf9bd88c6.mp3",
+       "dur": 4.185,
+       "lead": 0.04,
+       "tail": 0.0,
+       "env": "01588200798414642156666654321011146752599996123661127667777654321000000000334544136762001569999988798456123421111244433333321"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vo": {},
+ "cut": {
+  "scenes": [],
+  "lines": [
+   "비 오는 날도, 해 뜨는 날도 모두 소중하답니다."
+  ]
+ }
+}

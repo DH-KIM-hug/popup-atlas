@@ -1,0 +1,1736 @@
+{
+ "tale": "byeoljubu",
+ "title": "별주부전",
+ "source": "톡톡 동화극장 tales/byeoljubu/read_script_el.json (voices: audio/el/byeoljubu/)",
+ "gaps": {
+  "line": 0.7,
+  "scene": 1.5,
+  "seg": 0.12
+ },
+ "envHz": 30,
+ "scenes": [
+  {
+   "key": "R01_chamber",
+   "card": "아픈 용왕님",
+   "set": "chamber",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R01_chamber:1",
+     "text": "깊고 깊은 바다 밑에 용궁이 있어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "깊고 깊은 바다 밑에 용궁이 있어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_9db2c2d4c7.mp3",
+       "dur": 3.36,
+       "lead": 0.046,
+       "tail": 0.244,
+       "env": "0123920000039883239500024978862655516655442000116777543211237988998378999984311103433222211100000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_chamber:2",
+     "text": "산호 기둥 사이로 물방울이 보글보글 올라가요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "산호 기둥 사이로 물방울이 보글보글 올라가요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_894d4c6278.mp3",
+       "dur": 3.92,
+       "lead": 0.047,
+       "tail": 0.23,
+       "env": "000156997988442962896952588766517777864311359840099988883788851011230367567782047405766646665565402322222111100000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_chamber:3",
+     "text": "용왕님이 병이 났어요. 콜록, 콜록.",
+     "before": [
+      "beat:cough"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "용왕님이 병이 났어요. 콜록, 콜록.",
+       "emotion": null,
+       "direction": "[gentle, a little worried, soft coughs on 콜록]",
+       "clip": "voice/nar_e77bd398fc.mp3",
+       "dur": 6.16,
+       "lead": 0.144,
+       "tail": 0.335,
+       "env": "0000593234810000007411114520000000000000000000000000002842229410000751100000001000000000000059979998999998898710003346879997995111125433332210000000000007521164000000721004201000000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_chamber:4",
+     "text": "아이고, 온몸이 아프구나.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "king",
+       "text": "아이고, 온몸이 아프구나.",
+       "emotion": "sad:1.0",
+       "direction": null,
+       "clip": "voice/king_c7dbf2f06b.mp3",
+       "dur": 2.04,
+       "lead": 0.039,
+       "tail": 0.017,
+       "env": "0016677974128986652000035899878988998667510224349847655311000"
+      }
+     ]
+    },
+    {
+     "id": "R01_chamber:5",
+     "text": "잉어 의원이 약탕기를 들고 곰곰이 생각했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "잉어 의원이 약탕기를 들고 곰곰이 생각했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_4bc71ea374.mp3",
+       "dur": 3.92,
+       "lead": 0.051,
+       "tail": 0.079,
+       "env": "037899999999999887777788986357732000469984782887237665101554433210000211344332235576567411266365002221111322111110000"
+      }
+     ]
+    },
+    {
+     "id": "R01_chamber:6",
+     "text": "뭍에 사는 토끼의 간을 드시면 나아요.",
+     "before": [
+      "beat:doctorBow"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "doctor",
+       "text": "뭍에 사는 토끼의 간을 드시면 나아요.",
+       "emotion": null,
+       "direction": "[clear, careful, polite doctor, crisp]",
+       "clip": "voice/doctor_332e998836.mp3",
+       "dur": 3.28,
+       "lead": 0.234,
+       "tail": 0.233,
+       "env": "00000004788400299636999899776113400018999723888885821655554555656668763236777778765432111100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R02_hall",
+   "card": "누가 갈까요?",
+   "set": "hall",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R02_hall:1",
+     "text": "용왕님은 신하들을 모두 큰 방으로 불렀어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "용왕님은 신하들을 모두 큰 방으로 불렀어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_f6ce653c75.mp3",
+       "dur": 3.68,
+       "lead": 0.057,
+       "tail": 0.094,
+       "env": "01787899899999788877853333323557698834856888533655773035555410004565256674355544452761014545411001322221111000"
+      }
+     ]
+    },
+    {
+     "id": "R02_hall:2",
+     "text": "누가 토끼 간을 가져오겠느냐?",
+     "before": [
+      "beat:ask"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "king",
+       "text": "누가 토끼 간을 가져오겠느냐?",
+       "emotion": "normal",
+       "direction": null,
+       "clip": "voice/king_3344c104ae.mp3",
+       "dur": 2.13,
+       "lead": 0.037,
+       "tail": 0.094,
+       "env": "013455399961031421266134344687513223323566634876889988998641000"
+      }
+     ]
+    },
+    {
+     "id": "R02_hall:3",
+     "text": "제가요! 다리가 여덟이니 제일 빨라요!",
+     "before": [
+      "beat:boast"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "octo",
+       "text": "제가요! 다리가 여덟이니 제일 빨라요!",
+       "emotion": null,
+       "direction": "[boastful, fast, proud, show-off]",
+       "clip": "voice/octo_c69f046a5e.mp3",
+       "dur": 3.44,
+       "lead": 0.052,
+       "tail": 0.22,
+       "env": "0175598826979999985542100000000000557455398648776199445436777741006638988895009886698978856653100000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_hall:4",
+     "text": "문어님, 뭍에서는 다리가 미끌미끌해서 못 걸어요.",
+     "before": [
+      "beat:argue"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "jara",
+       "text": "문어님, 뭍에서는 다리가 미끌미끌해서 못 걸어요.",
+       "emotion": null,
+       "direction": "[polite, calm, slow, gently correcting]",
+       "clip": "voice/jara_7254c53383.mp3",
+       "dur": 4.48,
+       "lead": 0.067,
+       "tail": 0.124,
+       "env": "00234678997777776321111000000000000000023630289537988888777666200345558449522441002998899410385865213577432343100058756543323321100000"
+      }
+     ]
+    },
+    {
+     "id": "R02_hall:5",
+     "text": "걸을 수 있다니까!",
+     "before": [
+      "beat:huff"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "octo",
+       "text": "걸을 수 있다니까!",
+       "emotion": null,
+       "direction": "[huffy, puffed cheeks, comic, stamping]",
+       "clip": "voice/octo_b5a6c884c8.mp3",
+       "dur": 2.56,
+       "lead": 0.105,
+       "tail": 0.23,
+       "env": "0003566422100011111110064278988855567855420059953711299797889874322100000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_hall:6",
+     "text": "문어는 먹물 속에서 뻐끔뻐끔. 물고기들은 뭍에 가면 숨을 못 쉬어요.",
+     "before": [
+      "beat:inkClear"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "문어는 먹물 속에서 뻐끔뻐끔. 물고기들은 뭍에 가면 숨을 못 쉬어요.",
+       "emotion": null,
+       "direction": "[playful, amused, warm storytelling]",
+       "clip": "voice/nar_3e2800874f.mp3",
+       "dur": 6.0,
+       "lead": 0.073,
+       "tail": 0.065,
+       "env": "004568789887999988999748845688984116744963125610027200003466533300541000022321100000000000000000597813994487459669988998443571023882787887777412215667962553332327876554433332211000"
+      }
+     ]
+    },
+    {
+     "id": "R02_hall:7",
+     "text": "신하들 가운데 물에서도 뭍에서도 걸을 수 있는 건 자라뿐이었어요.",
+     "before": [],
+     "after": [
+      "beat:chosen"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "신하들 가운데 물에서도 뭍에서도 걸을 수 있는 건 자라뿐이었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_93496da305.mp3",
+       "dur": 5.36,
+       "lead": 0.043,
+       "tail": 0.09,
+       "env": "0014488999389946997667652888875443210000144678999832689214888888854467100247511355103555211256586111355433433325677854310002566658920037889853111114333322111100"
+      }
+     ]
+    },
+    {
+     "id": "R02_hall:8",
+     "text": "저는 물에서도 뭍에서도 걸을 수 있어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "jara",
+       "text": "저는 물에서도 뭍에서도 걸을 수 있어요.",
+       "emotion": null,
+       "direction": "[polite, calm, quietly proud]",
+       "clip": "voice/jara_2c828cf5d9.mp3",
+       "dur": 3.76,
+       "lead": 0.077,
+       "tail": 0.101,
+       "env": "0012386788777664211111234679996346951599999621000123574001388444751344210000000002286787322256233222322233100000"
+      }
+     ]
+    },
+    {
+     "id": "R02_hall:9",
+     "text": "자라가 가거라. 화공은 토끼를 그려 주어라.",
+     "before": [
+      "beat:kingSends"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "king",
+       "text": "자라가 가거라. 화공은 토끼를 그려 주어라.",
+       "emotion": "normal",
+       "direction": null,
+       "clip": "voice/king_b3823a5f9e.mp3",
+       "dur": 3.32,
+       "lead": 0.051,
+       "tail": 0.023,
+       "env": "003244554664368731467626869753100010000012344544558999971042475211775999861024459873257987588642000"
+      }
+     ]
+    },
+    {
+     "id": "R02_hall:10",
+     "text": "화공이 토끼 그림을 그렸어요. 귀는 길쭉, 꼬리는 짧게.",
+     "before": [
+      "beat:paint"
+     ],
+     "after": [
+      "cut:bj_cut_volunteer"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "화공이 토끼 그림을 그렸어요. 귀는 길쭉, 꼬리는 짧게.",
+       "emotion": null,
+       "direction": "[warm storytelling, light, rhythmic on 길쭉 and 짧게]",
+       "clip": "voice/nar_4752274d12.mp3",
+       "dur": 5.12,
+       "lead": 0.049,
+       "tail": 0.02,
+       "env": "001396179999987894520032730029940887996777433346311100443333322100000000000000013697888788812236554200001376661000000000048866998875400186651000034210000"
+      }
+     ]
+    },
+    {
+     "id": "R02_hall:11",
+     "text": "이 그림을 들고 토끼를 찾겠습니다!",
+     "before": [
+      "beat:takeScroll"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "jara",
+       "text": "이 그림을 들고 토끼를 찾겠습니다!",
+       "emotion": null,
+       "direction": "[polite, determined, bowing]",
+       "clip": "voice/jara_def457d32e.mp3",
+       "dur": 2.64,
+       "lead": 0.083,
+       "tail": 0.235,
+       "env": "0003797314696987898339887289862100000023620039499232230172222443215321100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R03_shore",
+   "card": "뭍에 오른 자라",
+   "set": "shore",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R03_shore:1",
+     "text": "자라는 바다 위로 올라왔어요. 햇빛이 눈부셔요.",
+     "before": [
+      "beat:crawlUp"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "자라는 바다 위로 올라왔어요. 햇빛이 눈부셔요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_de610bd472.mp3",
+       "dur": 4.08,
+       "lead": 0.03,
+       "tail": 0.069,
+       "env": "01377767999996841567751899669958998777788778611000554333333322100000000000000256001971144976356887558744478755443332110000"
+      }
+     ]
+    },
+    {
+     "id": "R03_shore:2",
+     "text": "뭍은 이렇게 환하구나!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "jara",
+       "text": "뭍은 이렇게 환하구나!",
+       "emotion": null,
+       "direction": "[amazed, squinting, slow]",
+       "clip": "voice/jara_17f62e678c.mp3",
+       "dur": 3.36,
+       "lead": 0.167,
+       "tail": 0.177,
+       "env": "0000011122220012332696655532100111122223537883001676962111124565887999941599987677877764321101000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_shore:3",
+     "text": "처음 보는 뭍에서 자라는 두리번두리번 길을 찾았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "처음 보는 뭍에서 자라는 두리번두리번 길을 찾았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_f85586e6e7.mp3",
+       "dur": 4.32,
+       "lead": 0.054,
+       "tail": 0.092,
+       "env": "002323888788669999996465102387179417773776555556776433002274895189996788315135202432111100000134885986134516411001443344332110000"
+      }
+     ]
+    },
+    {
+     "id": "R03_shore:4",
+     "text": "갈매기님, 이 동물 어디 있소?",
+     "before": [
+      "beat:show"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "jara",
+       "text": "갈매기님, 이 동물 어디 있소?",
+       "emotion": null,
+       "direction": "[polite, asking, holding up a picture]",
+       "clip": "voice/jara_a26f3da2a1.mp3",
+       "dur": 2.72,
+       "lead": 0.065,
+       "tail": 0.262,
+       "env": "001468889958976752110000000000000036931788878999998963245753776322116851100000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_shore:5",
+     "text": "토끼네! 저 산에 살아. 왼쪽으로 가시오.",
+     "before": [
+      "beat:gullPoint"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "gull",
+       "text": "토끼네! 저 산에 살아. 왼쪽으로 가시오.",
+       "emotion": null,
+       "direction": "[bright, quick, chirpy]",
+       "clip": "voice/gull_d2c22633b6.mp3",
+       "dur": 3.44,
+       "lead": 0.084,
+       "tail": 0.275,
+       "env": "0015930049789777766542100000100159861145956762177657766553210000002995416871768626663435687532100000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_shore:6",
+     "text": "왼쪽, 왼쪽.",
+     "before": [],
+     "after": [
+      "beat:goPath:left:600"
+     ],
+     "segs": [
+      {
+       "who": "jara",
+       "text": "왼쪽, 왼쪽.",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/jara_f19cef54ca.mp3",
+       "dur": 2.24,
+       "lead": 0.073,
+       "tail": 0.089,
+       "env": "0012899989720014953100100000000000000000039999987200247320000100000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04_forest",
+   "card": "산길",
+   "set": "fork1",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04_forest:1",
+     "text": "자라는 엉금엉금 산으로 올라갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "자라는 엉금엉금 산으로 올라갔어요.",
+       "emotion": null,
+       "direction": "[warm storytelling, slow, rhythmic on 엉금엉금]",
+       "clip": "voice/nar_aec15a363a.mp3",
+       "dur": 4.32,
+       "lead": 0.067,
+       "tail": 0.139,
+       "env": "001366674677766667998885432000115543445676427778899689654554321586442100000000001577778873999877677688616511100243332222211000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_forest:2",
+     "text": "다람쥐님, 이 동물 어디 있소?",
+     "before": [
+      "beat:show"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "jara",
+       "text": "다람쥐님, 이 동물 어디 있소?",
+       "emotion": null,
+       "direction": "[polite, asking, holding up a picture]",
+       "clip": "voice/jara_d529ed1476.mp3",
+       "dur": 2.8,
+       "lead": 0.132,
+       "tail": 0.245,
+       "env": "000014767676586876543210000000000000258479888998999998752355734766321111565310000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_forest:3",
+     "text": "토끼? 오른쪽으로 가시오.",
+     "before": [
+      "beat:squirrelPoint"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "squirrel",
+       "text": "토끼? 오른쪽으로 가시오.",
+       "emotion": null,
+       "direction": "[quick, high, bouncy]",
+       "clip": "voice/squirrel_d4edb15abd.mp3",
+       "dur": 2.08,
+       "lead": 0.081,
+       "tail": 0.278,
+       "env": "00168000389941000000000036879841497275771444455364321000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_forest:4",
+     "text": "자라는 오른쪽 길로 숲 속 깊이 들어갔어요.",
+     "before": [],
+     "after": [
+      "beat:goPath:right:500",
+      "beat:toFork2"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "자라는 오른쪽 길로 숲 속 깊이 들어갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_7ffd1344ee.mp3",
+       "dur": 3.52,
+       "lead": 0.035,
+       "tail": 0.124,
+       "env": "012577499799898259967996126720027665545777755432111141111473000233253000438712335532421000133322221110000"
+      }
+     ]
+    },
+    {
+     "id": "R04_forest:5",
+     "text": "멧돼지님, 이 동물 어디 있소?",
+     "before": [
+      "beat:show"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "jara",
+       "text": "멧돼지님, 이 동물 어디 있소?",
+       "emotion": null,
+       "direction": "[polite, asking, holding up a picture]",
+       "clip": "voice/jara_c2576db00f.mp3",
+       "dur": 2.88,
+       "lead": 0.114,
+       "tail": 0.288,
+       "env": "00023893039738899876332100000000000001367399999998999988752245643665232115662000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_forest:6",
+     "text": "토끼는 저 바위 뒤에. 가운데로 가시오.",
+     "before": [
+      "beat:boarPoint"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "boar",
+       "text": "토끼는 저 바위 뒤에. 가운데로 가시오.",
+       "emotion": null,
+       "direction": "[gruff, short, friendly, sniffing]",
+       "clip": "voice/boar_43e48099dc.mp3",
+       "dur": 3.12,
+       "lead": 0.068,
+       "tail": 0.135,
+       "env": "001951039788765321210000048872044895676325798842210000000000000168976649778368634479862220000"
+      }
+     ]
+    },
+    {
+     "id": "R04_forest:7",
+     "text": "가운데 길 끝, 커다란 바위 뒤에서 무언가 바스락거렸어요.",
+     "before": [
+      "beat:goPath:mid:1580",
+      "beat:toMeet"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "가운데 길 끝, 커다란 바위 뒤에서 무언가 바스락거렸어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_041c440ba1.mp3",
+       "dur": 4.96,
+       "lead": 0.05,
+       "tail": 0.103,
+       "env": "0226778999973995103265640000155300000000000000000412691797798951655768992178877512167667543113236898677537775000355422334940047444122113333332110000"
+      }
+     ]
+    },
+    {
+     "id": "R04_forest:8",
+     "text": "누가 나를 찾아?",
+     "before": [
+      "beat:rabbitPops"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "rabbit",
+       "text": "누가 나를 찾아?",
+       "emotion": null,
+       "direction": "[curious, bright, bouncy]",
+       "clip": "voice/rabbit_8ebb9a52e7.mp3",
+       "dur": 1.44,
+       "lead": 0.053,
+       "tail": 0.253,
+       "env": "0132565359944856457512344402498751000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_forest:9",
+     "text": "귀는 길쭉, 꼬리는 짧고… 똑같다! 토끼님이구나.",
+     "before": [
+      "beat:compare"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "jara",
+       "text": "귀는 길쭉, 꼬리는 짧고… 똑같다! 토끼님이구나.",
+       "emotion": null,
+       "direction": "[comparing slowly, then delighted]",
+       "clip": "voice/jara_d555dff128.mp3",
+       "dur": 5.44,
+       "lead": 0.132,
+       "tail": 0.085,
+       "env": "0000001225656777750014334442000012234344544310010001100367798999614885610004842100000001110006861049910049997895443210000000000001841039567966983578999887542110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R05_sweet",
+   "card": "달콤한 말",
+   "set": "meetClose",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R05_sweet:1",
+     "text": "자라는 공손하게 인사하고 달콤한 말을 꺼냈어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "자라는 공손하게 인사하고 달콤한 말을 꺼냈어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_475ec62349.mp3",
+       "dur": 3.92,
+       "lead": 0.03,
+       "tail": 0.09,
+       "env": "012587598699988988514177995399699962898455431145444530024567642000035545400358899788555346503654564110023222221111000"
+      }
+     ]
+    },
+    {
+     "id": "R05_sweet:2",
+     "text": "토끼님, 용궁에 가면 높은 벼슬을 드려요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "jara",
+       "text": "토끼님, 용궁에 가면 높은 벼슬을 드려요.",
+       "emotion": null,
+       "direction": "[sweet, persuasive, smooth]",
+       "clip": "voice/jara_c807acc76e.mp3",
+       "dur": 3.76,
+       "lead": 0.069,
+       "tail": 0.1,
+       "env": "0007310788889743210000000000000000269989849799964985579996642211113775200015889723486424949973152553322344310000"
+      }
+     ]
+    },
+    {
+     "id": "R05_sweet:3",
+     "text": "맛있는 것도 잔뜩 있어요.",
+     "before": [
+      "beat:perk"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "jara",
+       "text": "맛있는 것도 잔뜩 있어요.",
+       "emotion": null,
+       "direction": "[sweet, persuasive, tempting]",
+       "clip": "voice/jara_eda60bf9fc.mp3",
+       "dur": 2.56,
+       "lead": 0.068,
+       "tail": 0.269,
+       "env": "0025954886799988868930001789999720164766588200167556332254433355421000000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_sweet:4",
+     "text": "토끼는 벼슬 모자와 떡을 떠올리며 싱글벙글 웃었어요.",
+     "before": [
+      "beat:tempted"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토끼는 벼슬 모자와 떡을 떠올리며 싱글벙글 웃었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_6ee1429662.mp3",
+       "dur": 4.4,
+       "lead": 0.068,
+       "tail": 0.129,
+       "env": "002751005999987588543310357752498889982399867986106987258751077665554343334455540122346653788509745434876366316621000443332111100000"
+      }
+     ]
+    },
+    {
+     "id": "R05_sweet:5",
+     "text": "벼슬? 맛있는 것? 좋아, 갈래!",
+     "before": [
+      "beat:grab"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "rabbit",
+       "text": "벼슬? 맛있는 것? 좋아, 갈래!",
+       "emotion": null,
+       "direction": "[excited, greedy, quick]",
+       "clip": "voice/rabbit_e3c0bb218f.mp3",
+       "dur": 3.44,
+       "lead": 0.06,
+       "tail": 0.283,
+       "env": "0022545523326665100000000000044756455499865443995000000000000010015898999543100000379767797422000000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_sweet:6",
+     "text": "토끼는 덥석 따라나섰어요. 좋은 것만 생각했거든요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토끼는 덥석 따라나섰어요. 좋은 것만 생각했거든요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_ae11b4ce0b.mp3",
+       "dur": 4.24,
+       "lead": 0.056,
+       "tail": 0.103,
+       "env": "0027400288998796124363032119710029869968972352210154433322100000000000000335988998779689976238767503340027413443333322221110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06_dive",
+   "card": "풍덩!",
+   "set": "dusk",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06_dive:1",
+     "text": "해가 뉘엿뉘엿 질 무렵, 둘은 바닷가에 닿았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "해가 뉘엿뉘엿 질 무렵, 둘은 바닷가에 닿았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_72ece44612.mp3",
+       "dur": 4.16,
+       "lead": 0.06,
+       "tail": 0.095,
+       "env": "0013981698997436779988898999887776101335555443145365100000000000002286599899744302677188400398875144444311100333322221100000"
+      }
+     ]
+    },
+    {
+     "id": "R06_dive:2",
+     "text": "제 등에 타세요. 꼭 잡으세요!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "jara",
+       "text": "제 등에 타세요. 꼭 잡으세요!",
+       "emotion": null,
+       "direction": "[polite, kind, a little urgent]",
+       "clip": "voice/jara_091db3f0c0.mp3",
+       "dur": 2.56,
+       "lead": 0.071,
+       "tail": 0.265,
+       "env": "0004699314769950146523786665110000000000000027730367764845999999632100000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_dive:3",
+     "text": "토끼가 자라 등에 올라 등딱지를 꼭 잡자, 풍덩!",
+     "before": [
+      "beat:hopOn"
+     ],
+     "after": [
+      "beat:splash",
+      "cut:bj_cut_dive",
+      "beat:toDive"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토끼가 자라 등에 올라 등딱지를 꼭 잡자, 풍덩!",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_c2e1b67ec7.mp3",
+       "dur": 4.56,
+       "lead": 0.052,
+       "tail": 0.087,
+       "env": "0118200487199812776177777534200269899987887877787766001267750185100016447620000344546400014420000134221100000000000045589997873122100000"
+      }
+     ]
+    },
+    {
+     "id": "R06_dive:4",
+     "text": "자라는 토끼를 업고 바다 속으로 들어갔어요.",
+     "before": [],
+     "after": [
+      "beat:descend"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "자라는 토끼를 업고 바다 속으로 들어갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_dc10cdaab8.mp3",
+       "dur": 3.2,
+       "lead": 0.054,
+       "tail": 0.058,
+       "env": "002568769999977127400167489987610000026767844201366429842127623738711236762552111023322222110000"
+      }
+     ]
+    },
+    {
+     "id": "R06_dive:5",
+     "text": "물고기 떼가 반짝반짝 지나가고, 미역이 살랑살랑 흔들렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "물고기 떼가 반짝반짝 지나가고, 미역이 살랑살랑 흔들렸어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_f20e38520d.mp3",
+       "dur": 5.36,
+       "lead": 0.052,
+       "tail": 0.083,
+       "env": "0379981499539410199717988510465331013666410019884177200235655541344301146653100000000000557899994228888611553444555532311499888569369866888841110154433222111000"
+      }
+     ]
+    },
+    {
+     "id": "R06_dive:6",
+     "text": "우와, 물고기다! 바다 속은 파랗구나.",
+     "before": [
+      "beat:fishLook"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "rabbit",
+       "text": "우와, 물고기다! 바다 속은 파랗구나.",
+       "emotion": null,
+       "direction": "[amazed, delighted, bright]",
+       "clip": "voice/rabbit_9547f6c149.mp3",
+       "dur": 4.24,
+       "lead": 0.067,
+       "tail": 0.287,
+       "env": "0047889887887665210000447985008991293499999884432000000000000000002455167432225513666630012333566961011157654455654321000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R07_gate_mid",
+   "card": "용궁 구경",
+   "set": "gate",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R07_gate_mid:1",
+     "text": "용궁에 다 왔어요. 커다란 문이 세 개 있어요.",
+     "before": [
+      "beat:gateArrive"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "용궁에 다 왔어요. 커다란 문이 세 개 있어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_e87a5967bc.mp3",
+       "dur": 3.92,
+       "lead": 0.065,
+       "tail": 0.123,
+       "env": "006999984868895156677784211007766555333221100000000000321122460698498778865556776943111238752797861100343322111100000"
+      }
+     ]
+    },
+    {
+     "id": "R07_gate_mid:2",
+     "text": "어서 오세요!",
+     "before": [
+      "beat:crabHello"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "crab",
+       "text": "어서 오세요!",
+       "emotion": null,
+       "direction": "[loud, cheerful, short, guard]",
+       "clip": "voice/crab_9b3aab255c.mp3",
+       "dur": 1.36,
+       "lead": 0.229,
+       "tail": 0.268,
+       "env": "0000001587359655489798799998930000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_gate_mid:3",
+     "text": "가운데 문으로 들어오시오.",
+     "before": [
+      "beat:crabSays"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "crab",
+       "text": "가운데 문으로 들어오시오.",
+       "emotion": null,
+       "direction": "[loud, cheerful, short, guard]",
+       "clip": "voice/crab_f11f0c7477.mp3",
+       "dur": 1.68,
+       "lead": 0.103,
+       "tail": 0.208,
+       "env": "00016685532189346337889412859976787779764200000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_gate_mid:4",
+     "text": "자라가 토끼를 업고 가운데 문으로 갔어요.",
+     "before": [
+      "beat:doorOpen:mid"
+     ],
+     "after": [
+      "beat:goDoor:mid"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "자라가 토끼를 업고 가운데 문으로 갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_9bd9c2e45d.mp3",
+       "dur": 3.2,
+       "lead": 0.03,
+       "tail": 0.052,
+       "env": "012577499831999810354100596698997300000267666310000345678988759999655553662232101003332222111000"
+      }
+     ]
+    },
+    {
+     "id": "R07_gate_mid:5",
+     "text": "우와, 진주랑 산호가 반짝반짝!",
+     "before": [
+      "beat:sparkle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "rabbit",
+       "text": "우와, 진주랑 산호가 반짝반짝!",
+       "emotion": null,
+       "direction": "[amazed, delighted]",
+       "clip": "voice/rabbit_3d734f4f10.mp3",
+       "dur": 3.28,
+       "lead": 0.101,
+       "tail": 0.118,
+       "env": "00025566666443211000000000134478887337698454133664676059999730003664310015610009633002676442000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_gate_mid:6",
+     "text": "자, 용왕님께 가요.",
+     "before": [
+      "beat:jaraBack"
+     ],
+     "after": [
+      "beat:enterDoor"
+     ],
+     "segs": [
+      {
+       "who": "jara",
+       "text": "자, 용왕님께 가요.",
+       "emotion": null,
+       "direction": "[polite, calm]",
+       "clip": "voice/jara_0a759f46f9.mp3",
+       "dur": 2.0,
+       "lead": 0.082,
+       "tail": 0.14,
+       "env": "001278764332110000000000379789957899741795123544565210000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R08_liver",
+   "card": "간을 다오",
+   "set": "throne",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R08_liver:1",
+     "text": "커다란 옥좌에 앉은 용왕님이 토끼를 내려다보았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "커다란 옥좌에 앉은 용왕님이 토끼를 내려다보았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_e786a338a9.mp3",
+       "dur": 4.0,
+       "lead": 0.067,
+       "tail": 0.079,
+       "env": "003226971999899998961001299899998787367886665566566544334787843210000227200278578885697489568820565411100333222211100000"
+      }
+     ]
+    },
+    {
+     "id": "R08_liver:2",
+     "text": "토끼야, 잘 왔다. 너의 간을 다오.",
+     "before": [
+      "beat:kingAsks"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "king",
+       "text": "토끼야, 잘 왔다. 너의 간을 다오.",
+       "emotion": "normal",
+       "direction": null,
+       "clip": "voice/king_9269942b99.mp3",
+       "dur": 2.87,
+       "lead": 0.028,
+       "tail": 0.065,
+       "env": "03247521118998854210002223456588971007765210002447999999731323222334578731576655321000"
+      }
+     ]
+    },
+    {
+     "id": "R08_liver:3",
+     "text": "토끼는 깜짝 놀라 뒤로 벌러덩 넘어졌어요.",
+     "before": [
+      "cut:bj_cut_shock",
+      "beat:fall"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토끼는 깜짝 놀라 뒤로 벌러덩 넘어졌어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_8187404680.mp3",
+       "dur": 3.44,
+       "lead": 0.068,
+       "tail": 0.116,
+       "env": "0022610048778662000774363102955899776667666430035694861003456788995198644656689716622102543322221110000"
+      }
+     ]
+    },
+    {
+     "id": "R08_liver:4",
+     "text": "네?! 제 간을요?",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "rabbit",
+       "text": "네?! 제 간을요?",
+       "emotion": null,
+       "direction": "[shocked, high, surprised]",
+       "clip": "voice/rabbit_ee9bb31ed0.mp3",
+       "dur": 2.8,
+       "lead": 0.076,
+       "tail": 0.229,
+       "env": "005867698996200000000000005768778885100000000000023760045555789888996679992110000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_liver:5",
+     "text": "토끼는 그제야 알았어요. 자라가 거짓말을 한 거예요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토끼는 그제야 알았어요. 자라가 거짓말을 한 거예요.",
+       "emotion": null,
+       "direction": "[serious but gentle storytelling]",
+       "clip": "voice/nar_6d904b74ae.mp3",
+       "dur": 4.56,
+       "lead": 0.053,
+       "tail": 0.061,
+       "env": "0015400059999998998430024675129999986544354111115443333222110000000000000024456378722767775104325761378889985984677644665433333233221100"
+      }
+     ]
+    },
+    {
+     "id": "R08_liver:6",
+     "text": "어떡하지… 겁먹지 말고 생각하자.",
+     "before": [
+      "beat:think"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "rabbit",
+       "text": "어떡하지… 겁먹지 말고 생각하자.",
+       "emotion": null,
+       "direction": "[whispering, to himself, slow, steadying]",
+       "clip": "voice/rabbit_152e06a2d0.mp3",
+       "dur": 3.68,
+       "lead": 0.133,
+       "tail": 0.217,
+       "env": "00000133210471074741598488532110000000000000000000000796999960048498775205599632111142658997066705343100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R09_trick",
+   "card": "토끼의 꾀",
+   "set": "throneClose",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R09_trick:1",
+     "text": "용왕님, 저는 간을 꺼내서 산속 바위에 널어 두고 왔어요.",
+     "before": [
+      "beat:clever"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "rabbit",
+       "text": "용왕님, 저는 간을 꺼내서 산속 바위에 널어 두고 왔어요.",
+       "emotion": null,
+       "direction": "[confident, clever, calm]",
+       "clip": "voice/rabbit_098de12d02.mp3",
+       "dur": 4.72,
+       "lead": 0.069,
+       "tail": 0.292,
+       "env": "006888997999975433100000000000000347668788888435777698860488576651159985320001367513940037666655577662577588625614655211101333334421100000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_trick:2",
+     "text": "자라님이 미리 말을 안 해 줬어요. 가서 가져올게요!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "rabbit",
+       "text": "자라님이 미리 말을 안 해 줬어요. 가서 가져올게요!",
+       "emotion": null,
+       "direction": "[confident, bright, helpful]",
+       "clip": "voice/rabbit_418846b006.mp3",
+       "dur": 4.24,
+       "lead": 0.069,
+       "tail": 0.262,
+       "env": "0022568499687778888888887643346783873365754666245678724523322554443333221000000000000002589239983036794399864002544432000000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_trick:3",
+     "text": "그래? 그럼 얼른 가져오너라.",
+     "before": [
+      "beat:nod"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "king",
+       "text": "그래? 그럼 얼른 가져오너라.",
+       "emotion": "normal",
+       "direction": null,
+       "clip": "voice/king_9e4a8c5bcc.mp3",
+       "dur": 2.37,
+       "lead": 0.041,
+       "tail": 0.091,
+       "env": "02243335679996300002243799997545676788996133445424878875689576544310000"
+      }
+     ]
+    },
+    {
+     "id": "R09_trick:4",
+     "text": "용왕님은 토끼 말을 믿었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "용왕님은 토끼 말을 믿었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_c693e7ebc1.mp3",
+       "dur": 2.4,
+       "lead": 0.054,
+       "tail": 0.091,
+       "env": "017878998988998888777787432021520036578876598533526752111144332221211000"
+      }
+     ]
+    },
+    {
+     "id": "R09_trick:5",
+     "text": "토끼는 속으로 휴, 하고 숨을 내쉬었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토끼는 속으로 휴, 하고 숨을 내쉬었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_a515893cfc.mp3",
+       "dur": 4.56,
+       "lead": 0.071,
+       "tail": 0.085,
+       "env": "0012600059899999998533222227503734666521110000000000124453432111100000000000000124401144456310001112169999854665533366411111322111100000"
+      }
+     ]
+    },
+    {
+     "id": "R09_trick:6",
+     "text": "제가 모시고 다녀오겠습니다.",
+     "before": [
+      "beat:jaraDoubt",
+      "beat:jaraBow"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "jara",
+       "text": "제가 모시고 다녀오겠습니다.",
+       "emotion": null,
+       "direction": "[polite, a little doubtful]",
+       "clip": "voice/jara_fdbc648b0a.mp3",
+       "dur": 1.92,
+       "lead": 0.073,
+       "tail": 0.071,
+       "env": "001468739998642113689768839924555676426223222211243111000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R10_land",
+   "card": "다시 뭍으로",
+   "set": "morning",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R10_land:1",
+     "text": "자라는 토끼를 업고 다시 뭍으로 갔어요.",
+     "before": [],
+     "after": [
+      "beat:arrive"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "자라는 토끼를 업고 다시 뭍으로 갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_c25669a457.mp3",
+       "dur": 3.04,
+       "lead": 0.053,
+       "tail": 0.074,
+       "env": "0026786898998732750016727997761000001666785542103654236833463002275791553110024332222111000"
+      }
+     ]
+    },
+    {
+     "id": "R10_land:2",
+     "text": "바위 위에 올라선 토끼가 자라를 내려다보며 웃었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "바위 위에 올라선 토끼가 자라를 내려다보며 웃었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_ba0604bd41.mp3",
+       "dur": 4.08,
+       "lead": 0.051,
+       "tail": 0.085,
+       "env": "01368888999989989998877789514875124400024311766662221000012657478828777698377418841254333445442544127511100443222221110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_land:3",
+     "text": "자라님, 간을 꺼내 놓고 다니는 동물이 어디 있어요? 하하!",
+     "before": [
+      "beat:laugh"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "rabbit",
+       "text": "자라님, 간을 꺼내 놓고 다니는 동물이 어디 있어요? 하하!",
+       "emotion": null,
+       "direction": "[cheeky, laughing, light]",
+       "clip": "voice/rabbit_1582e7db28.mp3",
+       "dur": 4.88,
+       "lead": 0.066,
+       "tail": 0.27,
+       "env": "00237859999997544210000000000000016688799971059975876784026816768889978724666665544655534445513787522102444455773000000000001312129810783000000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_land:4",
+     "text": "이제 달콤한 말엔 안 속을 거야!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "rabbit",
+       "text": "이제 달콤한 말엔 안 속을 거야!",
+       "emotion": null,
+       "direction": "[firm, bright, decided]",
+       "clip": "voice/rabbit_57f3ade565.mp3",
+       "dur": 2.88,
+       "lead": 0.084,
+       "tail": 0.247,
+       "env": "00265214899853311000000267565000557698578855426765443026779954895696103654322100000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_land:5",
+     "text": "아이고… 속았구나.",
+     "before": [
+      "beat:tricked"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "jara",
+       "text": "아이고… 속았구나.",
+       "emotion": null,
+       "direction": "[sighing, deflated, comic]",
+       "clip": "voice/jara_f53812c69b.mp3",
+       "dur": 3.28,
+       "lead": 0.104,
+       "tail": 0.084,
+       "env": "00004899987743211100000000012022367767996137996742221110000011101008424894000024668998665322100000"
+      }
+     ]
+    },
+    {
+     "id": "R10_land:6",
+     "text": "안녕!",
+     "before": [
+      "beat:wave"
+     ],
+     "after": [
+      "cut:bj_cut_hop",
+      "beat:runAway"
+     ],
+     "segs": [
+      {
+       "who": "rabbit",
+       "text": "안녕!",
+       "emotion": null,
+       "direction": "[cheerful, waving]",
+       "clip": "voice/rabbit_b8978b5f21.mp3",
+       "dur": 1.12,
+       "lead": 0.105,
+       "tail": 0.215,
+       "env": "000066344479899999987642100000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_land:7",
+     "text": "토끼는 숲으로 깡충깡충 달아났어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "토끼는 숲으로 깡충깡충 달아났어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_38a54ea021.mp3",
+       "dur": 3.36,
+       "lead": 0.067,
+       "tail": 0.072,
+       "env": "0027510069999986964342126510117599500045336510132477777762374774012288651566669989641000453332111000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R11_sage",
+   "card": "산신령의 약",
+   "set": "sage",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R11_sage:1",
+     "text": "자라는 바닷가에 엎드려 한숨을 쉬었어요.",
+     "before": [
+      "beat:sigh"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "자라는 바닷가에 엎드려 한숨을 쉬었어요.",
+       "emotion": null,
+       "direction": "[soft, slow, a little sad]",
+       "clip": "voice/nar_fc90d17d82.mp3",
+       "dur": 3.2,
+       "lead": 0.03,
+       "tail": 0.1,
+       "env": "012578599999988277727971006988877750000175156554423212234798412588986222343111103433222221000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_sage:2",
+     "text": "용왕님께 뭐라고 하지…",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "jara",
+       "text": "용왕님께 뭐라고 하지…",
+       "emotion": null,
+       "direction": "[sad, quiet, sighing]",
+       "clip": "voice/jara_b21b5df329.mp3",
+       "dur": 2.32,
+       "lead": 0.078,
+       "tail": 0.165,
+       "env": "001266678989998841002696664110000012223356406964320232232210000000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_sage:3",
+     "text": "그때, 산신령이 나타났어요.",
+     "before": [
+      "beat:sageAppears"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그때, 산신령이 나타났어요.",
+       "emotion": null,
+       "direction": "[soft wonder, slow]",
+       "clip": "voice/nar_c7a166e11c.mp3",
+       "dur": 2.56,
+       "lead": 0.066,
+       "tail": 0.089,
+       "env": "0028200019977654211000000000156866246667899799565201444552111133333222110000"
+      }
+     ]
+    },
+    {
+     "id": "R11_sage:4",
+     "text": "자라야, 애쓴 마음이 갸륵하구나. 이 약을 용왕님께 드려라.",
+     "before": [
+      "beat:give"
+     ],
+     "after": [
+      "cut:bj_cut_medicine"
+     ],
+     "segs": [
+      {
+       "who": "sage",
+       "text": "자라야, 애쓴 마음이 갸륵하구나. 이 약을 용왕님께 드려라.",
+       "emotion": null,
+       "direction": "[warm, kind old man, clear, gentle]",
+       "clip": "voice/sage_de0fcafbd8.mp3",
+       "dur": 5.76,
+       "lead": 0.082,
+       "tail": 0.116,
+       "env": "0003578688876554311110000000000000046776544487887887776666762001124652442012256336665532200000000000000000000003999999884388886510000000489899998999862048522654542121100000"
+      }
+     ]
+    },
+    {
+     "id": "R11_sage:5",
+     "text": "고맙습니다, 산신령님!",
+     "before": [
+      "beat:thanks"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "jara",
+       "text": "고맙습니다, 산신령님!",
+       "emotion": null,
+       "direction": "[grateful, relieved, bright]",
+       "clip": "voice/jara_df1863496d.mp3",
+       "dur": 2.24,
+       "lead": 0.133,
+       "tail": 0.285,
+       "env": "0000147799521347888579898845431012266654456656555555321100000000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_sage:6",
+     "text": "자라는 약을 안고 바다로 돌아갔어요.",
+     "before": [],
+     "after": [
+      "beat:swimHome"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "자라는 약을 안고 바다로 돌아갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_59f45bede2.mp3",
+       "dur": 2.88,
+       "lead": 0.03,
+       "tail": 0.09,
+       "env": "01266749999998999862595864443000256777654101576516977961325476436311002433222221110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R12_healed",
+   "card": "R12_healed",
+   "set": "healed",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R12_healed:1",
+     "text": "자라는 용궁으로 돌아와 용왕님께 약을 드렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "자라는 용궁으로 돌아와 용왕님께 약을 드렸어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_2d628b8ba1.mp3",
+       "dur": 3.68,
+       "lead": 0.03,
+       "tail": 0.093,
+       "env": "00257758979998986866555888885886125547565565666643210005996899798897861037663634631987256163110003322222110000"
+      }
+     ]
+    },
+    {
+     "id": "R12_healed:2",
+     "text": "아, 이제 다 나았다!",
+     "before": [
+      "beat:well"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "king",
+       "text": "아, 이제 다 나았다!",
+       "emotion": "happy:1.3",
+       "direction": null,
+       "clip": "voice/king_55ad068724.mp3",
+       "dur": 1.68,
+       "lead": 0.02,
+       "tail": 0.092,
+       "env": "01479998752100000136437941122554565532000421111000"
+      }
+     ]
+    },
+    {
+     "id": "R12_healed:3",
+     "text": "용궁에 웃음이 돌아왔어요.",
+     "before": [],
+     "after": [
+      "beat:cheer"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "용궁에 웃음이 돌아왔어요.",
+       "emotion": null,
+       "direction": "[warm, happy, gentle ending]",
+       "clip": "voice/nar_ac0042550c.mp3",
+       "dur": 2.24,
+       "lead": 0.056,
+       "tail": 0.089,
+       "env": "0279889966888898888866336784228778844885987862000066554433221110000"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vo": {},
+ "cut": {
+  "scenes": [
+   "R07_gate_left",
+   "R07_gate_right"
+  ],
+  "lines": [
+   "달콤한 말에 덥석 따라가지 않고, 어려울 땐 차분히 생각하면 돼요."
+  ]
+ }
+}

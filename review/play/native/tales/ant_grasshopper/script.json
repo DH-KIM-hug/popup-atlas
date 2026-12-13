@@ -1,0 +1,1620 @@
+{
+ "tale": "ant_grasshopper",
+ "title": "개미와 베짱이",
+ "source": "톡톡 동화극장 tales/ant_grasshopper/read_script_el.json (voices: audio/el/ant_grasshopper/)",
+ "gaps": {
+  "line": 0.7,
+  "scene": 1.5,
+  "seg": 0.12
+ },
+ "envHz": 30,
+ "scenes": [
+  {
+   "key": "R01_summer",
+   "card": "여름",
+   "set": "summer",
+   "enter": [
+    "ants:line",
+    "hop:at:300,470",
+    "hop:mode:play",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R01_summer:1",
+     "text": "여름이에요. 개미들이 줄지어 먹이를 날라요.",
+     "before": [],
+     "after": [
+      "ants:carry:3"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "여름이에요. 개미들이 줄지어 먹이를 날라요.",
+       "emotion": "happy:1.1",
+       "direction": "[bright, summery, warm storytelling]",
+       "clip": "voice/nar_699492685b.mp3",
+       "dur": 3.503,
+       "lead": 0.065,
+       "tail": 0.074,
+       "env": "005999878778999655555443322111000000000002588998636748887212227997312679886486732784988654333332221100000"
+      }
+     ]
+    },
+    {
+     "id": "R01_summer:2",
+     "text": "영차영차! 개미들은 땀을 뻘뻘 흘리며 곡식을 날랐어요.",
+     "before": [
+      "pop:600,380,영차!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "영차영차! 개미들은 땀을 뻘뻘 흘리며 곡식을 날랐어요.",
+       "emotion": "happy:1.1",
+       "direction": "[bright, lively, rhythmic]",
+       "clip": "voice/nar_87ec40cc1e.mp3",
+       "dur": 5.6,
+       "lead": 0.049,
+       "tail": 0.128,
+       "env": "037888899820014776532211038989971014887421100000000000000000259889972396499888863107976676520007698771006997534998786565554420227334446839963644435311003333222221110000"
+      }
+     ]
+    },
+    {
+     "id": "R01_summer:3",
+     "text": "그 옆에서 베짱이는 풀잎 그늘에 벌렁 누워 있었지요.",
+     "before": [
+      "hop:bow"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그 옆에서 베짱이는 풀잎 그늘에 벌렁 누워 있었지요.",
+       "emotion": null,
+       "direction": "[warm, gently amused]",
+       "clip": "voice/nar_e376f50390.mp3",
+       "dur": 4.08,
+       "lead": 0.049,
+       "tail": 0.078,
+       "env": "02279999411179612876677887201586001988898899879987201228779400038898745777400111245666787654334587886111540001113221111000"
+      }
+     ]
+    },
+    {
+     "id": "R01_summer:4",
+     "text": "\"여름은 신나! 띠리링~\" 베짱이는 노래를 불러요.",
+     "before": [
+      "pop:300,300,띠리링~"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "hop",
+       "text": "여름은 신나! 띠리링~",
+       "emotion": "happy:1.4",
+       "direction": "[cheerful, carefree, singing]",
+       "clip": "voice/hop_78f1a21273.mp3",
+       "dur": 2.64,
+       "lead": 0.097,
+       "tail": 0.192,
+       "env": "0003999899457644434494454999998887342100000004674477488776666665555334621000000"
+      },
+      {
+       "who": "nar",
+       "text": "베짱이는 노래를 불러요.",
+       "emotion": null,
+       "direction": "[warm, gently amused]",
+       "clip": "voice/nar_8aad0609dd.mp3",
+       "dur": 2.0,
+       "lead": 0.069,
+       "tail": 0.091,
+       "env": "001893004988899789875895447898589568762145444544334332211000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R02_carry",
+   "card": "먹이 나르기",
+   "set": "ant_eye",
+   "enter": [
+    "ants:carry:1",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R02_carry:1",
+     "text": "풀밭에서 일하던 개미들을 가까이 들여다볼까요?",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "풀밭에서 일하던 개미들을 가까이 들여다볼까요?",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_c217f3060b.mp3",
+       "dur": 3.6,
+       "lead": 0.064,
+       "tail": 0.261,
+       "env": "002289649920279527999858982687863356666761176146555443200001464100476666123459855750354102343445772000000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_carry:2",
+     "text": "개미 눈으로 보면 풀잎이 나무처럼 커다래요!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개미 눈으로 보면 풀잎이 나무처럼 커다래요!",
+       "emotion": "toneup:1.2",
+       "direction": "[excited, full of wonder]",
+       "clip": "voice/nar_694a3e3ed0.mp3",
+       "dur": 3.52,
+       "lead": 0.051,
+       "tail": 0.057,
+       "env": "022478899987889898697217745687777854323200012676760036763635578731335587720533223429883986565544432211100"
+      }
+     ]
+    },
+    {
+     "id": "R02_carry:3",
+     "text": "노란 곡식 알갱이도 개미한테는 커다란 바위 같았지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "노란 곡식 알갱이도 개미한테는 커다란 바위 같았지요.",
+       "emotion": null,
+       "direction": "[full of wonder, playful]",
+       "clip": "voice/nar_b3e8572122.mp3",
+       "dur": 4.32,
+       "lead": 0.055,
+       "tail": 0.065,
+       "env": "014698887997882267245347549997279767641144446654431022467689988784126756656552011122234178479896023456679727710134000111322111100"
+      }
+     ]
+    },
+    {
+     "id": "R02_carry:4",
+     "text": "개미들은 하나씩 번쩍 들어 창고로 뚜벅뚜벅 날랐어요.",
+     "before": [
+      "ants:carry:10",
+      "store:fill:10"
+     ],
+     "after": [
+      "sfxs:marimba_1,marimba_2,marimba_3,marimba_4,marimba_5,marimba_6,marimba_7,marimba_8,marimba_note,marimba_note:240:.5"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개미들은 하나씩 번쩍 들어 창고로 뚜벅뚜벅 날랐어요.",
+       "emotion": "happy:1.1",
+       "direction": "[cheerful, rhythmic]",
+       "clip": "voice/nar_94ed270231.mp3",
+       "dur": 4.56,
+       "lead": 0.052,
+       "tail": 0.073,
+       "env": "0117989996199389989544242367699832339200013589850028910001864877610000000025598975877981000362498820000383593444544556411002443222110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R03_leaf",
+   "card": "풀잎 무대",
+   "set": "leafstage",
+   "enter": [
+    "hop:at:500,470,1.2",
+    "hop:mode:play",
+    "hop:face:right",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R03_leaf:1",
+     "text": "그동안 베짱이는 풀잎 위에서 노래하고 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그동안 베짱이는 풀잎 위에서 노래하고 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_c6cfd334f2.mp3",
+       "dur": 3.44,
+       "lead": 0.07,
+       "tail": 0.093,
+       "env": "0027929988998862671002986777556899887433012178789743688976225843777779778812864111521000343333222110000"
+      }
+     ]
+    },
+    {
+     "id": "R03_leaf:2",
+     "text": "\"같이 놀자~ 띠리링!\" 베짱이가 노래해요.",
+     "before": [
+      "hop:bow"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "hop",
+       "text": "같이 놀자~ 띠리링!",
+       "emotion": "happy:1.4",
+       "direction": "[cheerful, playful, singing]",
+       "clip": "voice/hop_9c763e9218.mp3",
+       "dur": 2.4,
+       "lead": 0.069,
+       "tail": 0.272,
+       "env": "001585035768999644999998876421000000000000595698498777666665543100000000"
+      },
+      {
+       "who": "nar",
+       "text": "베짱이가 노래해요.",
+       "emotion": null,
+       "direction": "[warm, smiling]",
+       "clip": "voice/nar_75fd2b3ce5.mp3",
+       "dur": 2.08,
+       "lead": 0.074,
+       "tail": 0.22,
+       "env": "00147810049855675189998887859896689845888786655544321121000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_leaf:3",
+     "text": "꽃들이 살랑살랑, 나비가 팔랑팔랑 춤을 췄어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "꽃들이 살랑살랑, 나비가 팔랑팔랑 춤을 췄어요.",
+       "emotion": "happy:1.1",
+       "direction": "[tender, spring-like, musical]",
+       "clip": "voice/nar_d0b29b3812.mp3",
+       "dur": 4.64,
+       "lead": 0.082,
+       "tail": 0.048,
+       "env": "0029821008967999931484356788889678413786534432100000000000002678820882178886102644767976554034999878655789313527977723387111037654443322100"
+      }
+     ]
+    },
+    {
+     "id": "R03_leaf:4",
+     "text": "지나가던 개미들이 말했어요. \"우린 겨울 준비해야 해!\"",
+     "before": [
+      "ants:pass"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "지나가던 개미들이 말했어요.",
+       "emotion": null,
+       "direction": "[matter-of-fact, gentle]",
+       "clip": "voice/nar_311bcfb3de.mp3",
+       "dur": 2.08,
+       "lead": 0.03,
+       "tail": 0.085,
+       "env": "00257999971896188787233566689951772764543324210002332221111000"
+      },
+      {
+       "who": "ants",
+       "text": "우린 겨울 준비해야 해!",
+       "emotion": null,
+       "direction": "[busy, earnest, in unison, childlike, baby voice, lisping, very young child, giggly]",
+       "clip": "voice/ants_ebd468a654.mp3",
+       "dur": 2.24,
+       "lead": 0.079,
+       "tail": 0.263,
+       "env": "0035649888865420001474979999504796737975677886544677765333100000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_leaf:5",
+     "text": "\"겨울은 아직 멀었는걸~\" 베짱이는 또 노래했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "hop",
+       "text": "겨울은 아직 멀었는걸~",
+       "emotion": "happy:1.4",
+       "direction": "[lazy, carefree, cheerful]",
+       "clip": "voice/hop_ae914b43e6.mp3",
+       "dur": 2.56,
+       "lead": 0.059,
+       "tail": 0.275,
+       "env": "0012368999966997776677763324455258434578875865676675898787765543211000000000"
+      },
+      {
+       "who": "nar",
+       "text": "베짱이는 또 노래했어요.",
+       "emotion": null,
+       "direction": "[gently amused]",
+       "clip": "voice/nar_cdbfd7e411.mp3",
+       "dur": 2.56,
+       "lead": 0.118,
+       "tail": 0.252,
+       "env": "0000255300299878975455566675520017879969998769998511007776554432222100000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_leaf:6",
+     "text": "개미들은 고개를 절레절레 흔들며 지나갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개미들은 고개를 절레절레 흔들며 지나갔어요.",
+       "emotion": null,
+       "direction": "[gently amused, matter-of-fact]",
+       "clip": "voice/nar_c0f91e968d.mp3",
+       "dur": 3.68,
+       "lead": 0.054,
+       "tail": 0.128,
+       "env": "00268889982596699989744420226835994787213334456774778851798768832785326443344440243666522421100233222211100000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04_rain",
+   "card": "소나기",
+   "set": "storm",
+   "enter": [
+    "hop:at:330,494,0.95",
+    "hop:mode:play",
+    "ants:line",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04_rain:1",
+     "text": "개미들이 먹이를 나르는 풀밭에 먹구름이 몰려왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개미들이 먹이를 나르는 풀밭에 먹구름이 몰려왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_9af3df4c42.mp3",
+       "dur": 4.0,
+       "lead": 0.05,
+       "tail": 0.097,
+       "env": "013578799972784899858995248658888987386777711137517650001124545544322237641002585888997546666666543111114433222221100000"
+      }
+     ]
+    },
+    {
+     "id": "R04_rain:2",
+     "text": "앗, 소나기가 와요! 후두둑 후두둑!",
+     "before": [
+      "weather:rain"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "앗, 소나기가 와요! 후두둑 후두둑!",
+       "emotion": "toneup:1.3",
+       "direction": "[excited, surprised]",
+       "clip": "voice/nar_cb2356fb7e.mp3",
+       "dur": 3.04,
+       "lead": 0.055,
+       "tail": 0.227,
+       "env": "0089710000000000001277897279279999877778732100000000000143244022100000000015335403320000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_rain:3",
+     "text": "개미들은 커다란 잎을 번쩍 들어 우산처럼 펼쳤어요.",
+     "before": [
+      "ants:umbrella",
+      "pop:600,330,펼쳐라!"
+     ],
+     "after": [
+      "weather:rain:side"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개미들은 커다란 잎을 번쩍 들어 우산처럼 펼쳤어요.",
+       "emotion": "happy:1.1",
+       "direction": "[quick, cheerful]",
+       "clip": "voice/nar_d19959831e.mp3",
+       "dur": 4.16,
+       "lead": 0.037,
+       "tail": 0.054,
+       "env": "0227889995178378767844440032224842987987894001596101236757301693100274476540000001566369865227689841346323642111454332211000"
+      }
+     ]
+    },
+    {
+     "id": "R04_rain:4",
+     "text": "잎 우산 아래 개미들은 뽀송뽀송해요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "잎 우산 아래 개미들은 뽀송뽀송해요.",
+       "emotion": "happy:1.2",
+       "direction": "[relieved, cozy]",
+       "clip": "voice/nar_0782e844a9.mp3",
+       "dur": 3.04,
+       "lead": 0.045,
+       "tail": 0.119,
+       "env": "0579526763699899776377688854411336767999329838888883003662234322001872286543443333221110000"
+      }
+     ]
+    },
+    {
+     "id": "R04_rain:5",
+     "text": "빗방울이 베짱이 머리 위로 주룩주룩 쏟아졌어요.",
+     "before": [
+      "hop:wet"
+     ],
+     "after": [
+      "cut:sneeze"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "빗방울이 베짱이 머리 위로 주룩주룩 쏟아졌어요.",
+       "emotion": "sad:1.1",
+       "direction": "[sympathetic, playful]",
+       "clip": "voice/nar_1f4970e006.mp3",
+       "dur": 3.76,
+       "lead": 0.053,
+       "tail": 0.104,
+       "env": "0048300099989984799989844014662005989999878876775366437654101133357862000012744621116738961662221244332222110000"
+      }
+     ]
+    },
+    {
+     "id": "R04_rain:6",
+     "text": "베짱이는 혼자 흠뻑 젖었어요. 에취! 그래도 \"괜찮아~\" 하고 웃었어요.",
+     "before": [
+      "sfx:boing:.5"
+     ],
+     "after": [
+      "weather:stop"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "베짱이는 혼자 흠뻑 젖었어요.",
+       "emotion": "sad:1.1",
+       "direction": "[sympathetic, soft]",
+       "clip": "voice/nar_7041e6cfd3.mp3",
+       "dur": 2.72,
+       "lead": 0.081,
+       "tail": 0.078,
+       "env": "001584004977899788777885444011677439623354244100039301232441652111054332221111000"
+      },
+      {
+       "who": "hop",
+       "text": "에취!",
+       "emotion": null,
+       "direction": "[sneezes]",
+       "clip": "voice/hop_0ccd6e9eba.mp3",
+       "dur": 0.68,
+       "lead": 0.096,
+       "tail": 0.092,
+       "env": "00049821135889521000"
+      },
+      {
+       "who": "nar",
+       "text": "그래도",
+       "emotion": null,
+       "direction": "[gentle]",
+       "clip": "voice/nar_acca5e5d27.mp3",
+       "dur": 1.28,
+       "lead": 0.176,
+       "tail": 0.091,
+       "env": "00000023675999912677766643110000000000"
+      },
+      {
+       "who": "hop",
+       "text": "괜찮아~",
+       "emotion": "happy:1.2",
+       "direction": "[cheerful, brave, sniffling]",
+       "clip": "voice/hop_70b53a5fe5.mp3",
+       "dur": 1.85,
+       "lead": 0.122,
+       "tail": 0.16,
+       "env": "0000012111000000000000108973213399858988898665311000000"
+      },
+      {
+       "who": "nar",
+       "text": "하고 웃었어요.",
+       "emotion": null,
+       "direction": "[warm, smiling]",
+       "clip": "voice/nar_1318e5901f.mp3",
+       "dur": 1.52,
+       "lead": 0.052,
+       "tail": 0.114,
+       "env": "001569741589989346541575100006644343332210000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R05_autumn",
+   "card": "가을",
+   "set": "autumn",
+   "enter": [
+    "lead:at:330,496",
+    "ants:wear:none",
+    "weather:leaf",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R05_autumn:1",
+     "text": "가을이 왔어요. 나뭇잎이 알록달록 휘날려요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "가을이 왔어요. 나뭇잎이 알록달록 휘날려요.",
+       "emotion": null,
+       "direction": "[calm, soft, autumnal]",
+       "clip": "voice/nar_8c329bc90b.mp3",
+       "dur": 4.08,
+       "lead": 0.054,
+       "tail": 0.092,
+       "env": "00277889995889984110017666555443322100000000000015975699999830002288889813465678887200058898798323316777678864332211110000"
+      }
+     ]
+    },
+    {
+     "id": "R05_autumn:2",
+     "text": "개미들은 풀밭에서 겨울 먹이를 더 모았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개미들은 풀밭에서 겨울 먹이를 더 모았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_31dbef3a32.mp3",
+       "dur": 3.52,
+       "lead": 0.03,
+       "tail": 0.099,
+       "env": "012777999628838888778443310116845981002772127775123347998885797513754774021236765555543111014322222111000"
+      }
+     ]
+    },
+    {
+     "id": "R05_autumn:3",
+     "text": "개미들은 도토리를 데굴데굴 굴려 창고로 날랐어요.",
+     "before": [
+      "acorns:roll",
+      "pop:520,420,데굴데굴~",
+      "sfx:xylo_down:.45"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개미들은 도토리를 데굴데굴 굴려 창고로 날랐어요.",
+       "emotion": "happy:1.1",
+       "direction": "[cheerful, rhythmic]",
+       "clip": "voice/nar_f988644b8a.mp3",
+       "dur": 4.16,
+       "lead": 0.065,
+       "tail": 0.113,
+       "env": "0027989998249669977974344122871026867756884122652158888884898178741145543565664100002556877498689674455674110035433222110000"
+      }
+     ]
+    },
+    {
+     "id": "R05_autumn:4",
+     "text": "창고가 도토리로 더 가득해졌어요!",
+     "before": [
+      "store:fill:10"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "창고가 도토리로 더 가득해졌어요!",
+       "emotion": "happy:1.3",
+       "direction": "[proud, content]",
+       "clip": "voice/nar_cf59834b6d.mp3",
+       "dur": 2.96,
+       "lead": 0.051,
+       "tail": 0.17,
+       "env": "0035787739836998888302378100389398278412358810457874391158729721108977876666643211000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_autumn:5",
+     "text": "바람이 선선해요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "바람이 선선해요.",
+       "emotion": "happy:1.1",
+       "direction": "[breezy, curious]",
+       "clip": "voice/nar_10697d2f01.mp3",
+       "dur": 1.636,
+       "lead": 0.066,
+       "tail": 0.04,
+       "env": "0025773789799822356542246766985555544332221000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_autumn:6",
+     "text": "개미들은 으슬으슬 추울까 봐 가벼운 재킷을 걸쳤어요.",
+     "before": [
+      "ants:wear:vest",
+      "fx:sparkle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개미들은 으슬으슬 추울까 봐 가벼운 재킷을 걸쳤어요.",
+       "emotion": null,
+       "direction": "[breezy, cozy]",
+       "clip": "voice/nar_531f16bb01.mp3",
+       "dur": 4.48,
+       "lead": 0.051,
+       "tail": 0.099,
+       "env": "02277899961895999889985541388522367763874118863123212666400375400654444332210023677159989892325500336327841355112331110132222221110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06_snow",
+   "card": "첫눈",
+   "set": "winter_high",
+   "enter": [
+    "lead:at:330,470,1.05",
+    "ants:wear:none",
+    "weather:snow",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06_snow:1",
+     "text": "하얀 눈이 펑펑! 겨울이 왔어요. 호호, 추워라.",
+     "before": [
+      "pop:500,200,펑펑!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "하얀 눈이 펑펑! 겨울이 왔어요.",
+       "emotion": null,
+       "direction": "[hushed, wonder]",
+       "clip": "voice/nar_bfb9dcf382.mp3",
+       "dur": 3.36,
+       "lead": 0.051,
+       "tail": 0.103,
+       "env": "0025787889867888756788510000355665675100146863210000000000000022668997986989952110045543433222211000"
+      },
+      {
+       "who": "ant",
+       "text": "호호, 추워라.",
+       "emotion": null,
+       "direction": "[shivers, cozy]",
+       "clip": "voice/ant_60d31f93bf.mp3",
+       "dur": 3.36,
+       "lead": 0.059,
+       "tail": 0.119,
+       "env": "0001237645432111110001002200692121221112000125531877999985211100010000000001353199988299521110000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_snow:2",
+     "text": "창고 밖에 있던 개미들 위로 눈이 소복소복 쌓였어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "창고 밖에 있던 개미들 위로 눈이 소복소복 쌓였어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_230abc6b9c.mp3",
+       "dur": 4.16,
+       "lead": 0.036,
+       "tail": 0.071,
+       "env": "0137999699317650006999400898974246767983398743555336788644210000556666772121103752101211361046510211457874112115443332121000"
+      }
+     ]
+    },
+    {
+     "id": "R06_snow:3",
+     "text": "개미들은 오들오들 떨며 서로 꼭 붙었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개미들은 오들오들 떨며 서로 꼭 붙었어요.",
+       "emotion": null,
+       "direction": "[hushed, shivering, playful]",
+       "clip": "voice/nar_8b3bd36350.mp3",
+       "dur": 3.6,
+       "lead": 0.053,
+       "tail": 0.119,
+       "env": "012677999628938998995420096961898869862987206775443357785300112474750000048871000261024521001543332221100000"
+      }
+     ]
+    },
+    {
+     "id": "R06_snow:4",
+     "text": "개미들은 폭신한 목도리와 털모자를 쓰고 방긋 웃었어요.",
+     "before": [
+      "ants:wear:scarf,hat",
+      "fx:sparkle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개미들은 폭신한 목도리와 털모자를 쓰고 방긋 웃었어요.",
+       "emotion": "happy:1.2",
+       "direction": "[cozy, delighted]",
+       "clip": "voice/nar_3aca2bccce.mp3",
+       "dur": 4.72,
+       "lead": 0.032,
+       "tail": 0.082,
+       "env": "002697899628938998787443401173233326889889887201029983778678874023357556772687355310005400256752000003564455200299212653276210005533332111000"
+      }
+     ]
+    },
+    {
+     "id": "R06_snow:5",
+     "text": "개미들은 따뜻한 창고로 쏙 들어갔어요.",
+     "before": [],
+     "after": [
+      "ants:enter:store",
+      "cut:shiver"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개미들은 따뜻한 창고로 쏙 들어갔어요.",
+       "emotion": null,
+       "direction": "[cozy, hushed]",
+       "clip": "voice/nar_f69bd91b25.mp3",
+       "dur": 3.36,
+       "lead": 0.054,
+       "tail": 0.262,
+       "env": "0026879998249839998885441008850077102797512378862554575311101861000002337743531100242211111000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R07_knock",
+   "card": "똑똑",
+   "set": "door",
+   "enter": [
+    "hop:at:door",
+    "hop:mode:arms",
+    "hop:face:left",
+    "weather:snow",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R07_knock:1",
+     "text": "먹이를 모아 두지 않은 베짱이는 배가 꼬르륵 고팠어요.",
+     "before": [],
+     "after": [
+      "sfx:stomach_growl:.5"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "먹이를 모아 두지 않은 베짱이는 배가 꼬르륵 고팠어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_cdcaae5526.mp3",
+       "dur": 4.16,
+       "lead": 0.046,
+       "tail": 0.001,
+       "env": "0469993297699995799889328731398776777713530014655554445776774322100245316520001564267345430000314200155211116443332211110000"
+      }
+     ]
+    },
+    {
+     "id": "R07_knock:2",
+     "text": "눈 오는 날, 베짱이가 오들오들 떨며 창고 문을 두드렸어요.",
+     "before": [
+      "fx:knock",
+      "pop:500,260,똑똑!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "눈 오는 날, 베짱이가 오들오들 떨며 창고 문을 두드렸어요.",
+       "emotion": "sad:1.3",
+       "direction": "[sad, soft, sympathetic]",
+       "clip": "voice/nar_252021975e.mp3",
+       "dur": 4.8,
+       "lead": 0.059,
+       "tail": 0.1,
+       "env": "015788999989989865553333211000000000385003988897239887952856504888887898239740067654434667643200233776287589876664123416556311111443332222110000"
+      }
+     ]
+    },
+    {
+     "id": "R07_knock:3",
+     "text": "\"개미야, 먹을 것 좀 나눠 줄 수 있니?\"",
+     "before": [
+      "door:open",
+      "host:at:door"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "hop",
+       "text": "개미야, 먹을 것 좀 나눠 줄 수 있니?",
+       "emotion": "sad:1.6",
+       "direction": "[weak, shivering, pleading]",
+       "clip": "voice/hop_ad5afad2f5.mp3",
+       "dur": 3.76,
+       "lead": 0.055,
+       "tail": 0.286,
+       "env": "0000011137967899998886531110000000000000122289721883038710249566421012355555895237744232776566543686310000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_knock:4",
+     "text": "끼익, 문을 연 개미가 베짱이를 바라보았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "끼익, 문을 연 개미가 베짱이를 바라보았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_0fdfd67e0b.mp3",
+       "dur": 4.08,
+       "lead": 0.101,
+       "tail": 0.117,
+       "env": "00004666554442111210000000000000005789899999898788324554454204677632100035710019887895796124545661055431100144322221110000"
+      }
+     ]
+    },
+    {
+     "id": "R07_knock:5",
+     "text": "개미가 물었어요. \"여름엔 뭘 했니?\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개미가 물었어요.",
+       "emotion": null,
+       "direction": "[gentle]",
+       "clip": "voice/nar_244b7eca62.mp3",
+       "dur": 1.68,
+       "lead": 0.119,
+       "tail": 0.212,
+       "env": "00002278899982699643553864221125443332211000000000"
+      },
+      {
+       "who": "ant",
+       "text": "여름엔 뭘 했니?",
+       "emotion": null,
+       "direction": "[stern, cool, questioning]",
+       "clip": "voice/ant_8f2033216a.mp3",
+       "dur": 2.0,
+       "lead": 0.069,
+       "tail": 0.235,
+       "env": "005300168999777989987899654444668977436895556533532210000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_knock:6",
+     "text": "\"노래했지. 띠리링~\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "hop",
+       "text": "노래했지. 띠리링~",
+       "emotion": "sad:1.3",
+       "direction": "[sheepish, small voice]",
+       "clip": "voice/hop_43c1b95582.mp3",
+       "dur": 3.12,
+       "lead": 0.219,
+       "tail": 0.287,
+       "env": "000000112238748699888600003544765555321000000000000000000039966995599777766655531000000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_knock:7",
+     "text": "개미가 베짱이에게 대답했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개미가 베짱이에게 대답했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_afb5dbd844.mp3",
+       "dur": 2.4,
+       "lead": 0.054,
+       "tail": 0.108,
+       "env": "003588789973399888520178400198899897651595125616630034110004322221110000"
+      }
+     ]
+    },
+    {
+     "id": "R07_knock:8",
+     "text": "\"그럼 겨울엔 춤이나 추렴!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "ant",
+       "text": "그럼 겨울엔 춤이나 추렴!",
+       "emotion": "tonedown:1.2",
+       "direction": "[dry, teasing, firm]",
+       "clip": "voice/ant_72c67b9415.mp3",
+       "dur": 2.4,
+       "lead": 0.087,
+       "tail": 0.131,
+       "env": "000199999985576333100001289995567986666113217899888601111489855222110000"
+      }
+     ]
+    },
+    {
+     "id": "R07_knock:9",
+     "text": "베짱이는 고개를 푹 숙이고 훌쩍훌쩍 울었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "베짱이는 고개를 푹 숙이고 훌쩍훌쩍 울었어요.",
+       "emotion": "sad:1.3",
+       "direction": "[sad, soft, sympathetic]",
+       "clip": "voice/nar_950bbaf25b.mp3",
+       "dur": 4.32,
+       "lead": 0.03,
+       "tail": 0.036,
+       "env": "013860018999998777789998554103228339954751001122222113222263156410455544200000112483002595101247301367202331652111114322222111000"
+      }
+     ]
+    },
+    {
+     "id": "R07_knock:10",
+     "text": "그때 아기 개미가 말했어요. \"그래도 추워 보여요.\"",
+     "before": [
+      "baby:show"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그때 아기 개미가 말했어요.",
+       "emotion": null,
+       "direction": "[gentle]",
+       "clip": "voice/nar_ade4204029.mp3",
+       "dur": 2.8,
+       "lead": 0.166,
+       "tail": 0.28,
+       "env": "000003830000298888885431110001265852995299878721765455554531111154322211100000000000"
+      },
+      {
+       "who": "baby",
+       "text": "그래도 추워 보여요.",
+       "emotion": "sad:1.3",
+       "direction": "[soft, worried, innocent, childlike, baby voice, lisping, very young child, giggly]",
+       "clip": "voice/baby_81674e6e45.mp3",
+       "dur": 2.2,
+       "lead": 0.12,
+       "tail": 0.1,
+       "env": "000100114339983004677665442000001342188999601456676555443322221000"
+      }
+     ]
+    },
+    {
+     "id": "R07_knock:11",
+     "text": "\"우리 창고엔 먹을 게 아주 많잖아요.\" 개미는 잠깐 생각하다가 빙긋 웃었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "baby",
+       "text": "우리 창고엔 먹을 게 아주 많잖아요.",
+       "emotion": null,
+       "direction": "[soft, earnest, innocent, childlike, baby voice, lisping, very young child, giggly]",
+       "clip": "voice/baby_c8d6490c46.mp3",
+       "dur": 3.2,
+       "lead": 0.071,
+       "tail": 0.24,
+       "env": "002466980245966537999888753564325897168710499401345777404885997542437746886676666653311100000000"
+      },
+      {
+       "who": "nar",
+       "text": "개미는 잠깐 생각하다가 빙긋 웃었어요.",
+       "emotion": null,
+       "direction": "[gentle, warming]",
+       "clip": "voice/nar_917e6e9bfd.mp3",
+       "dur": 3.52,
+       "lead": 0.065,
+       "tail": 0.116,
+       "env": "002388799989999898862245665523888712776493003582366402555652100000427787102772113653276210005433221110000"
+      }
+     ]
+    },
+    {
+     "id": "R07_knock:12",
+     "text": "개미가 베짱이에게 다정하게 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개미가 베짱이에게 다정하게 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_0496751924.mp3",
+       "dur": 3.04,
+       "lead": 0.05,
+       "tail": 0.06,
+       "env": "0126777899518878887410467101697899976552016566520256630279689841654444233110003322111111000"
+      }
+     ]
+    },
+    {
+     "id": "R07_knock:13",
+     "text": "\"어서 들어와요! 같이 겨울을 나요.\"",
+     "before": [
+      "cut:door"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "ant",
+       "text": "어서 들어와요! 같이 겨울을 나요.",
+       "emotion": "happy:1.4",
+       "direction": "[warm, kind, welcoming]",
+       "clip": "voice/ant_4ebde5a16e.mp3",
+       "dur": 2.72,
+       "lead": 0.056,
+       "tail": 0.116,
+       "env": "039951686125779989887667665555210000000000016921137322799965557658844333333221000"
+      }
+     ]
+    },
+    {
+     "id": "R07_knock:14",
+     "text": "\"고마워요! 대신 내가 멋진 음악을 들려줄게요!\"",
+     "before": [],
+     "after": [
+      "hop:hop"
+     ],
+     "segs": [
+      {
+       "who": "hop",
+       "text": "고마워요! 대신 내가 멋진 음악을 들려줄게요!",
+       "emotion": "happy:1.5",
+       "direction": "[grateful, relieved, joyful]",
+       "clip": "voice/hop_932c52bdad.mp3",
+       "dur": 3.84,
+       "lead": 0.067,
+       "tail": 0.07,
+       "env": "0023977999998888877676321000000000000189444688664100000012577488321147451001458899768753874148899622531037777632000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R08_store",
+   "card": "창고 가득",
+   "set": "cellar",
+   "enter": [
+    "hop:at:500,store,0.62",
+    "hop:mode:arms",
+    "hop:warm",
+    "ants:line",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R08_store:1",
+     "text": "베짱이는 개미들을 따라 따뜻한 창고 안으로 들어갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "베짱이는 개미들을 따라 따뜻한 창고 안으로 들어갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_0dd3abc06e.mp3",
+       "dur": 4.16,
+       "lead": 0.039,
+       "tail": 0.099,
+       "env": "0017910199889998888888443302267799951875974118764776665420005650006760024977323436673688785554155022365224211002321111110000"
+      }
+     ]
+    },
+    {
+     "id": "R08_store:2",
+     "text": "창고 안이 곡식이랑 도토리로 가득해요! 여름부터 미리 모은 덕분이에요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "창고 안이 곡식이랑 도토리로 가득해요! 여름부터 미리 모은 덕분이에요.",
+       "emotion": "happy:1.2",
+       "direction": "[warm, content, amazed]",
+       "clip": "voice/nar_1e546da98e.mp3",
+       "dur": 5.6,
+       "lead": 0.038,
+       "tail": 0.095,
+       "env": "013687852899998899997798541135613333851858887123851035948827515568751950154676555445432211000000000000699667664551015777766445784998577655524530001665554433332222110000"
+      }
+     ]
+    },
+    {
+     "id": "R08_store:3",
+     "text": "베짱이에게 목도리와 털모자도 나눠 줬어요.",
+     "before": [
+      "hop:warm"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "베짱이에게 목도리와 털모자도 나눠 줬어요.",
+       "emotion": "happy:1.1",
+       "direction": "[tender, kind]",
+       "clip": "voice/nar_b1ff75792c.mp3",
+       "dur": 3.44,
+       "lead": 0.058,
+       "tail": 0.005,
+       "env": "0129810299888999997237888876432349410005775777898886103326656676168731555366554661353110013322222111000"
+      }
+     ]
+    },
+    {
+     "id": "R08_store:4",
+     "text": "베짱이는 따뜻한 수프를 후루룩 마시고 배를 통통 두드렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "베짱이는 따뜻한 수프를 후루룩 마시고 배를 통통 두드렸어요.",
+       "emotion": "happy:1.2",
+       "direction": "[cozy, content, playful]",
+       "clip": "voice/nar_ef8dd4cd12.mp3",
+       "dur": 5.12,
+       "lead": 0.055,
+       "tail": 0.094,
+       "env": "015951189999989998896434101763004874115886212620011837777522232365354100005442112411357731000000001366368630021145420023699962265157484110103322111110000"
+      }
+     ]
+    },
+    {
+     "id": "R08_store:5",
+     "text": "먹을 게 이렇게 많으니 친구들도 불러요!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "먹을 게 이렇게 많으니 친구들도 불러요!",
+       "emotion": "happy:1.1",
+       "direction": "[excited, inviting]",
+       "clip": "voice/nar_4134b2a8ab.mp3",
+       "dur": 2.961,
+       "lead": 0.04,
+       "tail": 0.051,
+       "env": "0589739841687756595103367798754777777777778553102456559559852951017778778876665532100000"
+      }
+     ]
+    },
+    {
+     "id": "R08_store:6",
+     "text": "무당벌레, 달팽이, 쥐며느리, 반딧불이가 줄줄이 찾아왔어요.",
+     "before": [
+      "guests:enter:ladybug",
+      "guests:enter:snail",
+      "guests:enter:pillbug",
+      "guests:enter:firefly",
+      "sfxs:marimba_1,marimba_2,marimba_3,marimba_4:700:.5"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "무당벌레, 달팽이, 쥐며느리, 반딧불이가 줄줄이 찾아왔어요.",
+       "emotion": "happy:1.2",
+       "direction": "[cheerful, welcoming]",
+       "clip": "voice/nar_dafb392ba6.mp3",
+       "dur": 5.44,
+       "lead": 0.052,
+       "tail": 0.088,
+       "env": "0245766988997687665544321110000014555651013554445887652110001356998999988765134321000000001577885861015658721877777530122599402594971245615767731100443332222111000"
+      }
+     ]
+    },
+    {
+     "id": "R08_store:7",
+     "text": "친구가 넷이나 왔어요! 먹을 게 많아서 모두 나눠 먹을 수 있어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "친구가 넷이나 왔어요! 먹을 게 많아서 모두 나눠 먹을 수 있어요.",
+       "emotion": "happy:1.3",
+       "direction": "[joyful, welcoming]",
+       "clip": "voice/nar_1c281e9bb7.mp3",
+       "dur": 4.8,
+       "lead": 0.047,
+       "tail": 0.087,
+       "env": "002446663852997629998434566987985110067666655555533321100000010014983395218756653245510356665312257763165676545875586376211453000034322221111000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R09_concert",
+   "card": "겨울 음악회",
+   "set": "cellar",
+   "enter": [
+    "hop:mode:play",
+    "guests:all",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R09_concert:1",
+     "text": "친구들이 모인 창고에서 베짱이가 악기를 들었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "친구들이 모인 창고에서 베짱이가 악기를 들었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_ec794fc235.mp3",
+       "dur": 3.76,
+       "lead": 0.065,
+       "tail": 0.054,
+       "env": "0014598949748969989898888823488874686675213787754320026720019898985148778405463000388399815536311101443333221100"
+      }
+     ]
+    },
+    {
+     "id": "R09_concert:2",
+     "text": "반딧불이가 불을 밝히고, 겨울 음악회가 시작됐어요!",
+     "before": [
+      "firefly:glow"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "반딧불이가 불을 밝히고, 겨울 음악회가 시작됐어요!",
+       "emotion": "happy:1.3",
+       "direction": "[hushed, magical, excited]",
+       "clip": "voice/nar_67960bc05b.mp3",
+       "dur": 3.92,
+       "lead": 0.052,
+       "tail": 0.064,
+       "env": "013758757201565761999201273899436563012351105654310000000000258998788786996112683397523341961007611004855544433211000"
+      }
+     ]
+    },
+    {
+     "id": "R09_concert:3",
+     "text": "베짱이가 겨울 노래를 들려줘요. 가만히 들어 봐요.",
+     "before": [
+      "hop:bow",
+      "band:play"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "베짱이가 겨울 노래를 들려줘요. 가만히 들어 봐요.",
+       "emotion": "happy:1.1",
+       "direction": "[soft, listening, tender]",
+       "clip": "voice/nar_7d68d386af.mp3",
+       "dur": 4.24,
+       "lead": 0.055,
+       "tail": 0.067,
+       "env": "0138600199889994268777775420144578999988998798358412235556521133322222221100000000000000013661145555647821442762045444444563000"
+      }
+     ]
+    },
+    {
+     "id": "R09_concert:4",
+     "text": "띠리링~ 친구들은 어깨를 들썩들썩, 발을 콩콩 굴렀어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "띠리링~ 친구들은 어깨를 들썩들썩, 발을 콩콩 굴렀어요.",
+       "emotion": "happy:1.2",
+       "direction": "[joyful, playful, musical]",
+       "clip": "voice/nar_11ebf46c82.mp3",
+       "dur": 5.76,
+       "lead": 0.052,
+       "tail": 0.105,
+       "env": "0167559838899877777776655421000000000000002487779627948999989541074100399669841244653211168400017631111331000000000001568628976100241354200355989422887984110045333322211000"
+      }
+     ]
+    },
+    {
+     "id": "R09_concert:5",
+     "text": "창고 밖엔 눈이 펑펑 내렸지만, 안은 포근포근했지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "창고 밖엔 눈이 펑펑 내렸지만, 안은 포근포근했지요.",
+       "emotion": "happy:1.1",
+       "direction": "[tender, cozy]",
+       "clip": "voice/nar_55d9847529.mp3",
+       "dur": 4.8,
+       "lead": 0.03,
+       "tail": 0.076,
+       "env": "012589985961974100169888899963676688101223246841148997665575000214444445545332000000110266656666665520112411799966411272364355000011243221110000"
+      }
+     ]
+    },
+    {
+     "id": "R09_concert:6",
+     "text": "띠리링~ 짝짝짝! 겨울이 하나도 춥지 않았어요.",
+     "before": [
+      "pop:500,250,짝짝짝!"
+     ],
+     "after": [
+      "sfx:applause_1:.3"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "띠리링~ 짝짝짝! 겨울이 하나도 춥지 않았어요.",
+       "emotion": "happy:1.4",
+       "direction": "[joyful, applauding, warm]",
+       "clip": "voice/nar_2305575e1f.mp3",
+       "dur": 4.56,
+       "lead": 0.055,
+       "tail": 0.085,
+       "env": "0067579748999977766666555421000000058100881001962100000000000000000146889987387877964355575328941960242100159866457721005755443322211100"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R10_spring",
+   "card": "봄",
+   "set": "spring",
+   "enter": [
+    "hop:at:300,494,0.9",
+    "hop:mode:carry",
+    "hop:warm:off",
+    "ants:line",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R10_spring:1",
+     "text": "따뜻한 봄이 왔어요. 새싹이 쏙쏙!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "따뜻한 봄이 왔어요. 새싹이 쏙쏙!",
+       "emotion": "happy:1.2",
+       "direction": "[bright, fresh, gentle]",
+       "clip": "voice/nar_ecee8eb830.mp3",
+       "dur": 3.52,
+       "lead": 0.077,
+       "tail": 0.079,
+       "env": "004673006851037987761239957999996311007655544433322100000000000018510069730266530011177200111117720000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_spring:2",
+     "text": "눈이 녹은 풀밭으로 개미들과 베짱이가 나왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "눈이 녹은 풀밭으로 개미들과 베짱이가 나왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_d86a94f3e9.mp3",
+       "dur": 3.76,
+       "lead": 0.058,
+       "tail": 0.093,
+       "env": "0056799999899825887312276087500023616666676444203236668983188851787611245100187878846643444441000233333322211000"
+      }
+     ]
+    },
+    {
+     "id": "R10_spring:3",
+     "text": "개미들은 다시 뚜벅뚜벅 줄지어 먹이를 날랐어요.",
+     "before": [
+      "ants:carry:3"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개미들은 다시 뚜벅뚜벅 줄지어 먹이를 날랐어요.",
+       "emotion": "happy:1.1",
+       "direction": "[bright, fresh, rhythmic]",
+       "clip": "voice/nar_eee893bdd6.mp3",
+       "dur": 4.0,
+       "lead": 0.051,
+       "tail": 0.059,
+       "env": "012788999725958999789643314544236500025414988720000155106765610001223889831268988547675259488745444443111003322211110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_spring:4",
+     "text": "이번엔 베짱이도 함께 날라요.",
+     "before": [],
+     "after": [
+      "hop:walk:500",
+      "hop:hop"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "이번엔 베짱이도 함께 날라요.",
+       "emotion": "happy:1.1",
+       "direction": "[cheerful, encouraging]",
+       "clip": "voice/nar_b360fbe855.mp3",
+       "dur": 2.304,
+       "lead": 0.056,
+       "tail": 0.119,
+       "env": "027729997888868532203786000696467359545433105946875555543333322110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_spring:5",
+     "text": "\"영차! 여름엔 노래하고, 일도 함께 할래요!\"",
+     "before": [
+      "pop:300,330,영차!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "hop",
+       "text": "영차! 여름엔 노래하고, 일도 함께 할래요!",
+       "emotion": "happy:1.4",
+       "direction": "[cheerful, determined, working hard]",
+       "clip": "voice/hop_b20efabae2.mp3",
+       "dur": 3.68,
+       "lead": 0.066,
+       "tail": 0.061,
+       "env": "00497855552024599844431000000000000001799797588556688698987621599963100000004777842697246541397877877778852100"
+      }
+     ]
+    },
+    {
+     "id": "R10_spring:6",
+     "text": "개미들은 베짱이를 보고 방긋방긋 웃었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "개미들은 베짱이를 보고 방긋방긋 웃었어요.",
+       "emotion": "happy:1.1",
+       "direction": "[warm, smiling]",
+       "clip": "voice/nar_d00965cc5d.mp3",
+       "dur": 3.76,
+       "lead": 0.053,
+       "tail": 0.092,
+       "env": "0026779997259579988887440369400298889967872087411576752000464222100571000653330018621156524751100464333221110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_spring:7",
+     "text": "봄, 여름, 가을, 겨울! 계절은 빙글빙글 돌아요.",
+     "before": [
+      "finale"
+     ],
+     "after": [
+      "sfxs:marimba_2,marimba_4,marimba_6,marimba_8:450:.5"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "봄, 여름, 가을, 겨울! 계절은 빙글빙글 돌아요.",
+       "emotion": "happy:1.2",
+       "direction": "[flowing, dreamy, warm]",
+       "clip": "voice/nar_0d7ab705bd.mp3",
+       "dur": 4.56,
+       "lead": 0.057,
+       "tail": 0.094,
+       "env": "0108996677666778886268865433214645657887652036799897955211100000000000002697179854776664220228987867887783087783687511343443332221111000"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vo": {},
+ "cut": {
+  "scenes": [],
+  "lines": [
+   "눈이 오면 머리랑 목을 따뜻하게!",
+   "미리 준비하고 함께 나누니, 겨울도 따뜻했답니다.",
+   "창고 칸이 가득 찼어요! 하나부터 열까지, 열 칸!"
+  ]
+ }
+}

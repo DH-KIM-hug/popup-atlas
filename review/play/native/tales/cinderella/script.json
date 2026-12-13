@@ -1,0 +1,1964 @@
+{
+ "tale": "cinderella",
+ "title": "신데렐라",
+ "source": "톡톡 동화극장 tales/cinderella/read_script_el.json (voices: audio/el/cinderella/)",
+ "gaps": {
+  "line": 0.7,
+  "scene": 1.5,
+  "seg": 0.12
+ },
+ "envHz": 30,
+ "scenes": [
+  {
+   "key": "R01_cinders",
+   "card": "재투성이",
+   "set": "kitchen",
+   "enter": [
+    "cast:cind:look:stand",
+    "cast:step:look:stand",
+    "cast:sis1:look:stand",
+    "cast:sis2:look:stand",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R01_cinders:1",
+     "text": "옛날에 마음씨 고운 아가씨가 살았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "옛날에 마음씨 고운 아가씨가 살았어요.",
+       "emotion": null,
+       "direction": "[warm, gentle, fairytale opening]",
+       "clip": "voice/nar_a0da1a76a4.mp3",
+       "dur": 3.36,
+       "lead": 0.072,
+       "tail": 0.057,
+       "env": "0059999997773777777776532110002477788895365771021288888989987516754552627631144344110024443333222110"
+      }
+     ]
+    },
+    {
+     "id": "R01_cinders:2",
+     "text": "아가씨는 새엄마와 두 언니와 함께 살았지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아가씨는 새엄마와 두 언니와 함께 살았지요.",
+       "emotion": null,
+       "direction": "[warm, gentle, storytelling]",
+       "clip": "voice/nar_3ddc0a23d5.mp3",
+       "dur": 3.76,
+       "lead": 0.072,
+       "tail": 0.06,
+       "env": "0003753875443789998899544430011588867888776667777765100127777675678999865554432112364106641254554000242544321110"
+      }
+     ]
+    },
+    {
+     "id": "R01_cinders:3",
+     "text": "부엌에서 새엄마가 아가씨에게 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "부엌에서 새엄마가 아가씨에게 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_eac98b52ca.mp3",
+       "dur": 3.04,
+       "lead": 0.055,
+       "tail": 0.072,
+       "env": "0017999720388622777777665311378878999982268776421575387536448761564444535411003443332211100"
+      }
+     ]
+    },
+    {
+     "id": "R01_cinders:4",
+     "text": "넌 부엌 일을 해!",
+     "before": [
+      "cast:step:look:point"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "step",
+       "text": "넌 부엌 일을 해!",
+       "emotion": null,
+       "direction": "[imperious, snooty, haughty, comic, not scary]",
+       "clip": "voice/step_774aee65e7.mp3",
+       "dur": 1.84,
+       "lead": 0.069,
+       "tail": 0.309,
+       "env": "0024898994453231000017999720038578854578752110000000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_cinders:5",
+     "text": "아가씨는 날마다 아궁이 옆에서 재를 싹싹 쓸고, 바닥을 박박 닦았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아가씨는 날마다 아궁이 옆에서 재를 싹싹 쓸고, 바닥을 박박 닦았어요.",
+       "emotion": null,
+       "direction": "[warm, gentle, storytelling]",
+       "clip": "voice/nar_cf2536b8fa.mp3",
+       "dur": 6.08,
+       "lead": 0.055,
+       "tail": 0.075,
+       "env": "00278588634489998889963453768899977529889648884267999998510157521366665303166267751101443101000374110017776213665430000000000246418651677720024430000058400034300276210045544433211100"
+      }
+     ]
+    },
+    {
+     "id": "R01_cinders:6",
+     "text": "재투성이래요~ 재투성이래요~",
+     "before": [
+      "cast:sis1:hop",
+      "cast:sis2:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "sisa",
+       "text": "재투성이래요~",
+       "emotion": null,
+       "direction": "[teasing, singsong, snooty, giggling]",
+       "clip": "voice/sisa_59620e7371.mp3",
+       "dur": 1.76,
+       "lead": 0.057,
+       "tail": 0.332,
+       "env": "0044678100479529995788599887876666544321000000000000"
+      },
+      {
+       "who": "sisb",
+       "text": "재투성이래요~",
+       "emotion": null,
+       "direction": "[teasing, singsong, giggling, cute]",
+       "clip": "voice/sisb_a8ea5022aa.mp3",
+       "dur": 1.6,
+       "lead": 0.046,
+       "tail": 0.127,
+       "env": "001378410126419983345297567897777546522112100000"
+      }
+     ]
+    },
+    {
+     "id": "R01_cinders:7",
+     "text": "그래서 아가씨는 신데렐라라고 불렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그래서 아가씨는 신데렐라라고 불렸어요.",
+       "emotion": null,
+       "direction": "[gentle, soft]",
+       "clip": "voice/nar_418d9af2d5.mp3",
+       "dur": 3.44,
+       "lead": 0.083,
+       "tail": 0.116,
+       "env": "0014799942577778887626763343778999994332001263678749967986888788877557521730037545431000443333221110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R02_letter",
+   "card": "무도회 편지",
+   "set": "parlor",
+   "enter": [
+    "cast:cind:look:stand",
+    "cast:sis1:look:stand",
+    "cast:sis2:look:stand",
+    "prop:letter:show",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R02_letter:1",
+     "text": "어느 날, 궁전에서 무도회 편지가 왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "어느 날, 궁전에서 무도회 편지가 왔어요.",
+       "emotion": null,
+       "direction": "[bright, excited, curious]",
+       "clip": "voice/nar_383d9f7d6a.mp3",
+       "dur": 3.44,
+       "lead": 0.14,
+       "tail": 0.201,
+       "env": "0000378889887666676642200000000159984875665315776553257763999993013554583686652000455544434332111000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_letter:2",
+     "text": "집 안 응접실에서 두 언니가 편지를 보았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "집 안 응접실에서 두 언니가 편지를 보았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_595a80eca3.mp3",
+       "dur": 3.68,
+       "lead": 0.064,
+       "tail": 0.091,
+       "env": "00165945988995699994782044475776411466665332000137797765789987247777600111455359477621654421001433333222211000"
+      }
+     ]
+    },
+    {
+     "id": "R02_letter:3",
+     "text": "언니들은 신이 나서 폴짝폴짝 뛰며 호들갑을 떨었어요.",
+     "before": [
+      "cast:sis1:look:proud",
+      "cast:sis2:look:proud",
+      "cast:sis1:hop",
+      "cast:sis2:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "언니들은 신이 나서 폴짝폴짝 뛰며 호들갑을 떨었어요.",
+       "emotion": null,
+       "direction": "[lively, amused, storytelling]",
+       "clip": "voice/nar_6a8231a0fb.mp3",
+       "dur": 4.24,
+       "lead": 0.116,
+       "tail": 0.059,
+       "env": "0003789999944867876996433234654576666976212665200001680014730001961257400026665456655100009179863984386105645422000343333221100"
+      }
+     ]
+    },
+    {
+     "id": "R02_letter:4",
+     "text": "언니가 신데렐라를 불렀어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "언니가 신데렐라를 불렀어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_aecf095012.mp3",
+       "dur": 2.4,
+       "lead": 0.03,
+       "tail": 0.115,
+       "env": "037789999832877777543456167739857766777547730056554100024433333221110000"
+      }
+     ]
+    },
+    {
+     "id": "R02_letter:5",
+     "text": "신데렐라, 내 머리 좀 예쁘게 해 줘!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "sisa",
+       "text": "신데렐라, 내 머리 좀 예쁘게 해 줘!",
+       "emotion": null,
+       "direction": "[snooty, demanding, bouncy, vain]",
+       "clip": "voice/sisa_7fff7ed6b8.mp3",
+       "dur": 2.96,
+       "lead": 0.059,
+       "tail": 0.137,
+       "env": "0025357699589777897322000000000002588755988669613578886986467200177298556511333332110000"
+      }
+     ]
+    },
+    {
+     "id": "R02_letter:6",
+     "text": "네, 예쁘게 해 드릴게요.",
+     "before": [
+      "cast:cind:look:braid"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "cind",
+       "text": "네, 예쁘게 해 드릴게요.",
+       "emotion": null,
+       "direction": "[gentle, kind, soft, sweet]",
+       "clip": "voice/cind_f78f144a30.mp3",
+       "dur": 2.32,
+       "lead": 0.07,
+       "tail": 0.241,
+       "env": "006798888776542100000000049930018739878971976975002877667653210000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_letter:7",
+     "text": "신데렐라는 언니 머리를 정성껏 땋고, 리본을 퐁 달아 주었어요.",
+     "before": [],
+     "after": [
+      "ribbon:pop",
+      "fx:pop",
+      "pop:420,230,퐁!"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "신데렐라는 언니 머리를 정성껏 땋고, 리본을 퐁 달아 주었어요.",
+       "emotion": null,
+       "direction": "[warm, gentle, storytelling]",
+       "clip": "voice/nar_e8e70b7264.mp3",
+       "dur": 5.36,
+       "lead": 0.077,
+       "tail": 0.064,
+       "env": "0002248868848988888788888898543100378999999987658748874031136797269971265100454100010455554000000000469727878887600011113322222113354776233554210004443333221110"
+      }
+     ]
+    },
+    {
+     "id": "R02_letter:8",
+     "text": "어머, 예쁘다!",
+     "before": [
+      "cast:sis1:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "sisa",
+       "text": "어머, 예쁘다!",
+       "emotion": null,
+       "direction": "[delighted, vain, bouncy, giggling]",
+       "clip": "voice/sisa_27b86feb0a.mp3",
+       "dur": 2.88,
+       "lead": 0.086,
+       "tail": 0.231,
+       "env": "00014334339601611899765432110007666644595465431100048755100004931989997665432100000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_letter:9",
+     "text": "언니들은 신이 나서 무도회에 갔어요.",
+     "before": [],
+     "after": [
+      "cast:sis1:walk:1150,470,1200",
+      "cast:sis2:walk:1150,470,1200"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "언니들은 신이 나서 무도회에 갔어요.",
+       "emotion": null,
+       "direction": "[lively, bright]",
+       "clip": "voice/nar_77d5f287bb.mp3",
+       "dur": 2.96,
+       "lead": 0.059,
+       "tail": 0.101,
+       "env": "0158999997378488779964433146744567766877213667654468629884388776525420000554333322211000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R03_alone",
+   "card": "혼자 남은 밤",
+   "set": "kitchen_night",
+   "enter": [
+    "cast:cind:look:cry",
+    "cast:fairy:hide",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R03_alone:1",
+     "text": "밤이 된 부엌에는 신데렐라만 남았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "밤이 된 부엌에는 신데렐라만 남았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_5423d3c030.mp3",
+       "dur": 3.04,
+       "lead": 0.06,
+       "tail": 0.078,
+       "env": "0124789998378999514887610327677778886433321252688697587677768765654543442110154333322211100"
+      }
+     ]
+    },
+    {
+     "id": "R03_alone:2",
+     "text": "혼자 남은 신데렐라는 훌쩍훌쩍 울었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "혼자 남은 신데렐라는 훌쩍훌쩍 울었어요.",
+       "emotion": null,
+       "direction": "[sad, soft, sniffling, gentle]",
+       "clip": "voice/nar_9fa381cb28.mp3",
+       "dur": 3.6,
+       "lead": 0.069,
+       "tail": 0.107,
+       "env": "000079975988999998975534984873766666554455566433310001111310003452002145100234410223254311112433222221110000"
+      }
+     ]
+    },
+    {
+     "id": "R03_alone:3",
+     "text": "나도 무도회에 가고 싶어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "cind",
+       "text": "나도 무도회에 가고 싶어요.",
+       "emotion": null,
+       "direction": "[sad, wistful, tearful, soft]",
+       "clip": "voice/cind_66c890e94c.mp3",
+       "dur": 2.4,
+       "lead": 0.059,
+       "tail": 0.066,
+       "env": "014877740788888887521235785699857999887233446227655100015765544443211000"
+      }
+     ]
+    },
+    {
+     "id": "R03_alone:4",
+     "text": "그때 부엌에 환한 빛이 반짝반짝 비치더니, 누군가 사뿐 내려섰어요.",
+     "before": [
+      "fx:sparkle",
+      "fade:fairy:in",
+      "glow:fairy"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그때 부엌에 환한 빛이 반짝반짝 비치더니, 누군가 사뿐 내려섰어요.",
+       "emotion": null,
+       "direction": "[wonder, soft, glowing]",
+       "clip": "voice/nar_14af9589f2.mp3",
+       "dur": 5.92,
+       "lead": 0.075,
+       "tail": 0.114,
+       "env": "002951005998887764200011899972277641112345457778578300243671013335300346400048881375101620335347543699863200000000000048748999768888642112210003658998968863374200044444332211000"
+      }
+     ]
+    },
+    {
+     "id": "R03_alone:5",
+     "text": "그때 요정 대모가 나타났어요.",
+     "before": [
+      "cast:fairy:look:appear"
+     ],
+     "after": [
+      "cast:cind:look:surprise:right"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그때 요정 대모가 나타났어요.",
+       "emotion": null,
+       "direction": "[wonder, soft, glowing]",
+       "clip": "voice/nar_1998b91e32.mp3",
+       "dur": 2.64,
+       "lead": 0.056,
+       "tail": 0.076,
+       "env": "0018200049777665432001259984488898402468899986287776400265443100034333332211000"
+      }
+     ]
+    },
+    {
+     "id": "R03_alone:6",
+     "text": "울지 마렴. 너도 무도회에 가고 싶지? 내가 도와주마.",
+     "before": [],
+     "after": [
+      "cast:cind:look:joy",
+      "cast:cind:hop"
+     ],
+     "segs": [
+      {
+       "who": "fairy",
+       "text": "울지 마렴. 너도 무도회에 가고 싶지? 내가 도와주마.",
+       "emotion": null,
+       "direction": "[warm, twinkling, kind grandmother, soothing]",
+       "clip": "voice/fairy_383c7cf6c2.mp3",
+       "dur": 4.32,
+       "lead": 0.067,
+       "tail": 0.08,
+       "env": "006999546999746626776666556644310000000000047974397475774887669977761255614754200000579756610000000000079738841278865224766543100"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04_pumpkin",
+   "card": "커다란 호박",
+   "set": "garden",
+   "enter": [
+    "cast:cind:look:stand",
+    "cast:fairy:look:wand",
+    "prop:pumpkin:show",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04_pumpkin:1",
+     "text": "신데렐라는 요정 대모와 집 밖 텃밭으로 나갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "신데렐라는 요정 대모와 집 밖 텃밭으로 나갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_b4c5694d1a.mp3",
+       "dur": 4.08,
+       "lead": 0.063,
+       "tail": 0.069,
+       "env": "00134799588489898887998899544320035898269899826776776666555654200004561000674100124100497000164764454234210003433333221100"
+      }
+     ]
+    },
+    {
+     "id": "R04_pumpkin:2",
+     "text": "텃밭에서 제일 큰 호박을 가져오렴.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "fairy",
+       "text": "텃밭에서 제일 큰 호박을 가져오렴.",
+       "emotion": null,
+       "direction": "[warm, twinkling, playful, kind grandmother]",
+       "clip": "voice/fairy_050598f9b6.mp3",
+       "dur": 2.8,
+       "lead": 0.07,
+       "tail": 0.081,
+       "env": "001950049620088411987876630143689987981001355644424973886267634664337766457656522100"
+      }
+     ]
+    },
+    {
+     "id": "R04_pumpkin:3",
+     "text": "신데렐라는 커다란 호박을 데굴데굴 굴려 왔어요.",
+     "before": [
+      "prop:pumpkin:at:560,470"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "신데렐라는 커다란 호박을 데굴데굴 굴려 왔어요.",
+       "emotion": null,
+       "direction": "[warm, gentle, storytelling]",
+       "clip": "voice/nar_38633e4309.mp3",
+       "dur": 4.32,
+       "lead": 0.064,
+       "tail": 0.073,
+       "env": "000236996993897889877998897433100221111361599599773137515875127766640000124521577777300165514655431113987966654210014443333211100"
+      }
+     ]
+    },
+    {
+     "id": "R04_pumpkin:4",
+     "text": "\"자, 지팡이를 한 번 휘두르면!\"",
+     "before": [],
+     "after": [
+      "fx:sparkle",
+      "cut:coach"
+     ],
+     "segs": [
+      {
+       "who": "fairy",
+       "text": "자, 지팡이를 한 번 휘두르면!",
+       "emotion": null,
+       "direction": "[warm, twinkling, playful, kind grandmother]",
+       "clip": "voice/fairy_3e72ade6c5.mp3",
+       "dur": 2.64,
+       "lead": 0.051,
+       "tail": 0.122,
+       "env": "0138865444321000000000036951007882289499732345566659971213694397477766334210000"
+      }
+     ]
+    },
+    {
+     "id": "R04_pumpkin:5",
+     "text": "호박이 황금 마차가 되었어요!",
+     "before": [
+      "prop:pumpkin:hide",
+      "prop:coach:show",
+      "fx:whoosh"
+     ],
+     "after": [
+      "cast:cind:look:surprise:right",
+      "cast:cind:look:joy",
+      "cast:cind:hop"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "호박이 황금 마차가 되었어요!",
+       "emotion": null,
+       "direction": "[wonder, bright, delighted]",
+       "clip": "voice/nar_016a9b4385.mp3",
+       "dur": 2.48,
+       "lead": 0.067,
+       "tail": 0.057,
+       "env": "00019950998622788777532001556773979999910468478628977510005654445554321100"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R05_mice",
+   "card": "생쥐 여섯 마리",
+   "set": "garden",
+   "enter": [
+    "cast:cind:look:stand",
+    "cast:fairy:look:wand",
+    "prop:coach:show",
+    "prop:trap:show",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R05_mice:1",
+     "text": "텃밭의 마차 곁에서 요정 대모가 쥐덫을 살펴보았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "텃밭의 마차 곁에서 요정 대모가 쥐덫을 살펴보았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_6182a670aa.mp3",
+       "dur": 4.56,
+       "lead": 0.053,
+       "tail": 0.06,
+       "env": "0028400398300388897774004577286400166311455555520000248994499999477788763047776432100134962886100326664213640168513664311001433333221110"
+      }
+     ]
+    },
+    {
+     "id": "R05_mice:2",
+     "text": "쥐덫에 생쥐가 있구나.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "fairy",
+       "text": "쥐덫에 생쥐가 있구나.",
+       "emotion": null,
+       "direction": "[warm, twinkling, curious, kind grandmother]",
+       "clip": "voice/fairy_57a8bc9daa.mp3",
+       "dur": 2.028,
+       "lead": 0.04,
+       "tail": 0.131,
+       "env": "003499578740034697776431223233369519776100168866646444100000"
+      }
+     ]
+    },
+    {
+     "id": "R05_mice:3",
+     "text": "요정 대모가 지팡이로 쥐덫을 똑똑 두드렸어요.",
+     "before": [],
+     "after": [
+      "fx:sparkle",
+      "mice:out"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "요정 대모가 지팡이로 쥐덫을 똑똑 두드렸어요.",
+       "emotion": null,
+       "direction": "[warm, gentle, storytelling]",
+       "clip": "voice/nar_2f5fabf765.mp3",
+       "dur": 4.16,
+       "lead": 0.114,
+       "tail": 0.091,
+       "env": "0004899637999947768765106666643221003482002679998576566300146728663003356540000264000000067300000118529666421000343332111100"
+      }
+     ]
+    },
+    {
+     "id": "R05_mice:4",
+     "text": "생쥐가 여섯 마리! 하얀 말 여섯 마리가 되었어요.",
+     "before": [],
+     "after": [
+      "horses:line"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "생쥐가 여섯 마리! 하얀 말 여섯 마리가 되었어요.",
+       "emotion": null,
+       "direction": "[bright, delighted, wonder]",
+       "clip": "voice/nar_54502614ea.mp3",
+       "dur": 4.16,
+       "lead": 0.051,
+       "tail": 0.069,
+       "env": "0001579996358629977886873487899999557542100000000000000000135888996788986667874488652488998986868772576541000454444433211100"
+      }
+     ]
+    },
+    {
+     "id": "R05_mice:5",
+     "text": "하얀 말들이 히힝! 마차 앞에 나란히 섰어요.",
+     "before": [
+      "sfx:horse_neigh_1:.4"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "하얀 말들이 히힝! 마차 앞에 나란히 섰어요.",
+       "emotion": null,
+       "direction": "[bright, delighted, wonder]",
+       "clip": "voice/nar_34b8e2d98a.mp3",
+       "dur": 4.08,
+       "lead": 0.053,
+       "tail": 0.067,
+       "env": "00126788997789998872396288887432000003518232273210000000000100048771023678841001787776443545657899998326510004543332211100"
+      }
+     ]
+    },
+    {
+     "id": "R05_mice:6",
+     "text": "큰 쥐는 마부가, 도마뱀은 시종이 되었어요.",
+     "before": [
+      "prop:coachman:show",
+      "prop:footman:show"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "큰 쥐는 마부가, 도마뱀은 시종이 되었어요.",
+       "emotion": null,
+       "direction": "[bright, amused]",
+       "clip": "voice/nar_033722c51c.mp3",
+       "dur": 3.92,
+       "lead": 0.054,
+       "tail": 0.115,
+       "env": "012478998438999987998547456403640265432110000000000000028898772476556788853321144582496578941755421001444443322111000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06_gown",
+   "card": "은빛 드레스",
+   "set": "garden",
+   "enter": [
+    "cast:cind:look:stand",
+    "cast:fairy:look:wand",
+    "prop:coach:show",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06_gown:1",
+     "text": "텃밭에 선 요정 대모가 신데렐라에게 지팡이를 향했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "텃밭에 선 요정 대모가 신데렐라에게 지팡이를 향했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_a3a0410c7e.mp3",
+       "dur": 4.56,
+       "lead": 0.056,
+       "tail": 0.058,
+       "env": "0026500187400287423888999969974788995156655554125766542100000000153788797588667777667403766653003576001567999698744655541100344333321110"
+      }
+     ]
+    },
+    {
+     "id": "R06_gown:2",
+     "text": "이제 네 차례란다.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "fairy",
+       "text": "이제 네 차례란다.",
+       "emotion": null,
+       "direction": "[warm, twinkling, tender, kind grandmother]",
+       "clip": "voice/fairy_e265f7caea.mp3",
+       "dur": 1.6,
+       "lead": 0.065,
+       "tail": 0.045,
+       "env": "006972697766654100878951057983985685566474553100"
+      }
+     ]
+    },
+    {
+     "id": "R06_gown:3",
+     "text": "반짝반짝, 재 묻은 옷이 환한 빛에 포근히 감싸였어요.",
+     "before": [
+      "gown:sparkle",
+      "fx:sparkle"
+     ],
+     "after": [
+      "cut:gown"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "반짝반짝, 재 묻은 옷이 환한 빛에 포근히 감싸였어요.",
+       "emotion": null,
+       "direction": "[wonder, soft, sparkling]",
+       "clip": "voice/nar_09fde3e04d.mp3",
+       "dur": 5.2,
+       "lead": 0.054,
+       "tail": 0.115,
+       "env": "012579610376664000676620235431000000000000000000269999864889998734436777763112333546867746720003156654320001005303877799873125542114665420000444433221110000"
+      }
+     ]
+    },
+    {
+     "id": "R06_gown:4",
+     "text": "신데렐라는 은빛 드레스에 유리 구두를 신었어요.",
+     "before": [
+      "cast:cind:look:gown",
+      "glow:cind"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "신데렐라는 은빛 드레스에 유리 구두를 신었어요.",
+       "emotion": null,
+       "direction": "[wonder, soft, sparkling]",
+       "clip": "voice/nar_451f72baab.mp3",
+       "dur": 3.84,
+       "lead": 0.07,
+       "tail": 0.118,
+       "env": "0012369978847877777667888897443005999610883001738763100146656555332134798699506631756763441554210003433333211110000"
+      }
+     ]
+    },
+    {
+     "id": "R06_gown:5",
+     "text": "와, 정말 고맙습니다!",
+     "before": [
+      "cast:cind:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "cind",
+       "text": "와, 정말 고맙습니다!",
+       "emotion": null,
+       "direction": "[joyful, delighted, breathless, sincere]",
+       "clip": "voice/cind_1b77360bac.mp3",
+       "dur": 2.4,
+       "lead": 0.095,
+       "tail": 0.257,
+       "env": "000166776855422100000444279899999836397996231138888838887764221000000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_gown:6",
+     "text": "꼭 기억하렴. 밤 열두 시가 되면 마법이 풀린단다.",
+     "before": [
+      "cast:fairy:look:appear"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "fairy",
+       "text": "꼭 기억하렴. 밤 열두 시가 되면 마법이 풀린단다.",
+       "emotion": null,
+       "direction": "[warm, gentle, serious, kind grandmother, caring]",
+       "clip": "voice/fairy_3a03e140eb.mp3",
+       "dur": 4.24,
+       "lead": 0.084,
+       "tail": 0.083,
+       "env": "0019931003498851016744778668521000000000000006997899897520396566648852788778988778752000476584298258500129577777644786454221000"
+      }
+     ]
+    },
+    {
+     "id": "R06_gown:7",
+     "text": "네, 꼭 기억할게요!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "cind",
+       "text": "네, 꼭 기억할게요!",
+       "emotion": null,
+       "direction": "[earnest, joyful, sincere, promising]",
+       "clip": "voice/cind_fa81801ddb.mp3",
+       "dur": 2.24,
+       "lead": 0.112,
+       "tail": 0.211,
+       "env": "0004678888876643210000000079930002369976027873005976566643110000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_gown:8",
+     "text": "신데렐라는 마차에 올라탔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "신데렐라는 마차에 올라탔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_0c862d1063.mp3",
+       "dur": 2.56,
+       "lead": 0.053,
+       "tail": 0.08,
+       "env": "0025368969838888898799978974332346771024567889799988850125410004444333221100"
+      }
+     ]
+    },
+    {
+     "id": "R06_gown:9",
+     "text": "황금 마차가 달그락달그락, 궁전으로 달려갔어요.",
+     "before": [
+      "sfx:horse_hooves_1:.45"
+     ],
+     "after": [
+      "prop:coach:at:1200,470",
+      "cast:cind:hide"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "황금 마차가 달그락달그락, 궁전으로 달려갔어요.",
+       "emotion": null,
+       "direction": "[warm, gentle, storytelling]",
+       "clip": "voice/nar_f576ed061e.mp3",
+       "dur": 4.16,
+       "lead": 0.059,
+       "tail": 0.121,
+       "env": "0016899777999884034773277765000355555147375544310001555513535431000000000000107999859879985895135887874663100154544432111000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R07_night1",
+   "card": "첫째 밤",
+   "set": "ballroom",
+   "enter": [
+    "cast:cind:look:gown:right",
+    "cast:prince:look:stand:right",
+    "cast:sis1:look:stand",
+    "cast:sis2:look:stand",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R07_night1:1",
+     "text": "신데렐라는 궁전의 무도회장 안으로 들어갔어요.",
+     "before": [
+      "classical:blue_danube_box"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "신데렐라는 궁전의 무도회장 안으로 들어갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_f21c2196a5.mp3",
+       "dur": 3.6,
+       "lead": 0.056,
+       "tail": 0.111,
+       "env": "002348987975988888879988985432001199983898999986468838872776227766665445515542013576335310002443333221110000"
+      }
+     ]
+    },
+    {
+     "id": "R07_night1:2",
+     "text": "궁전에 가니 모두 신데렐라를 바라보았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "궁전에 가니 모두 신데렐라를 바라보았어요.",
+       "emotion": null,
+       "direction": "[wonder, hushed, bright]",
+       "clip": "voice/nar_ad8cf5a18f.mp3",
+       "dur": 3.52,
+       "lead": 0.057,
+       "tail": 0.239,
+       "env": "000799957989997378866789986434211347786157776446326657965866776647730235466414544210003443332221110000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_night1:3",
+     "text": "왕자님이 성큼성큼 다가와 손을 내밀었어요.",
+     "before": [
+      "cast:prince:walk:560,470,900"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕자님이 성큼성큼 다가와 손을 내밀었어요.",
+       "emotion": null,
+       "direction": "[warm, gentle, storytelling]",
+       "clip": "voice/nar_338ca74c31.mp3",
+       "dur": 3.6,
+       "lead": 0.068,
+       "tail": 0.066,
+       "env": "005789967988999999999874221133210345652157612589715551255433455553100022146777668866777364310004544332221100"
+      }
+     ]
+    },
+    {
+     "id": "R07_night1:4",
+     "text": "함께 춤춰요.",
+     "before": [
+      "cast:prince:look:dance"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "prince",
+       "text": "함께 춤춰요.",
+       "emotion": null,
+       "direction": "[polite, kind, gentle, young]",
+       "clip": "voice/prince_c2a91be676.mp3",
+       "dur": 1.76,
+       "lead": 0.067,
+       "tail": 0.427,
+       "env": "0000013588721696033269322899797886543110000000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_night1:5",
+     "text": "둘은 음악에 맞춰 빙글빙글, 사뿐사뿐 춤을 추었어요.",
+     "before": [
+      "pop:560,230,빙글!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "둘은 음악에 맞춰 빙글빙글, 사뿐사뿐 춤을 추었어요.",
+       "emotion": null,
+       "direction": "[warm, dreamy]",
+       "clip": "voice/nar_907108a698.mp3",
+       "dur": 4.8,
+       "lead": 0.053,
+       "tail": 0.064,
+       "env": "011898699989995310499998842877886400231566651002389998577777616976524643311000000133000057444216500004544565200152155564142565310004544443221100"
+      }
+     ]
+    },
+    {
+     "id": "R07_night1:6",
+     "text": "신데렐라는 언니들에게도 오렌지를 나눠 주었어요.",
+     "before": [
+      "cast:cind:look:give:right",
+      "prop:orange:show"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "신데렐라는 언니들에게도 오렌지를 나눠 주었어요.",
+       "emotion": null,
+       "direction": "[warm, gentle]",
+       "clip": "voice/nar_126042f264.mp3",
+       "dur": 3.92,
+       "lead": 0.057,
+       "tail": 0.241,
+       "env": "001327996895898888877888889754330048799987368588734973047777764339878999955757764655456633354321000343333222110000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_night1:7",
+     "text": "어머, 고마워요!",
+     "before": [],
+     "after": [
+      "cast:cind:look:gown:right"
+     ],
+     "segs": [
+      {
+       "who": "sisb",
+       "text": "어머, 고마워요!",
+       "emotion": null,
+       "direction": "[delighted, vain, surprised, cute, comic]",
+       "clip": "voice/sisb_7ee343ead0.mp3",
+       "dur": 2.32,
+       "lead": 0.063,
+       "tail": 0.228,
+       "env": "000022102566331763332222100000086542498989988799877777764553210000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_night1:8",
+     "text": "언니들은 신데렐라를 알아보지 못했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "언니들은 신데렐라를 알아보지 못했어요.",
+       "emotion": null,
+       "direction": "[amused, light]",
+       "clip": "voice/nar_3624bfa804.mp3",
+       "dur": 3.12,
+       "lead": 0.07,
+       "tail": 0.096,
+       "env": "003779999851884888889953333531675685786567663677654455565337534563441002642101443333222121000"
+      }
+     ]
+    },
+    {
+     "id": "R07_night1:9",
+     "text": "시계를 보니 열두 시가 가까워요. 신데렐라는 약속대로 집에 돌아왔어요.",
+     "before": [
+      "prop:clock:show",
+      "clock:to:11.7",
+      "cast:cind:look:gown:left"
+     ],
+     "after": [
+      "cast:cind:walk:-200,470,1200"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "시계를 보니 열두 시가 가까워요. 신데렐라는 약속대로 집에 돌아왔어요.",
+       "emotion": null,
+       "direction": "[calm, gentle, slightly urgent]",
+       "clip": "voice/nar_f8d5ceac76.mp3",
+       "dur": 5.84,
+       "lead": 0.06,
+       "tail": 0.116,
+       "env": "0014556189949875688989999987444358885027756561863134300367665554444332210000000000000000013289888479778887999999954248650216520039857888403655598311576777652110154433332121000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R08_night2",
+   "card": "둘째 밤",
+   "set": "ballroom",
+   "enter": [
+    "cast:cind:look:gown:right",
+    "cast:prince:look:dance",
+    "prop:clock:show",
+    "clock:to:11",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R08_night2:1",
+     "text": "다음 날 밤에도 무도회가 열렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다음 날 밤에도 무도회가 열렸어요.",
+       "emotion": null,
+       "direction": "[warm, gentle]",
+       "clip": "voice/nar_e38ac058eb.mp3",
+       "dur": 2.64,
+       "lead": 0.078,
+       "tail": 0.039,
+       "env": "0025789999999882077778775237777754323577739874378507766655454220024433333221110"
+      }
+     ]
+    },
+    {
+     "id": "R08_night2:2",
+     "text": "신데렐라는 다시 궁전으로 가서 왕자님과 춤을 추었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "신데렐라는 다시 궁전으로 가서 왕자님과 춤을 추었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_3840d448a4.mp3",
+       "dur": 4.48,
+       "lead": 0.071,
+       "tail": 0.063,
+       "env": "00123699488579788987998789644310245655582214999947879986664155420125655410000277789448788877642677510252055565033156521001454433211100"
+      }
+     ]
+    },
+    {
+     "id": "R08_night2:3",
+     "text": "신데렐라는 춤추느라 시간 가는 줄 몰랐어요.",
+     "before": [
+      "pop:560,230,빙글!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "신데렐라는 춤추느라 시간 가는 줄 몰랐어요.",
+       "emotion": null,
+       "direction": "[warm, dreamy]",
+       "clip": "voice/nar_3817e5bacf.mp3",
+       "dur": 3.6,
+       "lead": 0.068,
+       "tail": 0.109,
+       "env": "000247995996797888977988889743300631562151457784777666354762296455698999836785377777762100455443322221110000"
+      }
+     ]
+    },
+    {
+     "id": "R08_night2:4",
+     "text": "그때 커다란 시계가 뎅, 뎅, 울리기 시작했어요.",
+     "before": [
+      "clock:to:12",
+      "fx:bell",
+      "bell:3"
+     ],
+     "after": [
+      "cut:midnight"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그때 커다란 시계가 뎅, 뎅, 울리기 시작했어요.",
+       "emotion": "toneup",
+       "direction": "[tense, hushed, building]",
+       "clip": "voice/nar_c1390db875.mp3",
+       "dur": 5.12,
+       "lead": 0.07,
+       "tail": 0.102,
+       "env": "001830004987766420001221113625865876546351686205765420000000001899999754332111000000005899976433221000000000000168998994187333155302231100344443332211000"
+      }
+     ]
+    },
+    {
+     "id": "R08_night2:5",
+     "text": "앗, 열두 시예요!",
+     "before": [
+      "cast:cind:look:run:left",
+      "sfx:surprise_sting:.5"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "cind",
+       "text": "앗, 열두 시예요!",
+       "emotion": null,
+       "direction": "[startled, alarmed, breathless]",
+       "clip": "voice/cind_6b3a7c4302.mp3",
+       "dur": 2.64,
+       "lead": 0.072,
+       "tail": 0.281,
+       "env": "0001988532100000000000000001998412100001000179894059766698887888864321000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_night2:6",
+     "text": "신데렐라는 왕자님의 손을 놓고 후다닥 달려 나갔어요.",
+     "before": [],
+     "after": [
+      "cast:cind:walk:-200,470,900"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "신데렐라는 왕자님의 손을 놓고 후다닥 달려 나갔어요.",
+       "emotion": null,
+       "direction": "[tense, quick, soft]",
+       "clip": "voice/nar_4531d54842.mp3",
+       "dur": 4.0,
+       "lead": 0.061,
+       "tail": 0.075,
+       "env": "002336996975988888779988984432277999559889999873313677789762000316541000000242776186310000146889988764442100344332211000"
+      }
+     ]
+    },
+    {
+     "id": "R08_night2:7",
+     "text": "왕자님이 달려가는 신데렐라를 불렀어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕자님이 달려가는 신데렐라를 불렀어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_a750cda2b9.mp3",
+       "dur": 3.04,
+       "lead": 0.073,
+       "tail": 0.084,
+       "env": "0067799659889999999888542024679889836889987465156649847767777368400265553100034433322111000"
+      }
+     ]
+    },
+    {
+     "id": "R08_night2:8",
+     "text": "\"잠깐만요! 가지 마세요!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "prince",
+       "text": "잠깐만요! 가지 마세요!",
+       "emotion": null,
+       "direction": "[polite, kind, calling out, young]",
+       "clip": "voice/prince_aa5866209b.mp3",
+       "dur": 2.64,
+       "lead": 0.085,
+       "tail": 0.235,
+       "env": "0003672156974189469757888888955320000000000358624569985238699977777542100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R09_stairs",
+   "card": "궁전 계단",
+   "set": "stairs",
+   "enter": [
+    "cast:cind:look:run:left",
+    "cast:prince:look:stand:left",
+    "prop:slipper:show",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R09_stairs:1",
+     "text": "궁전 밖 계단까지 왕자님이 뒤따라왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "궁전 밖 계단까지 왕자님이 뒤따라왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_1f0d10c39b.mp3",
+       "dur": 3.28,
+       "lead": 0.059,
+       "tail": 0.064,
+       "env": "01079994697996775103287367775115663023566674322156788368799999971137610486466654210013333332111100"
+      }
+     ]
+    },
+    {
+     "id": "R09_stairs:2",
+     "text": "신데렐라는 계단을 달려 내려가다 유리 구두 한 짝을 떨어뜨렸어요.",
+     "before": [
+      "cut:stairs_slipper",
+      "fx:ding",
+      "sfx:xylo_down:.45"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "신데렐라는 계단을 달려 내려가다 유리 구두 한 짝을 떨어뜨렸어요.",
+       "emotion": null,
+       "direction": "[tense, quick, soft]",
+       "clip": "voice/nar_ca8a6d476c.mp3",
+       "dur": 4.96,
+       "lead": 0.059,
+       "tail": 0.111,
+       "env": "0013379969848988888799879953320022895688999863345776877877557633553035665420000000269969971565166322342024665256763016647720162653210044433332111000"
+      }
+     ]
+    },
+    {
+     "id": "R09_stairs:3",
+     "text": "열두 시가 지나자 황금 마차는 펑! 다시 호박이 되었어요.",
+     "before": [
+      "fx:pop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "열두 시가 지나자 황금 마차는 펑! 다시 호박이 되었어요.",
+       "emotion": null,
+       "direction": "[soft, quick, wonder]",
+       "clip": "voice/nar_9a5121d02d.mp3",
+       "dur": 5.12,
+       "lead": 0.089,
+       "tail": 0.08,
+       "env": "001899840287566728871437877740267666432210001578767999862023668884321000000055897998643221000000000000000034664447511049359981972697642100454444333221100"
+      }
+     ]
+    },
+    {
+     "id": "R09_stairs:4",
+     "text": "신데렐라는 재 묻은 옷차림으로 집에 돌아갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "신데렐라는 재 묻은 옷차림으로 집에 돌아갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_2d56f58622.mp3",
+       "dur": 3.68,
+       "lead": 0.059,
+       "tail": 0.104,
+       "env": "00133799588488788887898989964331024288999763779977301446627666443354433201435387311545642442100044433222111000"
+      }
+     ]
+    },
+    {
+     "id": "R09_stairs:5",
+     "text": "왕자님은 계단에 남은 유리 구두를 살며시 주워 들었어요.",
+     "before": [
+      "cast:prince:look:slipper:left",
+      "glow:prince"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕자님은 계단에 남은 유리 구두를 살며시 주워 들었어요.",
+       "emotion": null,
+       "direction": "[warm, gentle, storytelling]",
+       "clip": "voice/nar_6481342e28.mp3",
+       "dur": 4.48,
+       "lead": 0.074,
+       "tail": 0.055,
+       "env": "00477995688999889887886433320002597288899889876998899955884887226412651666654200112114544344433333666301310577650454431100143333221100"
+      }
+     ]
+    },
+    {
+     "id": "R09_stairs:6",
+     "text": "구두는 달빛에 반짝반짝 빛났지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "구두는 달빛에 반짝반짝 빛났지요.",
+       "emotion": null,
+       "direction": "[warm, tender]",
+       "clip": "voice/nar_a053d270dd.mp3",
+       "dur": 3.28,
+       "lead": 0.056,
+       "tail": 0.138,
+       "env": "00038637999998899863101346750057300316640013344410136300007785114630002686556410032454433222110000"
+      }
+     ]
+    },
+    {
+     "id": "R09_stairs:7",
+     "text": "이 구두가 꼭 맞는 사람을 찾을 거예요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "prince",
+       "text": "이 구두가 꼭 맞는 사람을 찾을 거예요.",
+       "emotion": null,
+       "direction": "[polite, kind, determined, young]",
+       "clip": "voice/prince_d920aaa6a9.mp3",
+       "dur": 2.96,
+       "lead": 0.059,
+       "tail": 0.276,
+       "env": "0069862113525625989842110000003789999996598888853673768773344524761037421111111100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R10_slipper",
+   "card": "유리 구두",
+   "set": "parlor",
+   "enter": [
+    "cast:cind:look:stand",
+    "cast:sis1:look:stand",
+    "cast:sis2:look:stand",
+    "cast:prince:look:slipper:left",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R10_slipper:1",
+     "text": "왕자님이 유리 구두를 들고 집집마다 찾아다녔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕자님이 유리 구두를 들고 집집마다 찾아다녔어요.",
+       "emotion": null,
+       "direction": "[warm, bright]",
+       "clip": "voice/nar_5bea924f0b.mp3",
+       "dur": 4.0,
+       "lead": 0.071,
+       "tail": 0.106,
+       "env": "004779965979999899997886443478867973176347577631766500366543210002583003568887652664032221475166775422001443332221110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_slipper:2",
+     "text": "마침내 왕자님은 신데렐라의 집에 도착했어요.",
+     "before": [
+      "sfx:knock:.5"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "마침내 왕자님은 신데렐라의 집에 도착했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_dd3b34e6be.mp3",
+       "dur": 3.84,
+       "lead": 0.082,
+       "tail": 0.221,
+       "env": "0025660043799999889875568668727779987767877984331124367758748856676677314340466501482035610253100034333321110000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_slipper:3",
+     "text": "응접실에서 두 언니가 구두를 신어 보겠다고 나섰어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "응접실에서 두 언니가 구두를 신어 보겠다고 나섰어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_9bd4625efe.mp3",
+       "dur": 4.0,
+       "lead": 0.063,
+       "tail": 0.049,
+       "env": "007999949614567598721478877542002288999668999941687776520021685498698755247884167377300166325535442244210034443332211100"
+      }
+     ]
+    },
+    {
+     "id": "R10_slipper:4",
+     "text": "내 발이 들어갈 거야!",
+     "before": [
+      "cast:sis1:look:foot:right"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "sisa",
+       "text": "내 발이 들어갈 거야!",
+       "emotion": null,
+       "direction": "[snooty, bouncy, confident, comic]",
+       "clip": "voice/sisa_fdcc3ae730.mp3",
+       "dur": 2.72,
+       "lead": 0.1,
+       "tail": 0.273,
+       "env": "000011221000000001110000000000222877814984572003467960997100799976778521100000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_slipper:5",
+     "text": "내 발도 들어갈 거야!",
+     "before": [
+      "cast:sis1:look:stand",
+      "cast:sis2:look:foot:right"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "sisb",
+       "text": "내 발도 들어갈 거야!",
+       "emotion": null,
+       "direction": "[bright, cute, confident, comic]",
+       "clip": "voice/sisb_c270b23df9.mp3",
+       "dur": 1.76,
+       "lead": 0.068,
+       "tail": 0.156,
+       "env": "0012255671698521641016499439520017966555554321100000"
+      }
+     ]
+    },
+    {
+     "id": "R10_slipper:6",
+     "text": "언니들의 발은 너무 커서 들어가지 않았어요.",
+     "before": [
+      "cast:sis2:look:stand",
+      "pop:520,250,끙끙!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "언니들의 발은 너무 커서 들어가지 않았어요.",
+       "emotion": null,
+       "direction": "[gentle, amused]",
+       "clip": "voice/nar_199d56e59d.mp3",
+       "dur": 3.44,
+       "lead": 0.03,
+       "tail": 0.126,
+       "env": "0487999986176699403446446667999742565789830031364122556666651012568643874357544445521003444332211110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_slipper:7",
+     "text": "저도 신어 봐도 될까요?",
+     "before": [
+      "cast:cind:look:sit:right"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "cind",
+       "text": "저도 신어 봐도 될까요?",
+       "emotion": null,
+       "direction": "[gentle, shy, hopeful, polite]",
+       "clip": "voice/cind_79d7206a0b.mp3",
+       "dur": 2.08,
+       "lead": 0.056,
+       "tail": 0.263,
+       "env": "00223782297777754214455599984498517621344201565566764100000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_slipper:8",
+     "text": "언니들은 피식 코웃음을 쳤지만, 왕자님은 고개를 끄덕였어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "언니들은 피식 코웃음을 쳤지만, 왕자님은 고개를 끄덕였어요.",
+       "emotion": null,
+       "direction": "[gentle, amused]",
+       "clip": "voice/nar_08af9e9124.mp3",
+       "dur": 5.04,
+       "lead": 0.079,
+       "tail": 0.084,
+       "env": "0047899999328679889998310131345355000001112888622259874133520032544444557530000000000027888468799989988898542002585289477301551765364210024433332111000"
+      }
+     ]
+    },
+    {
+     "id": "R10_slipper:9",
+     "text": "왕자님이 무릎을 꿇자, 작은 발이 유리 구두에 쏙 들어갔어요.",
+     "before": [
+      "pop:520,250,쏙!"
+     ],
+     "after": [
+      "cut:fit"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "왕자님이 무릎을 꿇자, 작은 발이 유리 구두에 쏙 들어갔어요.",
+       "emotion": null,
+       "direction": "[joyful, wonder, bright]",
+       "clip": "voice/nar_54f38c8a4f.mp3",
+       "dur": 4.88,
+       "lead": 0.072,
+       "tail": 0.115,
+       "env": "00588995687899999989568686201565004652004255553221000000000124467338798757763677765412568968983055413666531111563000001767526521001444333222111000"
+      }
+     ]
+    },
+    {
+     "id": "R10_slipper:10",
+     "text": "구두가 꼭 맞았어요!",
+     "before": [
+      "fx:sparkle",
+      "sfx:ding_glock:.45"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "구두가 꼭 맞았어요!",
+       "emotion": null,
+       "direction": "[joyful, wonder, bright]",
+       "clip": "voice/nar_5d4b04c4d6.mp3",
+       "dur": 1.92,
+       "lead": 0.029,
+       "tail": 0.222,
+       "env": "231496277288740000399834799872576210067655544322210000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_slipper:11",
+     "text": "신데렐라는 주머니에서 다른 한 짝을 꺼냈어요.",
+     "before": [
+      "prop:slipper2:show"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "신데렐라는 주머니에서 다른 한 짝을 꺼냈어요.",
+       "emotion": null,
+       "direction": "[warm, tender]",
+       "clip": "voice/nar_34a7a5063e.mp3",
+       "dur": 3.6,
+       "lead": 0.068,
+       "tail": 0.117,
+       "env": "001336996884888878878976984443005279998999987762246655510244664888533462025651664025666641000344333221110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R11_forgive",
+   "card": "함께 웃어요",
+   "set": "parlor",
+   "enter": [
+    "cast:cind:look:stand",
+    "cast:sis1:look:sorry",
+    "cast:sis2:look:sorry",
+    "cast:prince:look:stand",
+    "cast:fairy:look:appear",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R11_forgive:1",
+     "text": "모두가 모인 응접실에 요정 대모가 나타났어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "모두가 모인 응접실에 요정 대모가 나타났어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_7ad504afe8.mp3",
+       "dur": 3.76,
+       "lead": 0.055,
+       "tail": 0.074,
+       "env": "0368887267379889888899984689863652035353355655432210003688734887784112478799862486766400364442100144444333221100"
+      }
+     ]
+    },
+    {
+     "id": "R11_forgive:2",
+     "text": "요정 대모가 다시 고운 옷을 입혀 주었어요.",
+     "before": [
+      "fx:sparkle",
+      "cast:cind:look:gown",
+      "glow:cind"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "요정 대모가 다시 고운 옷을 입혀 주었어요.",
+       "emotion": null,
+       "direction": "[warm, gentle, wonder]",
+       "clip": "voice/nar_03d7b478c7.mp3",
+       "dur": 3.28,
+       "lead": 0.071,
+       "tail": 0.044,
+       "env": "00599936989993787876512676664321000124544547500111588888899985228657301176332553200014443332221110"
+      }
+     ]
+    },
+    {
+     "id": "R11_forgive:3",
+     "text": "두 언니는 신데렐라에게 미안하다고 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "두 언니는 신데렐라에게 미안하다고 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_8a8ea00767.mp3",
+       "dur": 3.44,
+       "lead": 0.052,
+       "tail": 0.064,
+       "env": "0015999876889998999889743332233699598489788777777302676642216798888998427633643544243210034433322211100"
+      }
+     ]
+    },
+    {
+     "id": "R11_forgive:4",
+     "text": "신데렐라, 그동안 미안해. 정말 미안해.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "sisa",
+       "text": "신데렐라, 그동안 미안해.",
+       "emotion": null,
+       "direction": "[sorry, ashamed, soft, sincere]",
+       "clip": "voice/sisa_a67d8e0a0e.mp3",
+       "dur": 2.72,
+       "lead": 0.047,
+       "tail": 0.096,
+       "env": "004859998997999989877653100000000000000311067898777764200000056777778755444210000"
+      },
+      {
+       "who": "sisb",
+       "text": "정말 미안해.",
+       "emotion": null,
+       "direction": "[sorry, tearful, sincere, cute]",
+       "clip": "voice/sisb_9f05c05abe.mp3",
+       "dur": 2.16,
+       "lead": 0.097,
+       "tail": 0.268,
+       "env": "0000111100000000002179655389943445657898633445876532100000000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_forgive:5",
+     "text": "신데렐라는 언니들을 꼬옥 안아 주었어요.",
+     "before": [
+      "cast:cind:look:hug",
+      "cast:cind:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "신데렐라는 언니들을 꼬옥 안아 주었어요.",
+       "emotion": null,
+       "direction": "[warm, tender]",
+       "clip": "voice/nar_05a80f9d9b.mp3",
+       "dur": 3.52,
+       "lead": 0.067,
+       "tail": 0.118,
+       "env": "001326996994988888866788988533200267899984277387620000234786578874003115586888814365421100344433322111000"
+      }
+     ]
+    },
+    {
+     "id": "R11_forgive:6",
+     "text": "괜찮아요. 우리 함께 행복해요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "cind",
+       "text": "괜찮아요. 우리 함께 행복해요.",
+       "emotion": null,
+       "direction": "[sincere, warm, forgiving, gentle, kind]",
+       "clip": "voice/cind_ca9e524238.mp3",
+       "dur": 3.28,
+       "lead": 0.115,
+       "tail": 0.299,
+       "env": "00011236873769989988888777655543311000000000000258699666579700798545985583002157655443221000000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_forgive:7",
+     "text": "\"언니들, 이제 우리 사이좋게 지내요.\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "cind",
+       "text": "언니들, 이제 우리 사이좋게 지내요.",
+       "emotion": null,
+       "direction": "[sincere, warm, forgiving, gentle, kind]",
+       "clip": "voice/cind_9008feb838.mp3",
+       "dur": 3.12,
+       "lead": 0.066,
+       "tail": 0.079,
+       "env": "006878888619997543210000000000002772199999886541000166674126799956830377244368777767765432100"
+      }
+     ]
+    },
+    {
+     "id": "R11_forgive:8",
+     "text": "모두 함께 웃었어요.",
+     "before": [
+      "cast:sis1:look:stand:left",
+      "cast:sis2:look:stand:left",
+      "pop:500,230,하하!",
+      "finale"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "모두 함께 웃었어요.",
+       "emotion": null,
+       "direction": "[warm, happy, smiling]",
+       "clip": "voice/nar_86c5efd19a.mp3",
+       "dur": 1.76,
+       "lead": 0.056,
+       "tail": 0.057,
+       "env": "0268999726886553454100398798743764100066555444222110"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vo": {},
+ "cut": {
+  "scenes": [],
+  "lines": [
+   "착한 마음은 나를 괴롭힌 사람도 용서할 수 있어요."
+  ]
+ }
+}

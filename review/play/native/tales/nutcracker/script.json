@@ -1,0 +1,1012 @@
+{
+ "tale": "nutcracker",
+ "title": "호두까기 인형",
+ "source": "톡톡 동화극장 tales/nutcracker/read_script_el.json (voices: audio/el/nutcracker/)",
+ "gaps": {
+  "line": 0.7,
+  "scene": 1.5,
+  "seg": 0.12
+ },
+ "envHz": 30,
+ "scenes": [
+  {
+   "key": "R01",
+   "card": "이브의 문소리",
+   "set": "1",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R01:1",
+     "text": "크리스마스이브예요. 초록 나무 아래서 잔치가 열렸어요.",
+     "before": [
+      "&bgm:march_light"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "크리스마스이브예요. 초록 나무 아래서 잔치가 열렸어요.",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/nar_2f0c7d3915.mp3",
+       "dur": 4.4,
+       "lead": 0.071,
+       "tail": 0.064,
+       "env": "002438851117999411188466651389995555544433222100000000000022677788988989996553565211676763102466676134471989666546521001432222211000"
+      }
+     ]
+    },
+    {
+     "id": "R01:2",
+     "text": "대부님이 오셨어!",
+     "before": [
+      "&sfx:door_knock",
+      "wait:700",
+      "look:fritz:nudge:left",
+      "door_open",
+      "look:clara:wave",
+      "&hop:clara"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "clara",
+       "text": "대부님이 오셨어!",
+       "emotion": "toneup",
+       "direction": null,
+       "clip": "voice/clara_a63f4a6a57.mp3",
+       "dur": 1.76,
+       "lead": 0.164,
+       "tail": 0.229,
+       "env": "0000037781286458757876775673111179999999533210000000"
+      }
+     ]
+    },
+    {
+     "id": "R01:3",
+     "text": "메리 크리스마스, 얘들아.",
+     "before": [
+      "&bgm:dip:5",
+      "look:godfather:nod"
+     ],
+     "after": [
+      "look:fritz:wait:right",
+      "wait:600"
+     ],
+     "segs": [
+      {
+       "who": "godfather",
+       "text": "메리 크리스마스, 얘들아.",
+       "emotion": "happy",
+       "direction": null,
+       "clip": "voice/godfather_0d23d9d144.mp3",
+       "dur": 2.0,
+       "lead": 0.065,
+       "tail": 0.229,
+       "env": "003598996740238542314799988852221100558713649998785000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R02",
+   "card": "상자 안의 친구",
+   "set": "2",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R02:1",
+     "text": "클라라, 이 선물은 네 거란다.",
+     "before": [
+      "look:godfather:offer",
+      "box_down",
+      "look:clara:receive"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "godfather",
+       "text": "클라라, 이 선물은 네 거란다.",
+       "emotion": "happy",
+       "direction": null,
+       "clip": "voice/godfather_fe04ac7f46.mp3",
+       "dur": 2.64,
+       "lead": 0.097,
+       "tail": 0.254,
+       "env": "0001297998898531000000000016742795554637775673000242871039878744388821000000000"
+      }
+     ]
+    },
+    {
+     "id": "R02:2",
+     "text": "상자 뚜껑이 열렸어요.",
+     "before": [
+      "look:godfather:pause",
+      "look:fritz:peek",
+      "box_open"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "상자 뚜껑이 열렸어요.",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/nar_782f041cd9.mp3",
+       "dur": 1.92,
+       "lead": 0.05,
+       "tail": 0.089,
+       "env": "000267995497102740049997888876767769941111554444333221000"
+      }
+     ]
+    },
+    {
+     "id": "R02:3",
+     "text": "호두 껍데기를 톡 깨 주는 인형이야.",
+     "before": [
+      "look:godfather:point"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "godfather",
+       "text": "호두 껍데기를 톡 깨 주는 인형이야.",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/godfather_c602a11ae8.mp3",
+       "dur": 2.56,
+       "lead": 0.067,
+       "tail": 0.069,
+       "env": "0000993572009910009971495699950000134710000014355234698887877666544334541000"
+      }
+     ]
+    },
+    {
+     "id": "R02:4",
+     "text": "안녕? 내 옆에 앉을래?",
+     "before": [
+      "look:clara:laugh",
+      "&hop:clara"
+     ],
+     "after": [
+      "look:godfather:smile",
+      "wait:900"
+     ],
+     "segs": [
+      {
+       "who": "clara",
+       "text": "안녕? 내 옆에 앉을래?",
+       "emotion": "happy",
+       "direction": null,
+       "clip": "voice/clara_eec77f11b9.mp3",
+       "dur": 2.16,
+       "lead": 0.127,
+       "tail": 0.307,
+       "env": "0000454556998410000000000002388977300188655422445579930000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R03",
+   "card": "너무 큰 호두",
+   "set": "3",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R03:1",
+     "text": "이 큰 호두도 깰 수 있을까?",
+     "before": [
+      "&bgm:reedflutes"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "fritz",
+       "text": "이 큰 호두도 깰 수 있을까?",
+       "emotion": "toneup",
+       "direction": null,
+       "clip": "voice/fritz_35d21c4c2e.mp3",
+       "dur": 2.32,
+       "lead": 0.147,
+       "tail": 0.173,
+       "env": "000016730004457599972229819805877410047996423885210254103579410000000"
+      }
+     ]
+    },
+    {
+     "id": "R03:2",
+     "text": "아, 턱이 빠졌어!",
+     "before": [
+      "stand_turn",
+      "look:fritz:press",
+      "nut_press",
+      "&bgm:off:0.4",
+      "jaw_crack",
+      "look:clara:worry"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "clara",
+       "text": "아, 턱이 빠졌어!",
+       "emotion": "sad",
+       "direction": null,
+       "clip": "voice/clara_676b0bbfc8.mp3",
+       "dur": 2.4,
+       "lead": 0.115,
+       "tail": 0.158,
+       "env": "000001244333221110000000000041179329600037887029942221119976654322100000"
+      }
+     ]
+    },
+    {
+     "id": "R03:3",
+     "text": "내가 너무 세게 눌렀어. 미안해.",
+     "before": [
+      "look:fritz:sorry"
+     ],
+     "after": [
+      "&bgm:reedflutes",
+      "wait:700"
+     ],
+     "segs": [
+      {
+       "who": "fritz",
+       "text": "내가 너무 세게 눌렀어. 미안해.",
+       "emotion": "sad",
+       "direction": null,
+       "clip": "voice/fritz_e002c608bf.mp3",
+       "dur": 3.92,
+       "lead": 0.105,
+       "tail": 0.295,
+       "env": "000000111100000003326785099658856798623157991499767677783232211576555454100000000000034267767889998765433100000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04",
+   "card": "파란 손수건",
+   "set": "4",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04:1",
+     "text": "가만있어. 내가 턱을 감싸 줄게.",
+     "before": [
+      "&bgm:waltz_box",
+      "look:fritz:listen",
+      "look:clara:tie"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "clara",
+       "text": "가만있어. 내가 턱을 감싸 줄게.",
+       "emotion": "tonedown",
+       "direction": null,
+       "clip": "voice/clara_854e7aab31.mp3",
+       "dur": 3.12,
+       "lead": 0.146,
+       "tail": 0.154,
+       "env": "000033784798456433223776654200000000000124993199988500265850996036554224752334300032444100000"
+      }
+     ]
+    },
+    {
+     "id": "R04:2",
+     "text": "클라라가 파란 손수건으로 인형의 턱을 살며시 묶었어요.",
+     "before": [
+      "cloth_show",
+      "tie"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "클라라가 파란 손수건으로 인형의 턱을 살며시 묶었어요.",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/nar_13d455cfb6.mp3",
+       "dur": 4.4,
+       "lead": 0.03,
+       "tail": 0.082,
+       "env": "002228899859972187776453200454565788621699311834755654155776200102778699989960022551266655411332575367434464332004621110332221111000"
+      }
+     ]
+    },
+    {
+     "id": "R04:3",
+     "text": "이제 내 옆에서 쉬어.",
+     "before": [
+      "cut:nc_cut_knot:3000",
+      "to_chair"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "clara",
+       "text": "이제 내 옆에서 쉬어.",
+       "emotion": "whisper",
+       "direction": null,
+       "clip": "voice/clara_f4e06c52f8.mp3",
+       "dur": 2.32,
+       "lead": 0.163,
+       "tail": 0.235,
+       "env": "000001230694776532100000000256555730008736933356999854755332000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04:4",
+     "text": "인형은 바구니에, 클라라는 그 곁 의자에 포근히 누웠어요.",
+     "before": [
+      "&bgm:off:4",
+      "basket_tuck",
+      "clara_sit"
+     ],
+     "after": [
+      "look:clara:doze",
+      "wait:1200"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "인형은 바구니에, 클라라는 그 곁 의자에 포근히 누웠어요.",
+       "emotion": "tonedown",
+       "direction": null,
+       "clip": "voice/nar_ff5a95bbf3.mp3",
+       "dur": 5.2,
+       "lead": 0.148,
+       "tail": 0.28,
+       "env": "000047997988999799624555113666654554446764100000000000022376887488888888887542033562386321566551135444444430011132126799769953345542100023221111100000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R05",
+   "card": "한밤의 눈짓",
+   "set": "5",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R05:1",
+     "text": "한밤중, 시계가 뎅 울렸어요.",
+     "before": [
+      "sfx:clock_bong",
+      "wait:500",
+      "look:clara:listen"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "한밤중, 시계가 뎅 울렸어요.",
+       "emotion": "whisper",
+       "direction": null,
+       "clip": "voice/nar_0cc36676bf.mp3",
+       "dur": 3.28,
+       "lead": 0.14,
+       "tail": 0.181,
+       "env": "00001692110574001038422100000000000000001699916782036653100000779994111222433454323322222100000000"
+      }
+     ]
+    },
+    {
+     "id": "R05:2",
+     "text": "어? 나무가 천장에 닿겠어!",
+     "before": [
+      "&bgm:sugarplum_night",
+      "tree_grow",
+      "look:clara:amaze"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "clara",
+       "text": "어? 나무가 천장에 닿겠어!",
+       "emotion": "toneup",
+       "direction": null,
+       "clip": "voice/clara_b8fe983648.mp3",
+       "dur": 2.64,
+       "lead": 0.086,
+       "tail": 0.224,
+       "env": "0006888841100000011102387754572981054385479647437651009822224989997322100000000"
+      }
+     ]
+    },
+    {
+     "id": "R05:3",
+     "text": "클라라, 나야!",
+     "before": [
+      "pan:basket",
+      "doll_rise"
+     ],
+     "after": [
+      "pan:home",
+      "look:clara:turn",
+      "wait:700"
+     ],
+     "segs": [
+      {
+       "who": "doll",
+       "text": "클라라, 나야!",
+       "emotion": "happy",
+       "direction": null,
+       "clip": "voice/doll_1e903a7187.mp3",
+       "dur": 1.68,
+       "lead": 0.102,
+       "tail": 0.247,
+       "env": "00021789859987544100000002698877878866643100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06",
+   "card": "마루의 작은 행진",
+   "set": "6",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06:1",
+     "text": "바스락. 왕관을 쓴 생쥐가 코를 내밀었어요.",
+     "before": [
+      "king_peek"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "바스락. 왕관을 쓴 생쥐가 코를 내밀었어요.",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/nar_81540749cf.mp3",
+       "dur": 3.84,
+       "lead": 0.055,
+       "tail": 0.069,
+       "env": "0135552111423332000000000000000000006984575997998711189972589951354047776321000332757768955555344211003433332211000"
+      }
+     ]
+    },
+    {
+     "id": "R06:2",
+     "text": "찍찍! 우리도 잔치에 왔다!",
+     "before": [
+      "mice_peek",
+      "look:king:call",
+      "&hop:king"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "king",
+       "text": "찍찍! 우리도 잔치에 왔다!",
+       "emotion": "toneup",
+       "direction": null,
+       "clip": "voice/king_4269e3d24f.mp3",
+       "dur": 2.72,
+       "lead": 0.095,
+       "tail": 0.254,
+       "env": "000385200499987412100000000111167788369795203468676234979989610198886322100000000"
+      }
+     ]
+    },
+    {
+     "id": "R06:3",
+     "text": "병정들아, 나란히!",
+     "before": [
+      "pan:home",
+      "look:doll:lead"
+     ],
+     "after": [
+      "&bgm:march_parade",
+      "march",
+      "look:king:beckon",
+      "look:grey:ear",
+      "look:brown:sniff",
+      "&sfx:mouse_pizz",
+      "wait:600",
+      "mice_gather",
+      "look:doll:brace",
+      "pan:home",
+      "wait:700"
+     ],
+     "segs": [
+      {
+       "who": "doll",
+       "text": "병정들아, 나란히!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/doll_f75b1edd48.mp3",
+       "dur": 1.68,
+       "lead": 0.093,
+       "tail": 0.285,
+       "env": "00068577883468877411000000002499799658762000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R07",
+   "card": "슬리퍼가 톡",
+   "set": "7",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R07:1",
+     "text": "나올 틈이 없구나. 내가 도와줄게!",
+     "before": [
+      "&bgm:reedflutes",
+      "look:clara:toss",
+      "slipper_show"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "clara",
+       "text": "나올 틈이 없구나. 내가 도와줄게!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/clara_cd4f5f5c35.mp3",
+       "dur": 2.88,
+       "lead": 0.077,
+       "tail": 0.084,
+       "env": "00248677886104455567775000012444666655443211000000000001399389503799851266200156532000"
+      }
+     ]
+    },
+    {
+     "id": "R07:2",
+     "text": "클라라가 슬리퍼를 던졌어요. 깔개 위에 톡!",
+     "before": [
+      "&bgm:off:0.6",
+      "slipper_toss"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "클라라가 슬리퍼를 던졌어요. 깔개 위에 톡!",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/nar_3d1e0ef55e.mp3",
+       "dur": 3.84,
+       "lead": 0.036,
+       "tail": 0.195,
+       "env": "0325879976996179888645312438898101494995234665254111134433222100000000000007877854778644444576300000000458510000000"
+      }
+     ]
+    },
+    {
+     "id": "R07:3",
+     "text": "어이쿠, 집으로!",
+     "before": [
+      "cut:nc_cut_slipper:2000",
+      "look:king:turn"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "king",
+       "text": "어이쿠, 집으로!",
+       "emotion": "toneup",
+       "direction": null,
+       "clip": "voice/king_d306ad720e.mp3",
+       "dur": 1.68,
+       "lead": 0.03,
+       "tail": 0.241,
+       "env": "00000598941258973210000000245952778988432200000000"
+      }
+     ]
+    },
+    {
+     "id": "R07:4",
+     "text": "작은 꼬리들이 우르르, 구멍 속으로 쏙!",
+     "before": [
+      "&bgm:reedflutes",
+      "mice_out"
+     ],
+     "after": [
+      "look:doll:relax",
+      "pan:home",
+      "wait:700"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "작은 꼬리들이 우르르, 구멍 속으로 쏙!",
+       "emotion": "happy",
+       "direction": null,
+       "clip": "voice/nar_769f001b23.mp3",
+       "dur": 3.6,
+       "lead": 0.032,
+       "tail": 0.192,
+       "env": "001266674499862277676861762597773103877699937954332100000000001377794651146411627943100110189842000010000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R08",
+   "card": "매듭을 맨 왕자",
+   "set": "8",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R08:1",
+     "text": "클라라, 도와줘서 고마워.",
+     "before": [
+      "&bgm:waltz_box",
+      "slipper_on",
+      "look:doll:thanks"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "doll",
+       "text": "클라라, 도와줘서 고마워.",
+       "emotion": "happy",
+       "direction": null,
+       "clip": "voice/doll_d2e0cef972.mp3",
+       "dur": 2.4,
+       "lead": 0.111,
+       "tail": 0.254,
+       "env": "000003288996998885210000000000015989744766575114878887776766630000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08:2",
+     "text": "어머, 왕자님! 내 손수건을 맸네?",
+     "before": [
+      "transform",
+      "cut:nc_cut_prince:3000",
+      "look:clara:meet"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "clara",
+       "text": "어머, 왕자님! 내 손수건을 맸네?",
+       "emotion": "toneup",
+       "direction": null,
+       "clip": "voice/clara_c1fa00222a.mp3",
+       "dur": 3.28,
+       "lead": 0.151,
+       "tail": 0.236,
+       "env": "00001972999886653110038975862996678887754431000000110014795362896334849868974775444476776100000000"
+      }
+     ]
+    },
+    {
+     "id": "R08:3",
+     "text": "응, 나야. 함께 과자 나라에 갈래?",
+     "before": [
+      "&bgm:off:0.6",
+      "look:prince:knot",
+      "&sfx:warm_chord"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "prince",
+       "text": "응, 나야. 함께 과자 나라에 갈래?",
+       "emotion": "happy",
+       "direction": null,
+       "clip": "voice/prince_652dd919d0.mp3",
+       "dur": 3.44,
+       "lead": 0.135,
+       "tail": 0.298,
+       "env": "0000699655668641000048888776777754310000000000000013753059975642001147868996997687773565557741000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08:4",
+     "text": "좋아!",
+     "before": [
+      "&bgm:waltz_box",
+      "look:prince:invite"
+     ],
+     "after": [
+      "&hop:clara",
+      "wait:700"
+     ],
+     "segs": [
+      {
+       "who": "clara",
+       "text": "좋아!",
+       "emotion": "happy",
+       "direction": null,
+       "clip": "voice/clara_0dd73afac5.mp3",
+       "dur": 0.96,
+       "lead": 0.151,
+       "tail": 0.264,
+       "env": "0000022699899886422100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R09",
+   "card": "눈송이 숲의 다리",
+   "set": "9",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R09:1",
+     "text": "나뭇가지 사이로 하얀 숲길이 열렸어요.",
+     "before": [
+      "&bgm:waltz_snow"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "나뭇가지 사이로 하얀 숲길이 열렸어요.",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/nar_51a36845f3.mp3",
+       "dur": 3.2,
+       "lead": 0.05,
+       "tail": 0.092,
+       "env": "036886998105993186215777666436566654432346765566788423322000039829995555465210004433333322110000"
+      }
+     ]
+    },
+    {
+     "id": "R09:2",
+     "text": "내 손 잡아. 다리를 건너자.",
+     "before": [
+      "look:prince:guide",
+      "look:clara:reach"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "prince",
+       "text": "내 손 잡아. 다리를 건너자.",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/prince_4118e2c6ae.mp3",
+       "dur": 2.4,
+       "lead": 0.068,
+       "tail": 0.276,
+       "env": "006897666999888857887664100000000000001488787796469789864466442000000000"
+      }
+     ]
+    },
+    {
+     "id": "R09:3",
+     "text": "다리 위에 앉았던 눈송이가 사뿐 떠올랐어요.",
+     "before": [
+      "flake_up"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다리 위에 앉았던 눈송이가 사뿐 떠올랐어요.",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/nar_1a6f546a43.mp3",
+       "dur": 3.6,
+       "lead": 0.052,
+       "tail": 0.067,
+       "env": "014577569999999987755553175100266764555541145554430145553322100014440000025887751286455576311001433222211000"
+      }
+     ]
+    },
+    {
+     "id": "R09:4",
+     "text": "눈송이가 내 손에 앉았어!",
+     "before": [],
+     "after": [
+      "cross",
+      "wait:500"
+     ],
+     "segs": [
+      {
+       "who": "clara",
+       "text": "눈송이가 내 손에 앉았어!",
+       "emotion": "toneup",
+       "direction": null,
+       "clip": "voice/clara_de801e73c8.mp3",
+       "dur": 2.48,
+       "lead": 0.142,
+       "tail": 0.248,
+       "env": "00002356664369757632998776432369764599499777342683110068878886432100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R10",
+   "card": "꽃이 피는 과자 나라",
+   "set": "10",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R10:1",
+     "text": "저 문 안이 과자 나라야.",
+     "before": [
+      "&bgm:waltz_main",
+      "look:prince:gate"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "prince",
+       "text": "저 문 안이 과자 나라야.",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/prince_805f56cc41.mp3",
+       "dur": 2.24,
+       "lead": 0.063,
+       "tail": 0.233,
+       "env": "0033998687679999976767666653200224478589747975766655555542100000000"
+      }
+     ]
+    },
+    {
+     "id": "R10:2",
+     "text": "어서 와! 너희를 위한 춤이야.",
+     "before": [
+      "gate_open",
+      "look:fairy:curtsy",
+      "look:prince:guest"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "fairy",
+       "text": "어서 와! 너희를 위한 춤이야.",
+       "emotion": "happy",
+       "direction": null,
+       "clip": "voice/fairy_d049aa746f.mp3",
+       "dur": 2.8,
+       "lead": 0.306,
+       "tail": 0.232,
+       "env": "000000000488811999998888754321000000000248989792988358786633424556676544542110000000"
+      }
+     ]
+    },
+    {
+     "id": "R10:3",
+     "text": "빙글, 빙글. 꽃도 춤을 추네!",
+     "before": [
+      "&bgm:next:sugarplum",
+      "look:fairy:bud",
+      "wait:600",
+      "bloom",
+      "look:clara:clap",
+      "look:prince:listen",
+      "look:fairy:listen"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "clara",
+       "text": "빙글, 빙글. 꽃도 춤을 추네!",
+       "emotion": "happy",
+       "direction": null,
+       "clip": "voice/clara_43c8a31e13.mp3",
+       "dur": 3.12,
+       "lead": 0.132,
+       "tail": 0.275,
+       "env": "000067556539994297344289676543331000000000004981000058878500474866999216475478776533200000000"
+      }
+     ]
+    },
+    {
+     "id": "R10:4",
+     "text": "마지막 꽃잎이 살며시 접혔어요.",
+     "before": [
+      "cut:nc_cut_garden:4000",
+      "look:fairy:finish",
+      "look:prince:petal",
+      "petal_fold"
+     ],
+     "after": [
+      "wait:700"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "마지막 꽃잎이 살며시 접혔어요.",
+       "emotion": "tonedown",
+       "direction": null,
+       "clip": "voice/nar_0907ddb93a.mp3",
+       "dur": 3.2,
+       "lead": 0.141,
+       "tail": 0.243,
+       "env": "000017775138999810079998873000331665554322001145569668973354471432300135222114443221110000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R11",
+   "card": "좋은 아침",
+   "set": "11",
+   "enter": [],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R11:1",
+     "text": "창으로 아침 햇살이 들어왔어요. 클라라가 눈을 떴어요.",
+     "before": [
+      "&sfx:morning_birds",
+      "&bgm:waltz_morning"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "창으로 아침 햇살이 들어왔어요. 클라라가 눈을 떴어요.",
+       "emotion": null,
+       "direction": null,
+       "clip": "voice/nar_ed17fcfaca.mp3",
+       "dur": 4.48,
+       "lead": 0.03,
+       "tail": 0.092,
+       "env": "01244999996699998743664103458776110686474013366544110035443333322100000000000000013277887478831666655544678898721552211033332222100000"
+      }
+     ]
+    },
+    {
+     "id": "R11:2",
+     "text": "여기 있었구나. 좋은 아침, 호두까기 인형아.",
+     "before": [
+      "lift_doll"
+     ],
+     "after": [
+      "wait:1800",
+      "bgm:off:2.5"
+     ],
+     "segs": [
+      {
+       "who": "clara",
+       "text": "여기 있었구나. 좋은 아침, 호두까기 인형아.",
+       "emotion": "tonedown",
+       "direction": null,
+       "clip": "voice/clara_8ffe443f16.mp3",
+       "dur": 4.16,
+       "lead": 0.181,
+       "tail": 0.282,
+       "env": "0000006888315886531494000255577777655553100000000000001399998599830025579876555421000019727404996216766657753376543100000000"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vo": {},
+ "cut": {
+  "scenes": [],
+  "lines": []
+ }
+}

@@ -1,0 +1,1880 @@
+{
+ "tale": "red_car",
+ "title": "나의 빨간 자동차",
+ "source": "톡톡 동화극장 tales/red_car/read_script_el.json (voices: audio/el/red_car/)",
+ "gaps": {
+  "line": 0.7,
+  "scene": 1.5,
+  "seg": 0.12
+ },
+ "envHz": 30,
+ "scenes": [
+  {
+   "key": "R01_room",
+   "card": "나의 빨간 자동차",
+   "set": "room",
+   "enter": [
+    "kid:look:stand",
+    "kid:at:300,470",
+    "toys:show",
+    "car:red:look:run",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R01_room:1",
+     "text": "이현이의 방에 작은 빨간 장난감 자동차가 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "이현이의 방에 작은 빨간 장난감 자동차가 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/d7c085bcf9.mp3",
+       "dur": 4.216,
+       "lead": 0.04,
+       "tail": 0.0,
+       "env": "047885699898878886113443435677764210002366874038899974008989941987983346568988761089576435516884343515542200362111043333345421"
+      }
+     ]
+    },
+    {
+     "id": "R01_room:2",
+     "text": "이현이는 빨간 자동차를 참 좋아했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "이현이는 빨간 자동차를 참 좋아했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/3a2a40b462.mp3",
+       "dur": 3.729,
+       "lead": 0.042,
+       "tail": 0.0,
+       "env": "045774268888887877777887642100099999469979636752678505146525777777410004423433367722624779976662210154433343442"
+      }
+     ]
+    },
+    {
+     "id": "R01_room:3",
+     "text": "방 안에는 파란 블록, 노란 오리, 그리고 반짝반짝 빨간 자동차가 있었지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "방 안에는 파란 블록, 노란 오리, 그리고 반짝반짝 빨간 자동차가 있었지요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_05d2a513a8.mp3",
+       "dur": 6.56,
+       "lead": 0.055,
+       "tail": 0.124,
+       "env": "0136877899989888999987532110024569789889952787655897100000000004689888898788528667545321100000000001436423997100000025633510585000596861149820000176889619879634643888362743654210442004522333211000"
+      }
+     ]
+    },
+    {
+     "id": "R01_room:4",
+     "text": "부릉부릉! 이현이는 날마다 자동차를 씽씽 굴리며 놀았어요.",
+     "before": [
+      "vo:vroom",
+      "car:red:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "부릉부릉! 이현이는 날마다 자동차를 씽씽 굴리며 놀았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/422a77d378.mp3",
+       "dur": 6.293,
+       "lead": 0.042,
+       "tail": 0.0,
+       "env": "00126777899999999872238799999987787432111100000000000002678843788898788777777676420578898899972898899863123457377763324762688752433466566664645578899611277654754444453267687421112543333332"
+      }
+     ]
+    },
+    {
+     "id": "R01_room:5",
+     "text": "밥 먹을 때도 냠냠, 잠잘 때도 쌔근, 언제나 손에 꼭 쥐고 있었지요.",
+     "before": [
+      "kid:look:eat:right",
+      "hand:eat",
+      "pop:380,170,냠냠"
+     ],
+     "after": [
+      "kid:look:sleep",
+      "hand:sleep",
+      "pop:380,170,쌔근"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "밥 먹을 때도 냠냠, 잠잘 때도 쌔근, 언제나 손에 꼭 쥐고 있었지요.",
+       "emotion": null,
+       "direction": "[warm, playful rhythm, slow, a small pause before 잠잘 때도]",
+       "clip": "voice/nar_ddd58e3078.mp3",
+       "dur": 7.01,
+       "lead": 0.129,
+       "tail": 0.228,
+       "env": "000135669999895387510068762167777776654434333344333333347775200000001344355535665100143320365431000001334103443432100000000000006889974997899887753234149998500003377931001456683278663001640013522222222210000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R02_butterfly",
+   "card": "나비다!",
+   "set": "yard",
+   "enter": [
+    "kid:look:stand",
+    "kid:at:380,470",
+    "hand:stand",
+    "bfly:flutter",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R02_butterfly:1",
+     "text": "그러던 어느 날, 밖에서 놀고 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그러던 어느 날, 밖에서 놀고 있었어요.",
+       "emotion": null,
+       "direction": "[calm, light, slow]",
+       "clip": "voice/nar_94228615b7.mp3",
+       "dur": 3.36,
+       "lead": 0.066,
+       "tail": 0.298,
+       "env": "0032989981998897556877876666666543200000000158400079546845588985379983335533222333334443221000000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_butterfly:2",
+     "text": "이현이는 빨간 자동차를 손에 들고 나비를 보았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "이현이는 빨간 자동차를 손에 들고 나비를 보았어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/2711a88bd5.mp3",
+       "dur": 4.325,
+       "lead": 0.041,
+       "tail": 0.168,
+       "env": "046776577878777877776765421019999818989933572578724256369843317776620554421247787411000026767616985995103665311102333334432100000"
+      }
+     ]
+    },
+    {
+     "id": "R02_butterfly:3",
+     "text": "어! 나비다!",
+     "before": [
+      "kid:look:point:right",
+      "kid:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "child",
+       "text": "어! 나비다!",
+       "emotion": "toneup",
+       "direction": "[child, surprised and delighted, quick]",
+       "clip": "voice/child_dc4e773e8d.mp3",
+       "dur": 2.0,
+       "lead": 0.097,
+       "tail": 0.195,
+       "env": "000699753210000013069877843210010227347213626966643210000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_butterfly:4",
+     "text": "나비가 팔랑팔랑 날아가자, 이현이는 폴짝폴짝 따라갔어요.",
+     "before": [
+      "kid:look:run:right",
+      "bfly:fly:900,250",
+      "kid:walk:800,470,1500"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "나비가 팔랑팔랑 날아가자, 이현이는 폴짝폴짝 따라갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/ecc4aefb1e.mp3",
+       "dur": 5.229,
+       "lead": 0.041,
+       "tail": 0.0,
+       "env": "045787615752899996002535777755651024888977767554566264313589874210000000256873367678776776667765300129981003961001277510024885000002997698268311113433333333"
+      }
+     ]
+    },
+    {
+     "id": "R02_butterfly:5",
+     "text": "노느라 그만 빨간 자동차를 톡, 놓고 말았어요.",
+     "before": [
+      "car:red:look:tired:right",
+      "pop:420,400,톡!",
+      "snd:whistle_down:.5"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "노느라 그만 빨간 자동차를 톡, 놓고 말았어요.",
+       "emotion": null,
+       "direction": "[gentle, a tiny pause before 톡]",
+       "clip": "voice/nar_fbd8c783d7.mp3",
+       "dur": 4.64,
+       "lead": 0.151,
+       "tail": 0.28,
+       "env": "0000165888999989988867763211110323887786104779927989578316872532552555542100000000211000000000000001226310326996644323321332222211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_butterfly:6",
+     "text": "나비는 훨훨, 저 멀리 꽃밭 너머로 날아가 버렸어요.",
+     "before": [
+      "bfly:fly:1200,200"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "나비는 훨훨, 저 멀리 꽃밭 너머로 날아가 버렸어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_1ae730bf8f.mp3",
+       "dur": 5.2,
+       "lead": 0.056,
+       "tail": 0.119,
+       "env": "027878850688998879897211334778889873111475432110000000000003433234456799976555443666763100049910009979999788776597664116565674199357636333222443323332110000"
+      }
+     ]
+    },
+    {
+     "id": "R02_butterfly:7",
+     "text": "정신을 차려 보니… 어라? 빨간 자동차가 보이지 않아요!",
+     "before": [
+      "kid:look:stand",
+      "kid:wiggle",
+      "pop:800,210,두리번"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "정신을 차려 보니… 어라? 빨간 자동차가 보이지 않아요!",
+       "emotion": null,
+       "direction": "[slow, then lightly surprised]",
+       "clip": "voice/nar_3272815b90.mp3",
+       "dur": 5.04,
+       "lead": 0.212,
+       "tail": 0.276,
+       "env": "0000001222467766639998243364674226898888776431000000000000045443657510000000000000000888928976497189814373398300013789925797455787766677765331100000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_butterfly:8",
+     "text": "이현이는 자동차를 찾으며 눈물을 뚝뚝 흘렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "이현이는 자동차를 찾으며 눈물을 뚝뚝 흘렸어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/e8b3cc2dda.mp3",
+       "dur": 4.357,
+       "lead": 0.038,
+       "tail": 0.126,
+       "env": "0356742478887667767767764310337864999734996996151572547988787887543101345689998746863000015500000254023216667423321444333332110000"
+      }
+     ]
+    },
+    {
+     "id": "R02_butterfly:9",
+     "text": "잉잉, 내 빨간 자동차 어디 갔지?",
+     "before": [
+      "kid:look:cry",
+      "pop:760,150,잉잉"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "child",
+       "text": "잉잉, 내 빨간 자동차 어디 갔지?",
+       "emotion": "sad",
+       "direction": "[child, tearful, sniffling, not loud]",
+       "clip": "voice/child_13805d6737.mp3",
+       "dur": 5.2,
+       "lead": 0.087,
+       "tail": 0.583,
+       "env": "000011110000121000000002221111100001122110435443445875445992100000111110022299310058899349947199832847302898799862156259921000035678962100000000000000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R03_toyland",
+   "card": "장난감 세상으로 붕붕!",
+   "set": "yard",
+   "enter": [
+    "kid:hide",
+    "car:red:look:run",
+    "car:red:at:300,476",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R03_toyland:1",
+     "text": "이현이가 떠난 자리에 빨간 자동차만 혼자 남았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "이현이가 떠난 자리에 빨간 자동차만 혼자 남았어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/83f5e18a35.mp3",
+       "dur": 4.061,
+       "lead": 0.039,
+       "tail": 0.0,
+       "env": "0467743489788721984006989999899458752668888777742100001867894498884355157750422454433344310129873786776544322222332233221"
+      }
+     ]
+    },
+    {
+     "id": "R03_toyland:2",
+     "text": "빨간 자동차는 홀로 남았어요. 이현이를 찾기로 했어요. 용기 있게 출발!",
+     "before": [
+      "car:red:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "빨간 자동차는 홀로 남았어요. 이현이를 찾기로 했어요. 용기 있게 출발!",
+       "emotion": null,
+       "direction": "[warm, building courage, slow then bright at 출발]",
+       "clip": "voice/ffb4cb2e21.mp3",
+       "dur": 6.558,
+       "lead": 0.04,
+       "tail": 0.0,
+       "env": "0777983687863664477514156776767776434111199876787545443211132332222211000000000000467745888887637764100335740002995998731000875444554320000000000000015796888534665100006997410000014699992498633212"
+      }
+     ]
+    },
+    {
+     "id": "R03_toyland:3",
+     "text": "작은 바퀴가 덜덜 떨렸지만, 씩씩하게 데굴데굴 굴러갔어요.",
+     "before": [
+      "car:red:wiggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "작은 바퀴가 덜덜 떨렸지만, 씩씩하게 데굴데굴 굴러갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_e3c7e5052c.mp3",
+       "dur": 5.28,
+       "lead": 0.063,
+       "tail": 0.144,
+       "env": "00436785269999399300347428989810221345553577750397656950044456787765310000000014692666910428832698875300003654236778761753124662122898983852110133333433110000"
+      }
+     ]
+    },
+    {
+     "id": "R03_toyland:4",
+     "text": "부릉부릉! 이현이를 찾아 장난감 세상으로 가자!",
+     "before": [
+      "vo:vroom"
+     ],
+     "after": [
+      "set:gate",
+      "car:red:at:200,470"
+     ],
+     "segs": [
+      {
+       "who": "red",
+       "text": "부릉부릉! 이현이를 찾아 장난감 세상으로 가자!",
+       "emotion": "happy",
+       "direction": "[small brave voice, cheerful, determined, clear]",
+       "clip": "voice/1ee3188dfd.mp3",
+       "dur": 4.045,
+       "lead": 0.044,
+       "tail": 0.0,
+       "env": "0037788455227699885443310000000000000255447994488287400134771169898752100002345554883203963417641683247567232465049998631"
+      }
+     ]
+    },
+    {
+     "id": "R03_toyland:5",
+     "text": "끼이익, 장난감 세상의 커다란 문이 열렸어요.",
+     "before": [
+      "fx:creak"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "끼이익, 장난감 세상의 커다란 문이 열렸어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_1360592106.mp3",
+       "dur": 4.16,
+       "lead": 0.071,
+       "tail": 0.135,
+       "env": "0010376744455444554321000000000000023777899997249889614961177677889600052222118619958899976689997865655632111544333432210000"
+      }
+     ]
+    },
+    {
+     "id": "R03_toyland:6",
+     "text": "열린 문을 지나자 장난감 친구들이 사는 세상이 나왔어요.",
+     "before": [
+      "snd:harp_gliss:.6"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "열린 문을 지나자 장난감 친구들이 사는 세상이 나왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_c678fa0be8.mp3",
+       "dur": 4.48,
+       "lead": 0.073,
+       "tail": 0.292,
+       "env": "00469997899999987988626547665414698753210000003467888987503978715628853631645642125677654116631155444443455455211114333333211000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04_police",
+   "card": "경찰차 형아",
+   "set": "road_a",
+   "enter": [
+    "car:red:hide",
+    "car:police:look:run",
+    "car:police:at:300,470",
+    "thieves:run",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04_police:1",
+     "text": "장난감 세상 길 위에서 빨간 자동차는 경찰차를 만났어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "장난감 세상 길 위에서 빨간 자동차는 경찰차를 만났어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_c4dcc4fd3b.mp3",
+       "dur": 4.8,
+       "lead": 0.047,
+       "tail": 0.28,
+       "env": "024588999988407889821794158787388764356888621156788100078999439888477246641623345787753100003248996175995353874876544554421112343233211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_police:2",
+     "text": "조금 가다 보니, 삐뽀삐뽀 우렁찬 소리가 들렸어요.",
+     "before": [
+      "vo:siren_police",
+      "pop:300,250,삐뽀삐뽀!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "조금 가다 보니, 삐뽀삐뽀 우렁찬 소리가 들렸어요.",
+       "emotion": null,
+       "direction": "[calm, then a lively siren imitation]",
+       "clip": "voice/nar_b1f9aec8b6.mp3",
+       "dur": 4.56,
+       "lead": 0.055,
+       "tail": 0.298,
+       "env": "0011785499995434561878225777877877655422100000499000199100295100006888766641004557699883252988216757269411354543332233334665321100000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_police:3",
+     "text": "경찰차 형아가 도둑 장난감들에게 외쳤어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "경찰차 형아가 도둑 장난감들에게 외쳤어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_fc5665689b.mp3",
+       "dur": 3.36,
+       "lead": 0.066,
+       "tail": 0.083,
+       "env": "0034989825599416796459778872299885321001359877910164578987750695773845423663477206354322243322221100"
+      }
+     ]
+    },
+    {
+     "id": "R04_police:4",
+     "text": "게 멈춰라!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "police",
+       "text": "게 멈춰라!",
+       "emotion": "toneup",
+       "direction": "[big brother voice, bold, commanding but friendly]",
+       "clip": "voice/police_6ce1673554.mp3",
+       "dur": 1.44,
+       "lead": 0.083,
+       "tail": 0.262,
+       "env": "0013988951100000001389675659979721000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_police:5",
+     "text": "경찰차 장난감이 도둑 장난감들을 쫓아 씽씽 달리고 있었어요.",
+     "before": [
+      "pop:400,250,씽씽!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "경찰차 장난감이 도둑 장난감들을 쫓아 씽씽 달리고 있었어요.",
+       "emotion": null,
+       "direction": "[lively, quick rhythm]",
+       "clip": "voice/nar_d96fc0ccdf.mp3",
+       "dur": 5.28,
+       "lead": 0.066,
+       "tail": 0.144,
+       "env": "00349998257983249944567888764038767877887532100225874890034678887520876757859511363102515653101334655566755655699998704667577796278663234332223333344332110000"
+      }
+     ]
+    },
+    {
+     "id": "R04_police:6",
+     "text": "도둑 장난감들이 깜짝 놀라 두 손을 번쩍 들었어요.",
+     "before": [
+      "thieves:hands",
+      "fx:squeak"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "도둑 장난감들이 깜짝 놀라 두 손을 번쩍 들었어요.",
+       "emotion": null,
+       "direction": "[lively, quick rhythm]",
+       "clip": "voice/nar_8b52415ad9.mp3",
+       "dur": 4.32,
+       "lead": 0.067,
+       "tail": 0.279,
+       "env": "002288469201554678876218757547468764000177487100169899986776677653210002267436899971001358994000495000376634332443224421100000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_police:7",
+     "text": "어? 너는 이현이가 잃어버렸던 경찰차 형아?!",
+     "before": [
+      "car:red:look:run",
+      "car:red:at:-120,470",
+      "car:red:drive:200,1500"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "red",
+       "text": "어? 너는 이현이가 잃어버렸던 경찰차 형아?!",
+       "emotion": "toneup",
+       "direction": "[small voice, surprised, delighted]",
+       "clip": "voice/01980d27ec.mp3",
+       "dur": 3.773,
+       "lead": 0.038,
+       "tail": 0.0,
+       "env": "02456862000000000000012799645875421000013424888689349720012335860698996000773210000111144117577206588432455479982"
+      }
+     ]
+    },
+    {
+     "id": "R04_police:8",
+     "text": "이현이한테 우리 같이 가자!",
+     "before": [
+      "car:red:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "red",
+       "text": "이현이한테 우리 같이 가자!",
+       "emotion": "happy",
+       "direction": "[small voice, eager, inviting]",
+       "clip": "voice/6e8064fce2.mp3",
+       "dur": 2.509,
+       "lead": 0.04,
+       "tail": 0.124,
+       "env": "035446887897854200486799984310034539988876101558300469179712899887653210000"
+      }
+     ]
+    },
+    {
+     "id": "R04_police:9",
+     "text": "좋아! 도둑을 다 잡았으니 같이 가자!",
+     "before": [
+      "car:police:look:joy",
+      "car:police:hop"
+     ],
+     "after": [
+      "car:police:look:run"
+     ],
+     "segs": [
+      {
+       "who": "police",
+       "text": "좋아! 도둑을 다 잡았으니 같이 가자!",
+       "emotion": "happy",
+       "direction": "[big brother voice, hearty, proud]",
+       "clip": "voice/police_ff0ae6c8df.mp3",
+       "dur": 3.04,
+       "lead": 0.059,
+       "tail": 0.281,
+       "env": "0013799999321000000000000000497464586225667638927732246677651000003771764973388410000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_police:10",
+     "text": "경찰차 형아가 앞장섰어요.",
+     "before": [],
+     "after": [
+      "car:police:drive:900,6000",
+      "car:red:drive:730,6000"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "경찰차 형아가 앞장섰어요.",
+       "emotion": null,
+       "direction": "[warm, settled]",
+       "clip": "voice/nar_6b9ce556f1.mp3",
+       "dur": 2.48,
+       "lead": 0.067,
+       "tail": 0.16,
+       "env": "00238799534799314598436978887306899763304761005978832544322343323322100000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R05_fire",
+   "card": "소방차 이모",
+   "set": "road_b",
+   "enter": [
+    "car:red:hide",
+    "car:police:hide",
+    "house:fire",
+    "car:fire:look:spray",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R05_fire:1",
+     "text": "빨간 자동차와 경찰차는 장난감 집들이 있는 길에 도착했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "빨간 자동차와 경찰차는 장난감 집들이 있는 길에 도착했어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_fc8c47f7d3.mp3",
+       "dur": 4.8,
+       "lead": 0.084,
+       "tail": 0.083,
+       "env": "004999982898994474378744458768897232444524376305244468977621000000044689899883059797456300047578788888787225244551125615453043421113333333311000"
+      }
+     ]
+    },
+    {
+     "id": "R05_fire:2",
+     "text": "가다 보니 이번엔 위이잉, 소리가 났어요.",
+     "before": [
+      "vo:siren_fire",
+      "pop:400,250,위이잉!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "가다 보니 이번엔 위이잉, 소리가 났어요.",
+       "emotion": null,
+       "direction": "[calm, then a rising siren imitation]",
+       "clip": "voice/nar_a70f6826f7.mp3",
+       "dur": 4.4,
+       "lead": 0.055,
+       "tail": 0.223,
+       "env": "003568618992278899999888876432100026855888988887532100111234555455544445555345421000000000011211998934989975432255444455332110000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_fire:3",
+     "text": "소방차 이모가 불이 난 집 앞에서 외쳤어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "소방차 이모가 불이 난 집 앞에서 외쳤어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_b5d36b9fcd.mp3",
+       "dur": 3.52,
+       "lead": 0.069,
+       "tail": 0.286,
+       "env": "001125955988925379775898751497787633210012679998998861665737870012642254423662063543332443322221100000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_fire:4",
+     "text": "조심하세요! 불을 끕니다!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "fire",
+       "text": "조심하세요! 불을 끕니다!",
+       "emotion": "toneup",
+       "direction": "[warm auntie voice, firm and caring, calling out]",
+       "clip": "voice/fire_a1957a5832.mp3",
+       "dur": 2.4,
+       "lead": 0.086,
+       "tail": 0.258,
+       "env": "000259973799875047777889987442000000016979950387887628876665211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_fire:5",
+     "text": "소방차가 블록으로 만든 장난감 집에 난 불을 쉭쉭 끄고 있었어요.",
+     "before": [
+      "pop:520,250,쉭쉭!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "소방차가 블록으로 만든 장난감 집에 난 불을 쉭쉭 끄고 있었어요.",
+       "emotion": null,
+       "direction": "[lively, 쉭쉭 crisp]",
+       "clip": "voice/nar_a30d2c709c.mp3",
+       "dur": 5.68,
+       "lead": 0.072,
+       "tail": 0.156,
+       "env": "00011593996861526723698888533100259888994396997798677467776334355788662187676354224334577664100000001238567775414567876510256687430000037962899632244321123332333322100000"
+      }
+     ]
+    },
+    {
+     "id": "R05_fire:6",
+     "text": "어? 소방차 이모! 이현이 만나러 우리 같이 가요!",
+     "before": [
+      "car:fire:look:run",
+      "car:police:look:run",
+      "car:police:at:-200,470",
+      "car:red:look:run",
+      "car:red:at:-120,470",
+      "car:police:drive:250,1500",
+      "car:red:drive:330,1500"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "red",
+       "text": "어? 소방차 이모! 이현이 만나러 우리 같이 가요!",
+       "emotion": "happy",
+       "direction": "[small voice, excited, polite]",
+       "clip": "voice/c7400acf13.mp3",
+       "dur": 4.067,
+       "lead": 0.037,
+       "tail": 0.0,
+       "env": "03456310000000000011182995605489865588765320000000000002335677547747742227774999887530024539986102656102576499966779776521"
+      }
+     ]
+    },
+    {
+     "id": "R05_fire:7",
+     "text": "그래그래! 불을 다 껐으니 같이 가자!",
+     "before": [
+      "car:fire:look:joy",
+      "car:fire:hop"
+     ],
+     "after": [
+      "car:fire:look:run"
+     ],
+     "segs": [
+      {
+       "who": "fire",
+       "text": "그래그래! 불을 다 껐으니 같이 가자!",
+       "emotion": "happy",
+       "direction": "[warm auntie voice, cheerful, kind]",
+       "clip": "voice/fire_4440e68ea2.mp3",
+       "dur": 2.96,
+       "lead": 0.055,
+       "tail": 0.102,
+       "env": "0024989961759988876752100000000118668731335710196100056654555300001384114827762475332000"
+      }
+     ]
+    },
+    {
+     "id": "R05_fire:8",
+     "text": "소방차 이모도 신나게 함께했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "소방차 이모도 신나게 함께했어요.",
+       "emotion": null,
+       "direction": "[warm, bright]",
+       "clip": "voice/nar_ac49a36be5.mp3",
+       "dur": 2.8,
+       "lead": 0.057,
+       "tail": 0.101,
+       "env": "001119559879343787687886651278886332344542666789983299458881048964111045433333321000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06_amb",
+   "card": "구급차 삼촌",
+   "set": "road_c",
+   "enter": [
+    "car:red:hide",
+    "car:police:hide",
+    "car:fire:hide",
+    "car:amb:look:run",
+    "car:amb:at:40,470",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06_amb:1",
+     "text": "세 친구는 장난감 병원 앞길로 달려갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "세 친구는 장난감 병원 앞길로 달려갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_1fae46de3e.mp3",
+       "dur": 3.6,
+       "lead": 0.057,
+       "tail": 0.183,
+       "env": "000139820455988446786987643321144767789878405977822787799666320002465433443214666667616421111322222221000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_amb:2",
+     "text": "셋이서 길을 가다 보니 삐용삐용, 바쁜 소리가 들렸어요.",
+     "before": [
+      "vo:siren_amb",
+      "pop:300,250,삐용삐용!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "셋이서 길을 가다 보니 삐용삐용, 바쁜 소리가 들렸어요.",
+       "emotion": null,
+       "direction": "[calm, then a quick busy siren imitation]",
+       "clip": "voice/nar_c7db4360ba.mp3",
+       "dur": 5.04,
+       "lead": 0.051,
+       "tail": 0.305,
+       "env": "0011489757783279971346685899479727972156687789664310000015559855554100036875443221100000000000003563001999512969619721256564232125543344433211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_amb:3",
+     "text": "구급차 삼촌이 아픈 인형들을 태우고 병원으로 가고 있었지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "구급차 삼촌이 아픈 인형들을 태우고 병원으로 가고 있었지요.",
+       "emotion": null,
+       "direction": "[gentle, caring]",
+       "clip": "voice/nar_fe09b181c6.mp3",
+       "dur": 4.64,
+       "lead": 0.063,
+       "tail": 0.153,
+       "env": "0013875940054971286851415788877777754310578300126599999988984575972012455432115986520000002258799999996774255411454311232002622223321100000"
+      }
+     ]
+    },
+    {
+     "id": "R06_amb:4",
+     "text": "철컥! 문이 열리고, 인형들이 살금살금 병원으로 들어갔어요.",
+     "before": [
+      "car:amb:look:open",
+      "fx:door",
+      "amb:door",
+      "dolls:out"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "철컥! 문이 열리고, 인형들이 살금살금 병원으로 들어갔어요.",
+       "emotion": null,
+       "direction": "[gentle, caring]",
+       "clip": "voice/nar_906b4dfe96.mp3",
+       "dur": 5.92,
+       "lead": 0.04,
+       "tail": 0.303,
+       "env": "027479820066572000000000000000000037799999988665456212778742100000000389998989844745777775211233476028898998411345521355877200000225778987887333203258625521111233222211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_amb:5",
+     "text": "구급차 삼촌! 이현이한테 우리랑 같이 가요!",
+     "before": [
+      "car:police:look:run",
+      "car:red:look:run",
+      "car:fire:look:run",
+      "car:police:at:-250,470",
+      "car:red:at:-130,470",
+      "car:fire:at:-400,470",
+      "car:police:drive:300,1500",
+      "car:red:drive:420,1500",
+      "car:fire:drive:180,1500"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "red",
+       "text": "구급차 삼촌! 이현이한테 우리랑 같이 가요!",
+       "emotion": "happy",
+       "direction": "[small voice, eager, polite]",
+       "clip": "voice/43378ecf21.mp3",
+       "dur": 3.666,
+       "lead": 0.039,
+       "tail": 0.0,
+       "env": "01265292016851776414698655321000000000000344889755878633004777777653100344399399844213473025561999778888766410"
+      }
+     ]
+    },
+    {
+     "id": "R06_amb:6",
+     "text": "오냐오냐, 아픈 친구들을 다 데려다주었으니, 이제 이현이에게 가자!",
+     "before": [
+      "car:amb:look:joy",
+      "car:amb:hop"
+     ],
+     "after": [
+      "car:amb:look:run"
+     ],
+     "segs": [
+      {
+       "who": "amb",
+       "text": "오냐오냐, 아픈 친구들을 다 데려다주었으니, 이제 이현이에게 가자!",
+       "emotion": "happy",
+       "direction": "[kind uncle voice, deep, reassuring, unhurried]",
+       "clip": "voice/6fd994588c.mp3",
+       "dur": 5.321,
+       "lead": 0.036,
+       "tail": 0.0,
+       "env": "079999878877876665554321100000000002673014986475786793494994013434577504765884698325887445367798741000000017955798888763210000025899999979987751774156534465542"
+      }
+     ]
+    },
+    {
+     "id": "R06_amb:7",
+     "text": "구급차 삼촌도 든든하게 따라나섰어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "구급차 삼촌도 든든하게 따라나섰어요.",
+       "emotion": null,
+       "direction": "[warm, steady]",
+       "clip": "voice/nar_71f70baa86.mp3",
+       "dur": 3.28,
+       "lead": 0.071,
+       "tail": 0.291,
+       "env": "00138649710548612877433468773477796321001337999957999976267401976676775223331112332233211000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R07_sidebyside",
+   "card": "나란히 달려요",
+   "set": "road_long",
+   "enter": [
+    "convoy:line",
+    "car:red:look:run",
+    "car:police:look:run",
+    "car:fire:look:run",
+    "car:amb:look:run",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R07_sidebyside:1",
+     "text": "병원을 떠난 친구 넷은 긴 길로 나왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "병원을 떠난 친구 넷은 긴 길로 나왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_1034183bd4.mp3",
+       "dur": 3.68,
+       "lead": 0.069,
+       "tail": 0.296,
+       "env": "00148878999999720697688785366388637777545311247774533110001343699899963667757555433344211123333333211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_sidebyside:2",
+     "text": "넷이서 나란히 달려요. 친구들이 소리로 인사했어요.",
+     "before": [
+      "convoy:drive"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "넷이서 나란히 달려요. 친구들이 소리로 인사했어요.",
+       "emotion": null,
+       "direction": "[cheerful, slow, inviting to listen]",
+       "clip": "voice/nar_7c71731eea.mp3",
+       "dur": 4.56,
+       "lead": 0.058,
+       "tail": 0.159,
+       "env": "0157789655673108899923556764768999725655546665444443210000000000000000366987377347447677763322118949967985766762366653210233323332110000"
+      }
+     ]
+    },
+    {
+     "id": "R07_sidebyside:3",
+     "text": "경찰차는 삐뽀삐뽀, 소방차는 위이잉, 구급차는 삐용삐용!",
+     "before": [
+      "vo:siren_police",
+      "vo:siren_fire",
+      "vo:siren_amb"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "경찰차는 삐뽀삐뽀, 소방차는 위이잉, 구급차는 삐용삐용!",
+       "emotion": null,
+       "direction": "[cheerful, playful siren imitations]",
+       "clip": "voice/nar_fa638e6d9c.mp3",
+       "dur": 6.24,
+       "lead": 0.164,
+       "tail": 0.226,
+       "env": "0000027779448975046876898876641009940000996002751000154457987400000000112855955522344358965321123467765556555756432111110000000012665881003476588765421000168989653103799898974311110000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_sidebyside:4",
+     "text": "자, 이현이한테 다 같이 가자!",
+     "before": [
+      "vo:vroom",
+      "car:red:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "red",
+       "text": "자, 이현이한테 다 같이 가자!",
+       "emotion": "happy",
+       "direction": "[small voice, leading, cheerful]",
+       "clip": "voice/ff79ec72d9.mp3",
+       "dur": 2.849,
+       "lead": 0.039,
+       "tail": 0.0,
+       "env": "0122333333333321100000000012336885357774200145666542100024993595015671557841499996641"
+      }
+     ]
+    },
+    {
+     "id": "R07_sidebyside:5",
+     "text": "친구 넷은 씽씽, 바람을 가르며 신나게 달렸어요.",
+     "before": [
+      "pop:500,250,씽씽!",
+      "convoy:drive"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "친구 넷은 씽씽, 바람을 가르며 신나게 달렸어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_5ceeaa60de.mp3",
+       "dur": 4.72,
+       "lead": 0.055,
+       "tail": 0.144,
+       "env": "015749997498887544112588775321100102788872111475322110000000000002588699799996287636445478765146766201688898826951555446742101444443432110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R08_tired",
+   "card": "에구구, 지쳤어요",
+   "set": "road_hill",
+   "enter": [
+    "convoy:line",
+    "car:red:look:run",
+    "car:tow:hide",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R08_tired:1",
+     "text": "친구 넷이 언덕길에 다다랐어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "친구 넷이 언덕길에 다다랐어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_fd6adcb95a.mp3",
+       "dur": 3.04,
+       "lead": 0.054,
+       "tail": 0.298,
+       "env": "0157589994688876555455544666753210035679976950003656883144523655521111233333322111000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tired:2",
+     "text": "하지만 너무 오래 달린 빨간 자동차는 그만 툭, 멈춰 서고 말았어요.",
+     "before": [
+      "car:red:look:tired",
+      "car:red:wiggle",
+      "pop:500,380,툭",
+      "snd:whistle_down:.5",
+      "snd:thud:.3:500"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "하지만 너무 오래 달린 빨간 자동차는 그만 툭, 멈춰 서고 말았어요.",
+       "emotion": null,
+       "direction": "[slowing down, gentle concern, pause before 툭]",
+       "clip": "voice/nar_c40e3f1b1a.mp3",
+       "dur": 5.92,
+       "lead": 0.059,
+       "tail": 0.263,
+       "env": "001382457999987778753321266369799999996958971888577760698751877567415762423434677774200000024587766652000000064861000000000000000498798423396229517944442443321233333321100000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tired:3",
+     "text": "아이고, 힘들어. 더는 못 가겠어…",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "red",
+       "text": "아이고, 힘들어. 더는 못 가겠어…",
+       "emotion": "sad",
+       "direction": "[small voice, tired, breathless, trailing off]",
+       "clip": "voice/red_88c8d48d15.mp3",
+       "dur": 3.68,
+       "lead": 0.092,
+       "tail": 0.239,
+       "env": "00000124776433123222111112200321144144311100000000000000000000111699999846200078826935444233433310000000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tired:4",
+     "text": "바퀴가 무거워 꼼짝할 수가 없었지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "바퀴가 무거워 꼼짝할 수가 없었지요.",
+       "emotion": null,
+       "direction": "[soft, slow]",
+       "clip": "voice/nar_81beecf029.mp3",
+       "dur": 3.36,
+       "lead": 0.066,
+       "tail": 0.294,
+       "env": "0035871005995399787663199987898887864100039568106581055953211526643312115620014554443222111000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tired:5",
+     "text": "빨간 자동차는 헉헉, 엔진이 식어 축 늘어졌어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "빨간 자동차는 헉헉, 엔진이 식어 축 늘어졌어요.",
+       "emotion": null,
+       "direction": "[soft, slow]",
+       "clip": "voice/nar_432b0fb9cc.mp3",
+       "dur": 5.12,
+       "lead": 0.083,
+       "tail": 0.288,
+       "env": "004899956989845635787162568877888874322234443300022112221010000000000000003789985567999766653157666630002564432220386357667733642211144433332221000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tired:6",
+     "text": "그때, 저 멀리서 덜컹덜컹 든든한 소리가 들렸어요.",
+     "before": [
+      "car:tow:look:run",
+      "car:tow:at:-300,470",
+      "car:tow:drive:250,2500",
+      "pop:200,250,덜컹덜컹"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그때, 저 멀리서 덜컹덜컹 든든한 소리가 들렸어요.",
+       "emotion": null,
+       "direction": "[hopeful, rhythmic 덜컹덜컹]",
+       "clip": "voice/nar_f0f2c3c111.mp3",
+       "dur": 5.12,
+       "lead": 0.099,
+       "tail": 0.299,
+       "env": "000355000039887742221100000015232376888766775754227875321000012468400644788885666400236675000000001339999849999996224565154111555432221233233311000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tired:7",
+     "text": "걱정 마! 내가 도와줄게!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "tow",
+       "text": "걱정 마! 내가 도와줄게!",
+       "emotion": "happy",
+       "direction": "[easygoing sturdy voice, warm, reassuring]",
+       "clip": "voice/tow_5b2eb18377.mp3",
+       "dur": 1.92,
+       "lead": 0.095,
+       "tail": 0.067,
+       "env": "001483128848988888655210000000159749811899833762046653000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tired:8",
+     "text": "바로 이현이가 전에 잃어버렸던 주황색 견인차였어요!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "바로 이현이가 전에 잃어버렸던 주황색 견인차였어요!",
+       "emotion": "toneup",
+       "direction": "[bright, glad reveal]",
+       "clip": "voice/ecd50a41b3.mp3",
+       "dur": 4.262,
+       "lead": 0.042,
+       "tail": 0.0,
+       "env": "0246766778877633103776459888884289776500143788999755646991597587000089767764104526989786176005236799993526888532218766676776321"
+      }
+     ]
+    },
+    {
+     "id": "R08_tired:9",
+     "text": "견인차가 튼튼한 고리로 빨간 자동차를 찰칵! 걸어 주었어요.",
+     "before": [
+      "car:tow:look:pull",
+      "fx:creak",
+      "hook:click",
+      "vo:chalkak",
+      "pop:420,350,찰칵!"
+     ],
+     "after": [
+      "car:red:look:hooked"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "견인차가 튼튼한 고리로 빨간 자동차를 찰칵! 걸어 주었어요.",
+       "emotion": null,
+       "direction": "[crisp 찰칵, satisfied]",
+       "clip": "voice/nar_2bcc95edab.mp3",
+       "dur": 5.44,
+       "lead": 0.339,
+       "tail": 0.137,
+       "env": "0000000000247989999614378229889986200133685022799888952486477266787500000578885398684465166633334337875300004696510676300000000000033498799523784111023233322110000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tired:10",
+     "text": "영차, 영차!",
+     "before": [
+      "pop:300,250,영차!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "tow",
+       "text": "영차, 영차!",
+       "emotion": "toneup",
+       "direction": "[heave, heave]",
+       "clip": "voice/tow_e415b7ba85.mp3",
+       "dur": 3.68,
+       "lead": 0.088,
+       "tail": 0.295,
+       "env": "00025774211000000000000000000003898865211000000000000000001699795147996341000000000069957315799844310000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tired:11",
+     "text": "\"고마워, 견인차야! 이제 다시 갈 수 있어!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "red",
+       "text": "고마워, 견인차야! 이제 다시 갈 수 있어!",
+       "emotion": "happy",
+       "direction": "[small voice, relieved, grateful, cheerful]",
+       "clip": "voice/red_2dd4e01751.mp3",
+       "dur": 3.52,
+       "lead": 0.095,
+       "tail": 0.113,
+       "env": "000037842999957988885124573353124665667776521000000000000015314988531002576569269932126752000048875210000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R09_train",
+   "card": "기차처럼 한 줄로",
+   "set": "road_long",
+   "enter": [
+    "convoy:line",
+    "car:tow:look:pull",
+    "car:red:look:hooked",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R09_train:1",
+     "text": "다섯 자동차 친구는 언덕을 지나 긴 길로 나왔어요.",
+     "before": [
+      "bg:train:.25:4",
+      "classical:vienna_march"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다섯 자동차 친구는 언덕을 지나 긴 길로 나왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm, gentle storytelling]",
+       "clip": "voice/nar_b794f656a9.mp3",
+       "dur": 4.24,
+       "lead": 0.053,
+       "tail": 0.163,
+       "env": "0146872299201467277843373045577743668799764322000267899779826976133588887763001123245899999536675554555444411111333223211100000"
+      }
+     ]
+    },
+    {
+     "id": "R09_train:2",
+     "text": "견인차가 빨간 자동차를 앞에서 끌고, 그 뒤로 다른 차들이 든든하게 따랐어요.",
+     "before": [
+      "convoy:drive"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "견인차가 빨간 자동차를 앞에서 끌고, 그 뒤로 다른 차들이 든든하게 따랐어요.",
+       "emotion": null,
+       "direction": "[warm, slow]",
+       "clip": "voice/nar_6b22f68b3c.mp3",
+       "dur": 6.4,
+       "lead": 0.068,
+       "tail": 0.142,
+       "env": "001288899996142794389889972000799994499795366277751425537895135400135323620037533201666632100000000004388721358846788994102766657997241762382567600021499984799766423310576463111133332332100000"
+      }
+     ]
+    },
+    {
+     "id": "R09_train:3",
+     "text": "맨 앞에서 견인차가 영차영차, 그 뒤로 친구들이 줄줄이 따라가요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "맨 앞에서 견인차가 영차영차, 그 뒤로 친구들이 줄줄이 따라가요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried]",
+       "clip": "voice/nar_a008069ddd.mp3",
+       "dur": 6.24,
+       "lead": 0.054,
+       "tail": 0.067,
+       "env": "0269999898620015962248789852334768988732526723889975200136655542100574544433321136777510273464200000000000000002488436985677799641267488759618558740142179740359869302965785166443443321100"
+      }
+     ]
+    },
+    {
+     "id": "R09_train:4",
+     "text": "긴 기차처럼 한 줄로 칙칙폭폭, 붕붕붕!",
+     "before": [
+      "pop:500,250,칙칙폭폭!",
+      "vo:vroom"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "긴 기차처럼 한 줄로 칙칙폭폭, 붕붕붕!",
+       "emotion": "toneup",
+       "direction": "[playful, rhythmic, joyful]",
+       "clip": "voice/nar_cbd58ae3ea.mp3",
+       "dur": 4.64,
+       "lead": 0.05,
+       "tail": 0.132,
+       "env": "0223899999723840237610526758775644323365889636776678976100015530000025650000002620000126310000000000000226889997889997689999876433221000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_train:5",
+     "text": "덜컹덜컹, 부릉부릉, 삐뽀삐뽀! 신나는 소리가 길에 가득했어요.",
+     "before": [
+      "vo:siren_police"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "덜컹덜컹, 부릉부릉, 삐뽀삐뽀! 신나는 소리가 길에 가득했어요.",
+       "emotion": null,
+       "direction": "[playful, rhythmic, joyful]",
+       "clip": "voice/nar_f44ded7b2f.mp3",
+       "dur": 6.24,
+       "lead": 0.053,
+       "tail": 0.14,
+       "env": "0113566104657886654202434221000000000247889999985567987743221000000001893000798200694000899743210000000000000001265368888768777315546411876542100143737730234455167103631100543223332110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R10_hello",
+   "card": "이현이야, 안녕!",
+   "set": "playground",
+   "enter": [
+    "kid:look:stand:left",
+    "kid:at:780,470",
+    "convoy:line",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R10_hello:1",
+     "text": "마침내 놀이터에 있는 이현이를 만났어요!",
+     "before": [
+      "convoy:drive",
+      "kid:look:turn"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "마침내 놀이터에 있는 이현이를 만났어요!",
+       "emotion": "toneup",
+       "direction": "[bright, relieved, joyful]",
+       "clip": "voice/872abec8cd.mp3",
+       "dur": 3.342,
+       "lead": 0.042,
+       "tail": 0.0,
+       "env": "0675640025578888987798866312468679910239988877777966248775788788486006887579982000798787888886433321"
+      }
+     ]
+    },
+    {
+     "id": "R10_hello:2",
+     "text": "와아! 내 빨간 자동차다!",
+     "before": [
+      "kid:look:point:left",
+      "kid:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "child",
+       "text": "와아! 내 빨간 자동차다!",
+       "emotion": "happy",
+       "direction": "[child, overjoyed, big]",
+       "clip": "voice/child_2944dae612.mp3",
+       "dur": 2.56,
+       "lead": 0.052,
+       "tail": 0.105,
+       "env": "0255796667666675545200012240363991000878973794429941934226950889988756321000"
+      }
+     ]
+    },
+    {
+     "id": "R10_hello:3",
+     "text": "경찰차랑 소방차, 구급차랑 견인차도 다 여기 있네!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "child",
+       "text": "경찰차랑 소방차, 구급차랑 견인차도 다 여기 있네!",
+       "emotion": "happy",
+       "direction": "[child, amazed, counting them off happily]",
+       "clip": "voice/child_566d297a04.mp3",
+       "dur": 4.64,
+       "lead": 0.082,
+       "tail": 0.187,
+       "env": "0012466752247851025774775621175198342024588789961000011000365329300136848975314598458531259715850014678899669873236754555876798766532000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_hello:4",
+     "text": "이현이는 소중한 보물 자동차들을 모두 품에 안고 펄쩍펄쩍 기뻐했답니다.",
+     "before": [
+      "kid:look:hug",
+      "kid:hop",
+      "confetti"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "이현이는 소중한 보물 자동차들을 모두 품에 안고 펄쩍펄쩍 기뻐했답니다.",
+       "emotion": "happy",
+       "direction": "[warm, joyful, storybook ending tone]",
+       "clip": "voice/4e615ccd09.mp3",
+       "dur": 6.363,
+       "lead": 0.041,
+       "tail": 0.0,
+       "env": "0467745887776677677765554210012299535899999887111898999873577427773425631462467777631111366667329910011179887774443100278863000000001338600047620001876300355410022640008967600096577641244332"
+      }
+     ]
+    },
+    {
+     "id": "R10_hello:5",
+     "text": "자동차 친구들도 빵빵! 부릉부릉! 신이 나서 소리쳤어요.",
+     "before": [
+      "vo:cheer",
+      "car:red:hop",
+      "car:police:hop",
+      "car:fire:hop",
+      "car:amb:hop",
+      "car:tow:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "자동차 친구들도 빵빵! 부릉부릉! 신이 나서 소리쳤어요.",
+       "emotion": "happy",
+       "direction": "[warm, joyful, lively]",
+       "clip": "voice/nar_ed8aa87c95.mp3",
+       "dur": 5.52,
+       "lead": 0.055,
+       "tail": 0.14,
+       "env": "002476276861386025467636636664359889410004995610089888887422111110000001146899998566899977777643222111000000000000135569987878742216553221768603413210023322232110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_hello:6",
+     "text": "이제 모두 함께 집으로 출발!",
+     "before": [
+      "vo:vroom"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "이제 모두 함께 집으로 출발!",
+       "emotion": "toneup",
+       "direction": "[bright send-off]",
+       "clip": "voice/nar_3ff6830287.mp3",
+       "dur": 2.64,
+       "lead": 0.251,
+       "tail": 0.236,
+       "env": "0000000265249888764310156976379575330039975310034743769712479826987653100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R_bed",
+   "card": "잘 자요",
+   "set": null,
+   "enter": [
+    "bed:open"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R_bed:1",
+     "text": "친구 자동차 네 대는 침대 옆 차고에 쏙.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "친구 자동차 네 대는 침대 옆 차고에 쏙.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried, sleepy, soft]",
+       "clip": "voice/nar_36c5ba6575.mp3",
+       "dur": 3.84,
+       "lead": 0.025,
+       "tail": 0.265,
+       "env": "0243799825777532101001223653689522597456665158667799974221100133367986997453550002312330132236541111111597100000000"
+      }
+     ]
+    },
+    {
+     "id": "R_bed:2",
+     "text": "빨간 자동차는 오늘도 손에 꼭.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "빨간 자동차는 오늘도 손에 꼭.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried, sleepy, soft]",
+       "clip": "voice/nar_6fd541479f.mp3",
+       "dur": 3.2,
+       "lead": 0.05,
+       "tail": 0.262,
+       "env": "049999539998334414532121345555555553211113645866653124554321111244442000001255221100100000000000"
+      }
+     ]
+    },
+    {
+     "id": "R_bed:3",
+     "text": "\"잘 자, 친구들.\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "tow",
+       "text": "잘 자, 친구들.",
+       "emotion": null,
+       "direction": "[easygoing sturdy voice, warm, soft, sleepy]",
+       "clip": "voice/tow_da44a8bd92.mp3",
+       "dur": 1.68,
+       "lead": 0.067,
+       "tail": 0.247,
+       "env": "00139777649989998952100013377678378887641000000000"
+      }
+     ]
+    },
+    {
+     "id": "R_bed:4",
+     "text": "\"오늘 정말 긴 하루였어.\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "red",
+       "text": "오늘 정말 긴 하루였어.",
+       "emotion": null,
+       "direction": "[small voice, sleepy, content, soft]",
+       "clip": "voice/red_370e3c714f.mp3",
+       "dur": 3.76,
+       "lead": 0.141,
+       "tail": 0.28,
+       "env": "0000001111110000000000000000002346799999999864211001821013467877775002444436999754551244422232311222210000000000"
+      }
+     ]
+    },
+    {
+     "id": "R_bed:5",
+     "text": "자동차들의 불이 하나씩 꺼졌어요.",
+     "before": [
+      "bed:lights"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "자동차들의 불이 하나씩 꺼졌어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried, sleepy, soft]",
+       "clip": "voice/nar_5f30aca1f5.mp3",
+       "dur": 2.88,
+       "lead": 0.039,
+       "tail": 0.292,
+       "env": "01358549997337941757982012655665684322145689972555471005897257333222433222211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R_bed:6",
+     "text": "이현이는 빨간 자동차를 손에 꼭 쥐고 쌔근쌔근 잠들었어요.",
+     "before": [
+      "bed:dim"
+     ],
+     "after": [
+      "bed:end"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "이현이는 빨간 자동차를 손에 꼭 쥐고 쌔근쌔근 잠들었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling, slow, unhurried, sleepy, soft]",
+       "clip": "voice/8c5f7f6a4d.mp3",
+       "dur": 6.084,
+       "lead": 0.042,
+       "tail": 0.0,
+       "env": "02466424777776677666666665421106899963999953584478843536843899999753232207787720000025665761000156655201677762100000000001101451323344444311127511345554201336656645677532112443333321"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vo": {
+  "vroom": {
+   "clip": "voice/red_16141f6ae6.mp3",
+   "dur": 1.52,
+   "lead": 0.179,
+   "tail": 0.237,
+   "env": "000000366999334541558999755445532111110000000"
+  },
+  "siren_police": {
+   "clip": "voice/police_36d0d98f96.mp3",
+   "dur": 2.56,
+   "lead": 0.163,
+   "tail": 0.099,
+   "env": "0000068610009810188410079899998810000000000007850017620178410069987663110000"
+  },
+  "siren_fire": {
+   "clip": "voice/fire_bb3d9396ac.mp3",
+   "dur": 2.96,
+   "lead": 0.071,
+   "tail": 0.092,
+   "env": "0022223774334544554444445556799999976555531000000223336878666645665555555555554445121000"
+  },
+  "siren_amb": {
+   "clip": "voice/amb_3c4d6c5078.mp3",
+   "dur": 1.12,
+   "lead": 0.148,
+   "tail": 0.168,
+   "env": "000038998641398898988433211100000"
+  },
+  "chalkak": {
+   "clip": "voice/nar_287df00a2c.mp3",
+   "dur": 1.04,
+   "lead": 0.243,
+   "tail": 0.178,
+   "env": "0000000369991067852000010000000"
+  },
+  "cheer": {
+   "clip": "voice/red_13b3762b29.mp3",
+   "dur": 4.96,
+   "lead": 0.165,
+   "tail": 0.215,
+   "env": "0000011222222211110000000000001234555555544566553333221000007985108999998876310000000154997344165988877654443111000009842200799998886664211100000000"
+  }
+ },
+ "cut": {
+  "scenes": [],
+  "lines": [
+   "서로 도우면 혼자서는 못 가는 길도 함께 갈 수 있답니다.",
+   "쉭쉭, 치익! 불꽃이 하나, 둘, 셋, 모두 꺼졌어요."
+  ]
+ }
+}
