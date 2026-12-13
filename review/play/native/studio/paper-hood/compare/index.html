@@ -2,7 +2,7 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>빨간 모자 · 움직임 비교</title>
+<title>빨간 모자 · 장면 비교</title>
 <link rel="icon" href="../title.svg">
 <style>
 *{box-sizing:border-box}
@@ -28,7 +28,7 @@ input{accent-color:#a82921;flex:1;min-width:64px}
 #jump{margin-left:16px}
 @media(max-width:720px){
 main{margin:10px auto;width:94%;max-width:480px}
-nav{display:grid;grid-template-columns:repeat(5,1fr);margin:12px 0}
+nav{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0}
 nav button{font-size:clamp(11px,3.1vw,14px);padding:8px 0;letter-spacing:-.04em}
 header{padding-bottom:12px}header a{font-size:14px}
 video{aspect-ratio:8/9}
@@ -39,8 +39,9 @@ figure:after{top:50%;left:0;width:100%;height:0;border-left:0;border-top:2px sol
 }
 </style>
 <main>
-<header><h1><b>빨간 모자</b> 움직임 비교</h1><a href="../?v=folio4">동화 처음부터 보기 ↗</a></header>
+<header><h1><b>빨간 모자</b> 장면 비교</h1><a href="../?v=grove5">동화 처음부터 보기 ↗</a></header>
 <nav aria-label="장면">
+<button data-clip="meadow" data-t="120">꽃밭</button>
 <button data-clip="hand" data-t="93">손인사</button>
 <button data-clip="offer" data-t="6">건네기</button>
 <button data-clip="pack" data-t="17">담기</button>
@@ -49,9 +50,9 @@ figure:after{top:50%;left:0;width:100%;height:0;border-left:0;border-top:2px sol
 <button data-clip="turn" data-t="26">망토</button>
 <button data-clip="walk" data-t="66">걸음걸이</button>
 <button data-clip="woods" data-t="72">다람쥐</button>
-<button data-clip="wolf" data-t="98">늑대 입</button>
+<button data-clip="wolf" data-t="98">숲속 대화</button>
 <button data-clip="race" data-t="152">달리기</button>
-<button data-clip="door" data-t="162.4">집까지</button>
+<button data-clip="door" data-t="162.4">할머니 집</button>
 <button data-clip="bed" data-t="181">침대</button>
 <button data-clip="nap" data-t="273.8">잠들기</button>
 <button data-clip="leap" data-t="317.4">창밖으로</button>
@@ -76,8 +77,8 @@ let selected,rate=1
 function show(){
   selected=clips.find(b=>'#'+b.dataset.clip===location.hash)||clips[0]
   for(const b of clips)b.setAttribute('aria-pressed',String(b===selected))
-  document.getElementById('jump').href='../?v=folio4&t='+selected.dataset.t
-  video.src=selected.dataset.clip+(narrow.matches?'-v.mp4':'-h.mp4')+'?v=folio4'
+  document.getElementById('jump').href='../?v=grove5&t='+selected.dataset.t
+  video.src=selected.dataset.clip+(narrow.matches?'-v.mp4':'-h.mp4')+'?v=grove5'
   video.playbackRate=rate
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)video.play().catch(()=>{})
 }

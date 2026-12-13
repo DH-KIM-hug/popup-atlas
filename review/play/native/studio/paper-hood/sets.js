@@ -42,6 +42,57 @@ function flyAgaric(){
   },0,0,.037)
   return p
 }
+// The fascia rides the moving eave. The ridge hinge holds the chimney upright.
+function roofTrim(shell){
+  const {roofFront,ridge}=shell.userData.parts
+  const trim=group(roofFront,0,-.264,.05)
+  const hem=[[-3.166,.079],[3.166,.079]]
+  for(let i=9;i>=-9;i--){
+    const x=i/3
+    hem.push([x+.166,-.096],[x+.092,-.187],[x,-.204],[x-.092,-.187],[x-.166,-.096])
+  }
+  cut(trim,hem,ruby,(o,a,r)=>{
+    r('#c45832',-3.2,-.052,6.4,.083)
+    r(butter,-3.2,-.066,6.4,.018)
+    for(let j=-9;j<=9;j++)o(cream,j/3,-.126,.032)
+  },0,0,0,{pxPerUnit:110})
+  const chimney=group(ridge,-1.927,-.154,0)
+  panel(chimney,0,0,.162,.596,.966,'#ae4a30',(o,a,r,l)=>{
+    for(let i=0;i<5;i++){
+      const y=i*.18
+      r('#ef9960',-.31,y,.62,.018)
+      r('#ef9960',i%2?.104:-.116,y,.023,.18)
+    }
+  })
+  for(const sign of sides)panel(chimney,.293*sign,0,0,.322,.966,'#893529').rotation.y=pi/2
+  panel(chimney,0,.894,.191,.78,.164,ink,(o,a,r)=>r('#db7744',-.39,.081,.79,.042))
+  panel(chimney,0,1.057,.192,.78,.404,wood).rotation.x=-pi/2
+}
+function windowBox(wall,x){
+  const w=group(wall,x,.815,.046)
+  cut(w,rect(1.167,1.496),wood,(o,a,r)=>r('#c06738',-.62,1.394,1.25,.068),0,0,0,{holes:[rect(.978,1.196,0,.205)]})
+  panel(w,0,.187,.052,.056,1.211,butter)
+  panel(w,0,.76,.055,1.05,.057,cream)
+  for(const s of sides){
+    const shutter=group(w,s*.583,.102,.036)
+    shutter.rotation.y=-s*.505
+    panel(shutter,s*.125,0,0,.25,1.298,pine,(o,a,r)=>{
+      r('#568377',-.093,.058,.186,1.183)
+      for(let j=0;j<8;j++)r('#38655a',-.093,.16+j*.139,.186,.042)
+    })
+    panel(w,s*.635,-.056,.174,.361,.246,wood).rotation.y=pi/2
+  }
+  panel(w,0,-.056,.351,1.304,.239,'#b85430',(o,a,r)=>{
+    r(ink,-.67,.164,1.34,.08)
+    for(let j=-3;j<=3;j++)o(butter,j*.172,.093,.021)
+  })
+  panel(w,0,.179,.374,1.39,.048,wood)
+  const plants=group(w,0,.152,.198)
+  for(let i=-2;i<=2;i++){
+    const f=flower(plants,i*.209,0,.057*cos(i*3),.31+.081*sin(i*4+x),i%2?cream:red)
+    f.rotation.z=-i*.125
+  }
+}
 function cottage(p,H){
   const frame=group(p,0,0,-2.311),hingeX=-.773
   const shell=boxFold({w:5.732,d:3.39,wallH:2.94,roofH:1.531,overhang:.31,paper:H.paper,thickness:.053,edgeWidth:.023,print:{pxPerUnit:124},
@@ -53,17 +104,7 @@ function cottage(p,H){
           const x=1.745*s
           r(wood,s*2.711-.1,0,.166,3);r(wood,s*.834-.071,0,.142,2.39)
           r(ink,x-.583,.917,1.166,1.394);r(blue,x-.49,1.026,.98,1.184)
-          for(const k of sides){
-            r('#85b7b0',x+k*.234-.202,1.211,.393,.962)
-            r('#567675',x+k*.711-.136,1,.262,1.204)
-            for(let i=0;i<4;i++)r(cream,x+k*.711-.096,1.089+i*.256,.191,.043)
-          }
-          r(cream,x-.036,1,.072,1.251);r(cream,x-.51,1.55,1.02,.072)
-          r(wood,x-.719,.833,1.438,.187)
-          for(let j=0;j<7;j++){
-            o(leaf,x+(j-3)*.162,1,.131,.182,j*.733)
-            o(j%2?red:gold,x+(j-3)*.162,1.104+.117*sin(j),.089)
-          }
+          for(const k of sides)r('#85b7b0',x+k*.234-.202,1.026,.404,1.19)
         }
         r(ink,-.95,2.237,1.9,.121);o(wood,0,2.444,.369,.181);o(gold,0,2.444,.263,.093)
       },.415),
@@ -85,13 +126,27 @@ function cottage(p,H){
       }))
     }})
   frame.add(shell)
+  roofTrim(shell)
+  for(const side of sides){
+    windowBox(frame,1.745*side)
+    panel(frame,side*.853,0,.037,.137,2.322,ink,(o,a,r)=>r('#a25834',-.039,0,.078,2.4))
+  }
+  panel(frame,0,2.237,.117,1.949,.13,wood)
+  panel(frame,0,2.361,.177,2.043,.057,ink)
+  panel(frame,0,2.419,.182,2.043,.187,wood).rotation.x=-pi/2
   cut(frame,rect(5.722,2.94),ink,null,0,0,-3.361,{pxPerUnit:58})
   const door=group(frame,hingeX,.026,.034)
   cut(door,rect(1.549,2.201,.775),blue,(o,a,r,l)=>{
     for(let i=0;i<7;i++)r('#345458',i*.222,0,.022,2.4)
-    r(ink,0,.177,1.59,.119);r(ink,0,1.966,1.59,.119);o(gold,1.356,1.068,.094)
-    for(let i=0;i<14;i++)o(i%4?leaf:rose,.776+.216*sin(i*.45),1.527+.253*cos(i*.45),.089,.122,i*.45)
+    for(const y of [.174,1.959])r(ink,-.02,y,1.61,.119)
   },0,0,0,{pxPerUnit:150})
+  const wreath=group(door,.776,1.405,.047)
+  cut(wreath,oval(0,0,.338,.342),pine,(o,a,r)=>{
+    for(let i=0;i<16;i++)o(i%3?leaf:mint,.275*sin(i*pi/8),.28*cos(i*pi/8),.049,.126,i*pi/8-.692)
+  },0,0,0,{holes:[oval(0,0,.193,.196)]})
+  for(const s of sides)cut(wreath,oval(s*.093,.304,.115,.061),red,null,0,0,.043).rotation.z=s*.307
+  for(const i of [-1,0,1])cut(wreath,petal(6,.268*sin(i),-.266*cos(i),.087,.087,.236),i?butter:rose,null,0,0,.054)
+  cut(door,oval(0,0,.103,.109),gold,(o)=>o(butter,-.026,.029,.034),1.361,1.057,.063)
   return {door,open:fold(p,frame,0,0,-2.311),shell}
 }
 const flora=new WeakMap()
@@ -147,7 +202,37 @@ export function outdoors(H,yard){
     plant(shrub,i+r()*.33,-2.06-r()*.481,.501+r()*.68,r()*.69)
     if(!yard&&Math.abs(i)>1)plant(shrub,i+.64,2.925+r()*.575,.62+r()*.596,r()-.44)
   }
+  // Layer the bank behind the tree trunks and the loose blossoms in front.
+  // The break at centre keeps the three pickable stems and the feet readable.
+  const meadow=group(p)
+  if(!yard){
+    for(let i=0;i<5;i++){
+      const f=flowers[[0,2,1,3,2][i]].clone()
+      f.position.set(.934+i*.435,0,1.343+.168*sin(i*2))
+      f.rotation.y=.249*sin(i*1.67)
+      f.scale.setScalar(.518+.19*sin(i*1.574))
+      meadow.add(f)
+    }
+    for(let i=0;i<3;i++){
+      const f=flowers[i+2].clone()
+      f.position.set(-1.41-i*.549,0,1.432-.338*i)
+      f.scale.setScalar(.558+i*.093)
+      meadow.add(f)
+    }
+  }
+  // In portrait the top and bottom of the spread extend beyond the playing area.
+  for(const sign of sides){
+    for(let j=0;j<2;j++){
+      const hill=soft([[-14,-1],[14,-1],[14,2.913],[7,5.438],[3,5.598],[-3,3.372],[-10,5.98],[-14,3.65]])
+      cut(p,hill,j?'#acc18e':'#96ab71',null,sign*(9+j*4),0,-12.5-3*j+.212*sign,{pxPerUnit:26,effects:0}).scale.x=sign
+    }
+    for(let j=0;j<7;j++){
+      plant(shrub,sign*(1.637+j*.692),5.754+.62*sin(j),.764+.102*j,sign*.312)
+      if(j%2===0)plant(flowers[j%5],sign*(1.49+j*.725),5.643+.594*sin(j),.826,-sign*.258)
+    }
+  }
   return {p,door:house?.door,update(t,cover){
+    meadow.visible=!yard&&t>=115.32&&t<148.38
     const age=cover?3:yard?t<191? t-162.4:t<282?t-191.56:t<340?t-282.33:t-387.48:t-64.24
     const fall=!cover&&yard&&t>177&&t<179?easeOut(t-177.32):1
     const u=rise(age)*fall
@@ -232,7 +317,14 @@ function cupboard(p){
 }
 function bed(p){
   const b=group(p,2.051,0,-.922)
-  panel(b,0,.382,.72,2.861,.341,wood,(o,a,r)=>r(cream,-1.451,.231,3,.17))
+  panel(b,0,.382,.72,2.861,.341,wood,(o,a,r)=>{
+    r(cream,-1.451,.231,3,.17)
+    r(ink,-1.451,.022,3,.036)
+    for(let i=-7;i<=7;i++){
+      o(butter,i*.18,.147,.035)
+      for(const sign of sides)o('#d78144',i*.18+sign*.055,.139,.016,.041,-sign*.746)
+    }
+  })
   panel(b,0,.714,.719,2.841,1.49,cream).rotation.x=-pi/2
   for(const s of sides){
     const post=group(b,s*1.429,0,0);post.rotation.y=pi/2
@@ -248,7 +340,11 @@ function bed(p){
     for(let i=0;i<5;i++)for(let j=0;j<5;j++){
       const x=-.75+.3*i,y=j*.286
       r((i+j)%2?lilac:cream,x,y,.302,.288)
-      o((i+j)%2?butter:rose,x+.15,y+.143,.027)
+      for(let k=0;k<4;k++){
+        const a=k*pi/2
+        o((i+j)%2?'#dcc1db':'#eab99d',x+.15+.057*cos(a),y+.143+.057*sin(a),.039,.023,a)
+      }
+      o((i+j)%2?butter:rose,x+.15,y+.143,.026)
     }
     r(cream,-.757,0,.088,1.6)
   }
@@ -284,9 +380,17 @@ export function interior(H,kitchen){
     o(kitchen?'#d77b48':'#be5a38',0,16.962,2.167,1.302)
     o(kitchen?'#c9663c':'#b64d36',0,16.962,2.111,1.258)
   }).rotation.x=-pi/2
+  // Folded rails cast a thin, continuous shadow under the wallpaper.
+  for(const [y,h,z,c] of [[.049,.128,.052,wood],[.807,.096,.062,wood],[.902,.052,.108,'#dfa662']]){
+    panel(wall,0,y,z,12,h,c)
+  }
   const x=kitchen?1.641:-.123
   cut(wall,rect(34,10.124),paper,(o,a,r,l,P)=>{
     r('#cb8b55',-17,0,34,.923);r(ink,-17,.851,34,.112)
+    for(let i=-12;i<13;i++){
+      r('#b87544',.502*i,.086,.031,.776)
+      r('#e6ae72',.502*i+.031,.086,.019,.771)
+    }
     P.draw(g=>{for(let j=0;j<17;j++)for(let i=-27;i<=27;i++){
       const x=(i+j%2*.5)*.651,y=1.203+j*.532
       for(const s of sides){g.fillStyle=mint;g.beginPath();g.ellipse(x+s*.049,y,.026,.065,-s*.933,0,tau);g.fill()}
@@ -313,7 +417,13 @@ export function interior(H,kitchen){
     r('#b1b76a',-9,0,18,.884)
   })
   for(const s of sides)cut(wall,soft([[-.313,0],[.213,0],[.087,.802],[.36,2.214],[-.394,2.208],[-.141,.811]],1),kitchen?'#d9773e':lilac,(o,a,r)=>{
+    for(const i of sides){
+      a(kitchen?'#b75130':'#865790',[[i*.246,2.23],[i*.103,.791],[i*.068,2.23]])
+      a(kitchen?'#f8a951':'#c99bc1',[[i*.21,.013],[i*.091,.746],[i*.064,.013]])
+    }
     r(butter,-.3,.733,.6,.102);r(cream,-.4,2.01,.8,.039)
+    r(cream,-.401,.094,.808,.039)
+    for(let i=-2;i<=2;i++)o(butter,i*.113,.184,.023)
   },x+s*1.061,.887,.149)
   windowTrim(wall,x,kitchen)
   const clock=kitchen?kitchenTrim(wall):null
@@ -322,7 +432,12 @@ export function interior(H,kitchen){
   const shelf=group(wall,kitchen?-2.363:2.394,0,.194)
   for(let j=0;j<(kitchen?2:1);j++){
     const y=(kitchen?1.571:2.503)+.824*j
-    panel(shelf,0,y,0,2.641,.143,wood)
+    panel(shelf,0,y,.091,2.641,.124,wood,(o,a,r)=>{
+      r('#d38b4d',-1.339,.061,2.678,.032)
+      r(ink,-1.339,0,2.678,.032)
+    })
+    panel(shelf,0,y+.126,.105,2.641,.296,wood).rotation.x=-pi/2
+    for(const side of sides)cut(shelf,[[0,0],[.281,.268],[0,.268]],ink,null,side*1.063,y-.264,-.165).rotation.y=-pi/2
     for(let i=-2;i<=2;i++){
       if(kitchen&&i<0&&!j)continue
       if(i>0)cut(shelf,oval(0,0,.23,.23),cream,(o)=>{o(blue,0,0,.171);o(cream,0,0,.14)},i*.461,y+.373,-.041)

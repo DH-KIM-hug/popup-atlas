@@ -1,6 +1,6 @@
 import {T,V,pi,tau,sin,cos,mix,ease,red,ruby,cream,gold,dark,wood,leaf,ink,rose,blue,group,put,cut,soft,oval,rect,petal,paint,seed,slotted,fold,boxFold,rise} from './stock.js?v=folio4'
 import {person,wolf,food,flower,hamper} from './cast.js?v=folio4'
-import {outdoors,interior} from './sets.js?v=folio4'
+import {outdoors,interior} from './sets.js?v=grove5'
 // Ease only the short acceleration and braking intervals, so a long walk keeps its cadence.
 function journey(t,a,b,x,z,X,Z,scale=1){
   const v=Math.min(1,Math.max(0,(t-a)/(b-a))),e=Math.min(.26,.48/(b-a))
@@ -82,7 +82,7 @@ export function makeFilm(H){
     const cover=posterTime!==undefined
     if(cover)t=posterTime
     // The dialogue strip occupies the lower fifth. Keep grounded feet in view.
-    const travel=!cover&&((t>56.98&&t<93.38)||(t>148.38&&t<178.2)||(t>191.56&&t<210.4)||(t>249.6&&t<265))
+    const travel=!cover&&((t>56.98&&t<178.2)||(t>191.56&&t<210.4)||(t>249.6&&t<265))
     framing=cover?1:travel?1.175:1.091
     camera.updateProjectionMatrix()
     camera.projectionMatrix.elements[9]-=cover?0:travel?.146:.064
@@ -214,11 +214,9 @@ export function makeFilm(H){
         squirrel.rotation.set(0,-.178,.056*sin(t*2.1)-.117*sin(tau*hop))
         brush.rotation.z=.117*sin(3*t)+.191*sin(pi*hop-.39)
       }
-      if(t<77.73)cam(stroll.x+.66,1.203,.049,5.45,.468,.092)
-      else if(t<93.38)cam(stroll.x+1.325,1.113,-.398,6.27,.134,.11)
-      else if(t<98.1)cam(.147,1.413,.169,3.497,.388,.062)
-      else if(t<103.5)cam(1.542,1.296,.281,2.872,-.476,.042)
-      else cam(.953,1.145,.203,4.88,.059)
+      // Let the path lead into a single shared frame for the conversation.
+      if(t<77.73)cam(stroll.x+1.21,1.178,.145,7.29,.283,.062)
+      else cam(stroll.x+1.351,1.119,-.119,6.834,.127,.054)
     }else if(t<148.38){
       const roam=go(116.7,122.4,-2.856,-.537,-.298,.848)
       const times=[130.4,132.26,133.84]
@@ -226,9 +224,12 @@ export function makeFilm(H){
       const next=times.findIndex(a=>t<a+.64)
       const pick=Math.max(...times.map(a=>during(a-.919,a+.64,.577)))
       const admire=during(139.5,146.9)
-      kid({...turning(roam,q=>roam.yaw-.793*ease(q,120,123)),down:.231*pick,lean:.253*pick,nod:.277-.451*during(134,139)+.152*pick,
+      const study=during(121.83,129.52,1.16),scan=sin((t-123.64)*1.32)*study
+      kid({...turning(roam,q=>roam.yaw-.793*ease(q,120,123)),down:.231*pick,
+        lean:.253*pick+.103*study,nod:.277-.451*during(134,139)+.152*pick+.18*study,
+        look:.164*study+.143*scan,
         hands:[null,[.391,1.031,.39]],worldHands:pick?[null,[stems[next][0],.477,stems[next][1]]]:null,
-        reach:Math.max(pick,admire),blooms:count,tilt:.136*admire})
+        reach:Math.max(pick,admire),blooms:count,tilt:.136*admire-.105*scan})
       blooms.forEach((b,i)=>{
         b.visible=t<times[i]+.34
         if(!b.visible)return
@@ -238,24 +239,22 @@ export function makeFilm(H){
         b.position.set(stems[i][0],0,stems[i][1]).lerp(goal.getWorldPosition(V()),u)
         b.quaternion.identity().slerp(goal.getWorldQuaternion(new T.Quaternion()),u)
       })
-      if(t<123)wolfAt({x:2.098,z:-1.4,yaw:-.918,profile:-.24,look:-.164})
       if(t>133)butterfly.at(t,.882+.423*sin(t*1.45),1.989+.377*cos(t*1.91),1.144+.462*sin(t*2))
-      if(t<122.6)cam(roam.x+.476,1.086,roam.z,5.312,.206)
-      else if(t<128.68)cam(.165,.433,1.225,2.32,.104,.263)
-      else cam(-.185,1.059,1.021,4.362,.114,.034)
+      // Keep the walk into the clearing, the glance and all three picks on one page.
+      cam(-.566,1.147,.633,7.197,.109,.054)
     }else if(t<162.4){
       const race=go(148.5,162.4,-11,.54,11,.54)
       wolfAt({...race,run:true,nod:-.136})
-      if(t<154)kid({x:-7.17,z:-1.113,yaw:-.305,blooms:5,nod:.385})
-      cam(race.x+.412,1.054,.377,5.469,.166,.055)
+      if(t<156)kid({x:-7.17,z:-1.113,yaw:-.305,blooms:5,nod:.385})
+      cam(race.x+1.116,1.086,.377,7.689,.166,.055)
     }else if(t<178.2){
-      const approach=go(162.4,166.85,-1.627,2.914,.13,-.854)
-      const enter=go(170.4,172.94,.13,-.854,.373,-3.963)
+      const approach=go(162.4,166.85,-1.627,2.914,-.397,-1.132)
+      const enter=go(170.4,172.94,-.397,-1.132,.373,-3.963)
       const knock=during(166.85,170.5)
       yard.door.rotation.y=-1.44*during(170.1,173.61,.603)
-      if(t<172.52)wolfAt({...t<170.4?approach:enter,knock:knock*(.911+.124*sin(8*t)),look:.151,facing:1,profile:mix(approach.heading,enter.heading,E(169.45,170.4))-pi/2,nod:.034})
-      if(t<165.85)cam(-.583,1.148,.126,9.316,.419,.068)
-      else cam(-.016,1.149,-1.763,5.939,.39,.062)
+      if(t<172.52)wolfAt({...t<170.4?approach:enter,knock:knock*(.911+.124*sin(8*t)),look:.151,facing:1,profile:mix(approach.heading-pi/2,.939,E(166.85,167.46))+(enter.heading-pi/2-.939)*E(169.45,170.4),nod:.034})
+      if(t<165.85)cam(-.471,2.363,-.852,13.36,.299,-.282)
+      else cam(-.016,1.401,-1.563,7.843,.315,.013)
     }else if(t<191.56){
       const settle=E(181,184.4)
       wolfAt({x:2.536,y:.746,z:-.936,profile:-.064,cap:true,bed:1,rest:settle,sleep:.96*E(184.3,186.2)})
@@ -266,8 +265,8 @@ export function makeFilm(H){
       const enter=go(208.6,210.4,.232,-1.586,0,-2.727)
       yard.door.rotation.y=-1.46*E(208.52,209.63)
       kid({...t<208.6?approach:enter,yaw:2.957,packed:true,nod:-.147,gestures:[null,'hold'],hands:[null,[.239,1.195,.483+.077*sin(7*t)]],reach:during(199.1,204.1)})
-      if(t<196)cam(-.311,1.108,.475,10.879,-.227,.05)
-      else cam(0,1.192,-1.03,6.447,-.426,.08)
+      if(t<196)cam(-.311,2.357,-.683,13.47,-.226,-.289)
+      else cam(0,1.321,-1.26,7.996,-.304,.027)
     }else if(t<249.6){
       const enter=go(210.4,216,-1.752,1.222,.495,.267)
       const fear=E(239.1,241.3),back=go(241.53,244,.495,.267,-.319,.671)
@@ -300,7 +299,7 @@ export function makeFilm(H){
     }else if(t<289){
       const passing=go(282.33,286.38,-4.882,1.653,-1.244,-.694,1.44)
       adult(man,{...turning(passing,q=>2.21+.743*ease(q,285,287)),tilt:.191*E(285,287)})
-      cam(passing.x+.454,1.431,passing.z,7.115,.51)
+      cam(passing.x+.454,1.431,passing.z,9.5,.348)
     }else if(t<340.77){
       const arrive=go(289,296,3.747,1.152,.504,.439,1.44)
       const tickle=during(301.684,308.846,.87)
@@ -346,7 +345,7 @@ export function makeFilm(H){
       if(t<366.74)cam(.043,1.564,0,6.78,.076,.197)
       else cam(-.598,1.58,-.314,4.355,-.054,.08)
     }else{
-      cam(0,1.741,-1.87,9.53,.071,.118)
+      cam(0,2.461,-1.87,12.055,.071,-.157)
       butterfly.at(t,-1.26+sin(t),1.18+.352*cos(3*t),1.7)
     }
     // The startled child lets go. Keep the same basket on the floor
