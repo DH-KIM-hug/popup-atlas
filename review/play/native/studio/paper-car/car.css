@@ -1,0 +1,12 @@
+#start{padding:0 6% 23vh 0;background:transparent}
+#start img{width:min(49%,94vh)}
+#start .go{right:30%;bottom:21%}
+@media(max-aspect-ratio:1/1){
+  #start{padding:0 0 99vw;align-items:center}
+  #start img{width:min(84vw,47vh)}
+  #start .go{right:50%;bottom:15%}
+}
+@media(min-aspect-ratio:1/2) and (max-aspect-ratio:1/1){
+  #start{padding-bottom:63vh}
+  #start img{width:49vh}
+}

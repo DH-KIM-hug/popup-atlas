@@ -552,20 +552,20 @@
     },
     {
      "id": "R04_police:4",
-     "text": "게 멈춰라!",
+     "text": "거기 서라!",
      "before": [],
      "after": [],
      "segs": [
       {
        "who": "police",
-       "text": "게 멈춰라!",
+       "text": "거기 서라!",
        "emotion": "toneup",
-       "direction": "[big brother voice, bold, commanding but friendly]",
-       "clip": "voice/police_6ce1673554.mp3",
-       "dur": 1.44,
-       "lead": 0.083,
-       "tail": 0.262,
-       "env": "0013988951100000001389675659979721000000000"
+       "direction": "[shouting, commanding]",
+       "clip": "voice/police_710dc98251.mp3",
+       "dur": 1.12,
+       "lead": 0.144,
+       "tail": 0.246,
+       "env": "000013652582011797996641100000000"
       }
      ]
     },
@@ -1707,20 +1707,20 @@
    "lines": [
     {
      "id": "R_bed:1",
-     "text": "친구 자동차 네 대는 침대 옆 차고에 쏙.",
+     "text": "자동차 친구 넷은 침대 옆 차고에 쏙.",
      "before": [],
      "after": [],
      "segs": [
       {
        "who": "nar",
-       "text": "친구 자동차 네 대는 침대 옆 차고에 쏙.",
+       "text": "자동차 친구 넷은 침대 옆 차고에 쏙.",
        "emotion": null,
        "direction": "[calm, warm storytelling, slow, unhurried, sleepy, soft]",
-       "clip": "voice/nar_36c5ba6575.mp3",
-       "dur": 3.84,
-       "lead": 0.025,
-       "tail": 0.265,
-       "env": "0243799825777532101001223653689522597456665158667799974221100133367986997453550002312330132236541111111597100000000"
+       "clip": "voice/nar_016bced2f6.mp3",
+       "dur": 3.52,
+       "lead": 0.055,
+       "tail": 0.041,
+       "env": "002475288981379304668763677775442123898763211000003648999679876898200053336202643468641012222697200000100"
       }
      ]
     },

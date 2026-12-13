@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 310">
+<g text-anchor="middle" font-family="Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-weight="900" stroke-linejoin="round" paint-order="stroke" stroke="#fff1ca">
+<text x="298" y="92" font-size="79" stroke-width="17" fill="#20465e" transform="rotate(-4 300 90)">나의</text>
+<text x="297" y="204" font-size="111" letter-spacing="-8" stroke-width="20" fill="#bb3025" transform="rotate(-4 300 184)">빨간 자동차</text>
+<path d="M130 260Q270 220 478 238" fill="none" stroke-width="15" stroke-linecap="round"/>
+<path d="M130 260Q270 220 478 238" fill="none" stroke="#c6771d" stroke-width="6" stroke-dasharray="12 14"/>
+</g></svg>

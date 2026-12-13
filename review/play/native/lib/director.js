@@ -230,7 +230,7 @@ export async function createDirector({ base, staging = {}, speakers = {} }) {
     await Promise.all(urls.map(async (u) => {
       const key = plan.find((p) => p.url === u).key;
       try {
-        let data = await (await fetch((["/tales/frog/voice/mom_9f9f88c3d8_t1.mp3", "/tales/frog/voice/ox_13e477a5d9_t1.mp3", "/tales/goldilocks/voice/dad_721384d069_t1.mp3", "/tales/lion_mouse/voice/mouse_0eefd0b6c3_t1.mp3", "/tales/red_car/voice/62c2054d37.mp3", "/tales/red_car/voice/police_36d0d98f96_t1.mp3", "/tales/unicorn/voice/nar_9028431d27_t1.mp3"].some(file => String(u).endsWith(file)) ? u : String(u).replace('/review/play/native/', '/three/native/')))).arrayBuffer();
+        let data = await (await fetch((["/tales/frog/voice/mom_9f9f88c3d8_t1.mp3", "/tales/frog/voice/ox_13e477a5d9_t1.mp3", "/tales/goldilocks/voice/dad_721384d069_t1.mp3", "/tales/lion_mouse/voice/mouse_0eefd0b6c3_t1.mp3", "/tales/red_car/voice/62c2054d37.mp3", "/tales/red_car/voice/nar_016bced2f6.mp3", "/tales/red_car/voice/police_710dc98251.mp3", "/tales/red_car/voice/police_36d0d98f96_t1.mp3", "/tales/unicorn/voice/nar_9028431d27_t1.mp3"].some(file => String(u).endsWith(file)) ? u : String(u).replace('/review/play/native/', '/three/native/')))).arrayBuffer();
         if (audio.shared) { const W = window.parent, c = new W.ArrayBuffer(data.byteLength); new W.Uint8Array(c).set(new Uint8Array(data)); data = c; }   // the parent's context decodes the parent's bytes
         const buf = await new Promise((ok, no) => { const r = audio.ctx.decodeAudioData(data, ok, no); if (r && r.then) r.then(ok, no); });
         audio.buffers.set(u, buf); audio.decoded[key] = +buf.duration.toFixed(3);
