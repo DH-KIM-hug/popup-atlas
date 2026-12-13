@@ -2,8 +2,9 @@
  "tale": "gingerbread",
  "source": "톡톡 동화극장 읽어 주기 (tools/native/tt_capture.py, tools/native/tt_sound.py)",
  "captured": "2026-12-09T06:59:23",
- "made": "2026-12-09T08:37:05",
+ "made": "2026-12-13T21:58:27",
  "duck": {"Music": -6.9, "Ambience": -6.9},
+ "night": [],
  "items": [
   {"file": "tt/sfx/page_turn_big.mp3", "bus": "SFX", "gain": 0.9, "at": {"at": "R01_kitchen:1", "k": "s0", "off": -2.128}, "len": 1.6, "pk": 0.966, "tt": 0.56, "why": "sfx page_turn_big"},
   {"file": "tt/sfx/page_turn.mp3", "bus": "SFX", "gain": 0.5, "at": {"at": "R01_kitchen:1", "k": "s0", "off": -0.255}, "len": 1.6, "pk": 0.822, "tt": 2.43, "why": "sfx page_turn"},
@@ -114,6 +115,7 @@
   {"file": "tt/sfx/el_gb_window_ding.mp3", "bus": "SFX", "gain": 0.44, "at": {"at": "R11_evening:6", "k": "s0", "off": 0.893}, "len": 2.48, "pk": 0.724, "tt": 388.53, "why": "sfx el_gb_window_ding"},
   {"file": "tt/sfx/xm_xylo_down3.mp3", "bus": "SFX", "gain": 0.36, "at": {"at": "R11_evening:6", "k": "s0", "off": 3.608}, "len": 1.48, "pk": 0.759, "tt": 391.24, "why": "sfx xm_xylo_down3"},
   {"file": "tt/sfx/xm_wind_chime_snow.mp3", "bus": "SFX", "gain": 0.36, "at": {"at": "R11_evening:6", "k": "e0", "off": 1.505}, "len": 3.0, "pk": 0.776, "tt": 392.75, "why": "sfx xm_wind_chime_snow"},
-  {"file": "tt/music/el_gb_jingle_bake_orch.mp3", "bus": "Music", "gain": 0.5, "at": {"at": "R11_evening:6", "k": "e0", "off": 5.389}, "len": 37.718, "dur": 9.5, "fadeIn": 0.3, "fadeOut": 2, "tt": 396.63, "why": "music el_gb_jingle_bake_orch"}
+  {"file": "tt/music/el_gb_jingle_bake_orch.mp3", "bus": "Music", "gain": 0.5, "at": {"at": "R11_evening:6", "k": "e0", "off": 5.389}, "len": 37.718, "dur": 9.5, "fadeIn": 0.3, "fadeOut": 2, "tt": 396.63, "why": "music el_gb_jingle_bake_orch"},
+  {"file": "tt/animals/pig.mp3", "bus": "SFX", "gain": 0.8, "len": 1.0, "pk": 0.794, "tt": null, "why": "word 꿀꿀 (added)", "at": {"at": "R08_pig:1", "k": "e0", "off": 0.15}}
  ]
 }

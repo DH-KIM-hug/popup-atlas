@@ -2,8 +2,9 @@
  "tale": "nutcracker",
  "source": "톡톡 동화극장 읽어 주기 (tools/native/tt_capture.py, tools/native/tt_sound.py)",
  "captured": "2026-12-09T07:14:12",
- "made": "2026-12-09T08:37:21",
+ "made": "2026-12-13T21:58:47",
  "duck": {"Music": -6.9, "Ambience": -6.9},
+ "night": ["R05"],
  "items": [
   {"file": "tt/sfx/page_turn_big.mp3", "bus": "SFX", "gain": 0.9, "at": {"at": "R01:1", "k": "s0", "off": -2.152}, "len": 1.6, "pk": 0.966, "tt": 0.56, "why": "sfx page_turn_big"},
   {"file": "tt/sfx/page_turn.mp3", "bus": "SFX", "gain": 0.5, "at": {"at": "R01:1", "k": "s0", "off": -0.264}, "len": 1.6, "pk": 0.822, "tt": 2.45, "why": "sfx page_turn"},
