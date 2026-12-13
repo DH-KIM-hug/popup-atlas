@@ -2,8 +2,9 @@
  "tale": "red_hen",
  "source": "톡톡 동화극장 읽어 주기 (tools/native/tt_capture.py, tools/native/tt_sound.py)",
  "captured": "2026-12-09T07:24:44",
- "made": "2026-12-09T08:37:28",
+ "made": "2026-12-13T21:58:55",
  "duck": {"Music": -6.9, "Ambience": -6.9},
+ "night": [],
  "items": [
   {"file": "tt/animals/rooster.mp3", "bus": "SFX", "gain": 0, "at": {"at": "R01_seed:1", "k": "s0", "off": -2.648}, "len": 3.0, "pk": 0.359, "tt": 0.03, "why": "animal rooster"},
   {"file": "tt/animals/cat.mp3", "bus": "SFX", "gain": 0, "at": {"at": "R01_seed:1", "k": "s0", "off": -2.648}, "len": 1.25, "pk": 0.794, "tt": 0.03, "why": "animal cat"},

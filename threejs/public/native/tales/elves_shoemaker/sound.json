@@ -2,8 +2,9 @@
  "tale": "elves_shoemaker",
  "source": "톡톡 동화극장 읽어 주기 (tools/native/tt_capture.py, tools/native/tt_sound.py)",
  "captured": "2026-12-09T08:43:59",
- "made": "2026-12-09T08:44:01",
+ "made": "2026-12-13T21:58:19",
  "duck": {"Music": -6.9, "Ambience": -6.9},
+ "night": [],
  "items": [
   {"file": "tt/sfx/page_turn_big.mp3", "bus": "SFX", "gain": 0.9, "at": {"at": "R01:1", "k": "s0", "off": -2.14}, "len": 1.6, "pk": 0.966, "tt": 0.56, "why": "sfx page_turn_big"},
   {"file": "tt/sfx/page_turn.mp3", "bus": "SFX", "gain": 0.5, "at": {"at": "R01:1", "k": "s0", "off": -0.254}, "len": 1.6, "pk": 0.822, "tt": 2.45, "why": "sfx page_turn"},

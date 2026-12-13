@@ -2,10 +2,11 @@
  "tale": "ugly_duckling",
  "source": "톡톡 동화극장 읽어 주기 (tools/native/tt_capture.py, tools/native/tt_sound.py)",
  "captured": "2026-12-09T07:42:16",
- "made": "2026-12-09T08:37:34",
+ "made": "2026-12-13T21:59:02",
  "duck": {"Music": -6.9, "Ambience": -6.9},
+ "night": [],
  "items": [
-  {"file": "tt/sfx/birds_chirp_1.mp3", "bus": "Ambience", "gain": 0.15, "loop": true, "src": 12.0, "from": {"at": "R01_nest:1", "k": "s0", "off": -2.571}, "to": {"at": "R01_nest:1", "k": "s0", "off": 0.229}, "fadeIn": 1, "fadeOut": 1.2, "tt": 0.11, "why": "ambient birds_chirp_1"},
+  {"file": "tt/sfx/birds_chirp_1.mp3", "bus": "Ambience", "gain": 0.15, "loop": true, "src": 12.0, "from": {"at": "R01_nest:1", "k": "s0", "off": -2.571}, "to": {"scene": "R02_pond", "off": -0.2}, "fadeIn": 1, "fadeOut": 1.5, "tt": 0.11, "why": "ambient birds_chirp_1", "toTT": {"at": "R01_nest:1", "k": "s0", "off": 0.229}, "env": [[{"at": "R01_nest:1", "k": "s0", "off": 0.229}, 0.1065, 3.0]]},
   {"file": "tt/sfx/intro_night.mp3", "bus": "Ambience", "gain": 0.25, "at": {"at": "R01_nest:1", "k": "s0", "off": -2.302}, "len": 12.0, "dur": 12.0, "fadeIn": 0.5, "fadeOut": 1.2, "tt": 0.38, "why": "ambient intro_night"},
   {"file": "tt/sfx/page_turn_big.mp3", "bus": "SFX", "gain": 0.9, "at": {"at": "R01_nest:1", "k": "s0", "off": -2.127}, "len": 1.6, "pk": 0.966, "tt": 0.55, "why": "sfx page_turn_big"},
   {"file": "tt/sfx/page_turn.mp3", "bus": "SFX", "gain": 0.5, "at": {"at": "R01_nest:1", "k": "s0", "off": -0.256}, "len": 1.6, "pk": 0.822, "tt": 2.42, "why": "sfx page_turn"},
@@ -39,7 +40,7 @@
   {"file": "tt/sfx/step_grass.mp3", "bus": "SFX", "gain": 0.5, "at": {"at": "R04_reeds:4", "k": "s0", "off": -0.008, "lo": ["R04_reeds:3", "e0"], "hi": ["R04_reeds:4", "s0"], "frac": 0.9888}, "len": 0.775, "pk": 1.0, "tt": 148.28, "why": "sfx step_grass"},
   {"file": "tt/sfx/step_grass.mp3", "bus": "SFX", "gain": 0.5, "at": {"at": "R04_reeds:4", "k": "s0", "off": 0.743}, "len": 0.775, "pk": 1.0, "tt": 149.03, "why": "sfx step_grass"},
   {"file": "tt/sfx/step_grass.mp3", "bus": "SFX", "gain": 0.5, "at": {"at": "R04_reeds:4", "k": "s0", "off": 1.496}, "len": 0.775, "pk": 1.0, "tt": 149.78, "why": "sfx step_grass"},
-  {"file": "tt/sfx/birds_chirp_2.mp3", "bus": "Ambience", "gain": 0.15, "loop": true, "src": 14.0, "from": {"scene": "R05_swamp", "off": 0.0, "lo": ["R04_reeds:5", "e0"], "hi": ["R05_swamp:1", "s0"], "frac": 0.7105}, "to": {"at": "R05_swamp:1", "k": "s0", "off": 1.447}, "fadeIn": 1, "fadeOut": 1.2, "tt": 161.69, "why": "ambient birds_chirp_2"},
+  {"file": "tt/sfx/birds_chirp_2.mp3", "bus": "Ambience", "gain": 0.15, "loop": true, "src": 14.0, "from": {"scene": "R05_swamp", "off": 0.0, "lo": ["R04_reeds:5", "e0"], "hi": ["R05_swamp:1", "s0"], "frac": 0.7105}, "to": {"scene": "R06_autumn", "off": -0.2}, "fadeIn": 1, "fadeOut": 1.5, "tt": 161.69, "why": "ambient birds_chirp_2", "toTT": {"at": "R05_swamp:1", "k": "s0", "off": 1.447}, "env": [[{"at": "R05_swamp:1", "k": "s0", "off": 1.447}, 0.1065, 3.0]]},
   {"file": "tt/sfx/page_turn.mp3", "bus": "SFX", "gain": 0.9, "at": {"scene": "R05_swamp", "off": 0.0, "lo": ["R04_reeds:5", "e0"], "hi": ["R05_swamp:1", "s0"], "frac": 0.7199}, "len": 1.6, "pk": 0.822, "tt": 161.73, "why": "sfx page_turn"},
   {"file": "tt/sfx/geese_swan.mp3", "bus": "SFX", "gain": 0.35, "at": {"at": "R05_swamp:3", "k": "s0", "off": -0.003, "lo": ["R05_swamp:2", "e0"], "hi": ["R05_swamp:3", "s0"], "frac": 0.9958}, "len": 10.0, "pk": 0.794, "tt": 171.26, "why": "sfx geese_swan"},
   {"file": "tt/animals/duck.mp3", "bus": "SFX", "gain": 0.7, "at": {"at": "R05_swamp:4", "k": "s0", "off": -0.005, "lo": ["R05_swamp:3", "e1"], "hi": ["R05_swamp:4", "s0"], "frac": 0.9929}, "len": 0.729, "pk": 0.668, "tt": 177.5, "why": "animal duck"},
@@ -49,7 +50,7 @@
   {"file": "tt/sfx/swish.mp3", "bus": "SFX", "gain": 0.9, "at": {"at": "R05_swamp:7", "k": "s0", "off": 4.397}, "len": 0.661, "pk": 1.0, "tt": 203.05, "why": "swish"},
   {"file": "tt/sfx/page_turn.mp3", "bus": "SFX", "gain": 0.9, "at": {"scene": "R06_autumn", "off": 0.0, "lo": ["R05_swamp:8", "e0"], "hi": ["R06_autumn:1", "s0"], "frac": 0.542}, "len": 1.6, "pk": 0.822, "tt": 210.93, "why": "sfx page_turn"},
   {"file": "tt/sfx/harp_gliss.mp3", "bus": "SFX", "gain": 0.4, "at": {"at": "R06_autumn:1", "k": "s0", "off": -0.009, "lo": ["R05_swamp:8", "e0"], "hi": ["R06_autumn:1", "s0"], "frac": 0.9969}, "len": 2.45, "pk": 0.447, "tt": 212.23, "why": "sfx harp_gliss"},
-  {"file": "tt/sfx/winter_wind_1.mp3", "bus": "Ambience", "gain": 0.15, "loop": true, "src": 12.0, "from": {"scene": "R07_winter", "off": 0.0, "lo": ["R06_autumn:6", "e1"], "hi": ["R07_winter:1", "s0"], "frac": 0.5253}, "to": {"at": "R07_winter:1", "k": "s0", "off": 1.442}, "fadeIn": 1, "fadeOut": 1.2, "tt": 243.29, "why": "ambient winter_wind_1"},
+  {"file": "tt/sfx/winter_wind_1.mp3", "bus": "Ambience", "gain": 0.15, "loop": true, "src": 12.0, "from": {"scene": "R07_winter", "off": 0.0, "lo": ["R06_autumn:6", "e1"], "hi": ["R07_winter:1", "s0"], "frac": 0.5253}, "to": {"scene": "R08_cabin", "off": -0.2}, "fadeIn": 1, "fadeOut": 1.5, "tt": 243.29, "why": "ambient winter_wind_1", "toTT": {"at": "R07_winter:1", "k": "s0", "off": 1.442}, "env": [[{"at": "R07_winter:1", "k": "s0", "off": 1.442}, 0.1065, 3.0]]},
   {"file": "tt/sfx/page_turn.mp3", "bus": "SFX", "gain": 0.9, "at": {"scene": "R07_winter", "off": 0.0, "lo": ["R06_autumn:6", "e1"], "hi": ["R07_winter:1", "s0"], "frac": 0.54}, "len": 1.6, "pk": 0.822, "tt": 243.34, "why": "sfx page_turn"},
   {"file": "tt/sfx/classical_vivaldi_winter.mp3", "bus": "Ambience", "gain": 0.2, "at": {"at": "R07_winter:1", "k": "s0", "off": -0.003, "lo": ["R06_autumn:6", "e1"], "hi": ["R07_winter:1", "s0"], "frac": 0.999}, "len": 18.0, "dur": 18.0, "fadeIn": 0.6, "fadeOut": 1.2, "tt": 244.65, "why": "ambient classical_vivaldi_winter"},
   {"file": "tt/sfx/step_grass.mp3", "bus": "SFX", "gain": 0.5, "at": {"at": "R07_winter:5", "k": "s0", "off": -0.01, "lo": ["R07_winter:4", "e0"], "hi": ["R07_winter:5", "s0"], "frac": 0.9859}, "len": 0.775, "pk": 1.0, "tt": 265.55, "why": "sfx step_grass"},
@@ -76,7 +77,7 @@
   {"file": "tt/sfx/swish.mp3", "bus": "SFX", "gain": 0.9, "at": {"at": "R09_spring:3", "k": "s0", "off": -0.926, "lo": ["R09_spring:2", "e0"], "hi": ["R09_spring:3", "s0"], "frac": 0.555}, "len": 0.661, "pk": 1.0, "tt": 373.07, "why": "swish"},
   {"file": "tt/sfx/whoosh.mp3", "bus": "SFX", "gain": 0.9, "at": {"at": "R09_spring:6", "k": "s0", "off": -0.016, "lo": ["R09_spring:5", "e0"], "hi": ["R09_spring:6", "s0"], "frac": 0.9778}, "len": 0.55, "pk": 0.767, "tt": 389.16, "why": "whoosh"},
   {"file": "tt/sfx/whistle_up.mp3", "bus": "SFX", "gain": 0.45, "at": {"at": "R09_spring:6", "k": "s0", "off": -0.014, "lo": ["R09_spring:5", "e0"], "hi": ["R09_spring:6", "s0"], "frac": 0.9806}, "len": 1.2, "pk": 0.197, "tt": 389.16, "why": "sfx whistle_up"},
-  {"file": "tt/sfx/waves.mp3", "bus": "Ambience", "gain": 0.15, "loop": true, "src": 14.0, "from": {"scene": "R10_reflect", "off": 0.0, "lo": ["R09_spring:6", "e0"], "hi": ["R10_reflect:1", "s0"], "frac": 0.5235}, "to": {"at": "R10_reflect:1", "k": "s0", "off": 1.432}, "fadeIn": 1, "fadeOut": 1.2, "tt": 393.96, "why": "ambient waves"},
+  {"file": "tt/sfx/waves.mp3", "bus": "Ambience", "gain": 0.15, "loop": true, "src": 14.0, "from": {"scene": "R10_reflect", "off": 0.0, "lo": ["R09_spring:6", "e0"], "hi": ["R10_reflect:1", "s0"], "frac": 0.5235}, "to": {"scene": "R11_family", "off": -0.2}, "fadeIn": 1, "fadeOut": 1.5, "tt": 393.96, "why": "ambient waves", "toTT": {"at": "R10_reflect:1", "k": "s0", "off": 1.432}, "env": [[{"at": "R10_reflect:1", "k": "s0", "off": 1.432}, 0.1065, 3.0]]},
   {"file": "tt/sfx/page_turn.mp3", "bus": "SFX", "gain": 0.9, "at": {"scene": "R10_reflect", "off": 0.0, "lo": ["R09_spring:6", "e0"], "hi": ["R10_reflect:1", "s0"], "frac": 0.5385}, "len": 1.6, "pk": 0.822, "tt": 394.01, "why": "sfx page_turn"},
   {"file": "tt/sfx/splash_big.mp3", "bus": "SFX", "gain": 0.6, "at": {"at": "R10_reflect:1", "k": "s0", "off": 1.692}, "len": 0.687, "pk": 0.776, "tt": 397.02, "why": "sfx splash_big"},
   {"file": "tt/sfx/drumroll_crash.mp3", "bus": "SFX", "gain": 0.5, "at": {"at": "R10_reflect:1", "k": "s0", "off": 5.124}, "len": 2.3, "pk": 0.684, "tt": 400.46, "why": "sfx drumroll_crash"},
@@ -87,6 +88,8 @@
   {"file": "tt/animals/duck.mp3", "bus": "SFX", "gain": 0.7, "at": {"at": "R11_family:3", "k": "s0", "off": -0.009, "lo": ["R11_family:2", "e1"], "hi": ["R11_family:3", "s0"], "frac": 0.9874}, "len": 0.729, "pk": 0.668, "tt": 438.53, "why": "animal duck"},
   {"file": "tt/animals/duck.mp3", "bus": "SFX", "gain": 0.4, "at": {"at": "R11_family:4", "k": "s0", "off": -0.011, "lo": ["R11_family:3", "e0"], "hi": ["R11_family:4", "s0"], "frac": 0.9846}, "len": 0.729, "pk": 0.668, "tt": 443.72, "why": "animal duck"},
   {"file": "tt/sfx/bell.mp3", "bus": "SFX", "gain": 0.5, "at": {"at": "R11_family:5", "k": "s0", "off": -0.011, "lo": ["R11_family:4", "e1"], "hi": ["R11_family:5", "s0"], "frac": 0.9846}, "len": 1.3, "pk": 0.724, "tt": 450.96, "why": "sfx bell"},
-  {"file": "tt/sfx/finale_happy.mp3", "bus": "Ambience", "gain": 0.3, "at": {"at": "R11_family:6", "k": "e0", "off": 0.001}, "len": 9.5, "dur": 9.5, "fadeIn": 0.2, "fadeOut": 1.2, "tt": 460.35, "why": "ambient finale_happy"}
+  {"file": "tt/sfx/finale_happy.mp3", "bus": "Ambience", "gain": 0.3, "at": {"at": "R11_family:6", "k": "e0", "off": 0.001}, "len": 9.5, "dur": 9.5, "fadeIn": 0.2, "fadeOut": 1.2, "tt": 460.35, "why": "ambient finale_happy"},
+  {"file": "tt/sfx/splash.mp3", "bus": "SFX", "gain": 0.7, "len": 1.3, "pk": 0.804, "tt": null, "why": "word 첨벙 (added)", "at": {"at": "R02_pond:3", "k": "s0", "off": -0.6, "lo": ["R02_pond:2", "e0"], "hi": ["R02_pond:3", "s0"], "frac": 0.2}},
+  {"file": "tt/animals/duck.mp3", "bus": "SFX", "gain": 0.8, "len": 0.729, "pk": 0.668, "tt": null, "why": "word 꽥 (added)", "at": {"at": "R08_cabin:6", "k": "s0", "off": -0.6, "lo": ["R08_cabin:5", "e0"], "hi": ["R08_cabin:6", "s0"], "frac": 0.2}}
  ]
 }

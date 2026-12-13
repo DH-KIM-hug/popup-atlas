@@ -73,14 +73,25 @@ export async function createDirector({ base, staging = {}, speakers = {} }) {
   // sound/tt/tales.json): they replace the tale's D.sound / D.loop calls. ?ownsound plays the tale's own instead.
   const ttList = Q.has('ownsound') ? [] : await fetch(new URL('sound/tt/tales.json', lib)).then((r) => (r.ok ? r.json() : [])).catch(() => []);
   const tt = ttList.includes(script.tale) ? await fetch(url('sound.json')).then((r) => (r.ok ? r.json() : null)).catch(() => null) : null;
-  const OWN = { 'paper.flap_up': 'paper', 'paper.fold_down': 'paper', 'paper.pat': 'paper', 'sm.paper_rustle': 'paper', 'foot.pig.grass': 'step', 'wg.tiptoe': 'step', 'sm.scurry': 'step' };
-  const OWN_DB = { paper: -3, step: 0 };                  // under 톡톡's effects (paper ~12 dB, steps ~24 dB below them)
+  // with 톡톡's sound the pop-up's own sounds play too, mixed under it (user 2026-12-13: "효과음 좀 섞여도되지 않나..?",
+  // "팝업 자체의 배경음도 넣어야할거같은데"), all but its music (two songs at once): paper, steps, beds, birds, effects
+  const OWN = { 'paper.flap_up': 'paper', 'paper.fold_down': 'paper', 'paper.pat': 'paper', 'sm.paper_rustle': 'paper', 'foot.pig.grass': 'step', 'wg.tiptoe': 'step', 'sm.scurry': 'step',
+    'amb.breeze': 'bed', 'amb.birds_day': 'bed', 'amb.gust': 'fx', 'spk.bird_finch': 'fx', 'spk.bird_robin': 'fx' };
+  const OWN_DB = { paper: -3, step: 0, bed: -3, fx: -3 };   // under 톡톡's (paper ~12 dB, steps ~24 dB below its effects)
+  const DAY_BIRDS = new Set(['amb.birds_day', 'spk.bird_finch', 'spk.bird_robin']);
+  // one thing, one sound (user: "동시에 나오는 곳은 조정해야지.. 문소리 같은건"): an effect of the pop-up's own is left out
+  // when 톡톡 has an effect within CLASH s of it, or one of the same kind (KIN: its file name) within KIN_S s
+  const CLASH = 0.3, KIN_S = 1.0, KIN = { 'wg.snore': /snore|sleepy/, 'wc.boing': /boing|bounce|spring/, 'ui.pop': /pop/, 'wg.pop': /pop/,
+    'wc.bubble': /bubble/, 'wolf.flop': /thud|flop|bonk|fall|plop/, 'build.brick': /brick|hammer|stone|thud/, 'house.brick_hold': /brick|hammer|stone|thud/,
+    'tn.squeak': /squeak|mouse/, 'rp.slide': /slide|whoosh|swish/, 'tn.rustle': /rustle|leaves/, 'amb.gust': /wind|gust|whoosh/,
+    'spk.bird_finch': /bird|chirp|swallow/, 'spk.bird_robin': /bird|chirp|swallow/ };
+  const ownKind = (id) => (manifest[id]?.bus === 'Music' ? null : OWN[id] || 'fx');
   const tl = buildTimeline(script, staging);
   const plan = [];                                       // every sound of the film: { url, key, t, dur, gain, bus, loop, stop, fadeIn, fadeOut, rate }
   for (const g of tl.segs) plan.push({ url: url(g.clip), key: g.clip, t: g.t0, dur: g.dur, gain: g.line.together ? 1 / Math.sqrt(g.line.segs.length) : 1, bus: 'Voice', seg: g });
   const picks = {};
   const D = {
-    script, timeline: tl, capture: CAPTURE, flags: Q, plan, log: [], speakers, tt, ownSounds: [], ttSteps: [],
+    script, timeline: tl, capture: CAPTURE, flags: Q, plan, log: [], speakers, tt, ownSounds: [], ttSteps: [], ttBirds: new Set(), night: new Set(tt?.night || []),
     /** The line with this id ('R02_walk:3'): { t0, t1, segs: [{ who, t0, t1, mouth }] }; D.S(key) the scene. */
     L: (id) => tl.byId[id] || (() => { throw new Error(`director: no line or scene "${id}" in the timeline`); })(),
     /** A time inside a line: at('R02_walk:3', 0.5) = halfway through; at(id, 's1') = the start of its 2nd seg; + offset. */
@@ -92,19 +103,36 @@ export async function createDirector({ base, staging = {}, speakers = {} }) {
     /** One effect from the sound library (sound/manifest.json) at time t. opts: gain_db (added to the catalog's), rate. */
     sound(id, t, { gain_db = 0, rate = 1, pick = null } = {}) {
       const m = manifest[id]; if (!m) throw new Error(`director: no sound "${id}" in sound/manifest.json (tools/native/copy_sounds.py)`);
-      // with 톡톡's sound (sound.json) the pop-up keeps only its own paper and footsteps, under it (user 2026-12-09:
-      // "네 넣어주게요"); a step inside a run of 톡톡's own footsteps is left out, so nobody walks twice
-      const own = tt ? OWN[id] : null;
-      if (tt && (!own || (own === 'step' && D.ttSteps.some(([a, b]) => t > a - 0.5 && t < b + 0.5)))) { D.ownSounds.push({ id, t }); return; }
+      // with 톡톡's sound (sound.json) the pop-up's own effects play under it (OWN above); a step inside a run of 톡톡's own
+      // footsteps is left out, so nobody walks twice; no day bird sings at night
+      const own = tt ? ownKind(id) : null;
+      if (tt && (!own || (own === 'step' && D.ttSteps.some(([a, b]) => t > a - 0.5 && t < b + 0.5)) || (DAY_BIRDS.has(id) && D.night.has(D.sceneAt(t)?.key))
+          || (own === 'fx' && plan.some((p) => p.tt && !p.loop && p.bus !== 'Music' && p.bus !== 'Voice' && (Math.abs(p.t - t) < CLASH || (KIN[id] && Math.abs(p.t - t) < KIN_S && KIN[id].test(p.key))))))) {
+        D.ownSounds.push({ id, t }); return;
+      }
       const i = pick ?? ((picks[id] = (picks[id] ?? -1) + 1) % m.files.length);
       plan.push({ url: new URL('sound/' + m.files[i], lib).href, key: 'sound/' + m.files[i], t, dur: m.dur[i] / rate, gain: dB(m.gain_db + gain_db + (own ? OWN_DB[own] : 0)), bus: m.bus === 'Ambience' ? 'Ambience' : m.bus === 'Music' ? 'Music' : 'SFX', rate });
     },
     /** A looping bed or a music track from t0 to t1, faded in and out. */
     loop(id, t0, t1, { gain_db = 0, fadeIn = 1.5, fadeOut = 2.0 } = {}) {
       const m = manifest[id]; if (!m) throw new Error(`director: no sound "${id}" in sound/manifest.json`);
-      if (tt) { D.ownSounds.push({ id, t: t0, t1 }); return; }
-      plan.push({ url: new URL('sound/' + m.files[0], lib).href, key: 'sound/' + m.files[0], t: t0, dur: t1 - t0, src: m.dur[0], gain: dB(m.gain_db + gain_db),
-        bus: m.bus === 'Music' ? 'Music' : 'Ambience', loop: true, stop: t1, fadeIn, fadeOut });
+      const push = (a, b, fi, fo, extra = 0) => plan.push({ url: new URL('sound/' + m.files[0], lib).href, key: 'sound/' + m.files[0], t: a, dur: b - a, src: m.dur[0],
+        gain: dB(m.gain_db + gain_db + extra), bus: m.bus === 'Music' ? 'Music' : 'Ambience', loop: true, stop: b, fadeIn: fi, fadeOut: fo });
+      if (!tt) { push(t0, t1, fadeIn, fadeOut); return; }
+      // with 톡톡's sound: the pop-up's own beds under it, its music never (two songs at once); its day birds stay out of
+      // night scenes and of scenes 톡톡's own birds already fill (cut at those scenes' edges, with short fades)
+      const own = ownKind(id);
+      if (!own) { D.ownSounds.push({ id, t: t0, t1 }); return; }
+      if (!DAY_BIRDS.has(id)) { push(t0, t1, fadeIn, fadeOut, OWN_DB[own] ?? OWN_DB.fx); return; }
+      let a = null, any = false;
+      for (const S of tl.scenes) {
+        const s0 = Math.max(t0, S.tIn), s1 = Math.min(t1, S.tOut); if (s1 <= s0) continue;
+        const ok = !D.night.has(S.key) && !D.ttBirds.has(S.key);
+        if (ok && a == null) a = s0;
+        if (!ok && a != null) { push(a, s0, a === t0 ? fadeIn : 1.5, 1.5, OWN_DB.bed); a = null; any = true; }
+      }
+      if (a != null) { push(a, t1, a === t0 ? fadeIn : 1.5, fadeOut, OWN_DB.bed); any = true; }
+      if (!any) D.ownSounds.push({ id, t: t0, t1 });
     },
     /** Who speaks at time t: { who, seg, line, level 0..1, open (the mouth) } or null. Narration counts (who 'nar'). */
     speaking(t) {
@@ -186,6 +214,13 @@ export async function createDirector({ base, staging = {}, speakers = {} }) {
     }
     if (lost) console.warn(`director: ${lost} 톡톡 sounds lost their line (script changed since tools/native/tt_sound.py)`);
     if (spilled) console.info(`director: ${spilled} 톡톡 sounds left out at the end of runs longer than their gap`);
+    // scenes that 톡톡's own birds or night crickets fill at least half of (the pop-up's day birds stay out: D.loop, D.sound)
+    for (const S of tl.scenes) {
+      const cover = (re) => plan.filter((p) => p.tt && p.loop && p.bus === 'Ambience' && re.test(p.key))
+        .reduce((v, p) => v + Math.max(0, Math.min(p.stop, S.tOut) - Math.max(p.t, S.tIn)), 0) >= 0.5 * (S.tOut - S.tIn);
+      if (cover(/birds_chirp|morning_birds/)) D.ttBirds.add(S.key);
+      if (cover(/night|cricket/)) D.night.add(S.key);
+    }
     // 톡톡's own footsteps (step_grass, tiptoe, a sneak): runs of them, so the pop-up's steps stay out (D.sound)
     for (const x of plan.filter((p) => p.tt && /step|tiptoe|sneak|footstep/.test(p.key)).map((p) => p.t).sort((a, b) => a - b)) {
       const w = D.ttSteps[D.ttSteps.length - 1]; if (w && x - w[1] < 1.0) w[1] = x; else D.ttSteps.push([x, x]);
@@ -391,6 +426,7 @@ export async function createDirector({ base, staging = {}, speakers = {} }) {
         items: plan.map((p) => ({ file: p.key.startsWith('sound/') ? p.key : `tales/${script.tale}/${p.key}`, t: +p.t.toFixed(3), dur: +p.dur.toFixed(3), gain: +p.gain.toFixed(4), bus: p.bus,
           loop: !!p.loop, src: p.src ?? null, stop: p.stop ?? null, fadeIn: p.fadeIn ?? 0, fadeOut: p.fadeOut ?? 0, rate: p.rate || 1,
           off: p.off || 0, cut: !!p.cut, env: p.env || null, tt: p.tt || null })) }),
+      ownLeft: () => D.ownSounds.map((o) => o.id),          // the pop-up's own sounds left out under 톡톡's (D.sound, D.loop)
       play, stop, get time() { return taleTime; }, get mode() { return mode; }, get playing() { return playing; }, get finished() { return !!D.finished; },
       ...(hooks.expose || {}), ready: false };
     $('startTitle').textContent = script.title;

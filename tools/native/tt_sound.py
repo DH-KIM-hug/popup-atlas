@@ -262,6 +262,50 @@ def main():
         else:
             unplayed[fn] += 1
 
+    # ---- a background under every scene (user 2026-12-13: "팝업 자체의 배경음도 넣어야할거같은데") ---------------------
+    # 톡톡 lays a place's bed (birds, crickets, waves, rain, a stream) under the first seconds of a scene only; here it goes
+    # on to the scene's end (unless 톡톡 changes the bed within the scene), 3 dB lower after 톡톡's own stop. Beds tied to an
+    # action (a pot boiling, a loom, footsteps in leaves) stop where 톡톡 stops them. A night scene (its lines say so, or
+    # 톡톡's bed there is a night one) without a bed of 톡톡's gets 톡톡's crickets. lib/director.js lays the pop-up's own
+    # beds (breeze, day birds) under the scenes left.
+    staged = [sc for sc in script['scenes'] if sc.get('staged', True)]
+    keys = [sc['key'] for sc in staged]
+    nxt = {k: (keys[i + 1] if i + 1 < len(keys) else None) for i, k in enumerate(keys)}
+    def scene_of(p):
+        if not isinstance(p, dict): return None
+        return p.get('scene') or (p['at'].split(':')[0] if p.get('at') else None)
+    PLACE = re.compile(r'birds_chirp|crickets_night|waves|rain_|stream_|winter_wind|seagull|waterfall|bubbles|snow_wind')
+    # night: the scene is named so, or its first line sets it (밤이 되자, 한밤중, 달빛 아래), or its second says it is dark
+    NIGHT = re.compile(r'(한|깊은|그날|오늘|어느|온) ?밤|(?<!낮과 )밤(에|이(?! 지나)|중|하늘|마다|길|늦게)|캄캄|깜깜|어둑|달빛|별빛|자정')
+    DARK = re.compile(r'캄캄|깜깜|밤이 되|밤이 깊|한밤중')
+    night = {sc['key'] for sc in staged if 'night' in sc['key'].lower() or (sc['lines'] and NIGHT.search(sc['lines'][0]['text']))
+             or (len(sc['lines']) > 1 and DARK.search(sc['lines'][1]['text']))}
+    beds = [it for it in items if it.get('loop') and it['bus'] == 'Ambience']
+    bedded, lengthened = set(), 0
+    for it in beds:
+        k = scene_of(it['from'])
+        if k not in nxt: continue
+        bedded.add(k)
+        if any(o is not it and scene_of(o['from']) == k and (o.get('tt') or 0) > (it.get('tt') or 0) for o in beds): continue
+        if re.search(r'night|cricket', it['file']): night.add(k)   # (a bed 톡톡 changes in the scene keeps its own stop)
+        if not PLACE.search(it['file']) or it.get('to') is None or scene_of(it['to']) != k: continue
+        it['toTT'] = it['to']
+        it['to'] = {'scene': nxt[k], 'off': -0.2} if nxt[k] else None
+        it['env'] = (it.get('env') or []) + [[it['toTT'], round(it['gain'] * 0.71, 4), 3.0]]
+        it['fadeOut'] = max(it.get('fadeOut') or 0, 1.5)
+        lengthened += 1
+    added = []
+    WINTER = re.compile(r'겨울|크리스마스|성탄|눈사람|썰매|함박눈|눈송이|눈이 (펑펑|소복|내리|쌓|하얗)|산타')
+    wintry = sum(1 for sc in staged if any(WINTER.search(L['text']) for L in sc['lines'])) >= 2   # no crickets in snow
+    for k in keys:
+        if k in night and k not in bedded and not wintry:
+            f, ln = file_of('sfx/crickets_night_1', False)
+            if f:
+                items.append({'file': f, 'bus': 'Ambience', 'gain': 0.2, 'loop': True, 'src': ln, 'from': {'scene': k, 'off': 1.0},
+                              'to': {'scene': nxt[k], 'off': -0.2} if nxt[k] else None, 'fadeIn': 2.5, 'fadeOut': 1.5, 'env': [],
+                              'tt': None, 'why': 'bed night (added: no bed in 톡톡)'})
+                added.append(k)
+
     # ---- the same file twice at one instant (two code paths in 톡톡 asking for one thud) is one sound, not twice as loud --
     kept, merged = [], 0
     for it in items:
@@ -270,6 +314,91 @@ def main():
             merged += 1; continue
         kept.append(it)
     items = kept
+
+    # ---- a sound the narrator names is heard (user 2026-12-13: "부엉이 부엉부엉 울때 ... 부엉이 소리가 들린다던지 그런게
+    # 하나도 없네?") ------------------------------------------------------------------------------------------------------
+    # A narrator seg that says a sound (부엉부엉, 멍멍, 꼬끼오, 댕댕, 첨벙 ...) gets it, from 톡톡's files, next to the word
+    # and without stopping the story (user: "쉬지 않고 겹치게"): just after the seg, running on under the next line, or,
+    # when the word opens the seg, from the gap before it on into the voice. A matching sound of 톡톡's already in that gap
+    # is enough; one 톡톡 starts with the narration, where the voice hides it, is moved there instead of adding a second.
+    WORDS = [   # the word, what counts as its sound (file name), the file added (None: chosen below), its gain, a bed will do
+        (r'부엉\s?부엉|부엉~', r'owl', 'animals/owl', 0.9, False),
+        (r'꼬끼오|꼬꼬댁', r'rooster', 'animals/rooster', 0.9, False),
+        (r'멍멍|왈왈|컹컹', r'animals/dog', 'animals/dog', 0.8, False),
+        (r'야옹|냐옹', r'animals/cat|/cat_', 'animals/cat', 0.8, False),
+        (r'음매|음메', r'cow', 'animals/cow', 0.8, False),
+        (r'꿀꿀', r'animals/pig', 'animals/pig', 0.8, False),
+        (r'개굴', r'frog', 'animals/frog', 0.75, False),
+        (r'히힝|히잉', r'donkey|horse_neigh', None, 0.8, False),
+        (r'매애|메에', r'sheep|goat', 'animals/sheep', 0.8, False),
+        (r'꽥', r'duck', 'animals/duck', 0.8, False),
+        (r'어흥', r'tiger|roar', 'animals/tiger', 0.8, False),
+        (r'짹짹|지지배배', r'chirp|birds|swallow|sparrow', None, 0.45, False),
+        (r'댕댕|댕—|댕~|뎅', r'bell|beomjong|gong|clock', None, 0.5, False),
+        (r'딸랑', r'bell|jingle|rattle', 'sfx/el_jingle', 0.5, False),
+        (r'드르렁|쿨쿨', r'snore|sleepy', 'sfx/el_snore', 0.45, False),
+        (r'풍덩|첨벙', r'splash|plop', 'sfx/splash', 0.7, False),
+        (r'휘잉|휘이|바람이 쌩쌩|바람이 쏴아', r'wind|gust', 'sfx/wind_gust', 0.6, True),
+        (r'똑똑 두드', r'knock|tap', 'sfx/knock', 0.7, False),
+    ]
+    CUT = 2.2                                           # a long sound (a rooster, a bell) plays this long, fading
+    def rel(it, lid, j, d):
+        """Where a one-shot sits against seg j of line lid: in the gap before it ('pre') or after it ('post'), or starting
+        while its voice plays ('under', hidden by it); None: elsewhere."""
+        p = it.get('at') or {}
+        if p.get('at') == lid and p.get('k') == f's{j}':
+            off = p.get('off', 0)
+            return 'pre' if off < -0.3 else ('under' if off <= d - 0.2 else 'post')
+        if p.get('at') == lid and p.get('k') == f'e{j}':
+            off = p.get('off', 0)
+            return 'post' if off >= -0.2 else ('under' if off > -d else None)
+        if p.get('lo') == [lid, f'e{j}']: return 'post'
+        if p.get('hi') == [lid, f's{j}']: return 'pre'
+        return None
+    want = {}
+    for sc in staged:
+        for li, L in enumerate(sc['lines']):
+            for j, g in enumerate(L['segs']):
+                if g.get('who') != 'nar': continue
+                text = g.get('text') or ''
+                found = sorted([(m.start(), m.end(), row, m.group(0)) for row in WORDS for m in [re.search(row[0], text)] if m], key=lambda x: x[0])
+                end = -99
+                for a0, a1, row, word in found:   # a word early in the seg goes before it, else after; a run (히힝! 멍멍! 야옹!) together
+                    side = 'pre' if a0 < 0.34 * max(1, len(text)) or (want.get((L['id'], j, 'pre')) and a0 - end <= 15) else 'post'
+                    want.setdefault((L['id'], j, side), (sc, li, L, g, []))[4].append((a0, row, word)); end = a1
+    wrep, wlog = collections.Counter(), []
+    names = ' '.join(it['file'] for it in items)
+    for (lid, j, side), (sc, li, L, g, found) in want.items():
+        d, group = g['dur'], []
+        for _, (rx_word, rx_match, add, gain, bed_ok), word in found:
+            match = [it for it in items if not it.get('loop') and re.search(rx_match, it['file'])]
+            if any(rel(it, lid, j, d) in ('pre', 'post') for it in match) or \
+               (bed_ok and any(it.get('loop') and re.search(rx_match, it['file']) and scene_of(it['from']) == sc['key'] for it in items)):
+                wrep['there already'] += 1; continue
+            movers = [it for it in match if rel(it, lid, j, d) == 'under' and it not in group]
+            if movers:
+                for it in movers:
+                    it['gain'] = round(max(it['gain'], gain), 4); it['why'] += ' (moved: from under the narration to the word)'
+                group += movers; wrep['moved'] += len(movers); wlog.append(f'{lid} {word}: moved {len(movers)} {side}'); continue
+            if add is None:
+                if '히힝' in rx_word: add = 'animals/donkey' if 'donkey' in names else 'sfx/horse_neigh_1'
+                elif '뎅' in rx_word: add = 'sfx/el_clock_midnight' if '시계' in L['text'] else 'sfx/church_bell_1'
+                elif re.search(r'새들|새소리|지저귀', L['text']): add = 'sfx/el_nc_morning_birds'
+                else: add, gain = 'sfx/el_swallow_chirp', 0.6
+            f, ln = file_of(add, add.startswith('animals/'))
+            if not f: unplayed['missing file ' + add] += 1; continue
+            it = {'file': f, 'bus': 'SFX', 'gain': gain, 'len': ln, 'pk': peak_of(os.path.join(src, 'sounds', f[3:])), 'tt': None, 'why': f'word {word} (added)'}
+            items.append(it); group.append(it); wrep['added'] += 1; wlog.append(f'{lid} {word}: +{f[3:]} {side}')
+        if not group: continue
+        for it in group:
+            full = it.get('dur') or (it['len'] - (it.get('off') or 0))
+            if full > CUT: it['dur'], it['fadeOut'] = CUT, 0.5
+        for it in group:
+            if side == 'post': it['at'] = {'at': lid, 'k': f'e{j}', 'off': 0.15}
+            else:
+                it['at'] = {'at': lid, 'k': f's{j}', 'off': -0.6}
+                prev = [lid, f'e{j - 1}'] if j > 0 else ([sc['lines'][li - 1]['id'], f"e{len(sc['lines'][li - 1]['segs']) - 1}"] if li > 0 else None)
+                if prev: it['at'].update(lo=prev, hi=[lid, f's{j}'], frac=0.2)   # a short gap: just after the voice before it
 
     # ---- copy the files, write sound.json --------------------------------------------------------------------------------
     dst = os.path.join(NATIVE, 'sound', 'tt')
@@ -281,7 +410,7 @@ def main():
     if os.path.isfile(cr): shutil.copyfile(cr, os.path.join(dst, 'CREDITS.md'))
     out = {'tale': a.tale, 'source': '톡톡 동화극장 읽어 주기 (tools/native/tt_capture.py, tools/native/tt_sound.py)',
            'captured': trace.get('captured'), 'made': datetime.datetime.now().isoformat(timespec='seconds'),
-           'duck': {'Music': -6.9, 'Ambience': -6.9}, 'items': items}
+           'duck': {'Music': -6.9, 'Ambience': -6.9}, 'night': sorted(night, key=keys.index), 'items': items}
     path = os.path.join(NATIVE, 'tales', a.tale, 'sound.json')
     with open(path, 'w', encoding='utf-8') as fh:
         fh.write('{\n' + ',\n'.join(f' {json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}' for k, v in out.items() if k != 'items'))
@@ -293,7 +422,9 @@ def main():
     rep = {'tale': a.tale, 'voiceClips': {'tt': len(tt), 'tale': len(segs), 'matched': found}, 'lines': {'tale': len(lines), 'matched': len(lines_hit)},
            'items': collections.Counter(it['why'].split(' ')[0] for it in items), 'files': len(files),
            'kb': round(sum(os.path.getsize(os.path.join(src, 'sounds', r)) for r in files) / 1024),
-           'dropped (in cut lines)': dict(dropped), 'merged (one sound twice at once)': merged, 'unplayed': dict(unplayed), 'notLoadedIn톡톡': dict(notloaded), 'out': path}
+           'dropped (in cut lines)': dict(dropped), 'merged (one sound twice at once)': merged,
+           'beds': {'lengthened': lengthened, 'night scenes': sorted(night, key=keys.index), 'night beds added': added},
+           'words': {**wrep, 'log': wlog}, 'unplayed': dict(unplayed), 'notLoadedIn톡톡': dict(notloaded), 'out': path}
     print(json.dumps(rep, ensure_ascii=False))
     return 0 if lines and len(lines_hit) >= 0.9 * len(lines) else 1   # a chorus line is one 톡톡 play but a seg per voice here
 

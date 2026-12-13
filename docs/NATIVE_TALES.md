@@ -128,6 +128,25 @@ The user expects every tale's lines, music and effects to be 톡톡 동화극장
   effects starting within 0.12 s of each other whose file peaks (`pk`) times gains sum past 1 are turned down
   together, so no tale clips (`mix_audio.py` peak, 2026-12-09: highest -0.3 dBFS, 30 tales). Tales that pick a round at random in 톡톡
   (byeoljubu, red_hen, witch_candy) are captured with the round the tale stages (`--mix`).
+- Beds (user 2026-12-13: "팝업 자체의 배경음도 넣어야할거같은데"): 톡톡 lays a place's bed (birds, crickets, waves, rain,
+  a stream, winter wind) under a scene's first seconds only; `tt_sound.py` runs it on to the scene's end, 3 dB lower
+  after 톡톡's own stop, unless 톡톡 changes the bed within the scene. Beds tied to an action (a pot, a loom, steps in
+  leaves) keep 톡톡's stop. A night scene (its key says night, its first line sets the night, its second says it is
+  dark, or 톡톡's last bed there is crickets) without a bed of 톡톡's gets 톡톡's crickets, except in a wintry tale
+  (two or more scenes with snow, winter or Christmas). `sound.json` lists the night scenes (`night`).
+- Sounds the narration names (user 2026-12-13: "부엉이 부엉부엉 울때 ... 부엉이 소리가 들린다던지 그런게 하나도 없네?"):
+  a narrator seg that says 부엉부엉, 꼬끼오, 멍멍, 야옹, 꿀꿀, 개굴, 히힝, 꽥, 어흥, 짹짹, 댕댕 / 뎅, 딸랑, 드르렁 / 쿨쿨,
+  풍덩 / 첨벙, 휘잉 (wind) or 똑똑 두드 gets that sound from 톡톡's files next to the word, without stopping the story
+  (user: "쉬지 않고 겹치게"): 0.15 s after the seg, running on under the next line, or, when the word opens the seg,
+  0.6 s before it (squeezed into a shorter gap). A matching 톡톡 sound already in the gap before or after is enough;
+  one 톡톡 starts together with the narration (where the voice hides it: bremen's and hansel's owls) is moved there.
+  Long files (a rooster, a bell) play 2.2 s and fade. No 톡톡 file for a magpie's 까악, so none is added.
+- The pop-up's own sounds (user 2026-12-13: "효과음 좀 섞여도되지 않나..?", "동시에 나오는 곳은 조정해야지.. 문소리
+  같은건 그런데 나머진 다 넣어줘"): with a `sound.json` the tale's own `D.sound` / `D.loop` calls play too, 3 dB down
+  (steps 0 dB), except its music (two songs at once). An own effect is left out where 톡톡 has an effect within 0.3 s
+  of it, or one of the same kind (its file name: snore, pop, thud, wind ...) within 1 s: one thing, one sound. Its
+  footsteps stay out of runs of 톡톡's own steps; its day birds stay out of night scenes and of scenes 톡톡's birds
+  fill. `window.__tale.ownLeft()` lists what was left out; `?ownsound` plays the tale's own sounds only.
 
 ## On the shelf
 
@@ -174,10 +193,9 @@ still looks off and the sounds it wished for; the common ones:
 - Some narration lines frame the place, not the person they name; a few heads are cut by the frame edge on lines
   where that person is not speaking (check_lines only checks speakers).
 - Doors in some sets are printed, so people appear at them; between sets some characters jump instead of walking.
-- With a `sound.json` a tale plays 톡톡's music and effects and, of its own 26-id manifest, only the pop-up's paper
-  (flap_up, fold_down, pat, paper_rustle; 3 dB down) and footsteps (foot.pig.grass, tiptoe, scurry), about 12 and 24 dB
-  under 톡톡's effects; a step inside a run of 톡톡's own footsteps is left out (user 2026-12-09: "네 넣어주게요").
-  `?ownsound` plays the tale's own sounds only, as before 톡톡's.
+- With a `sound.json` a tale plays 톡톡's music and effects and, under them, its own sounds but its music (see "Sound
+  and lines from 톡톡"; paper about 12 dB and steps about 24 dB below 톡톡's effects). `?ownsound` plays the tale's own
+  sounds only, as before 톡톡's.
 - lib/camera.js: a shot aimed at a character keeps following it after the next shot starts, so a character parked
   off stage pulls the lens (princess_pea worked round it in its staging). Worth fixing in lib.
 - Alternate versions in 톡톡 (byeoljubu's three doors, red_hen's three dishes) keep one version.
