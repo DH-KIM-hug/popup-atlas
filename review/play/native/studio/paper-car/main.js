@@ -1,6 +1,6 @@
 import {boot} from './stock.js?v=toy1'
 import {createDirector} from '../../lib/director.js'
-import {makeFilm} from './film.js?v=toy1'
+import {makeFilm} from './film.js?v=fern2'
 const el=id=>document.getElementById(id)
 const base=new URL('../../tales/red_car/tale.js',import.meta.url)
 const source=await (await fetch(new URL('script.json',base))).json()
@@ -73,10 +73,15 @@ window.addEventListener('keydown',e=>{
   }
 })
 if(!D.capture){
-  let last=0
+  let last=null
   function idle(now){
     if(!poster)return
-    if(now-last>50){coverAt+=1/19;clock.step(0);last=now}
+    if(last===null||!window.__tale?.ready)last=now
+    if(now-last>=1000/65){
+      coverAt+=Math.min(.066,(now-last)/1000)
+      clock.step(0)
+      last=now
+    }
     requestAnimationFrame(idle)
   }
   requestAnimationFrame(idle)

@@ -3,7 +3,7 @@
 import * as T from 'three'
 import {paperKit} from './paper.js'
 
-export function outfit(H,rig,{sleeve,cuff,skin,hose,leather,sole,trim,boots=false}){
+export function outfit(H,rig,{sleeve,cuff,skin,hose,leather,sole,trim,boots=false,shortSleeve=false}){
   const kit=paperKit(H,{T:.016,ppu:184,depth:.18})
   function wrap(parent,name,tint,rings){
     return kit.tube(name,rings,{parent,tint,capTop:true,capBottom:true})
@@ -12,7 +12,17 @@ export function outfit(H,rig,{sleeve,cuff,skin,hose,leather,sole,trim,boots=fals
   for(const limb of rig.limbs){
     const {leg,foot}=limb
     const c=leg.upper,d=leg.lower
-    sleeves(kit,limb,{sleeve,cuff,skin})
+    if(shortSleeve){
+      // The bare forearm narrows into the wrist without a shirt cuff. A
+      // narrow return on each cut keeps it visible as it turns edge-on.
+      const {arm}=limb,a=arm.upper,b=arm.lower
+      wrap(arm.base,'upper arm',skin,[[-a-.042,.043,.028,.015],[-a,.067,.042,.021],[-.103,.073,.054,.024]])
+      wrap(arm.base,'short sleeve',sleeve,[[-.177,.105,.083,.034],[.01,.102,.082,.036],[.061,.06,.054,.024]])
+      wrap(arm.base,'hem',cuff,[[-.184,.107,.086,.037],[-.162,.106,.086,.036]])
+      wrap(arm.joint,'forearm',skin,[[-b-.019,.046,.033,.015],[-b+.061,.055,.038,.016],
+        [-.061,.072,.046,.019],[.006,.067,.044,.019],[.043,.046,.028,.014]])
+    }
+    sleeves(kit,limb,{sleeve,cuff,skin,shortSleeve})
     wrap(leg.base,'thigh',hose,[round(-c-.043,.048),round(-c,.068),round(.03,.085)])
     wrap(leg.joint,'stocking',hose,[round(-d-.044,.05),round(-.094,.062),round(.013,.067),round(.046,.046)])
     const h=rig.measure.ankle
@@ -82,7 +92,7 @@ const patterns={
   point:[[-45,62],[44,62],[62,11],[59,-36],[30,-54],[-6,-47],[-20,-124],[-49,-123],[-54,-29],[-80,-12],[-77,9]]
 }
 
-function sleeves(kit,l,{sleeve,cuff,skin}){
+function sleeves(kit,l,{sleeve,cuff,skin,shortSleeve}){
   const {arm,hand,s}=l,a=arm.upper,b=arm.lower
   const ink='#814120',light='#fff1ca'
   function part(parent,name,color,path,detail,offset={}){
@@ -92,25 +102,27 @@ function sleeves(kit,l,{sleeve,cuff,skin}){
     card.scale.x=s
     return card
   }
-  const upper=[[-.061,.053],[.005,.072],[.082,.037],[.101,-.063],
-    [.072,-a-.015],[.039,-a-.054],[-.038,-a-.051],[-.069,-a+.007],[-.089,-.078]]
-  const lower=[[-.06,.036],[.005,.059],[.063,.031],[.068,-.047],[.054,-b+.024],[-.056,-b+.023],[-.073,-.043]]
-  part(arm.base,'sleeve',sleeve,upper,g=>{
-    stroke(g,'#78412748',.014,[.071,-.05],[.026,-.126],[.051,-.19])
-    stroke(g,'#fff1ca88',.009,[-.047,.014],[-.057,-.06],[-.034,-.169])
-    stroke(g,'#7a3a1838',.017,[-.081,-.173],[.076,-.195])
-  })
-  part(arm.base,'shoulder pleat',sleeve,[[.023,.054],[.104,.012],[.115,-.055],[.065,-.201],[.04,-.127],[.069,-.035]],null,
-    {ry:.68*s,z:.028,thick:.022})
-  part(arm.joint,'elbow',sleeve,lower,g=>{
-    stroke(g,'#8345235c',.011,[-.054,-.006],[-.027,-.046],[.042,-.063])
-    stroke(g,'#fff1ca91',.009,[-.051,-.082],[-.042,-.161])
-  },{z:.014,thick:.035})
-  part(arm.joint,'cuff',cuff,[[-.076,-b+.099],[.072,-b+.086],[.078,-b+.027],
-    [.046,-b+.013],[.018,-b+.025],[0,-b+.012],[-.025,-b+.024],[-.052,-b+.015],[-.073,-b+.031]],g=>{
-    stroke(g,ink,.007,[-.079,-b+.084],[.077,-b+.071])
-    stroke(g,light,.011,[-.071,-b+.053],[.072,-b+.042])
-  },{z:.018,thick:.046})
+  if(!shortSleeve){
+    const upper=[[-.061,.053],[.005,.072],[.082,.037],[.101,-.063],
+      [.072,-a-.015],[.039,-a-.054],[-.038,-a-.051],[-.069,-a+.007],[-.089,-.078]]
+    const lower=[[-.06,.036],[.005,.059],[.063,.031],[.068,-.047],[.054,-b+.024],[-.056,-b+.023],[-.073,-.043]]
+    part(arm.base,'sleeve',sleeve,upper,g=>{
+      stroke(g,'#78412748',.014,[.071,-.05],[.026,-.126],[.051,-.19])
+      stroke(g,'#fff1ca88',.009,[-.047,.014],[-.057,-.06],[-.034,-.169])
+      stroke(g,'#7a3a1838',.017,[-.081,-.173],[.076,-.195])
+    })
+    part(arm.base,'shoulder pleat',sleeve,[[.023,.054],[.104,.012],[.115,-.055],[.065,-.201],[.04,-.127],[.069,-.035]],null,
+      {ry:.68*s,z:.028,thick:.022})
+    part(arm.joint,'elbow',sleeve,lower,g=>{
+      stroke(g,'#8345235c',.011,[-.054,-.006],[-.027,-.046],[.042,-.063])
+      stroke(g,'#fff1ca91',.009,[-.051,-.082],[-.042,-.161])
+    },{z:.014,thick:.035})
+    part(arm.joint,'cuff',cuff,[[-.076,-b+.099],[.072,-b+.086],[.078,-b+.027],
+      [.046,-b+.013],[.018,-b+.025],[0,-b+.012],[-.025,-b+.024],[-.052,-b+.015],[-.073,-b+.031]],g=>{
+      stroke(g,ink,.007,[-.079,-b+.084],[.077,-b+.071])
+      stroke(g,light,.011,[-.071,-b+.053],[.072,-b+.042])
+    },{z:.018,thick:.046})
+  }
 
   // The grip stays at the solved wrist. Alternate hand cuts revolve on
   // a second pin, so a prop never inherits the waving or pointing gesture.
@@ -133,10 +145,14 @@ function sleeves(kit,l,{sleeve,cuff,skin}){
   const thumb=part(wrist,'folded thumb',skin,[[-.066,.034],[-.043,.049],[.02,.016],[.032,-.011],
     [.017,-.026],[-.041,-.008],[-.065,.004]],null,{z:.043,thick:.021})
   const delta=new T.Vector3()
-  l.gesture={wrist,cards,thumb,show(kind,wave=0){
+  l.gesture={wrist,cards,thumb,show(kind,wave=0,angle){
     for(const [name,card] of Object.entries(cards))card.visible=name===kind
     const hold=kind==='hold'||kind==='promise'
     thumb.visible=hold
+    if(angle!==undefined){
+      wrist.rotation.set(.035,-s*.092,angle,'YXZ')
+      return
+    }
     const elbow=hand.worldToLocal(arm.joint.getWorldPosition(delta))
     const drift=T.MathUtils.clamp(-elbow.x*2.3,-.51,.51)
     const lift=T.MathUtils.smoothstep(l.target.y,.77,1.26)

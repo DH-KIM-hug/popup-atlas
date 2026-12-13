@@ -1,7 +1,7 @@
 import {T,V,pi,tau,sin,cos,mix,ease,group,cut,soft,board,disk,rect,oval,navy,cream,ink,wood,gold,sides} from './stock.js?v=toy1'
 import {motor} from './motor.js?v=toy1'
-import {town} from './town.js?v=toy1'
-import {boy,butterfly,doll} from './cast.js?v=toy1'
+import {town} from './town.js?v=fern2'
+import {boy,butterfly,doll} from './cast.js?v=fern2'
 export function makeFilm(H,tl){
   const {camera,scene}=H
   const kid=boy(H),fly=butterfly(scene),friends=[0,1,2,3].map(i=>doll(scene,i))
@@ -15,7 +15,10 @@ export function makeFilm(H,tl){
     const cover=coverAt!==undefined
     if(cover)t=coverAt
     kid.root.rotation.set(0,0,0)
-    const chapter=cover?0:tl.scenes.find(s=>t<s.tOut)?.index??10
+    // Leave the garden on screen through "이현이가 떠난 자리에" so
+    // the change to toy scale follows a beat with the car alone.
+    const gardenEnd=tl.scenes[2].lines[1].t0-.541
+    const chapter=cover?0:tl.scenes.find(s=>t<(s.index===1?gardenEnd:s.tOut))?.index??10
     const sc=tl.scenes[chapter],age=cover?3:t-(chapter?sc.tIn:0)
     const at=n=>sc.lines[n-1].t0,end=n=>sc.lines[n-1].t1
     const E=(a,b)=>ease(t,a,b)
@@ -72,11 +75,19 @@ export function makeFilm(H,tl){
     }
     const gate=chapter===2?E(at(5),at(5)+1.963):0
     const wet=chapter===4?pulse(at(4)+1,end(5),.682):0
-    set.show(chapter,age,t,{open:gate,water:wet,out:chapter===4?E(at(5)+.661,end(5)-.662):0})
+    const release=chapter===1?at(5)+2.29:Infinity
+    set.show(chapter,age,t,{afterDrop:t-release-.553,cover,open:gate,water:wet,out:chapter===4?E(at(5)+.661,end(5)-.662):0})
     if(cover){
       const portrait=camera.aspect<1.1
-      kid.pose(t,{x:portrait?-.261:-.814,yaw:.272,nod:.092+.092*cos(t),tilt:-.048,
-        hands:[[-.374,1.243+.147*sin(t*4),.193],[.253,.946,.347]],grips:[0,1]},null)
+      const phase=t%7.6
+      const gesture=(a,b,c,d)=>ease(phase,a,b)*ease(phase,d,c)
+      const attend=gesture(.11,.54,3.37,4.28)
+      const wave=q=>.365*sin((q-1.104)*tau/.934)*ease(q,.892,1.288)*ease(q,3.142,2.58)
+      const lift=gesture(.431,1.109,2.991,3.868),bend=gesture(.55,1.211,3.047,3.767)
+      const hello={lift,bend,sweep:wave(phase),follow:.71*(wave(phase-.088)-wave(phase))}
+      kid.pose(t,{x:portrait?-.182:-.786,yaw:.124,nod:.132-.189*attend+.026*cos(3*t),
+        look:.126-.127*attend,tilt:-.023-.077*attend,roll:.024*lift,hello,grin:attend>.92,
+        hands:[null,[.299,.895+.042*attend,.342]],grips:[0,1],fingers:[bend>.36?'open':'rest']},null)
       hold(kid.hand(1),.245)
       cam(portrait?.073:.068,portrait?1.044:1.081,0,portrait?3.427:5.367,.072,.226)
     }else if(chapter===0){
@@ -94,29 +105,62 @@ export function makeFilm(H,tl){
       car('red',mix(x,grip.x,up),mix(z,grip.z+.057,up),roll,scale,{y:mix(.012,grip.y-.021,up)})
       cam(.077,1.079,0,5.987,.073,.295)
     }else if(chapter===1){
-      const drop=at(5)+.623
-      const run=q=>mix(-2.221,1.689,ease(q,at(4)-.124,at(5)+3.713))
-      const face=q=>.358+.949*ease(q,at(3),at(4)+.41)-1.786*ease(q,at(7),at(7)+2)
-      function chase(q){
-        const x=run(q)
-        const gone=ease(q,drop,drop+.267),sad=ease(q,at(8)-.894,at(8)+1.221)
-        kid.pose(q,{...stride(x,-2.221,3.91,face,at(4)-.124,at(5)+3.713),yaw:face(q),
-          nod:-.177+.532*ease(q,at(7),at(7)+1.54),look:-.275*ease(q,at(7),at(7)+1.06)+.46*sin(q*3.28)*pulse(at(7),at(8)),
-          sad,point:q>at(3)&&q<at(4)?0:null,tilt:.079*sin(q*2),
-          hands:[[-.292,1.374,.362],[.277,.912,.296]],weights:[pulse(at(3),at(4)+1.3),1-gone],
-          grips:[0,1-gone]},sp)
+      // The word 톡 comes after "빨간 자동차를" in the recorded line.
+      // Stop first to watch the butterfly, then run past the flower bed.
+      const drop=release
+      const a=at(4)-.073,b=a+2.89,c=drop-1.042,d=drop+3.24
+      const e=at(7)+3.15,f=e+1.373,exit=end(9)+.127
+      const face=q=>.389+.946*ease(q,at(3)-.482,a+.17)-.411*ease(q,b,b+.713)
+        +.56*ease(q,c-.732,c+.181)-1.298*ease(q,at(7)-.551,at(7)+.301)
+        +.518*ease(q,at(7)+1.135,at(7)+1.886)-1.692*ease(q,e-.942,e+.012)
+        +.698*ease(q,f,f+.827)+1.64*ease(q,exit-.683,exit+.473)
+      const run=(q,start,stop,x,X)=>stride(mix(x,X,ease(q,start,stop)),x,X-x,face,start,stop)
+      const chase=q=>{
+        const step=q<c?run(q,a,b,-2.369,-.973):q<e?run(q,c,d,-.973,2.371):
+          q<exit?run(q,e,f,2.371,1.657):run(q,exit,exit+3.364,1.657,5.024)
+        const cue=(start,stop,w=.48)=>ease(q,start,start+w)*ease(q,stop,stop-w)
+        const point=cue(at(3)-.48,a+.629,.614)
+        const carry=1-ease(q,drop-.117,drop+.429)
+        const glance=cue(at(7)-.426,at(7)+1.92,.531)
+        const peek=cue(f-.125,at(8)+.621,.638)
+        const wipe=cue(at(8)+1.18,at(9)+.123,.672)
+        const sad=ease(q,at(8)-.351,at(8)+1.246)*(1-.64*ease(q,exit,exit+.871))
+        const lost=ease(q,at(7)-.26,at(7)+.391)
+        const reach=cue(b-.681,c+.042,.59)
+        const free=1-ease(q,drop,drop+.154)
+        const left=wipe?[-.233+.045*sin(q*6),1.397+.04*sin(q*6),.306]:
+          glance?[-.394,1.059,.369]:[-.303,.922+.036*cos(q*3.32),.315]
+        const right=point?[.656,1.312,.244]:[.478,1.233,.424]
+        const toward=.311+.16*reach-.257*ease(q,a,a+.396)-.791*glance+.295*cue(at(7)+1,at(7)+2.85)-.536*cue(e-.671,at(8)+.63)
+        kid.pose(q,{...step,yaw:face(q),look:mix(toward,-.193+.146*cos(q*2),sad),
+          nod:-.149+.38*lost+.151*glance+.061*peek-.136*wipe-.11*ease(q,at(9),at(9)+.58),
+          lean:.247*peek,down:.093*peek,tilt:.064*cos(q*2.184)+.113*glance,
+          hands:[left,right],weights:[Math.max(carry,glance,wipe),Math.max(point,reach)],
+          grips:[free,0],fingers:[free>.31?'hold':wipe>.34?'hold':glance>.31||q<drop+.48?'open':'rest',
+            point>.47?'point':reach>.28?'open':'rest'],
+          wrist:[-2.643*wipe-1.873*glance,2.033*point+1.478*reach],sad,
+          surprised:glance>.53,grin:point>.396||reach>.53},sp)
       }
+      // Sample the release pose analytically, including when scrubbing backwards.
+      // The vehicle rolls into a pocket between two banks of leaves.
       let grip
-      if(t>=drop){chase(drop);grip=kid.hand(1)}
-      chase(t)
-      if(!grip)hold(kid.hand(1))
+      if(t>=drop){chase(drop);grip=kid.hand(0)}
+      if(t<exit+3.364)chase(t)
+      else kid.root.visible=false
+      if(!grip)hold(kid.hand(0))
       else{
-        const f=Math.min(1,(t-drop)/.491),bounce=lift(drop+.491,.049),roll=.221*E(drop+.491,drop+1.144)
-        car('red',grip.x-roll,grip.z+.057+.396*f,-roll,.221,{y:mix(grip.y-.028,.008,f*f)+bounce})
+        const air=.444,dt=t-drop,u=Math.min(1,dt/air)
+        const landing=drop+air,coast=Math.min(1,Math.max(0,(t-landing)/.724))
+        const bounce=Math.min(1,Math.max(0,(t-landing)/.167))
+        const dx=.186*u+.152*(1-(1-coast)**2)
+        car('red',grip.x+dx,grip.z+.057+.294*u,dx,.221,{
+          y:mix(grip.y-.028,.008,u*u)+.238*bounce*(1-bounce),
+          pitch:-.411*sin(pi*u)+.117*sin(pi*bounce)})
       }
-      const wing=E(at(4),at(5)+.698),escape=E(at(6),at(7))
-      fly.fly(t,-.822+3.297*wing+2.659*escape+.237*sin(t*2),1.725+.215*cos(t*2.97)+2.97*escape,-.059+.139*sin(t*3))
-      cam(.164,1.066,0,7.182,.066,.237)
+      const wing=E(a,b),dash=E(c-.265,d-.681),escape=E(at(6),at(7))
+      if(t<at(7))fly.fly(t,-.938+1.042*wing+2.827*dash+2.556*escape+.195*sin(t*2.216),
+        1.755+.162*cos(t*2.97)-.418*E(b-.623,b+1)*(1-dash)+2.37*escape,-.149+.146*sin(t*3))
+      cam(.031,1.011,0,7.493,.024,.239)
     }else if(chapter===2){
       const start=drift(at(2)+1.698,at(4)+2,-2.761,-.536)
       const x=start+drift(at(6),sc.tOut,0,6.18)
@@ -228,6 +272,7 @@ export function makeFilm(H,tl){
       }
       cam(.003,.957,0,5.511,.109,.271)
     }
+    return chapter
   }
-  return {render,kid,cars}
+  return {render,kid,cars,hide:set.hide}
 }

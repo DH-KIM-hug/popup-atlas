@@ -57,7 +57,8 @@ function room(p){
     r(wood,-.033,0,.066,1.799);r(wood,-1,.886,2,.061)
   })
   const up=fold(p,wall,0,0,-1.745)
-  bookcase(p)
+  const shelf=group(p)
+  bookcase(shelf)
   const bed=group(p,.967,0,-.273)
   for(const s of sides){
     block(bed,s*1.15,0,0,.108,s<0?.73:1.164,1.048,wood)
@@ -82,7 +83,8 @@ function room(p){
   for(const i of [-1,0,1])board(garage,i*.659,0,0,.513,.916,wood).rotation.y=pi/2
   for(const i of [0,1,2])block(garage,0,.445*i,0,1.376,.046,.527,wood)
   cut(garage,[[-.749,.926],[.746,.926],[0,1.251]],red,(o)=>o(white,0,1.046,.075),0,0,.261)
-  return (age,sleep)=>{
+  return (age,sleep,cover)=>{
+    shelf.position.x=cover?-.587:0
     up(rise(age));night.visible=bed.visible=garage.visible=sleep;toys.visible=!sleep
   }
 }
@@ -123,6 +125,48 @@ function house(p,x,z,hospital){
     })
   }
   return fold(p,shell,x,0,z)
+}
+// A folded pocket along the near side of the path. Its side wall screens
+// the toy from the child's eyes. The low front leaves let the audience see in.
+function hidingPlace(yard){
+  const patch=group(yard)
+  const shield=group(patch,.182,.003,.746)
+  shield.rotation.y=pi/2
+  cut(shield,soft([[-.338,0],[-.363,.274],[-.263,.547],[-.132,.461],
+    [-.056,.859],[.11,.678],[.207,.767],[.305,.365],[.311,0]],1),'#588039',
+    (o,a,r,l)=>{
+      for(const sign of sides)l('#a8bc53',.016,[0,.026],[.137*sign,.351],[.18*sign,.52])
+    })
+  const leafAt=(x,z,k,angle,color)=>{
+    const pivot=group(patch,x,.004,z)
+    pivot.scale.setScalar(k);pivot.rotation.z=angle
+    cut(pivot,soft([[-.068,0],[-.197,.279],[-.136,.589],[.014,.811],
+      [.179,.606],[.193,.259],[.072,.017]],1),color,(o,a,r,l)=>{
+      l('#bfd269',.014,[0,0],[.017,.233],[.016,.641])
+      for(const s of sides)for(let j=0;j<3;j++){
+        const y=.126+j*.138
+        l('#b4c95d',.011,[.009,y],[s*(.147-j*.021),y+.113])
+      }
+    })
+    return pivot
+  }
+  for(const [x,z,k,theta,c] of [
+    [.263,.612,1.071,-.205,'#668939'],[.271,.728,.782,-.854,pear],[.402,.839,.744,-.449,leaf],
+    [.244,.935,.628,.179,'#82a344'],[.506,.89,.511,-.921,pear],
+    [-.452,.544,.687,.219,leaf],[-.552,.658,.599,.991,pear],[-.534,.757,.423,.551,'#779c42'],
+    [-.238,.563,.463,.534,'#87a933'],[-.119,.573,.382,-.265,leaf],
+    [.148,.964,.393,-.218,leaf],[-.393,.994,.227,-1.133,pear],[-.339,.983,.266,.739,leaf],[-.327,.999,.377,-.56,pear],[-.214,1.01,.207,-1.213,leaf]
+  ])leafAt(x,z,k,theta,c)
+  for(const [x,z,h] of [[.482,.885,.59],[.182,.951,.478],[-.563,.879,.315]]){
+    board(patch,x,0,z,.017,h,leaf)
+    cut(patch,petal(7,0,0,.101,.104,.202),x>.3?gold:white,(o)=>o(orange,0,0,.043),x,h,z+.017)
+  }
+  const tip=leafAt(.039,.998,.258,.818,'#82aa48')
+  return {patch,shield,update(dt){
+    const flutter=dt>0?Math.exp(-4*dt)*sin(dt*17):0
+    tip.rotation.z=.818-.713*flutter
+    shield.rotation.x=.127*flutter
+  }}
 }
 function garden(p){
   for(let j=-11;j<=11;j++){
@@ -196,7 +240,7 @@ function skyLine(p){
 }
 export function town(H){
   const all=group(H.scene),inside=group(all),outside=group(all),yard=group(outside),toys=group(outside)
-  const setRoom=room(inside),slide=garden(yard)
+  const setRoom=room(inside),slide=garden(yard),hide=hidingPlace(yard)
   skyLine(outside)
   // Repeated clumps use the same print and die to keep the long road light.
   const clump=group(new T.Group())
@@ -296,8 +340,10 @@ export function town(H){
     const room=scene===0||scene===10
     inside.visible=room;outside.visible=!room
     H.scene.background.set(room?'#f6cf92':'#a4d6ec')
-    if(room){setRoom(age,scene===10);return}
+    if(room){setRoom(age,scene===10,opt.cover);return}
     yard.visible=scene===1||scene===9
+    hide.patch.visible=scene===1
+    hide.update(opt.afterDrop||0)
     slide.visible=scene===9
     toys.visible=!yard.visible
     if(!toys.visible)return
@@ -331,5 +377,5 @@ export function town(H){
       })
     }
   }
-  return {show,path,hill}
+  return {show,path,hill,hide}
 }
