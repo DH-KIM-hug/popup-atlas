@@ -1,5 +1,6 @@
 // Tailor every sleeve and stocking to its two pins. A joint is covered
 // from either side of the bend, even when the camera sees the cut edge.
+import * as T from 'three'
 import {paperKit} from './paper.js'
 
 export function outfit(H,rig,{sleeve,cuff,skin,hose,leather,sole,trim,boots=false}){
@@ -8,12 +9,10 @@ export function outfit(H,rig,{sleeve,cuff,skin,hose,leather,sole,trim,boots=fals
     return kit.tube(name,rings,{parent,tint,capTop:true,capBottom:true})
   }
   const round=(y,r)=>[y,r,r,r*.58]
-  for(const {arm,leg,hand,foot} of rig.limbs){
-    const a=arm.upper,b=arm.lower,c=leg.upper,d=leg.lower
-    wrap(arm.base,'sleeve',sleeve,[round(-a-.053,.04),round(-a,.074),round(-.105,.096),round(-.027,.104),round(.055,.074),round(.078,.036)])
-    wrap(arm.joint,'elbow',sleeve,[round(-b+.039,.064),round(-.019,.079),round(.042,.061),round(.063,.034)])
-    wrap(arm.joint,'cuff',cuff,[round(-b+.026,.073),round(-b+.081,.076)])
-    wrap(hand,'palm',skin,[[-.074,.047,.031,.02],[-.018,.077,.058,.036],[.056,.061,.047,.028]])
+  for(const limb of rig.limbs){
+    const {leg,foot}=limb
+    const c=leg.upper,d=leg.lower
+    sleeves(kit,limb,{sleeve,cuff,skin})
     wrap(leg.base,'thigh',hose,[round(-c-.043,.048),round(-c,.068),round(.03,.085)])
     wrap(leg.joint,'stocking',hose,[round(-d-.044,.05),round(-.094,.062),round(.013,.067),round(.046,.046)])
     const h=rig.measure.ankle
@@ -29,10 +28,11 @@ export function outfit(H,rig,{sleeve,cuff,skin,hose,leather,sole,trim,boots=fals
 export function bellSkirt(H,rig,{hem,dress,apron,trim}){
   const K=paperKit(H,{T:.022,ppu:252})
   const rings=[[hem,.417,.348,.163],[.622,.344,.277,.125],[.884,.245,.162,.075]]
-  const cloth=K.tube('pleated skirt',rings,{parent:rig.root,tint:dress,inside:dress,
+  const cloth=K.tube('pleated skirt',rings,{parent:rig.root,tint:dress,inside:dress,capTop:true,
     paint(P,S){
       S.fill(P,f=>f.side==='f'&&apron?apron:dress)
       S.print(P,(c,f)=>{
+        if(f.kind!=='side')return
         const {x0,x1,y1}=f.box
         const w=x1-x0
         const line=(ax,ay,bx,by,col,width)=>{
@@ -57,4 +57,89 @@ export function bellSkirt(H,rig,{hem,dress,apron,trim}){
       })
     }})
   return {cloth,rings,fit(){cloth.position.y=rig.body.parent.position.y-rig.measure.hip}}
+}
+
+// A folded sleeve has one broad die-cut face with a narrow return along
+// the seam. The two cards meet on the elbow pin, with the cuff on top.
+// Cut on the bias, so the shoulder stays covered when the hand is raised.
+function rounded(outline){
+  return outline.flatMap(([x,y],i)=>{
+    const [a,b]=outline[(i+1)%outline.length]
+    return [[.81*x+.19*a,.81*y+.19*b],[.19*x+.81*a,.19*y+.81*b]]
+  })
+}
+function stroke(g,c,w,...pts){
+  g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round'
+  g.beginPath();for(const [x,y] of pts)g.lineTo(x,y)
+  g.stroke()
+}
+
+const patterns={
+  rest:[[-46,63],[39,63],[57,3],[54,-50],[42,-84],[22,-85],[12,-96],[-7,-94],[-19,-87],[-33,-89],[-48,-67],[-51,-23],[-67,-44],[-82,-32],[-80,-9],[-58,16]],
+  open:[[-43,57],[41,57],[67,3],[88,-69],[71,-78],[55,-62],[44,-35],[51,-105],[28,-112],[15,-45],[9,-119],[-14,-119],[-19,-48],[-34,-108],[-55,-104],[-54,-29],[-88,-46],[-107,-41],[-102,-19],[-64,13]],
+  hold:[[-47,63],[42,63],[66,19],[64,-30],[54,-50],[32,-49],[19,-62],[-5,-59],[-18,-65],[-43,-58],[-55,-24],[-67,12]],
+  promise:[[-56,41],[-9,54],[-8,107],[6,149],[47,151],[65,127],[51,110],[30,114],[31,78],[54,28],[58,-19],[35,-51],[-32,-57],[-62,-29]],
+  point:[[-45,62],[44,62],[62,11],[59,-36],[30,-54],[-6,-47],[-20,-124],[-49,-123],[-54,-29],[-80,-12],[-77,9]]
+}
+
+function sleeves(kit,l,{sleeve,cuff,skin}){
+  const {arm,hand,s}=l,a=arm.upper,b=arm.lower
+  const ink='#814120',light='#fff1ca'
+  function part(parent,name,color,path,detail,offset={}){
+    const print=P=>{P.fill(color);if(detail)P.draw(detail)}
+    const card=kit.card([rounded(path),print],{name,parent,tint:color,thick:.027,
+      rim:.004,k:1.8,tone:.006,...offset})
+    card.scale.x=s
+    return card
+  }
+  const upper=[[-.061,.053],[.005,.072],[.082,.037],[.101,-.063],
+    [.072,-a-.015],[.039,-a-.054],[-.038,-a-.051],[-.069,-a+.007],[-.089,-.078]]
+  const lower=[[-.06,.036],[.005,.059],[.063,.031],[.068,-.047],[.054,-b+.024],[-.056,-b+.023],[-.073,-.043]]
+  part(arm.base,'sleeve',sleeve,upper,g=>{
+    stroke(g,'#78412748',.014,[.071,-.05],[.026,-.126],[.051,-.19])
+    stroke(g,'#fff1ca88',.009,[-.047,.014],[-.057,-.06],[-.034,-.169])
+    stroke(g,'#7a3a1838',.017,[-.081,-.173],[.076,-.195])
+  })
+  part(arm.base,'shoulder pleat',sleeve,[[.023,.054],[.104,.012],[.115,-.055],[.065,-.201],[.04,-.127],[.069,-.035]],null,
+    {ry:.68*s,z:.028,thick:.022})
+  part(arm.joint,'elbow',sleeve,lower,g=>{
+    stroke(g,'#8345235c',.011,[-.054,-.006],[-.027,-.046],[.042,-.063])
+    stroke(g,'#fff1ca91',.009,[-.051,-.082],[-.042,-.161])
+  },{z:.014,thick:.035})
+  part(arm.joint,'cuff',cuff,[[-.076,-b+.099],[.072,-b+.086],[.078,-b+.027],
+    [.046,-b+.013],[.018,-b+.025],[0,-b+.012],[-.025,-b+.024],[-.052,-b+.015],[-.073,-b+.031]],g=>{
+    stroke(g,ink,.007,[-.079,-b+.084],[.077,-b+.071])
+    stroke(g,light,.011,[-.071,-b+.053],[.072,-b+.042])
+  },{z:.018,thick:.046})
+
+  // The grip stays at the solved wrist. Alternate hand cuts revolve on
+  // a second pin, so a prop never inherits the waving or pointing gesture.
+  const wrist=new T.Group()
+  hand.add(wrist)
+  const cards={}
+  for(const [name,points] of Object.entries(patterns)){
+    cards[name]=part(wrist,name==='rest'?'palm':name,skin,points.map(([x,y])=>[x*.001,y*.001]),g=>{
+      const sep='#b7623e'
+      if(name==='rest'){
+        stroke(g,sep,.005,[-.018,-.087],[-.022,-.053])
+        stroke(g,sep,.005,[.015,-.087],[.011,-.055])
+      }else if(name==='hold'||name==='promise'){
+        for(const x of [-.02,.016])stroke(g,sep,.006,[x,-.061],[x-.005,-.032])
+      }else if(name==='open'){
+        stroke(g,'#d8885b',.006,[-.057,-.028],[-.03,-.007],[-.011,-.006])
+      }
+    },{z:.014,thick:.029,k:2.6})
+  }
+  const thumb=part(wrist,'folded thumb',skin,[[-.066,.034],[-.043,.049],[.02,.016],[.032,-.011],
+    [.017,-.026],[-.041,-.008],[-.065,.004]],null,{z:.043,thick:.021})
+  const delta=new T.Vector3()
+  l.gesture={wrist,cards,thumb,show(kind,wave=0){
+    for(const [name,card] of Object.entries(cards))card.visible=name===kind
+    const hold=kind==='hold'||kind==='promise'
+    thumb.visible=hold
+    const elbow=hand.worldToLocal(arm.joint.getWorldPosition(delta))
+    const drift=T.MathUtils.clamp(-elbow.x*2.3,-.51,.51)
+    const lift=T.MathUtils.smoothstep(l.target.y,.77,1.26)
+    wrist.rotation.set(.09,-s*.22,hold?0:T.MathUtils.lerp(drift,s*(2.76+wave),lift),'YXZ')
+  }}
 }

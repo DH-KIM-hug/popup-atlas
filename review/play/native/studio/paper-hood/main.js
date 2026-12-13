@@ -1,7 +1,7 @@
-import {boot,sample} from './stock.js?v=linen3'
+import {boot,sample} from './stock.js?v=folio4'
 import { createDirector,buildTimeline } from '../../lib/director.js'
 import { STAGING } from '../../tales/red_hood/staging.js'
-import { makeFilm } from './film.js?v=linen3'
+import { makeFilm } from './film.js?v=folio4'
 const el=id=>document.getElementById(id)
 const director= createDirector({
   base:new URL('../../tales/red_hood/tale.js',import.meta.url).href,staging:STAGING,

@@ -6,6 +6,9 @@
 // Wolf in profile on two leg planes. Slotted trees, die-cut meadow, tiny birds and insects.
 // Hinged cottage with a punched opening, layered interior, cupboard, quilt, tea, hamper.
 // Warm paper light, moss shadow, long lens, tight focus for dialogue, high wide for travel.
+// A repeated 3-petal tulip joins the two houses. Cut cards .02-.035,
+// eight-sided skirt, .027 overlapping arm cuts, five hand silhouettes.
+// Warm 48 degree key, amber contacts, deeper green receding silhouettes.
 // Review test card, deployment at 0.6s, portrait, gait, forest, disguise and last tableau.
 import {paperSheet,normalMap} from 'papercraft/lib/paperkit-2d.js'
 import * as T from 'three'
@@ -78,12 +81,12 @@ export function boot(){
   const H=createHarness({
     bounds:{x0:-29,x1:29,z0:-19,z1:19},ground:'#bbca8a',stock:'#f7e6c9',
     heroHeight:2.12,view:{pitch:42,fov:28,dist:9,target:[0,1,0]},
-    light:{key:'#ffe9cf',keyIntensity:3.06,fill:'#fff0dd',fillIntensity:.93,ground:'#bb9c79',leak:'#806338',shadowExtent:8,distance:45,mapSize:2048},
-    lens:{focusBand:.47,ramp:.36,maxBlur:15,hazeAmount:0,greenDesat:.09,saturation:.956,tint:[.987,1.007,1.061],contrast:1.04,sharpen:.14,grain:.001,aoRadius:.57,aoBias:.026,chroma:.14},
+    light:{key:'#ffe9cf',keyIntensity:3.06,fill:'#fff0dd',fillIntensity:.818,ground:'#bb9c79',leak:'#806338',keyDir:[-.89,1.12,.69],softness:.205,maxPenumbra:.78,shadowExtent:7,distance:23,mapSize:2048},
+    lens:{focusBand:.47,ramp:.36,maxBlur:15,hazeAmount:.24,hazeStart:2.4,hazeEnd:9.7,haze:"#efda98",greenDesat:.09,saturation:.956,tint:[.987,1.007,1.061],contrast:1.04,sharpen:.14,grain:.001,aoRadius:.392,aoBias:.012,chroma:.14},
     autoOpen:false,roam:true
   })
   paper=H.paper
-  const sheet=paperSheet({size:512,color:'#fff5e3',seed:16,fibres:1.58,mottle:.042,grain:.03,tooth:.034,inclusions:.68})
+  const sheet=paperSheet({size:512,color:'#fff5e3',seed:16,fibres:1.58,mottle:.034,grain:.027,tooth:.031,inclusions:.68})
   paper.sheet.getContext('2d').drawImage(sheet,0,0)
   paper.normalMap.image.getContext('2d').drawImage(normalMap(sheet,1.92),0,0)
   for(const tex of [paper.map,paper.normalMap]){tex.repeat.set(.47,.47);tex.needsUpdate=true}
