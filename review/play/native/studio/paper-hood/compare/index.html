@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>빨간 모자 · 움직임 비교</title>
+<link rel="icon" href="../title.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf0db;color:#44291f;font:500 16px/1.5 system-ui,sans-serif;word-break:keep-all}
+main{width:min(94%,1360px);margin:6svh auto}
+header,footer,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #d3b893;padding-bottom:18px}
+h1{margin:0;font:800 clamp(25px,3vw,43px)/1.3 Georgia,"AppleMyungjo",serif;letter-spacing:-.055em}
+b{color:#ac251c}
+a{font-size:.94rem;text-underline-offset:5px;color:#8b2c22}
+nav{gap:4px;margin:19px 0 16px}
+button{font:inherit;color:inherit;background:none;border:0;padding:9px 16px;cursor:pointer;border-radius:9px;font-weight:650}
+button:hover{background:#eddfc1}
+button[aria-pressed=true]{background:#a82921;color:#fff8e9}
+figure{margin:0;position:relative;background:#48291c;overflow:hidden;border-radius:14px;box-shadow:0 4px 0 #dfc79e}
+video{display:block;width:100%;aspect-ratio:32/9}
+span{position:absolute;left:12px;top:12px;padding:5px 12px;border-radius:5px;background:#462e21e8;color:white;font-size:.86rem;pointer-events:none}
+span+span{left:calc(50% + 12px);background:#a82921}
+figure:after{content:"";position:absolute;left:50%;top:0;height:100%;border-left:2px solid #fae7c5;pointer-events:none}
+footer{margin:20px 0;gap:8px}
+footer button{font-size:.92rem;border:1px solid #d1ac84;min-width:84px;padding:9px}
+input{accent-color:#a82921;flex:1;min-width:64px}
+#jump{margin-left:16px}
+@media(max-width:720px){
+main{margin:20px auto;width:94%;max-width:480px}
+nav{justify-content:space-between;margin:12px 0}
+nav button{font-size:14px;padding:8px 7px}
+header{padding-bottom:12px}header a{font-size:14px}
+video{aspect-ratio:8/9}
+span{font-size:12px;top:7px;left:7px}
+span+span{top:calc(50% + 7px);left:7px}
+figure:after{top:50%;left:0;width:100%;height:0;border-left:0;border-top:2px solid #fae7c5}
+#jump{display:block;width:100%;margin:8px 0 0;text-align:center}
+}
+</style>
+<main>
+<header><h1><b>빨간 모자</b> 움직임 비교</h1><a href="../?v=fold2">동화 처음부터 보기 ↗</a></header>
+<nav aria-label="장면">
+<button data-clip="turn" data-t="26">망토</button>
+<button data-clip="walk" data-t="66">걸음걸이</button>
+<button data-clip="hand" data-t="93">팔동작</button>
+<button data-clip="wolf" data-t="98">늑대 입</button>
+<button data-clip="hug" data-t="332">포옹</button>
+</nav>
+<figure>
+<video muted playsinline loop aria-label="같은 시점의 두 장면 비교"></video>
+<span>수정 전</span><span>수정 후</span>
+</figure>
+<footer>
+<button id="toggle">재생</button>
+<input type="range" min="0" max="1000" value="0" aria-label="장면 재생 위치">
+<button id="slow" aria-pressed="false">0.5배속</button>
+<a id="jump">이 장면부터 보기 ↗</a>
+</footer>
+</main>
+<script>
+const video=document.querySelector('video'), clips=[...document.querySelectorAll('nav button')]
+const bar=document.querySelector('input'),play=document.getElementById('toggle'),slow=document.getElementById('slow')
+const narrow=matchMedia('(max-width:720px)')
+let selected,rate=1
+function show(){
+  selected=clips.find(b=>'#'+b.dataset.clip===location.hash)||clips[0]
+  for(const b of clips)b.setAttribute('aria-pressed',String(b===selected))
+  document.getElementById('jump').href='../?v=fold2&t='+selected.dataset.t
+  video.src=selected.dataset.clip+(narrow.matches?'-v.mp4':'-h.mp4')
+  video.playbackRate=rate
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)video.play().catch(()=>{})
+}
+for(const b of clips)b.onclick=()=>location.hash=b.dataset.clip
+video.onplay=()=>play.textContent='일시 정지'
+video.onpause=()=>play.textContent='재생'
+play.onclick=video.onclick=()=>video.paused?video.play():video.pause()
+slow.onclick=()=>{
+  rate=rate===1?.5:1
+  video.playbackRate=rate
+  slow.setAttribute('aria-pressed',String(rate===.5))
+}
+video.ontimeupdate=()=>{if(video.duration)bar.value=1000*video.currentTime/video.duration}
+bar.oninput=()=>{if(video.duration){video.pause();video.currentTime=bar.value*video.duration/1000}}
+narrow.onchange=window.onhashchange=show
+show()
+</script>
+</html>

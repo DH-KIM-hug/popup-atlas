@@ -1,3 +1,5 @@
+import {paperBody} from '../../cast/paper-body.js'
+import {outfit} from '../../cast/paper-outfit.js'
 import {T,V,pi,tau,sin,cos,mix,ease,red,ruby,cream,gold,dark,wood,leaf,ink,rose,blue,group,put,cut,soft,oval,rect,petal,paint} from './stock.js'
 const skin='#ffcb99',hair='#67331e',sides=[-1,1],snow='#fff4d8'
 const patch=(p,c,x,y,z,w,h=w,draw)=>cut(p,oval(0,0,w,h),c,draw,x,y,z)
@@ -16,7 +18,7 @@ function glasses(p,sep,y,z){
 }
 function portrait(p,id){
   const kid=id==='hood',old=id==='granny',man=id==='hunter',locks=old?'#ead7bc':hair
-  const h=group(p,0,1.61,0),rear=group(h),front=group(h),braids=[],eyes=[]
+  const h=group(p,0,.42,0),rear=group(h),front=group(h),braids=[],eyes=[]
   h.scale.setScalar(kid?1:old?.89:.827)
   if(old||id==='mama')patch(h,locks,old?0:-.292,old?.434:-.191,-.11,.232,.204,(o)=>o(old?cream:wood,-.057,.047,.141,.095))
   patch(h,locks,0,.042,-.047,.443,.464)
@@ -117,27 +119,42 @@ function step(d,size,side,amount){
   const u=((d/size+side)%2+2)%2,v=Math.max(0,u-1)
   return [size*(.5-u+2*v*v*(3-2*v))*amount,sin(v*pi)**2*amount]
 }
-function strip(p,len,r,c){
-  return cut(p,soft([[-r,.011],[r,.011],[r*.86,-len-.019],[-r*.86,-len-.019]]),c,(o,a,rct)=>rct('#ffdfaa',-r,-len+.027,2*r,.029))
-}
-function aim(a,b,end,bend){
-  const A=a.position,B=end.position,d=B.clone().sub(A)
-  const joint=A.clone().lerp(B,.5)
-  const plane=V(0,0,bend),axis=d.clone().normalize()
-  plane.addScaledVector(axis,-axis.dot(plane)).normalize()
-  joint.addScaledVector(plane,Math.sqrt(Math.max(.0001,.279**2-d.lengthSq()/4)))
-  b.position.copy(joint)
-  for(const [seg,from,to] of [[a,A,joint],[b,joint,B]]){
-    const v=to.clone().sub(from)
-    seg.quaternion.setFromUnitVectors(V(0,-1,0),v.normalize())
+function mantle(rig,wrap){
+  const coat=group(rig.collar)
+  // The folded yoke encloses the shoulders. Only the cloth below it swings.
+  wrap(coat,'yoke',red,[[-.111,.335,.199,.104],[-.019,.336,.201,.108],[.098,.153,.142,.071]])
+  const fall=group(coat,0,-.046,-.182)
+  const skirt=soft([[-.259,.015],[-.455,-.244],[-.573,-.487],[-.41,-.557],[0,-.603],[.41,-.557],[.573,-.487],[.455,-.244],[.259,.015]],1)
+  cut(fall,skirt,red,(o,a,r,l)=>{
+    for(const s of sides){
+      a(ruby,[[s*.169,-.01],[s*.453,-.56],[s*.371,-.57]])
+      a('#ef4731',[[s*.064,-.077],[s*.24,-.593],[s*.178,-.593]])
+    }
+    for(let i=-9;i<=9;i++)o(cream,i*.055,-.567+.00099*i*i,.014)
+  })
+  for(const s of sides){
+    const flap=cut(coat,soft([[-.022,.053],[.172,.068],[.331,-.03],[.364,-.155],[.154,-.128],[.024,-.075]],1),red,(o,a,r,l)=>{
+      l(ruby,.024,[.016,-.062],[.178,-.12],[.356,-.146])
+      for(let j=0;j<6;j++)o(cream,.061+j*.049,-.052-.012*j,.012)
+    },0,0,.213)
+    flap.scale.x=s
+    flap.rotation.y=s*.22
   }
+  ribbon(coat,0,-.016,.261,.92)
+  return {coat,fall}
 }
-export function person(scene,id){
+export function person(H,id){
   const kid=id==='hood',man=id==='hunter',old=id==='granny'
   const dress=kid?'#894321':man?'#57633b':old?'#ae78b3':'#d95b27',sleeve=kid?cream:dress
-  const root=group(scene),body=group(root),coat=group(body),face=portrait(body,id)
-  root.scale.setScalar(kid?1:man?1.44:old?1.202:1.33)
-  patch(body,skin,0,1.218,-.073,.081,.096)
+  const rig=paperBody(H.scene,id,kid?1:man?1.44:old?1.202:1.33)
+  const {body,limbs}=rig,face=portrait(rig.neck,id)
+  const wrap=outfit(H,rig,{sleeve,cuff:kid?'#edba77':cream,skin,hose:man?ink:cream,
+    leather:kid?'#bd2e21':'#703421',sole:dark,trim:kid?'#ed5634':wood,boots:man})
+  const cape=kid?mantle(rig,wrap):null
+  wrap(body,'neck',skin,[[1.105,.071,.055,.039,0,-.035],[1.324,.064,.047,.034,0,-.035]])
+  if(!man){
+    for(const s of sides)patch(body,cream,.084*s,1.153,.153,.109,.049).rotation.z=-s*.38
+  }
   const hem=man?.654:kid?.4:.219
   const skirt=soft([[-.405,hem],[.405,hem],[.228,.941],[.29,1.158],[0,1.286],[-.29,1.158],[-.228,.941]],1)
   for(const z of [-.112,-.052,.006,.065,.124])cut(body,skirt,dress,z===.124?(o,a,r,l)=>{
@@ -152,63 +169,45 @@ export function person(scene,id){
     }else r(wood,-.29,.752,.591,.089)
     for(let j=0;j<3;j++)o(gold,0,.914+j*.091,.025)
   }:null,0,0,z,{thickness:.056})
-  if(kid){
-    cut(coat,soft([[-.652,.629],[-.391,.976],[0,1.397],[.371,.991],[.652,.621],[0,.534]]),red,(o,a)=>{o(ruby,0,.603,.622,.097);for(let j=-6;j<=6;j++)o(cream,j*.089,.61,.048)},0,0,-.173)
-    cut(coat,soft([[-.391,.96],[-.251,1.211],[.251,1.211],[.391,.96],[0,1.067]]),red,null,0,0,.185)
-    ribbon(coat,0,1.105,.231,1.08)
-  }
-  const limbs=sides.map(s=>{
-    const hand=group(body),upper=strip(body,.278,.094,sleeve),fore=strip(body,.278,.076,sleeve)
-    const hip=group(root,.124*s,.588,0)
-    const leg=strip(hip,.533,.073,man?ink:cream)
-    const shoe=group(root)
-    const boot=cut(shoe,soft([[-.105,0],[.165,0],[.147,.11],[.038,.134],[.028,.181],[-.091,.182]]),kid?red:ink,(o,a,r)=>{
-      r(dark,-.126,0,.354,.037);o(gold,0,.129,.022)
-    })
-    patch(hand,skin,0,0,0,.081,.09,(o)=>o('#ed9565',s*.032,-.024,.015,.037))
-    patch(hand,skin,-s*.053,.026,.023,.037,.041)
-    const pinky=cut(hand,soft([[-.034,.022],[-.019,.146],[.056,.159],[.056,.107],[.017,.087],[.025,.028]]),skin,null,0,0,.025)
+  for(const limb of limbs){
+    const {s,hand,foot}=limb
+    if(kid){
+      const buckle=patch(foot,gold,s*.043,.114,.124,.021,.016,(o)=>o(cream,-.006,.005,.006))
+      buckle.rotation.x=-.7
+    }
+    patch(hand,skin,0,0,.047,.077,.079,(o,a,r,l)=>l('#db8153',.008,[s*.041,-.018],[s*.065,-.013]))
+    const thumb=patch(hand,skin,-s*.053,.018,.063,.028,.047)
+    thumb.rotation.z=-s*.71
+    const pinky=cut(hand,soft([[-.034,.022],[-.019,.146],[.056,.159],[.056,.107],[.017,.087],[.025,.028]]),skin,null,0,0,.059)
     pinky.scale.x=s
-    return {s,hand,upper,fore,hip,leg,shoe,boot,pinky}
-  })
+    limb.pinky=pinky
+  }
   const basket=kid?hamper(limbs[0].hand):null
   const flowers=group(limbs[1].hand)
   if(kid)for(let i=0;i<5;i++)flower(flowers,0,-.101,.026*i,.411+.052*(i%2),[red,gold,blue,cream,rose][i]).rotation.z=(i-2)*.341
   function pose(t,o,sp){
-    const {x=0,y=0,z=0,yaw=0,dist=0,walk=0,lean=0,down=0}=o
-    const phase=dist*pi/.438,sway=walk*sin(phase),turn=Math.atan2(sin(yaw),cos(yaw))
-    // The folds at the neck and waist counter-turn before the heel settles.
-    const twist=-.582*sin(turn)
-    root.visible=true;root.position.set(x,y,z);root.rotation.y=yaw
-    body.position.y=.029*walk*sin(phase)**2-down
-    body.rotation.set(lean*.77,twist,.031*sway+(o.roll||0),'YXZ')
-    face(t,{...o,sway},sp,-.361*sin(turn))
-    coat.visible=o.cap!==false;coat.rotation.x=.053*sway+.074*walk
-    limbs.forEach(({s,hand,upper,fore,hip,leg,shoe,boot,pinky},i)=>{
-      const [stride,lift]=step(dist,.438,i,walk)
-      const dy=.47-.119*lift-down
-      hip.position.y=.588-down
-      leg.rotation.set(-Math.atan2(stride,dy),twist*.884,0,'XYZ')
-      shoe.position.set(s*.124,.119*lift,stride)
-      shoe.rotation.set(-stride*1.408*lift,twist,0,'YXZ')
-      boot.scale.x=sin(turn)<-.01?-1:1
-      upper.position.set(s*.249,1.091,.017)
-      const grip=i?o.blooms:o.bag
-      const rest=[s*(grip?.489:.398),grip?.877+.027*sway:.626+.043*walk,.121+(grip?.11:0)-stride*(grip?.57:.978)]
-      const world=o.worldHands?.[i]
-      const target=world?body.worldToLocal(V(...world)).toArray():o.hands?.[i]
-      hand.position.set(...(target?rest.map((v,j)=>mix(v,target[j],o.reach??1)):rest))
-      pinky.visible=o.pinky===i
-      aim(upper,fore,hand,-1)
-    })
+    const {walk=0,lean=0}=o
+    const {sway,turn}=rig.pose(o)
+    face(t,{...o,sway},sp,-.361*sin(turn)-.61*(o.twist||0))
+    for(const limb of limbs){
+      limb.pinky.visible=o.pinky===limb.i
+      // A raised open hand follows the forearm, a carrying hand stays level.
+      const {hand,s,i}=limb
+      const raised=(i?o.blooms:o.bag)||o.pinky===i?0:ease(limb.target.y,1.02,1.32)
+      hand.rotation.z=raised*s*(.29+.166*sin(5*t))
+      hand.rotation.y=-s*.31*raised
+    }
     if(kid){
-      basket.b.visible=!!o.bag;basket.b.rotation.set(-lean+.148*walk*sin(phase-.64),-.21*sin(turn),0)
+      cape.coat.visible=o.cap!==false
+      cape.fall.rotation.x=.212+.21*walk+.057*sway-.46*lean
+      basket.b.visible=!!o.bag
+      basket.b.rotation.set(-lean+.135*sway,-.21*sin(turn),-rig.body.parent.rotation.z)
       basket.goods.forEach((g,i)=>g.visible=i<(o.count??3))
       flowers.visible=!!o.blooms;flowers.rotation.z=-.183+.132*sway
       flowers.children.forEach((g,i)=>g.visible=i<o.blooms)
     }
   }
-  return {root,pose,limbs,basket}
+  return {...rig,pose,basket,cape}
 }
 // A profile cut of the long muzzle keeps the eyes and teeth readable. Left
 // and right legs sit on different sides of the grey and honey belly panels.
@@ -230,13 +229,24 @@ export function wolf(scene){
     cut(e,soft([[-.118,0],[-.186,.35],[-.115,.693],[.11,.358],[.149,.032]]),ash,(o,a)=>a(rose,soft([[-.068,.042],[-.108,.538],[.092,.106]])))
     return e
   })
-  const jaw=group(head,.159,-.077,.013)
-  cut(jaw,soft([[-.226,0],[.684,.046],[.549,-.11],[.127,-.22],[-.156,-.179]]),sand,(o)=>o(dark,.227,.001,.376,.081))
-  const tongue=patch(jaw,rose,.443,-.017,.038,.19,.049)
-  cut(head,soft([[-.433,.074],[-.377,.407],[-.133,.544],[.224,.512],[.382,.192],[.897,.151],[1.043,.026],[.791,-.104],[.301,-.17],[-.369,-.302],[-.272,-.172],[-.626,-.116],[-.377,-.029],[-.629,.059]],1),grey,(o,a,r,l)=>{
+  // Three overlapping leaves fan out from the same pin as the chin.
+  // At rest the muzzle and chin completely cover the folded fan.
+  const mouth=group(head,.131,-.117,0)
+  const lining=[0,1,2].map(i=>{
+    const leaf=group(mouth,0,0,-.046+.017*i)
+    cut(leaf,[[0,0],[.588,.089],[.612,.018],[.593,-.066]],dark,null,0,0,0,{thickness:.006,edgeColor:dark,edgeWidth:0})
+    return leaf
+  })
+  const jaw=group(mouth)
+  const tongue=group(jaw,.274,-.028,.012)
+  cut(tongue,soft([[-.02,0],[.032,.071],[.139,.079],[.232,.059],[.256,.016],[.191,-.014],[.052,-.021]]),
+    '#d86660',(o,a,r,l)=>l('#f59883',.011,[.118,.061],[.178,.052],[.21,.038]),0,0,0,{thickness:.012})
+  cut(jaw,soft([[-.151,.047],[.002,.004],[.522,.012],[.656,.03],[.629,-.041],[.443,-.11],[.217,-.132],[-.061,-.11]]),sand,
+    (o,a,r,l)=>l('#c88d58',.012,[.181,-.113],[.46,-.086],[.597,-.041]),0,0,.039,{thickness:.023})
+  cut(head,soft([[-.433,.074],[-.377,.407],[-.133,.544],[.224,.512],[.382,.192],[.897,.151],[1.043,.026],[.794,-.084],[.369,-.119],[.129,-.119],[-.369,-.302],[-.272,-.172],[-.626,-.116],[-.377,-.029],[-.629,.059]],1),grey,(o,a,r,l)=>{
     a(sand,soft([[-.419,-.027],[-.169,.068],[.332,.066],[1.053,.173],[1,-.136],[-.167,-.356]]))
     o(rose,-.148,-.043,.092,.076)
-    l(ink,.016,[.052,-.047],[.134,-.128],[.378,-.127],[.821,-.078])
+    l(ink,.016,[.052,-.047],[.126,-.108],[.366,-.11],[.791,-.078])
     for(let i=0;i<3;i++)o(ink,.602+.06*i,.027-.023*(i%2),.011)
   },0,0,.079)
   patch(head,nose,.932,.094,.139,.128,.136,(o)=>o('#52607b',.048,.048,.038,.026))
@@ -252,7 +262,7 @@ export function wolf(scene){
     for(let i=-4;i<4;i++)o(cream,i*.111,.363+.038*i,.073,.082)
     o('#dcc6a6',-.302,.534,.091,.136,-.368)
   },0,0,.201)
-  glasses(bonnet,.159,.15,.207);bonnet.position.x=.058
+  glasses(group(bonnet,.189),.134,.18,.207)
   const legs=[0,1,2,3].map(i=>{
     const leg=group(root),calf=group(leg,0,-.342,0)
     cut(leg,soft([[-.155,.117],[.151,.127],[.074,-.393],[-.081,-.402]]),i%2?grey:ash)
@@ -262,7 +272,7 @@ export function wolf(scene){
     })
     return {leg,calf,foot}
   })
-  return {root,pose(t,o,sp){
+  return {root,mouth,jaw,tongue,pose(t,o,sp){
     const {x=0,y=0,z=0,walk=0,dist=0,sleep=0,yaw=0}=o
     root.visible=true;root.position.set(x,y,z)
     const s=o.facing??(sin(yaw)>0?1:-1)
@@ -282,8 +292,13 @@ export function wolf(scene){
       brow.position.y=.283+.063*(o.wide||0)
     })
     bonnet.visible=!!o.cap
-    jaw.rotation.z=-.038-(sp?.who==='wolf'&&sp.open?.19+sp.level*.169:0)-.756*(o.roar||0)-.104*walk
-    tongue.position.x=.443+.364*(o.lick||0)
+    const lick=o.lick||0
+    const speech=sp?.who==='wolf'&&sp.open?.081+.141*sp.level:0
+    const gape=Math.max(.4*lick,.442*(o.roar||0),speech,.065*walk)
+    jaw.rotation.z=-gape
+    lining.forEach((leaf,i)=>leaf.rotation.z=-gape*(i+.5)/lining.length)
+    tongue.visible=lick>.05
+    tongue.rotation.z=-.345+.551*lick
     legs.forEach(({leg,calf,foot},i)=>{
       const front=i<2,[u,v]=step(dist,.592,i%2+(front?0:1),walk)
       leg.position.set((front?.428:-.567)+.122*(i%2),.673+.009*walk*sin(dist*pi/.592)**2-.311*sleep,i%2?.201:-.211)

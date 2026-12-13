@@ -1,7 +1,7 @@
 import {boot,sample} from './stock.js'
 import { createDirector,buildTimeline } from '../../lib/director.js'
 import { STAGING } from '../../tales/red_hood/staging.js'
-import { makeFilm } from './film.js'
+import { makeFilm } from './film.js?v=fold2'
 const el=id=>document.getElementById(id)
 const H=boot()
 document.querySelector('canvas').replaceWith(H.renderer.domElement)
