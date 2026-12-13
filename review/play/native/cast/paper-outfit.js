@@ -24,3 +24,37 @@ export function outfit(H,rig,{sleeve,cuff,skin,hose,leather,sole,trim,boots=fals
   }
   return wrap
 }
+// A skirt hangs around the legs. The waistband follows the hip height,
+// but the hem does not rotate with a reach or a turn of the shoulders.
+export function bellSkirt(H,rig,{hem,dress,apron,trim}){
+  const K=paperKit(H,{T:.022,ppu:252})
+  const rings=[[hem,.417,.348,.163],[.622,.344,.277,.125],[.884,.245,.162,.075]]
+  const cloth=K.tube('pleated skirt',rings,{parent:rig.root,tint:dress,inside:dress,
+    paint(P,S){
+      S.fill(P,f=>f.side==='f'&&apron?apron:dress)
+      S.print(P,(c,f)=>{
+        const {x0,x1,y1}=f.box
+        const w=x1-x0
+        const line=(ax,ay,bx,by,col,width)=>{
+          c.strokeStyle=col;c.lineWidth=width;c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.stroke()
+        }
+        const flat=f.side==='f'&&apron
+        if(!flat){
+          for(let j=1;j<=3;j++){
+            const a=(j-2)*.63
+            line(f.h0*a,0,f.h1*a,y1,'#50221455',.013)
+            line(f.h0*a+.012,0,f.h1*a+.009,y1,'#ffbf7f44',.008)
+          }
+        }
+        if(!f.i){
+          const n=Math.round(w/.07)
+          c.fillStyle=trim
+          for(let j=0;j<n;j++){
+            c.beginPath();c.arc(x0+(j+.5)*w/n,.002,.039,0,Math.PI*2);c.fill()
+          }
+          line(x0,.053,x1,.053,flat?dress:trim,.009)
+        }else line(x0,y1-.023,x1,y1-.023,'#773822',.051)
+      })
+    }})
+  return {cloth,rings,fit(){cloth.position.y=rig.body.parent.position.y-rig.measure.hip}}
+}

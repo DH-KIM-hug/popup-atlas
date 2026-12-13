@@ -28,8 +28,8 @@ input{accent-color:#a82921;flex:1;min-width:64px}
 #jump{margin-left:16px}
 @media(max-width:720px){
 main{margin:20px auto;width:94%;max-width:480px}
-nav{justify-content:space-between;margin:12px 0}
-nav button{font-size:14px;padding:8px 7px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);margin:12px 0}
+nav button{font-size:clamp(11px,3.1vw,14px);padding:8px 0;letter-spacing:-.04em}
 header{padding-bottom:12px}header a{font-size:14px}
 video{aspect-ratio:8/9}
 span{font-size:12px;top:7px;left:7px}
@@ -39,12 +39,17 @@ figure:after{top:50%;left:0;width:100%;height:0;border-left:0;border-top:2px sol
 }
 </style>
 <main>
-<header><h1><b>빨간 모자</b> 움직임 비교</h1><a href="../?v=fold2">동화 처음부터 보기 ↗</a></header>
+<header><h1><b>빨간 모자</b> 움직임 비교</h1><a href="../?v=linen3">동화 처음부터 보기 ↗</a></header>
 <nav aria-label="장면">
 <button data-clip="turn" data-t="26">망토</button>
 <button data-clip="walk" data-t="66">걸음걸이</button>
-<button data-clip="hand" data-t="93">팔동작</button>
+<button data-clip="hand" data-t="93">얼굴</button>
 <button data-clip="wolf" data-t="98">늑대 입</button>
+<button data-clip="race" data-t="152">달리기</button>
+<button data-clip="door" data-t="162.4">집까지</button>
+<button data-clip="bed" data-t="181">침대</button>
+<button data-clip="nap" data-t="273.8">잠들기</button>
+<button data-clip="leap" data-t="317.4">창밖으로</button>
 <button data-clip="hug" data-t="332">포옹</button>
 </nav>
 <figure>
@@ -66,8 +71,8 @@ let selected,rate=1
 function show(){
   selected=clips.find(b=>'#'+b.dataset.clip===location.hash)||clips[0]
   for(const b of clips)b.setAttribute('aria-pressed',String(b===selected))
-  document.getElementById('jump').href='../?v=fold2&t='+selected.dataset.t
-  video.src=selected.dataset.clip+(narrow.matches?'-v.mp4':'-h.mp4')
+  document.getElementById('jump').href='../?v=linen3&t='+selected.dataset.t
+  video.src=selected.dataset.clip+(narrow.matches?'-v.mp4':'-h.mp4')+'?v=linen3'
   video.playbackRate=rate
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)video.play().catch(()=>{})
 }

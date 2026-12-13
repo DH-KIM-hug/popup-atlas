@@ -1,17 +1,18 @@
-import {boot,sample} from './stock.js'
+import {boot,sample} from './stock.js?v=linen3'
 import { createDirector,buildTimeline } from '../../lib/director.js'
 import { STAGING } from '../../tales/red_hood/staging.js'
-import { makeFilm } from './film.js?v=fold2'
+import { makeFilm } from './film.js?v=linen3'
 const el=id=>document.getElementById(id)
+const director= createDirector({
+  base:new URL('../../tales/red_hood/tale.js',import.meta.url).href,staging:STAGING,
+  speakers:{hood:'빨간 모자',mama:'엄마',granny:'할머니',hunter:'사냥꾼',wolf:'늑대'}
+})
 const H=boot()
 document.querySelector('canvas').replaceWith(H.renderer.domElement)
 H.renderer.domElement.setAttribute('aria-label','빨간 모자 종이 그림동화')
 el('back').onclick=e=>{e.stopImmediatePropagation();location.href='../../../'}
 const film=H.flags.TEST?null:makeFilm(H)
-const D=await createDirector({
-  base:new URL('../../tales/red_hood/tale.js',import.meta.url).href,staging:STAGING,
-  speakers:{hood:'빨간 모자',mama:'엄마',granny:'할머니',hunter:'사냥꾼',wolf:'늑대'}
-})
+const D=await director
 // Keep the choreography aligned if audio editing adds a gap anywhere in the narration.
 const beats=buildTimeline(D.script,STAGING).segs
 function sceneTime(t){

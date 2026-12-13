@@ -1,5 +1,5 @@
-import {T,pi,tau,sin,cos,mix,red,ruby,cream,gold,dark,wood,leaf,ink,rose,blue,group,put,cut,soft,oval,rect,petal,paint,seed,slotted,fold,boxFold,rise} from './stock.js'
-import {food,flower} from './cast.js'
+import {T,pi,tau,sin,cos,mix,red,ruby,cream,gold,dark,wood,leaf,ink,rose,blue,group,put,cut,soft,oval,rect,petal,paint,seed,slotted,fold,boxFold,rise} from './stock.js?v=linen3'
+import {food,flower} from './cast.js?v=linen3'
 const sides=[-1,1],lilac='#a87fb0',butter='#f9db91',mint='#83aa77',pine='#275952'
 function trees(i){
   const fir=i%3===1,dy=(i%4)*.12
@@ -68,13 +68,21 @@ function cottage(p,H){
         r(ink,-.95,2.237,1.9,.121);o(wood,0,2.444,.369,.181);o(gold,0,2.444,.263,.093)
       },.415),
       gable:paint(butter,(o,a,r)=>{r(wood,-4,0,8,.267);r(wood,-4,2.611,8,.183)}),
-      roof:paint('#a65329',(o,a,r,l)=>{
+      // Print the overlapping shingle rows together. Each tile used to
+      // allocate, shade and read back a full roof-sized relief mask.
+      roof:paint('#a65329',(o,a,r,l,P)=>P.draw(g=>{
         for(let j=0;j<6;j++)for(let i=-8;i<=8;i++){
           const x=i*.465+.221*(j%2),y=j*.483-.198
-          a(['#dfa433','#d78e32','#edae45','#c67d29'][(Math.abs(i)+j)%4],soft([[x-.225,y+.544],[x-.225,y],[x,y-.15],[x+.225,y],[x+.225,y+.544]],1))
-          l('#f3bd5f',.031,[x-.09,y+.054],[x-.09,y+.342])
+          const tile=soft([[x-.225,y+.544],[x-.225,y],[x,y-.15],[x+.225,y],[x+.225,y+.544]],1)
+          g.beginPath()
+          for(const [u,v] of tile)g.lineTo(u,v)
+          g.closePath()
+          g.strokeStyle='#90461f';g.lineWidth=.025;g.stroke()
+          g.fillStyle=['#dfa433','#d78e32','#edae45','#c67d29'][(Math.abs(i)+j)%4]
+          g.fill()
+          g.fillStyle='#f3bd5f';g.fillRect(x-.09,y+.054,.031,.288)
         }
-      },.375)
+      }))
     }})
   frame.add(shell)
   cut(frame,rect(5.722,2.94),ink,null,0,0,-3.361,{pxPerUnit:58})
@@ -86,9 +94,14 @@ function cottage(p,H){
   },0,0,0,{pxPerUnit:150})
   return {door,open:fold(p,frame,0,0,-2.311),shell}
 }
+const flora=new WeakMap()
 export function outdoors(H,yard){
-  const p=group(H.scene),r=seed(yard?19:107),grove=[],models=Array.from({length:6},(_,i)=>trees(i))
-  const flowers=Array.from({length:6},(_,i)=>garden(i)),mushroom=flyAgaric()
+  if(!flora.has(H))flora.set(H,{
+    models:Array.from({length:6},(_,i)=>trees(i)),
+    flowers:Array.from({length:6},(_,i)=>garden(i)),mushroom:flyAgaric()
+  })
+  const {models,flowers,mushroom}=flora.get(H)
+  const p=group(H.scene),r=seed(yard?19:107),grove=[]
   const house=yard?cottage(p,H):null
   function plant(m,x,z,k,angle){
     const copy=m.clone();copy.scale.setScalar(k)
@@ -149,14 +162,23 @@ function bed(p){
     panel(post,0,.216,0,1.498,s>0?1.511:.73,wood,(o,a,r)=>r(ink,-.8,.41,1.6,.043))
     for(const k of sides)panel(post,k*.73,0,.054,.095,s>0?1.927:1.014,ink)
   }
-  const quilt=group(p,1.702,.731,-.886)
-  const pattern=(o,a,r)=>{for(let i=-3;i<3;i++)for(let j=0;j<5;j++){
-    r((i+j)%2?lilac:cream,i*.359,j*.329,.36,.33)
-    o((i+j)%2?butter:rose,(i+.5)*.359,(j+.5)*.329,.033)
-  }}
-  panel(quilt,0,-.174,.793,2.04,.577,lilac,pattern)
-  panel(quilt,0,.406,.792,2.04,1.571,lilac,pattern).rotation.x=-pi/2
-  panel(quilt,.921,-.18,.832,.194,.607,cream)
+  // Two sloped folds bridge the sleeper. The front drop joins the top
+  // at the same crease, with a narrow ivory binding at the open end.
+  const pillow=group(b,-.63,.746,0)
+  cut(pillow,soft([[-.61,.01],[-.56,.172],[-.18,.235],[.51,.189],[.57,.01]]),cream,null,0,0,0,{thickness:1.01})
+  const quilt=group(p,2.017,.736,-.922)
+  const pattern=(o,a,r)=>{
+    for(let i=0;i<5;i++)for(let j=0;j<5;j++){
+      const x=-.75+.3*i,y=j*.286
+      r((i+j)%2?lilac:cream,x,y,.302,.288)
+      o((i+j)%2?butter:rose,x+.15,y+.143,.027)
+    }
+    r(cream,-.757,0,.088,1.6)
+  }
+  const flap=group(quilt,.728,0,0)
+  panel(flap,0,-.168,.794,1.49,.846,lilac,pattern)
+  panel(flap,0,.678,.794,1.49,.587,lilac,pattern).rotation.x=-.966
+  panel(flap,0,1.012,.311,1.49,1.061,lilac,pattern).rotation.x=-pi/2
   quilt.userData.frame=b
   return quilt
 }
@@ -178,19 +200,33 @@ export function interior(H,kitchen){
     for(let j=0;j<21;j++){r(j%2?'#da9b63':'#dfa975',-10.6,.46*j,21.2,.448);for(let i=-3;i<4;i++)l('#ab7447',.012,[3*i+j%2,.46*j],[3*i+j%2,.46*j+.452])}
     o(ruby,0,5.462,2.648,1.642);o(butter,0,5.462,2.46,1.474);o('#c9663c',0,5.462,2.319,1.296)
   }).rotation.x=-pi/2
-  panel(wall,0,0,0,20,5.912,paper,(o,a,r,l,P)=>{
+  const x=kitchen?1.641:-.123
+  cut(wall,rect(20,5.912),paper,(o,a,r,l,P)=>{
     r('#cb8b55',-10,0,20,.923);r(ink,-10,.851,20,.112)
     P.draw(g=>{for(let j=0;j<9;j++)for(let i=-15;i<=15;i++){
       const x=(i+j%2*.5)*.651,y=1.203+j*.532
       for(const s of sides){g.fillStyle=mint;g.beginPath();g.ellipse(x+s*.049,y,.026,.065,-s*.933,0,tau);g.fill()}
       g.fillStyle=rose;g.beginPath();g.arc(x,y+.063,.048,0,tau);g.fill()
     }})
+  },0,0,0,{holes:[rect(1.997,2.018,x,1.069)],pxPerUnit:54,thickness:.042,effects:0})
+  // The window is a real aperture. Two casements swing out into the
+  // space between the wall and a separate print of the wood outside.
+  const view=group(wall,x,1.041,.048)
+  cut(view,rect(2.205,2.195),wood,null,0,0,0,{holes:[rect(1.957,1.99,0,.093)]})
+  panel(view,0,-.032,.086,2.382,.112,wood)
+  const panes=sides.map(s=>{
+    const hinge=group(view,.984*s,.085,.031)
+    panel(hinge,-.492*s,0,0,.985,2.001,cream,(o,a,r)=>{
+      r('#a8cdd0',-.454,.044,.91,1.923)
+      if(s<0)o(gold,-.124,1.463,.189)
+      for(let j=-1;j<2;j++)o(mint,j*.296,.361,.24,.436+.174*cos(j*2))
+      r(cream,-.51,.97,1.02,.081)
+    })
+    return hinge
   })
-  const x=kitchen?1.641:-.123
-  panel(wall,x,1.041,.063,2.189,2.037,wood,(o,a,r)=>{
-    r('#a8cdd0',-.98,.098,1.96,1.854);o(gold,-.616,1.463,.189)
-    for(let j=-3;j<=3;j++)o(mint,j*.296,.361,.238,.432+.202*cos(j*2))
-    r(cream,-.041,.078,.082,1.88);r(cream,-1,.97,2,.081)
+  if(!kitchen)panel(p,0,-.3,-6.421,17,5.25,'#b4d2c2',(o,a,r)=>{
+    for(let j=-11;j<=11;j++)o(j%2?pine:leaf,.74*j,1.017,.77,1.2+.53*cos(j*4))
+    r('#b1b76a',-9,0,18,.884)
   })
   for(const s of sides)cut(wall,soft([[-.313,0],[.213,0],[.087,.802],[.36,2.214],[-.394,2.208],[-.141,.811]],1),kitchen?'#d9773e':lilac,(o,a,r)=>{
     r(butter,-.3,.733,.6,.102);r(cream,-.4,2.01,.8,.039)
@@ -207,5 +243,5 @@ export function interior(H,kitchen){
   if(kitchen)panel(wall,-1.882,0,.659,3.103,1.151,wood,(o,a,r)=>{for(let i=-1;i<=1;i++){r(cream,i-.478,.1,.95,.937);o(wood,i,.857,.048)}})
   const doors=kitchen?[]:cupboard(p),quilt=kitchen?null:bed(p),table=tea(p)
   const up=fold(p,wall,0,0,-2.979)
-  return {p,doors,quilt,table,update(t){up(rise(kitchen?t-.202:t<191.56?t-178.2:t<282?t-210.4:t-289))}}
+  return {p,doors,quilt,table,panes,update(t){up(rise(kitchen?t-.202:t<191.56?t-178.2:t<282?t-210.4:t-289))}}
 }

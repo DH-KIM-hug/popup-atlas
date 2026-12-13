@@ -7,7 +7,7 @@
 // Hinged cottage with a punched opening, layered interior, cupboard, quilt, tea, hamper.
 // Warm paper light, moss shadow, long lens, tight focus for dialogue, high wide for travel.
 // Review test card, deployment at 0.6s, portrait, gait, forest, disguise and last tableau.
-import {paperSheet,normalMap,neutralTooth} from 'papercraft/lib/paperkit-2d.js'
+import {paperSheet,normalMap} from 'papercraft/lib/paperkit-2d.js'
 import * as T from 'three'
 import {createHarness} from 'papercraft/templates/popup-3d/harness.js'
 import {makeCard,crossCard,hinge,boxFold,setPrintScale} from 'papercraft/lib/paperkit-3d.js'
@@ -38,7 +38,12 @@ export function paint(base,draw,depth=.19){
   return P=>{
     P.fill(base)
     if(!draw)return
-    const layer=(c,path,k=depth)=>P.layer(path,c,{depth:k,rim:.16,shadow:.86,lip:.86})
+    // Fine marks are ink on this sheet. Reserve relief for cutouts
+    // instead of allocating a second full print for every stitch or dot.
+    const layer=(c,path,k=depth)=>{
+      if(typeof path!=='function')return P.layer(path,c,{depth:k,rim:.16,shadow:.86,lip:.86})
+      P.draw(g=>{g.fillStyle=c;path(g)})
+    }
     const o=(c,x,y,w,h=w,a=0)=>layer(c,g=>{g.beginPath();g.ellipse(x,y,w,h,a,0,tau);g.fill()})
     const r=(c,x,y,w,h)=>layer(c,g=>g.fillRect(x,y,w,h))
     const l=(c,w,...points)=>P.draw(g=>{
@@ -74,17 +79,17 @@ export function boot(){
     bounds:{x0:-29,x1:29,z0:-19,z1:19},ground:'#bbca8a',stock:'#f7e6c9',
     heroHeight:2.12,view:{pitch:42,fov:28,dist:9,target:[0,1,0]},
     light:{key:'#ffe9cf',keyIntensity:3.06,fill:'#fff0dd',fillIntensity:.93,ground:'#bb9c79',leak:'#806338',shadowExtent:8,distance:45,mapSize:2048},
-    lens:{focusBand:.47,ramp:.36,maxBlur:15,hazeAmount:0,greenDesat:.09,saturation:.956,tint:[.987,1.007,1.061],contrast:1.04,sharpen:.14,grain:.006,aoRadius:.57,aoBias:.026,chroma:.14},
+    lens:{focusBand:.47,ramp:.36,maxBlur:15,hazeAmount:0,greenDesat:.09,saturation:.956,tint:[.987,1.007,1.061],contrast:1.04,sharpen:.14,grain:.001,aoRadius:.57,aoBias:.026,chroma:.14},
     autoOpen:false,roam:true
   })
   paper=H.paper
-  const sheet=paperSheet({size:512,color:'#fff5e3',seed:16,fibres:1.13,mottle:.029,grain:.022,tooth:.024,inclusions:.48})
+  const sheet=paperSheet({size:512,color:'#fff5e3',seed:16,fibres:1.58,mottle:.042,grain:.03,tooth:.034,inclusions:.68})
   paper.sheet.getContext('2d').drawImage(sheet,0,0)
-  paper.normalMap.image.getContext('2d').drawImage(normalMap(sheet,1.71),0,0)
-  for(const tex of [paper.map,paper.normalMap]){tex.repeat.set(.68,.68);tex.needsUpdate=true}
+  paper.normalMap.image.getContext('2d').drawImage(normalMap(sheet,1.92),0,0)
+  for(const tex of [paper.map,paper.normalMap]){tex.repeat.set(.47,.47);tex.needsUpdate=true}
   paper.unitsPerTile=1.47
-  const g=neutralTooth().getContext('2d')
-  g.fillStyle='rgba(128,128,128,.61)';g.fillRect(0,0,g.canvas.width,g.canvas.height)
+
+
   setPrintScale(1)
   H.printGround(({g,W,H,ppu,X,Z,washes,torn,rnd})=>{
     washes(['#9eb26d','#a9c280','#d7d38a'])

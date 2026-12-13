@@ -1,6 +1,6 @@
-import {T,V,pi,tau,sin,cos,mix,ease,red,ruby,cream,gold,dark,wood,leaf,ink,rose,blue,group,put,cut,soft,oval,rect,petal,paint,seed,slotted,fold,boxFold,rise} from './stock.js'
-import {person,wolf,food,flower,hamper} from './cast.js?v=fold2'
-import {outdoors,interior} from './sets.js'
+import {T,V,pi,tau,sin,cos,mix,ease,red,ruby,cream,gold,dark,wood,leaf,ink,rose,blue,group,put,cut,soft,oval,rect,petal,paint,seed,slotted,fold,boxFold,rise} from './stock.js?v=linen3'
+import {person,wolf,food,flower,hamper} from './cast.js?v=linen3'
+import {outdoors,interior} from './sets.js?v=linen3'
 // Ease only the short acceleration and braking intervals, so a long walk keeps its cadence.
 function journey(t,a,b,x,z,X,Z,scale=1){
   const v=Math.min(1,Math.max(0,(t-a)/(b-a))),e=Math.min(.26,.48/(b-a))
@@ -91,16 +91,22 @@ export function makeFilm(H){
     const turning=(path,angle)=>({...path,yaw:angle(t),facingAt:d=>angle(path.timeAt(d))})
     const cam=cameraAt
     const closet=u=>room.doors.forEach((door,i)=>door.rotation.y=(i?1:-1)*u*1.493)
+    const windowShot=t>=317.43&&t<321.68
+    room.doors[0].parent.visible=!windowShot
+    const openWindow=during(317.2,327.55,.879)
+    room.panes.forEach((pane,i)=>pane.rotation.y=(i?1:-1)*-1.541*openWindow)
     closet(0);room.table.visible=!cover&&t>=340.77;home.table.visible=false
     room.quilt.userData.frame.visible=room.quilt.visible=!room.table.visible
-    room.quilt.position.x=1.702;room.quilt.position.y=.731
+    room.quilt.position.set(2.069,.736,-.922)
+    room.quilt.rotation.z=0
+    room.quilt.visible=!cover&&t>=178.2&&t<249.6
     yard.door.rotation.y=0
     feather.visible=t>300&&t<318.7
     if(cover){
       const narrow=camera.aspect<1.25
       kid({x:narrow?-.863:-1.06,z:1.21,yaw:.37,look:.093*sin(t),nod:-.053,tilt:-.063,
         hands:[null,[.593,1.312+.058*sin(5*t),.274+.052*sin(3*t)]]})
-      wolfAt({x:narrow?1.31:1.702,z:.718,yaw:-1.135,look:-.106,tilt:-.047,size:narrow?.619:.723})
+      wolfAt({x:narrow?1.31:1.702,z:.718,yaw:-1.135,profile:-.282,look:-.106,tilt:-.047,size:narrow?.619:.723})
       butterfly.at(t,-.19+.26*sin(t),2.031+.131*cos(t*2),1.46)
       cam(narrow?.023:.183,1.22,.832,narrow?4.924:5.71,-.031,.053)
     }else if(t<64.24){
@@ -141,32 +147,30 @@ export function makeFilm(H){
         item.position.copy(girl.limbs[1].hand.getWorldPosition(V()).lerp(girl.basket.goods[i].getWorldPosition(V()),frac))
         item.position.y+=.292*sin(frac*pi)
       })
-      if(t<17.34)cam(-.033,1.27,.061,6.79-1.17*E(0,15),.19-.319*E(0,16))
-      else if(t<23.82)cam(.53,1.091,.27,4.335-.52*E(17.34,23),-.19,.293)
-      else if(t<38.94)cam(.061,1.239,0,5.48+.391*sin(t*.6),.272*sin((t-24)*.259))
-      else if(t<52.82)cam(.037,1.425,0,5.976-.872*E(39,49),.215-.413*E(39,52))
-      else if(t<56.98)cam(.039,1.371,.25,5.117-.363*promise,.013,.173)
-      else cam(leaving.x*.824,1.249,leaving.z,6.226,-.147+.492*E(57,64))
+      if(t<17.34)cam(-.033,1.27,.061,6.13,.038)
+      else if(t<23.82)cam(.53,1.091,.27,4.19,-.19,.293)
+      else if(t<52.82)cam(.061,1.239,0,5.71,.098)
+      else if(t<56.98)cam(.039,1.371,.25,4.85,.013,.173)
+      else cam(leaving.x*.824,1.249,leaving.z,6.226,.14)
     }else if(t<115.32){
       const stroll=go(64.24,80.61,-10.63,.139,.015,.116)
-      const turns=E(80,83),greet=E(88,90)
+      const greet=E(88,90)
       kid({...turning(stroll,q=>1.564-.758*ease(q,80,83)+.188*ease(q,88,90)),look:-.3+.372*greet,
         nod:-.23*during(71.5,76.2)+.224*during(103,107)+.173*during(108,113)*sin(t*6),
         tilt:.179*during(81,88),shock:t>82&&t<88.9,hands:[null,[.319+.047*sin(t*4),1.221,.431]],reach:Math.max(during(73,76),during(94,97),during(108,112))})
-      const creep=go(84.72,90.7,3.44,-1.12,2.182,.019)
-      if(t>77.8)wolfAt({...creep,facing:-1,profile:.11-.225*E(85,90),x:creep.x+.052*E(86,84),z:creep.z-1.23*E(86,84),yaw:2.91-4.258*E(84.23,86.37)+.349*E(86,90),tail:.284,look:-.242,tilt:.083*sin(t),nod:-.103+.34*during(102.6,107),
+      const creep=go(83.84,90.14,4.173,-1.078,2.182,.019)
+      if(t>77.8)wolfAt({...creep,facing:-1,profile:mix(creep.heading+pi/2,-.115,E(90.14,91.65)),tail:.284,look:-.242,tilt:.083*sin(t),nod:-.103+.34*during(102.6,107),
         lick:during(99.08,99.67,.26)+.91*during(99.76,100.46,.307),wide:during(98,102)})
       if(t>70&&t<79){
         bird.visible=squirrel.visible=true
         bird.position.set(-4.867+1.173*(t-71),2.449+.144*sin(t*4),-.273);wing.rotation.z=1.024*sin(t*27)
         squirrel.position.set(-1.618,.12*Math.abs(sin(5*t)),-.72);squirrel.rotation.y=-.345
       }
-      if(t<77.73)cam(stroll.x+.59,1.203,.049,5.419+.558*cos(t*.6),.862-.61*E(65,76),.092)
-      else if(t<85.38)cam(stroll.x+1.184+.253*turns,1.042,-.398,6.473-.76*turns,.134,.11)
-      else if(t<93.38)cam(1.358,1.127,0,5.713-.59*greet,-.163+.377*greet,.074)
-      else if(t<98.1)cam(.147,1.461,.169,3.446-.428*E(93.38,98),.454,.062)
-      else if(t<103.5)cam(1.542,1.296,.281,2.954-.316*E(98.1,103),-.476,.042)
-      else cam(.953,1.145,.203,4.78+.27*sin(t),.222-.47*E(104,114))
+      if(t<77.73)cam(stroll.x+.66,1.203,.049,5.45,.468,.092)
+      else if(t<93.38)cam(stroll.x+1.325,1.113,-.398,6.27,.134,.11)
+      else if(t<98.1)cam(.147,1.461,.169,3.29,.454,.062)
+      else if(t<103.5)cam(1.542,1.296,.281,2.872,-.476,.042)
+      else cam(.953,1.145,.203,4.88,.059)
     }else if(t<148.38){
       const roam=go(116.7,122.4,-2.856,-.537,-.298,.848)
       const count=[130.4,132.26,133.84].filter(a=>a<t).length
@@ -175,60 +179,64 @@ export function makeFilm(H){
       kid({...turning(roam,q=>roam.yaw-.793*ease(q,120,123)),down:.231*pick,lean:.253*pick,nod:.277-.451*during(134,139)+.152*pick,
         hands:[null,[.426,.72+.409*admire,.354]],reach:Math.max(pick,admire),blooms:count===3?5:count,tilt:.136*admire})
       blooms.forEach((b,i)=>b.visible=i>=count)
-      if(t<123)wolfAt({x:2.098,z:-1.4,yaw:-.918,look:-.164})
+      if(t<123)wolfAt({x:2.098,z:-1.4,yaw:-.918,profile:-.24,look:-.164})
       if(t>133)butterfly.at(t,.882+.423*sin(t*1.45),1.989+.377*cos(t*1.91),1.144+.462*sin(t*2))
       if(t<122.6)cam(roam.x+.476,1.086,roam.z,5.312,.206)
-      else if(t<128.68)cam(.46,.518,1.276,2.038+.571*E(122,128),-.191,.235)
-      else cam(-.013,t<134?.881:1.273,1.013,4.964-.856*E(128,146),.281*sin(t*.485),.124)
+      else if(t<128.68)cam(.46,.518,1.276,2.37,-.191,.235)
+      else cam(-.013,1.077,1.013,4.91,.103,.124)
     }else if(t<162.4){
       const race=go(148.5,162.4,-11,.54,11,.54)
       wolfAt({...race,run:true,nod:-.136})
       if(t<154)kid({x:-7.17,z:-1.113,yaw:-.305,blooms:5,nod:.385})
-      cam(race.x+.412,1.054,.377,5.722-.763*E(150,161),.128+.346*sin(t*.641),.055)
+      cam(race.x+.412,1.054,.377,5.469,.166,.055)
     }else if(t<178.2){
       const approach=go(162.4,166.85,-1.627,2.914,.13,-.854)
-      const enter=go(170.4,172.94,.13,-.854,0,-3.963)
+      const enter=go(170.4,172.94,.13,-.854,.373,-3.963)
       const knock=during(166.85,170.5)
       yard.door.rotation.y=-1.44*during(170.1,173.61,.603)
-      if(t<172.52)wolfAt({...t<170.4?approach:enter,knock:knock*(.911+.124*sin(8*t)),yaw:2.827,look:.151,facing:-1,profile:-.899,nod:.034})
-      const gulp=during(174,177)*sin(t*20)
-      cam(0,1.441+.035*gulp,-1.312,10.831-5.623*E(162.4,167)+3.702*E(171,174),-.255+.245*E(168,176))
+      if(t<172.52)wolfAt({...t<170.4?approach:enter,knock:knock*(.911+.124*sin(8*t)),look:.151,facing:1,profile:mix(approach.heading,enter.heading,E(169.45,170.4))-pi/2,nod:.034})
+      if(t<165.85)cam(-.583,1.148,.126,9.316,.419,.068)
+      else cam(-.016,1.149,-1.763,5.939,.39,.062)
     }else if(t<191.56){
-      wolfAt({x:2.462,y:.783,z:-.936,yaw:-.687,cap:true,sleep:E(182,186)*.667,tilt:.143})
-      room.quilt.position.x+=.261*E(183,187)
-      cam(1.957,1.452,-.836,5.295-1.566*E(179,190),-.38,.249)
+      const settle=E(181,184.4)
+      wolfAt({x:2.536,y:.746,z:-.936,profile:-.064,cap:true,bed:1,rest:settle,sleep:.96*E(184.3,186.2)})
+      room.quilt.position.y-=.838*(1-settle)
+      cam(2.069,1.55,-.836,5.12,-.122,.13)
     }else if(t<210.4){
       const approach=go(191.56,199.2,-1.011,3.76,.232,-1.586)
       const enter=go(208.6,210.4,.232,-1.586,0,-2.727)
       yard.door.rotation.y=-1.46*E(208.52,209.63)
       kid({...t<208.6?approach:enter,yaw:2.957,blooms:5,nod:-.147,hands:[[-.243,1.261,.495+.083*sin(7*t)],null],reach:during(199.1,204.1)})
-      cam(0,1.192,-1.03,10.216-4.981*E(192,200),-.397-.306*E(194,207))
+      if(t<196)cam(-.311,1.108,.475,10.879,-.227,.05)
+      else cam(0,1.192,-1.03,6.447,-.426,.08)
     }else if(t<249.6){
       const enter=go(210.4,216,-1.752,1.222,.495,.267)
       const fear=E(239.1,241.3),back=go(241.53,244,.495,.267,-.319,.671)
       const ears=during(222,228),eyes=during(228,234),nose=during(234,239)
       kid({...t<241.53?enter:back,yaw:1.748-.541*fear,look:-.117,tilt:.151*ears-.114*eyes,nod:-.113,
         shock:!!fear,grips:[1-fear,1-fear],bag:fear<.5,blooms:fear<.5?5:0,hands:[[-.211,1.336,.394],[.297,1.356,.343]],reach:Math.max(fear,ears*.7,eyes*.7,nose*.7)})
-      wolfAt({x:2.492-.302*fear,y:.729,z:-.879+.231*fear,yaw:-.739,cap:true,look:-.141,perk:ears*(.31+.648*sin(6*t)),wide:eyes+fear,
-        nod:.165-.236*fear+.09*sin(t*3),rise:-.246+.42*fear,roar:fear*(.816+.145*sin(t*7))})
-      room.quilt.position.x-=.711*fear
-      if(t<221.87)cam(enter.x+.976,1.265,-.26,6.565-.882*E(213,221),.186,.146)
-      else if(t<242.8)cam(1.837,1.877-.157*nose,-.381,4.156-.954*E(222,238)+.331*fear,-.516+.185*E(222,238),.115)
-      else cam(.472,1.237,.233,5.038+.865*E(243,248),-.148)
+      const alert=E(214,219)
+      wolfAt({x:2.536-.345*fear,y:.746,z:-.936+.29*fear,profile:mix(-.064,-.236,fear),bed:1-fear,
+        rest:(1-.28*alert)*(1-fear),sleep:1-alert,cap:true,look:-.141,perk:ears*(.31+.648*sin(6*t)),wide:eyes+fear,
+        nod:.165-.236*fear+.09*sin(t*3),rise:.124*alert+.061*fear,roar:fear*(.816+.145*sin(t*7))})
+      room.quilt.position.y-=.835*fear
+      if(t<221.87)cam(1.044,1.265,-.26,6.759,.103,.138)
+      else if(t<242.8)cam(1.594,1.613,-.347,4.914,.093,.127)
+      else cam(.716,1.237,.233,6.379,-.148)
     }else if(t<282.33){
       const chase=go(251.2,256.47,-.319,.671,-2.461,.126)
       const hide=go(257.47,259.59,-2.461,.126,-2.421,-1.511)
-      const retreat=go(253.2,262.36,1.317,.352,-1.019,.191)
+      const retreat=go(251.15,257.4,1.317,.352,-1.019,.191)
       const open=during(255,261,1.66),peek=during(263.7,274,1)
       closet(Math.max(open,.523*peek))
       if(t<261||peek)kid({...turning(t<257.47?chase:hide,q=>mix(-1.61,0,ease(q,257.52,259.99))),y:.183*E(257,259),bag:false,
         shock:true,hands:[[-.295,1.252,.361],[.285,1.273,.334]],reach:.93,tilt:.172*peek})
-      const jump=E(249.6,252.778)
-      wolfAt({...retreat,x:mix(2.191,retreat.x,jump),z:mix(-.646,retreat.z,jump),y:.732*(1-jump)+.743*sin(jump*pi),yaw:-1.218+1.087*E(263,276),
+      const jump=E(249.6,251.04)
+      wolfAt({...retreat,x:mix(2.191,retreat.x,jump),z:mix(-.646,retreat.z,jump),y:.732*(1-jump)+.743*sin(jump*pi),facing:-1,profile:mix(-.236,retreat.heading+pi/2,jump)+.233*E(260,263),
         cap:t<253,nod:.307+.245*sin(t*5)*during(261,266),sleep:E(273,277),look:.216*sin(t*2)})
-      if(t<265)cam(.177-1.671*E(251,258),1.217,.058,7.852-1.307*E(252,261),-.147,.152)
-      else if(t<273.68)cam(-2.433,1.641,-1.055,3.453-.761*peek,.006)
-      else cam(-1.02,.821,.312,4.131+.446*E(274,281),-.61,.23)
+      if(t<265)cam(.011,1.217,.058,7.852,-.147,.152)
+      else if(t<273.68)cam(-2.433,1.641,-1.055,3.453,.006)
+      else cam(-.996,.708,.312,4.612,-.089,.112)
     }else if(t<289){
       const passing=go(282.33,286.38,-4.882,1.653,-1.244,-.694,1.44)
       adult(man,{...turning(passing,q=>2.21+.743*ease(q,285,287)),tilt:.191*E(285,287)})
@@ -238,13 +246,19 @@ export function makeFilm(H){
       const tickle=during(301.684,308.846,.87)
       const hiccup=during(308.386,317)*Math.abs(sin(t*5.16))
       const emerge=E(311.18,314.27)
-      const flee=go(318.447,324.524,-1.019,.191,-.191,-3.38)
+      const flee=go(318.447,319.75,-1.019,.191,-.782,-.809)
+      // Leave the last planted stride at takeoff. Keep the same heading
+      // and carry the folded paws through the window in one arc.
+      const flight=Math.min(1,Math.max(0,(t-319.75)/1.63))
+      const air=4*flight*(1-flight)
+      const landingX=flee.x+.237*flight*4.85
+      const landingZ=flee.z-flight*4.85
       const hug=E(333.4,336.2)
       const stepBack=go(312,315,.504,.439,1.608,.439,1.44)
       const reunion=go(332.76,336.2,-.075,.5,-1.168,.5,1.202)
       adult(man,{...(t<312?arrive:stepBack),yaw:-1.13,nod:.268,lean:.26*tickle,tilt:.19*during(296,300),
         hands:[null,tickle?[.179,.785+.075*sin(t*19),.36]:[.166,1.296,.378]],reach:Math.max(tickle,during(296,300),during(316,322))})
-      if(t<324.094)wolfAt({...flee,facing:-1,yaw:-.129-2.819*E(317.41,319.2),sleep:1-E(307.43,309.8),y:.426*hiccup+1.628*sin(pi*E(321.3,325.69)),
+      if(t<321.38)wolfAt({...flee,x:landingX,z:landingZ,air,run:true,facing:-1,profile:mix(.233+Math.atan2(.161,2.336),flee.heading-1.5*pi,E(316.72,318.447)),sleep:1-E(307.43,309.8),y:.426*hiccup+1.574*air,rest:Math.max(1-E(307.43,309.8),.652*air),
         roar:.86*during(310,315),wide:hiccup,tilt:.25*hiccup})
       if(emerge)adult(gran,{...turning(reunion,q=>-.023-.703*ease(q,333.4,336.2)),x:reunion.x-.916*(1-emerge),twist:-.752*hug,y:1.072*sin(emerge*pi),z:1.167-.667*emerge,shock:t<316.24,
         nod:.164*hug,shut:hug>.94,hands:[[-.291,1.012,.418],[.314,.957,.406]],worldHands:hug?[[-1.788,1.098,.216],[-1.563,1.114,.791]]:null,reach:Math.max(hug,during(312,316))})
@@ -255,10 +269,12 @@ export function makeFilm(H){
         kid({...turning(run,q=>.189+.891*ease(q,330,335)),y:.183*E(329,327.89),bag:false,twist:.529*hug,shut:hug>.92,nod:-.142,look:.177,
           hands:[[-.16,1.202,.423],[.263,1.204,.39]],worldHands:hug?[[-1.533,1.034,.834],[-1.429,1.074,.247]]:null,reach:hug})
       }
-      if(t<301.82)cam(arrive.x*.53-.289,1.188,.44,7.357-1.38*E(289,300),.237,.152)
-      else if(t<311.2)cam(-.493,1.304+.435*hiccup,.501,5.783+1.186*hiccup,.136,.24)
-      else if(t<326.48)cam(.038,1.357,.361,7.53+.54*sin(t*.8),-.146)
-      else cam(-1.272,1.244,-.166,6.07-1.27*hug,.181)
+      if(t<301.82)cam(.72,1.188,.44,7.47,.237,.152)
+      else if(t<311.2)cam(-.493,1.134,.501,6.187,.136,.24)
+      else if(t<317.43)cam(.038,1.357,.361,7.53,-.146)
+      else if(t<321.68)cam(-.364,1.386,-1.766,6.064,-.702,.061)
+      else if(t<326.48)cam(.038,1.357,.361,7.53,-.146)
+      else cam(-1.272,1.244,-.166,5.77,.181)
     }else if(t<387.48){
       const vow=during(381.843,387.48,.954),sad=during(366.723,373.681)
       adult(gran,{x:-1.217,z:-.624,yaw:.64,nod:.133,tilt:.113,hands:[null,[.267,.994,.461]],reach:Math.max(vow,during(353,356)),worldHands:vow?[null,[-.739,1.318,-.216]]:null,pinky:vow>.5?1:-1})
@@ -266,10 +282,10 @@ export function makeFilm(H){
         hands:[[-.261,1.173,.436],[.299,1.093,.382]],reach:Math.max(vow,during(356,359),during(374,380)),worldHands:vow?[[-.632,1.319,-.216],null]:null,pinky:vow>.5?0:-1})
       adult(man,{x:1.384,z:-.388,yaw:-.667,nod:.247,tilt:-.109,hands:[[-.193,.919,.49],null],reach:during(358,361)})
       steam.forEach((m,i)=>{m.visible=true;m.position.set(.363+.046*sin(4*t+i),1.516+((t*.22+i*.139)%.412),-.007)})
-      if(t<366.74)cam(.043,1.533,0,6.635-.48*E(341,360),.246*sin(t*.231),.197)
-      else cam(-.633,1.624,-.314,4.291-.289*vow,-.31+.49*E(367,386),.089)
+      if(t<366.74)cam(.043,1.533,0,6.51,.076,.197)
+      else cam(-.633,1.624,-.314,4.21,-.081,.089)
     }else{
-      cam(0,1.741,-1.87,8.671+4.69*E(387.48,392.78),.244*E(387.48,392.78),.118)
+      cam(0,1.741,-1.87,9.53,.071,.118)
       butterfly.at(t,-1.26+sin(t),1.18+.352*cos(3*t),1.7)
     }
     return tableaux.find(end=>t<end)??Infinity

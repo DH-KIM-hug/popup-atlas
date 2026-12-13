@@ -49,7 +49,7 @@ function chain(parent,name,upper,lower){
 export const standardBody=Object.freeze({
   ankle:.119,hip:.588,stance:.123,thigh:.239,shin:.236,
   shoulder:.249,shoulderY:1.094,shoulderZ:.034,upper:.268,fore:.259,
-  step:.421,swing:.192,footRoll:.56,neck:1.19,collar:1.135
+  step:.354,swing:.164,footRoll:.56,neck:1.19,collar:1.135
 })
 
 export function paperBody(scene,name,scale=1,proportions={}){
