@@ -1,0 +1,1431 @@
+{
+ "tale": "witch_candy",
+ "title": "사탕 마녀의 핼러윈",
+ "source": "톡톡 동화극장 tales/witch_candy/read_script_el.json (voices: audio/el/witch_candy/)",
+ "gaps": {
+  "line": 0.7,
+  "scene": 1.5,
+  "seg": 0.12
+ },
+ "envHz": 30,
+ "scenes": [
+  {
+   "key": "R01_invite",
+   "card": "초대장이 날아왔어요",
+   "set": "wc_bg_street",
+   "enter": [
+    "kid:look:stand",
+    "kid:at:420",
+    "friends:at:200,300,330",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R01_invite:1",
+     "text": "핼러윈 밤이에요. 바람을 타고 무언가 팔랑팔랑 날아왔어요.",
+     "before": [
+      "invites:fly"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "핼러윈 밤이에요. 바람을 타고 무언가 팔랑팔랑 날아왔어요.",
+       "emotion": null,
+       "direction": "[warm, playful storytelling, slow, clear, cosy Halloween night, never scary]",
+       "clip": "voice/nar_528b65b1f3.mp3",
+       "dur": 5.2,
+       "lead": 0.063,
+       "tail": 0.147,
+       "env": "001379999989999737765665554443344432110000000000000012488699899610258621377676785311356877777537766000252166565333110225667677355547666622112443333331100000"
+      }
+     ]
+    },
+    {
+     "id": "R01_invite:2",
+     "text": "어? 초대장이다!",
+     "before": [
+      "kid:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "kid",
+       "text": "어? 초대장이다!",
+       "emotion": "happy",
+       "direction": "[young girl, surprised and delighted, bright]",
+       "clip": "voice/kid_3e86b093c9.mp3",
+       "dur": 1.76,
+       "lead": 0.147,
+       "tail": 0.247,
+       "env": "0000389961000000000002176794006953342665443200000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_invite:3",
+     "text": "거리 끝 사탕 가게 창이 환하게 켜졌어요.",
+     "before": [],
+     "after": [
+      "shop:light"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "거리 끝 사탕 가게 창이 환하게 켜졌어요.",
+       "emotion": "toneup",
+       "direction": "[bright, excited storytelling, bouncy, clear]",
+       "clip": "voice/nar_9393cb63b9.mp3",
+       "dur": 3.44,
+       "lead": 0.069,
+       "tail": 0.265,
+       "env": "0052998783000395011174001698976984298206336666778764210002344589999715850343536733211344333321100000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_invite:4",
+     "text": "어서 와, 친구들! 나는 사탕 마녀야.",
+     "before": [
+      "set:wc_bg_shop_front",
+      "witch:look:stand:left",
+      "witch:at:700",
+      "cat:at:620",
+      "kid:at:380",
+      "friends:at:180,260,300"
+     ],
+     "after": [
+      "witch:hop"
+     ],
+     "segs": [
+      {
+       "who": "witch",
+       "text": "어서 와, 친구들! 나는 사탕 마녀야.",
+       "emotion": "happy",
+       "direction": "[kind quirky witch, warm, giggly, a little silly, never scary]",
+       "clip": "voice/witch_306c9c7c2f.mp3",
+       "dur": 4.96,
+       "lead": 0.225,
+       "tail": 0.232,
+       "env": "0000000130007950212000015542110000000002798612878999899961055644348523777877974422410000000265654345765544100000245001354446887698765432222220000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_invite:5",
+     "text": "다현이랑 친구들은 사탕 가게로 쪼르르 들어갔어요.",
+     "before": [
+      "cut:gather"
+     ],
+     "after": [
+      "all:walk:right"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이랑 친구들은 사탕 가게로 쪼르르 들어갔어요.",
+       "emotion": null,
+       "direction": "[warm, playful storytelling, slow, clear, cosy Halloween night, never scary]",
+       "clip": "voice/29e7ea0ab6.mp3",
+       "dur": 3.99,
+       "lead": 0.043,
+       "tail": 0.0,
+       "env": "01346677777875775551045898498428758978777653212114820269772099621675577774000035782997189888874012358735631111333233422"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R02_fire",
+   "card": "뽀글뽀글 솥을 끓여요",
+   "set": "wc_bg_kitchen",
+   "enter": [
+    "witch:look:present",
+    "witch:at:780",
+    "cat:look:reach",
+    "cat:at:560",
+    "kid:look:stand",
+    "kid:at:420",
+    "friends:at:120,200,280",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R02_fire:1",
+     "text": "오늘은 핼러윈 특별 사탕을 만들 거야. 먼저 솥을 끓여야지.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "witch",
+       "text": "오늘은 핼러윈 특별 사탕을 만들 거야. 먼저 솥을 끓여야지.",
+       "emotion": "happy",
+       "direction": "[kind quirky witch, warm, giggly, a little silly, never scary]",
+       "clip": "voice/witch_f3ce80f834.mp3",
+       "dur": 5.12,
+       "lead": 0.066,
+       "tail": 0.104,
+       "env": "006889998689996843233125677779966876411410006998623670028878976853434651014431111100000000000000001354444246899621100143493015798102758889875215523421000"
+      }
+     ]
+    },
+    {
+     "id": "R02_fire:2",
+     "text": "다현이가 장작에 불씨를 톡 올렸어요.",
+     "before": [
+      "kid:look:reach"
+     ],
+     "after": [
+      "fire:light"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이가 장작에 불씨를 톡 올렸어요.",
+       "emotion": null,
+       "direction": "[warm, playful storytelling, slow, clear, cosy Halloween night, never scary]",
+       "clip": "voice/2987303cb4.mp3",
+       "dur": 3.521,
+       "lead": 0.036,
+       "tail": 0.0,
+       "env": "013677778788652088876421002387999749993269999953100218877656664777520000227900000100388978852111353332332"
+      }
+     ]
+    },
+    {
+     "id": "R02_fire:3",
+     "text": "화르륵! 불이 활활, 솥이 뽀글뽀글 끓기 시작했어요.",
+     "before": [],
+     "after": [
+      "pot:boil"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "화르륵! 불이 활활, 솥이 뽀글뽀글 끓기 시작했어요.",
+       "emotion": "toneup",
+       "direction": "[bright, excited storytelling, bouncy, clear]",
+       "clip": "voice/nar_45e6673dd6.mp3",
+       "dur": 5.52,
+       "lead": 0.051,
+       "tail": 0.305,
+       "env": "001378789768630000214210000000000000022676887211468889994246864331000000000000113481015548600002783299996000683045576410039992054967433552022321013333332221000000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_fire:4",
+     "text": "냐옹!",
+     "before": [
+      "cat:hop"
+     ],
+     "after": [
+      "friends:hop"
+     ],
+     "segs": [
+      {
+       "who": "cat",
+       "text": "냐옹!",
+       "emotion": "happy",
+       "direction": "[kitten, small high meow-like voice, cute]",
+       "clip": "voice/cat_646e094c61.mp3",
+       "dur": 0.9,
+       "lead": 0.094,
+       "tail": 0.114,
+       "env": "000122366997697544443211000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R03_shelf",
+   "card": "으엑, 이게 재료라고?",
+   "set": "wc_bg_kitchen",
+   "enter": [
+    "shelf:show",
+    "witch:look:present",
+    "witch:at:780",
+    "cat:look:nose",
+    "cat:at:560",
+    "kid:look:stand",
+    "kid:at:420",
+    "friends:at:120,200,280",
+    "cam:shelf"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R03_shelf:1",
+     "text": "냐… 냄새!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "cat",
+       "text": "냐… 냄새!",
+       "emotion": null,
+       "direction": "[kitten, pinching its nose, comic, small]",
+       "clip": "voice/cat_c88e6a17c0.mp3",
+       "dur": 1.85,
+       "lead": 0.134,
+       "tail": 0.072,
+       "env": "0000123989775311001111100001001229887589612299889731000"
+      }
+     ]
+    },
+    {
+     "id": "R03_shelf:2",
+     "text": "히히, 색을 섞으면 다른 색 사탕이 돼. 먹으면 어떻게 되는지는… 비밀! 같이 만들까?",
+     "before": [
+      "witch:look:giggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "witch",
+       "text": "히히, 색을 섞으면 다른 색 사탕이 돼. 먹으면 어떻게 되는지는… 비밀! 같이 만들까?",
+       "emotion": "happy",
+       "direction": "[kind quirky witch, giggly, a teasing pause before 비밀, inviting]",
+       "clip": "voice/witch_df120ff616.mp3",
+       "dur": 8.24,
+       "lead": 0.059,
+       "tail": 0.116,
+       "env": "0000057204100001221111001000139934995279400177889999955321034577887743940157301579887313322221100000000000000001366752168899888878875335310005510167257878889863467777776655554443331000000000000189775998654100000000000000001640477863331430049510000"
+      }
+     ]
+    },
+    {
+     "id": "R03_shelf:3",
+     "text": "네, 제가 할게요!",
+     "before": [
+      "kid:look:stand",
+      "kid:hop"
+     ],
+     "after": [
+      "friends:hop"
+     ],
+     "segs": [
+      {
+       "who": "kid",
+       "text": "네, 제가 할게요!",
+       "emotion": "happy",
+       "direction": "[young girl, eager, bold, bright]",
+       "clip": "voice/kid_2de3d5d023.mp3",
+       "dur": 1.76,
+       "lead": 0.071,
+       "tail": 0.187,
+       "env": "0024899643310000010001698179766600185568887321000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04_pumpkin_r1",
+   "card": "솥에 퐁퐁",
+   "set": "wc_bg_kitchen",
+   "enter": [
+    "shelf:show",
+    "ladle:show",
+    "witch:look:present",
+    "witch:at:900",
+    "cat:look:sit",
+    "cat:at:80",
+    "kid:look:stand",
+    "kid:at:560",
+    "friends:at:30,80,130",
+    "pot:clear",
+    "cam:pot"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04_pumpkin_r1:1",
+     "text": "다현아, 마음에 드는 재료를 하나나 두 개 골라 넣어 줘.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "witch",
+       "text": "다현아, 마음에 드는 재료를 하나나 두 개 골라 넣어 줘.",
+       "emotion": "happy",
+       "direction": "[kind quirky witch, warm, giggly, a little silly, never scary]",
+       "clip": "voice/f29cbfd9eb.mp3",
+       "dur": 4.747,
+       "lead": 0.035,
+       "tail": 0.0,
+       "env": "0246877799569787776654111000003688998976995458888578547653666357777676531112123345579966999989810111466422652121000000279878987765434431111101"
+      }
+     ]
+    },
+    {
+     "id": "R04_pumpkin_r1:2",
+     "text": "다현이는 아기 용 콧물이랑 노란 호박 등을 솥에 넣었어요. 뚝, 퐁!",
+     "before": [
+      "kid:look:reach"
+     ],
+     "after": [
+      "pot:drop:snot,lantern"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이는 아기 용 콧물이랑 노란 호박 등을 솥에 넣었어요. 뚝, 퐁!",
+       "emotion": null,
+       "direction": "[playful storytelling, comic on the sound words, clear]",
+       "clip": "voice/dc6c6bc646.mp3",
+       "dur": 6.0,
+       "lead": 0.042,
+       "tail": 0.0,
+       "env": "025576577877765666677776643058874238998977122599999864753977887676432226877799988327709710001656677663216500158886434532111543333322000000000000000003961000000000000004799896432111"
+      }
+     ]
+    },
+    {
+     "id": "R04_pumpkin_r1:3",
+     "text": "으엑! 콧물이요?",
+     "before": [
+      "kid:look:yuck"
+     ],
+     "after": [
+      "kid:look:stand"
+     ],
+     "segs": [
+      {
+       "who": "kid",
+       "text": "으엑! 콧물이요?",
+       "emotion": null,
+       "direction": "[young girl, grossed out but giggling, comic]",
+       "clip": "voice/kid_27fbbab1d6.mp3",
+       "dur": 3.12,
+       "lead": 0.061,
+       "tail": 0.16,
+       "env": "001125998878754200133221100000000001126889766541001221000000101192221128991898777779411000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_pumpkin_r1:4",
+     "text": "다 넣었지? 그럼 저어 보자!",
+     "before": [
+      "witch:look:stir"
+     ],
+     "after": [
+      "pot:pop:orange"
+     ],
+     "segs": [
+      {
+       "who": "witch",
+       "text": "다 넣었지? 그럼 저어 보자!",
+       "emotion": "happy",
+       "direction": "[kind quirky witch, warm, giggly, a little silly, never scary]",
+       "clip": "voice/witch_88be3d096f.mp3",
+       "dur": 3.84,
+       "lead": 0.221,
+       "tail": 0.241,
+       "env": "0000000440006410002332222210005689977887788400003698434000000000000156664333487540000002658999961498244322100000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_pumpkin_r1:5",
+     "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
+     "before": [],
+     "after": [
+      "candy:jar:pumpkin"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
+       "emotion": "toneup",
+       "direction": "[bright, excited storytelling, bouncy, clear]",
+       "clip": "voice/nar_5dd984f25d.mp3",
+       "dur": 4.0,
+       "lead": 0.069,
+       "tail": 0.127,
+       "env": "002599988543321000000000000000013392002973359999986321354002778882000114676200113998103554987789865333235443334432100000"
+      }
+     ]
+    },
+    {
+     "id": "R04_pumpkin_r1:6",
+     "text": "빨강이랑 노랑을 섞었더니 주황색이 됐어요!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "빨강이랑 노랑을 섞었더니 주황색이 됐어요!",
+       "emotion": "toneup",
+       "direction": "[warm storyteller, delighted reveal, clear colour words]",
+       "clip": "voice/nar_d9b35a495b.mp3",
+       "dur": 3.68,
+       "lead": 0.071,
+       "tail": 0.235,
+       "env": "00688994599899967986778579776987888632430056200463456788652110001324799878618926734632111445433465321100000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_pumpkin_r1:7",
+     "text": "먼저 먹어 봐.",
+     "before": [
+      "witch:look:giggle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "witch",
+       "text": "먼저 먹어 봐.",
+       "emotion": "happy",
+       "direction": "[kind quirky witch, gentle, offering, a little mischievous]",
+       "clip": "voice/witch_f04cc755f8.mp3",
+       "dur": 1.68,
+       "lead": 0.089,
+       "tail": 0.271,
+       "env": "00258778853998997652100047993499106554432000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_pumpkin_r1:8",
+     "text": "냠… 호박 사탕이다!",
+     "before": [
+      "kid:front"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "kid",
+       "text": "냠… 호박 사탕이다!",
+       "emotion": "happy",
+       "direction": "[young girl, munching, then bright shout]",
+       "clip": "voice/kid_a165e5889d.mp3",
+       "dur": 2.16,
+       "lead": 0.147,
+       "tail": 0.191,
+       "env": "0000017896222221100122110007951861108600497336259999853222000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06_pumpkin_r1",
+   "card": "뿅! 몸이 변했어요",
+   "set": "wc_bg_shop_front",
+   "enter": [
+    "kid:look:stand",
+    "kid:at:480",
+    "witch:look:stand:left",
+    "witch:at:820",
+    "cat:look:sit",
+    "cat:at:700",
+    "friends:at:140,220,300",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06_pumpkin_r1:1",
+     "text": "뿅! 다현이의 볼이랑 배가 호박처럼 환해졌어요!",
+     "before": [
+      "cut:tf_pumpkin"
+     ],
+     "after": [
+      "kid:tf:pumpkin"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "뿅! 다현이의 볼이랑 배가 호박처럼 환해졌어요!",
+       "emotion": "toneup",
+       "direction": "[bright, magical, excited storytelling]",
+       "clip": "voice/52669c6e59.mp3",
+       "dur": 4.435,
+       "lead": 0.042,
+       "tail": 0.0,
+       "env": "0698796755321110000000000000045777998688778986100056646637865551001366823898988731111951980004368487772124467788259422117876556656421"
+      }
+     ]
+    },
+    {
+     "id": "R06_pumpkin_r1:2",
+     "text": "내 배가 등불이 됐어!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "kid",
+       "text": "내 배가 등불이 됐어!",
+       "emotion": "happy",
+       "direction": "[young girl, amazed, giggling, warm]",
+       "clip": "voice/kid_5378298b6d.mp3",
+       "dur": 2.24,
+       "lead": 0.065,
+       "tail": 0.211,
+       "env": "0033876001546504984533100178333001994992784221105878875432100000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_pumpkin_r1:3",
+     "text": "히히, 핼러윈 마법이야!",
+     "before": [
+      "witch:look:surprise"
+     ],
+     "after": [
+      "friends:hop"
+     ],
+     "segs": [
+      {
+       "who": "witch",
+       "text": "히히, 핼러윈 마법이야!",
+       "emotion": "happy",
+       "direction": "[kind quirky witch, giggly, proud]",
+       "clip": "voice/witch_7f0f6a34e0.mp3",
+       "dur": 2.72,
+       "lead": 0.089,
+       "tail": 0.269,
+       "env": "000000009710430001332211000000135798779768756779968269921478866544432100100000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_pumpkin_r1:4",
+     "text": "다현이 덕분에 깜깜한 길이 환해졌어요.",
+     "before": [
+      "kid:act:pumpkin"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이 덕분에 깜깜한 길이 환해졌어요.",
+       "emotion": "happy",
+       "direction": "[playful storytelling, rhythmic on the sound words, smiling]",
+       "clip": "voice/f3fc1a047e.mp3",
+       "dur": 3.232,
+       "lead": 0.032,
+       "tail": 0.0,
+       "env": "0467686899887729840000266679887642100089686129979988872266266776641256577888448432211544333344321"
+      }
+     ]
+    },
+    {
+     "id": "R06_pumpkin_r1:5",
+     "text": "뿅! 다현이는 다시 원래대로 돌아왔어요.",
+     "before": [
+      "kid:tf:none"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "뿅! 다현이는 다시 원래대로 돌아왔어요.",
+       "emotion": null,
+       "direction": "[warm, settling, gentle]",
+       "clip": "voice/950e07d81c.mp3",
+       "dur": 4.05,
+       "lead": 0.038,
+       "tail": 0.0,
+       "env": "0100004999996666543210000000000000145667788778777877777766430047864554567766485799689851996675113767889952100054333344332"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04_bat_r2",
+   "card": "다른 색으로",
+   "set": "wc_bg_kitchen",
+   "enter": [
+    "shelf:show",
+    "ladle:show",
+    "witch:look:present",
+    "witch:at:900",
+    "cat:look:sit",
+    "cat:at:80",
+    "kid:look:stand",
+    "kid:at:560",
+    "friends:at:30,80,130",
+    "pot:keep",
+    "cam:pot"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04_bat_r2:1",
+     "text": "이번엔 다른 색으로 해 볼까?",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "witch",
+       "text": "이번엔 다른 색으로 해 볼까?",
+       "emotion": "happy",
+       "direction": "[kind quirky witch, inviting, curious]",
+       "clip": "voice/witch_11f6eb34d1.mp3",
+       "dur": 2.08,
+       "lead": 0.057,
+       "tail": 0.073,
+       "env": "02674898999998999887740034466885632783276877652023100015651000"
+      }
+     ]
+    },
+    {
+     "id": "R04_bat_r2:2",
+     "text": "솥 물이 쏴아, 다시 맑아졌어요.",
+     "before": [],
+     "after": [
+      "pot:clear"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "솥 물이 쏴아, 다시 맑아졌어요.",
+       "emotion": null,
+       "direction": "[calm, a soft whoosh on 쏴아, gentle]",
+       "clip": "voice/nar_5850c26a2b.mp3",
+       "dur": 2.96,
+       "lead": 0.051,
+       "tail": 0.112,
+       "env": "0012229999997677332113656666655432111000000003666556756745562797265221016553333443211000"
+      }
+     ]
+    },
+    {
+     "id": "R04_bat_r2:3",
+     "text": "다현이는 무당벌레랑 파란 생선을 솥에 넣었어요. 붕, 첨벙!",
+     "before": [
+      "kid:look:reach"
+     ],
+     "after": [
+      "pot:drop:ladybug,fish"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이는 무당벌레랑 파란 생선을 솥에 넣었어요. 붕, 첨벙!",
+       "emotion": null,
+       "direction": "[playful storytelling, comic on the sound words, clear]",
+       "clip": "voice/704edb4cf0.mp3",
+       "dur": 5.777,
+       "lead": 0.041,
+       "tail": 0.0,
+       "env": "01366657776776667677767640567739967658986577748777767653102443859987721777531565766666522165001685764344222214332334321000000000000000024899986555432211000064596789599622110"
+      }
+     ]
+    },
+    {
+     "id": "R04_bat_r2:4",
+     "text": "자, 저어 보자. 뽀글뽀글…",
+     "before": [
+      "witch:look:stir"
+     ],
+     "after": [
+      "pot:pop:purple"
+     ],
+     "segs": [
+      {
+       "who": "witch",
+       "text": "자, 저어 보자. 뽀글뽀글…",
+       "emotion": null,
+       "direction": "[kind quirky witch, stirring rhythm, building, playful]",
+       "clip": "voice/witch_9de238b62a.mp3",
+       "dur": 4.4,
+       "lead": 0.057,
+       "tail": 0.185,
+       "env": "002425777654333224577644321220047246999999524993054421110000011000000000000000277740128654332220000058874006997765444332211110000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_bat_r2:5",
+     "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
+     "before": [],
+     "after": [
+      "candy:jar:bat"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
+       "emotion": "toneup",
+       "direction": "[bright, excited storytelling, bouncy, clear]",
+       "clip": "voice/nar_5dd984f25d.mp3",
+       "dur": 4.0,
+       "lead": 0.069,
+       "tail": 0.127,
+       "env": "002599988543321000000000000000013392002973359999986321354002778882000114676200113998103554987789865333235443334432100000"
+      }
+     ]
+    },
+    {
+     "id": "R04_bat_r2:6",
+     "text": "빨강이랑 파랑을 섞었더니 보라색이 됐어요!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "빨강이랑 파랑을 섞었더니 보라색이 됐어요!",
+       "emotion": "toneup",
+       "direction": "[warm storyteller, delighted reveal, clear colour words]",
+       "clip": "voice/nar_94d15238c2.mp3",
+       "dur": 3.6,
+       "lead": 0.071,
+       "tail": 0.27,
+       "env": "007999954997888589877411336858679973345003730016444567765311001128869982188258256321116566456753321000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_bat_r2:7",
+     "text": "냠… 박쥐 사탕이다!",
+     "before": [
+      "kid:look:yum"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "kid",
+       "text": "냠… 박쥐 사탕이다!",
+       "emotion": "happy",
+       "direction": "[young girl, munching, then bright shout]",
+       "clip": "voice/kid_87c2b6a704.mp3",
+       "dur": 3.12,
+       "lead": 0.092,
+       "tail": 0.196,
+       "env": "000003777523312221000112211000001888742112211000243100466100057339800596468349999864221000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06_bat_r2",
+   "card": "한 번 더!",
+   "set": "wc_bg_rooftops_lb",
+   "enter": [
+    "kid:look:stand",
+    "kid:at:480",
+    "witch:look:stand:left",
+    "witch:at:820",
+    "cat:look:sit",
+    "cat:at:700",
+    "friends:at:140,220,300",
+    "cam:moon"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06_bat_r2:1",
+     "text": "뿅! 다현이 등에 박쥐 날개가 돋았어요!",
+     "before": [
+      "cut:tf_bat"
+     ],
+     "after": [
+      "kid:tf:bat",
+      "kid:act:bat:short"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "뿅! 다현이 등에 박쥐 날개가 돋았어요!",
+       "emotion": "toneup",
+       "direction": "[bright, magical, excited storytelling]",
+       "clip": "voice/892ccf0ce4.mp3",
+       "dur": 3.693,
+       "lead": 0.042,
+       "tail": 0.0,
+       "env": "06986956543211100000000000000256667887887777742100137888860026740003588998952783297103376297312249876778885422"
+      }
+     ]
+    },
+    {
+     "id": "R06_bat_r2:2",
+     "text": "파닥파닥, 달님 안녕!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "kid",
+       "text": "파닥파닥, 달님 안녕!",
+       "emotion": "happy",
+       "direction": "[young girl, flapping, joyful, calling to the moon]",
+       "clip": "voice/kid_1f96c33b23.mp3",
+       "dur": 2.4,
+       "lead": 0.144,
+       "tail": 0.228,
+       "env": "000015609820000473565531000000120002796643862575333117899789962410000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_bat_r2:3",
+     "text": "뿅! 다현이는 다시 원래대로 돌아왔어요.",
+     "before": [
+      "kid:tf:none"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "뿅! 다현이는 다시 원래대로 돌아왔어요.",
+       "emotion": null,
+       "direction": "[warm, settling, gentle]",
+       "clip": "voice/950e07d81c.mp3",
+       "dur": 4.05,
+       "lead": 0.038,
+       "tail": 0.0,
+       "env": "0100004999996666543210000000000000145667788778777877777766430047864554567766485799689851996675113767889952100054333344332"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R07_all",
+   "card": "이번엔 다 넣어요!",
+   "set": "wc_bg_kitchen",
+   "enter": [
+    "table:four",
+    "witch:look:present",
+    "witch:at:900",
+    "cat:look:reach",
+    "cat:at:700,SHELF",
+    "kid:look:stand",
+    "kid:at:480",
+    "friends:at:200,290,380",
+    "pot:clear",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R07_all:1",
+     "text": "마지막 주문은 빨강, 노랑, 파랑! 세 가지를 넣어 보자.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "witch",
+       "text": "마지막 주문은 빨강, 노랑, 파랑! 세 가지를 넣어 보자.",
+       "emotion": "toneup",
+       "direction": "[kind quirky witch, big announcement, excited, rallying]",
+       "clip": "voice/witch_a0bb35ed79.mp3",
+       "dur": 5.12,
+       "lead": 0.083,
+       "tail": 0.244,
+       "env": "001377733467951013465777777775421120000068899984279998543210026466555377785432100003576667642101000000000000000115772897226749966666776214412222200000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_all:2",
+     "text": "전부 다요?",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "kid",
+       "text": "전부 다요?",
+       "emotion": null,
+       "direction": "[young girl, wide-eyed, surprised]",
+       "clip": "voice/kid_97a0e705b5.mp3",
+       "dur": 1.56,
+       "lead": 0.123,
+       "tail": 0.103,
+       "env": "0000221246665522798410000023234555566799811000"
+      }
+     ]
+    },
+    {
+     "id": "R07_all:3",
+     "text": "다현이가 하나씩, 하나씩, 퐁퐁퐁 넣었어요.",
+     "before": [
+      "kid:look:reach"
+     ],
+     "after": [
+      "pot:drop:snot,fart,poo"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이가 하나씩, 하나씩, 퐁퐁퐁 넣었어요.",
+       "emotion": "happy",
+       "direction": "[playful storytelling, three bouncy plops]",
+       "clip": "voice/5b9fdec703.mp3",
+       "dur": 5.174,
+       "lead": 0.043,
+       "tail": 0.0,
+       "env": "01466667777764119877753100054113962020000005764311000000000378998635543499300000125664334545489200000002788840028868600239668432100001689999611114644334322"
+      }
+     ]
+    },
+    {
+     "id": "R07_all:4",
+     "text": "뽀글뽀글… 펑!",
+     "before": [
+      "witch:look:stir"
+     ],
+     "after": [
+      "pot:bigpop"
+     ],
+     "segs": [
+      {
+       "who": "witch",
+       "text": "뽀글뽀글… 펑!",
+       "emotion": "toneup",
+       "direction": "[kind quirky witch, bubbling rhythm then a big surprised pop]",
+       "clip": "voice/witch_2616cb370f.mp3",
+       "dur": 2.4,
+       "lead": 0.213,
+       "tail": 0.221,
+       "env": "000000177941999700048751145545663483000000000000144799545643211100000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_all:5",
+     "text": "까만 사탕이 나왔어요!",
+     "before": [
+      "candy:plate:ghost"
+     ],
+     "after": [
+      "friends:hop"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "까만 사탕이 나왔어요!",
+       "emotion": "toneup",
+       "direction": "[bright, excited storytelling, bouncy, clear]",
+       "clip": "voice/nar_d140ff7536.mp3",
+       "dur": 2.08,
+       "lead": 0.132,
+       "tail": 0.279,
+       "env": "00005989869986229600387798898889851000998888888875321000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R08_ghost",
+   "card": "유령 사탕이다~",
+   "set": "wc_bg_kitchen",
+   "enter": [
+    "witch:look:stand:left",
+    "witch:at:820",
+    "cat:look:sit",
+    "cat:at:700",
+    "kid:look:yum",
+    "kid:at:480",
+    "friends:at:140,220,300",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R08_ghost:1",
+     "text": "어? 입이 까매졌다! 유령 사탕이다~",
+     "before": [
+      "cut:tf_ghost",
+      "kid:look:ghost"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "kid",
+       "text": "어? 입이 까매졌다! 유령 사탕이다~",
+       "emotion": "happy",
+       "direction": "[young girl, hesitant then munching, surprised, then gleeful playful ghost voice at the end]",
+       "clip": "voice/kid_12407c077c.mp3",
+       "dur": 3.76,
+       "lead": 0.138,
+       "tail": 0.143,
+       "env": "0000145782100000000000004651951047875599166100056332100001110000016866478727319920079633570599888766554321000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_ghost:2",
+     "text": "히히, 나도!",
+     "before": [
+      "witch:look:ghost"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "witch",
+       "text": "히히, 나도!",
+       "emotion": "happy",
+       "direction": "[kind quirky witch, giggly, eager]",
+       "clip": "voice/witch_10b92db19e.mp3",
+       "dur": 2.4,
+       "lead": 0.052,
+       "tail": 0.162,
+       "env": "001116931720000058975500118622451000246640146977997009879977877332100000"
+      }
+     ]
+    },
+    {
+     "id": "R08_ghost:3",
+     "text": "마녀도, 호박이도, 친구들도 까만 입술로…",
+     "before": [
+      "all:look:ghost"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "마녀도, 호박이도, 친구들도 까만 입술로…",
+       "emotion": null,
+       "direction": "[playful storytelling, listing, building up to a chorus, trailing]",
+       "clip": "voice/nar_7e7d86dddd.mp3",
+       "dur": 4.24,
+       "lead": 0.062,
+       "tail": 0.144,
+       "env": "0068897799977741378899987542000012692299831255013332211100000001575899479616777422776653100035556678777864122222433223222100000"
+      }
+     ]
+    },
+    {
+     "id": "R08_ghost:4",
+     "text": "유령 흉내를 내며 마을을 한 바퀴 돌았어요.",
+     "before": [
+      "set:wc_bg_street",
+      "cut:parade",
+      "parade:go"
+     ],
+     "after": [
+      "parade:caught",
+      "parade:fly",
+      "set:wc_bg_shop_front",
+      "all:front"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "유령 흉내를 내며 마을을 한 바퀴 돌았어요.",
+       "emotion": "happy",
+       "direction": "[warm, amused storytelling, marching rhythm, reassuring and smiling]",
+       "clip": "voice/nar_4ecdef21e8_t1.mp3",
+       "dur": 3.43,
+       "lead": 0.059,
+       "tail": 0.246,
+       "env": "015788779989941598899964777877677767766653331257666677367665537839500265021346641221243322223220000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R09_finale",
+   "card": "모두 변신! 해피 핼러윈!",
+   "set": "wc_bg_shop_front",
+   "enter": [
+    "pot:outside",
+    "all:look:ghost",
+    "all:front",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R09_finale:1",
+     "text": "자, 약속! 남은 사탕 다 나와라!",
+     "before": [
+      "witch:look:present"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "witch",
+       "text": "자, 약속! 남은 사탕 다 나와라!",
+       "emotion": "toneup",
+       "direction": "[kind quirky witch, a playful spell, big and bright]",
+       "clip": "voice/witch_5fd88af714.mp3",
+       "dur": 4.72,
+       "lead": 0.108,
+       "tail": 0.226,
+       "env": "000124565545788321000000000014788753210100012876111114989865100000000000002388853544335500057952210000254544678898833999998699987522110000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_finale:2",
+     "text": "솥에서 사탕이 퐁퐁퐁 쏟아졌어요. 모두 하나씩… 마녀는 두 개!",
+     "before": [
+      "candy:pour"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "솥에서 사탕이 퐁퐁퐁 쏟아졌어요. 모두 하나씩… 마녀는 두 개!",
+       "emotion": "happy",
+       "direction": "[bright storytelling, bouncy pops, amused on the last words]",
+       "clip": "voice/nar_bffb666174.mp3",
+       "dur": 6.64,
+       "lead": 0.056,
+       "tail": 0.263,
+       "env": "0002194002984339999999631124700147777871000225661011688200127777621117829942743321344323333211000000000000001455673246544568875565455432001100000000000000000678877887688977632100223886259422100000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_finale:3",
+     "text": "히히, 나는 두 개!",
+     "before": [
+      "witch:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "witch",
+       "text": "히히, 나는 두 개!",
+       "emotion": "happy",
+       "direction": "[kind quirky witch, cheeky, giggly]",
+       "clip": "voice/witch_e2886e4b0f.mp3",
+       "dur": 2.96,
+       "lead": 0.061,
+       "tail": 0.226,
+       "env": "0001111992041000365655331001119912721000024565114577656448653002599666303999767200000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_finale:4",
+     "text": "뿅, 뿅, 뿅! 딸기, 개구리, 오리, 박쥐, 물고기, 호박… 다 같이 변신!",
+     "before": [
+      "cut:all_transform"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "뿅, 뿅, 뿅! 딸기, 개구리, 오리, 박쥐, 물고기, 호박… 다 같이 변신!",
+       "emotion": "toneup",
+       "direction": "[excited storytelling, three pops, listing with glee, big finish]",
+       "clip": "voice/nar_c157fc759c.mp3",
+       "dur": 8.08,
+       "lead": 0.091,
+       "tail": 0.138,
+       "env": "00099955655552001999845555300079976543111100000000000000019887752138887630000113563124435788520000006777664542110000000014531000014467853000000467772001775322221000000001796164321000000000000000004762542014599962000000059985656697762111000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_finale:5",
+     "text": "뿅! 모두 원래대로.",
+     "before": [
+      "all:look:stand"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "뿅! 모두 원래대로.",
+       "emotion": null,
+       "direction": "[warm, settling, a pop on 뿅]",
+       "clip": "voice/nar_b90b699afd.mp3",
+       "dur": 3.52,
+       "lead": 0.085,
+       "tail": 0.315,
+       "env": "001789897433220000000000000000000049999987772000000000000000035987742466764557779789931763223221000000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_finale:6",
+     "text": "다현이 덕분에 사탕이 가득! 내년에도 같이 섞자.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "witch",
+       "text": "다현이 덕분에 사탕이 가득! 내년에도 같이 섞자.",
+       "emotion": "happy",
+       "direction": "[kind quirky witch, grateful, warm, smiling]",
+       "clip": "voice/fbbcf922fd.mp3",
+       "dur": 4.523,
+       "lead": 0.036,
+       "tail": 0.0,
+       "env": "013578867874453795100013467776799764000156720036756860004777888119967510000000000000000138875799379832688889841002562055521750000269555"
+      }
+     ]
+    },
+    {
+     "id": "R09_finale:7",
+     "text": "네! 다음엔 다른 색으로요!",
+     "before": [
+      "kid:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "kid",
+       "text": "네! 다음엔 다른 색으로요!",
+       "emotion": "happy",
+       "direction": "[young girl, happy, promising, bright]",
+       "clip": "voice/kid_3bae078709.mp3",
+       "dur": 2.56,
+       "lead": 0.03,
+       "tail": 0.236,
+       "env": "0023899763431000011210014457665217987311102568948762399318768655432210000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_finale:8",
+     "text": "다현이가 사탕 마녀 손을 잡고 폴짝 뛰었어요.",
+     "before": [
+      "finale"
+     ],
+     "after": [
+      "all:hop",
+      "confetti"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다현이가 사탕 마녀 손을 잡고 폴짝 뛰었어요.",
+       "emotion": "happy",
+       "direction": "[warm, joyful storybook ending tone]",
+       "clip": "voice/4639610a8a.mp3",
+       "dur": 3.685,
+       "lead": 0.043,
+       "tail": 0.0,
+       "env": "02467567786764129766665310014840026898998778961215787763463000014898720000012499400158300001899842322453322321"
+      }
+     ]
+    },
+    {
+     "id": "R09_finale:9",
+     "text": "해피 핼러윈! 오~우~!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "kid",
+       "text": "해피 핼러윈! 오~우~!",
+       "emotion": "toneup",
+       "direction": "[young girl, cheering, then a playful ghost oooh]",
+       "clip": "voice/kid_463aa0cdb6.mp3",
+       "dur": 3.04,
+       "lead": 0.167,
+       "tail": 0.308,
+       "env": "0000016840009968989889765787776666523200000000124565689877777666665543322121111100000000000"
+      },
+      {
+       "who": "witch",
+       "text": "해피 핼러윈! 오~우~!",
+       "emotion": "toneup",
+       "direction": "[kind quirky witch, cheering, then a silly ghost oooh]",
+       "clip": "voice/witch_20f333db16.mp3",
+       "dur": 4.56,
+       "lead": 0.097,
+       "tail": 0.245,
+       "env": "0000000029600696000867656533222111220011111111001676520035656998848545599987789868863722000000003785899877777666566656543211111010000000"
+      },
+      {
+       "who": "cat",
+       "text": "해피 핼러윈! 오~우~!",
+       "emotion": "toneup",
+       "direction": "[kitten, cheering meow-like, then a nya-oo]",
+       "clip": "voice/cat_05d40827b7.mp3",
+       "dur": 4.32,
+       "lead": 0.135,
+       "tail": 0.274,
+       "env": "000012479999998998664433222152211000000001110013858400275837567594346766666666646551000000379686978888887677455433322211000000000"
+      },
+      {
+       "who": "rabbit",
+       "text": "해피 핼러윈! 오~우~!",
+       "emotion": "toneup",
+       "direction": "[small child, cheering, then a ghost oooh]",
+       "clip": "voice/rabbit_98eea2729d.mp3",
+       "dur": 4.0,
+       "lead": 0.087,
+       "tail": 0.35,
+       "env": "000000125448621651048764422111000296510029864899667986786777777752211000000000001656789799999887666544322111100000000000"
+      },
+      {
+       "who": "bear",
+       "text": "해피 핼러윈! 오~우~!",
+       "emotion": "toneup",
+       "direction": "[small child, cheering, then a ghost oooh]",
+       "clip": "voice/bear_ee11039b4f.mp3",
+       "dur": 5.76,
+       "lead": 0.233,
+       "tail": 0.104,
+       "env": "0000000111119731187205761054520300123332222110005566677788877776554553222100000000000004687830019997559998999888998887788866400000000000456568988887777776655433222111111000"
+      },
+      {
+       "who": "fox",
+       "text": "해피 핼러윈! 오~우~!",
+       "emotion": "toneup",
+       "direction": "[small child, cheering, then a ghost oooh]",
+       "clip": "voice/fox_c1852a3225.mp3",
+       "dur": 3.76,
+       "lead": 0.13,
+       "tail": 0.336,
+       "env": "0000011236699510049965687677877757988899998977433100000000000110354565689987777787788898886543332221110000000000"
+      }
+     ],
+     "simultaneous": true
+    }
+   ]
+  }
+ ],
+ "vo": {},
+ "cut": {
+  "scenes": [
+   "R04_bat_r1",
+   "R04_choco_r1",
+   "R04_choco_r2",
+   "R04_croc_r1",
+   "R04_croc_r2",
+   "R04_duck_r1",
+   "R04_duck_r2",
+   "R04_fish_r1",
+   "R04_fish_r2",
+   "R04_frog_r1",
+   "R04_frog_r2",
+   "R04_kiwi_r1",
+   "R04_kiwi_r2",
+   "R04_pumpkin_r2",
+   "R04_strawberry_r1",
+   "R04_strawberry_r2",
+   "R06_bat_r1",
+   "R06_choco_r1",
+   "R06_choco_r2",
+   "R06_croc_r1",
+   "R06_croc_r2",
+   "R06_duck_r1",
+   "R06_duck_r2",
+   "R06_fish_r1",
+   "R06_fish_r2",
+   "R06_frog_r1",
+   "R06_frog_r2",
+   "R06_kiwi_r1",
+   "R06_kiwi_r2",
+   "R06_pumpkin_r2",
+   "R06_strawberry_r1",
+   "R06_strawberry_r2"
+  ],
+  "lines": [
+   "오~~우~~",
+   "하나, 둘! 솥 물이 빙글빙글 돌며 색이 변했어요.",
+   "하나, 둘, 셋! 색을 전부 섞으면…"
+  ]
+ }
+}

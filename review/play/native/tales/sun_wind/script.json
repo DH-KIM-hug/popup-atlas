@@ -1,0 +1,1410 @@
+{
+ "tale": "sun_wind",
+ "title": "해와 바람",
+ "source": "톡톡 동화극장 tales/sun_wind/read_script_el.json (voices: audio/el/sun_wind/)",
+ "gaps": {
+  "line": 0.7,
+  "scene": 1.5,
+  "seg": 0.12
+ },
+ "envHz": 30,
+ "scenes": [
+  {
+   "key": "R01_sky",
+   "card": "하늘 높이",
+   "set": "sky",
+   "enter": [
+    "sun:smile",
+    "wind:smile",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R01_sky:1",
+     "text": "하늘 높이 해님과 바람이 살았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "하늘 높이 해님과 바람이 살았어요.",
+       "emotion": "happy:1.0",
+       "direction": "[calm, warm, storytelling, wide-eyed]",
+       "clip": "voice/nar_26c6e135a3.mp3",
+       "dur": 3.6,
+       "lead": 0.059,
+       "tail": 0.124,
+       "env": "002589999999748678830000342676665531000013498888977875267554433210034665578889951344342111014332222211100000"
+      }
+     ]
+    },
+    {
+     "id": "R01_sky:2",
+     "text": "구름은 두둥실, 새들은 짹짹 하늘을 날아다녔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "구름은 두둥실, 새들은 짹짹 하늘을 날아다녔어요.",
+       "emotion": null,
+       "direction": "[calm, warm, storytelling]",
+       "clip": "voice/nar_05a77bab0d.mp3",
+       "dur": 4.72,
+       "lead": 0.056,
+       "tail": 0.08,
+       "env": "011487999999989951224415777877323234322111000000000000159814855877740007710000018310000000000000248788865888566647835865652100033333322211000"
+      }
+     ]
+    },
+    {
+     "id": "R01_sky:3",
+     "text": "해님은 방긋방긋 웃고, 바람은 볼을 빵빵하게 부풀렸어요.",
+     "before": [
+      "wind:puff"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "해님은 방긋방긋 웃고, 바람은 볼을 빵빵하게 부풀렸어요.",
+       "emotion": null,
+       "direction": "[calm, warm, storytelling]",
+       "clip": "voice/nar_8edc9be45d.mp3",
+       "dur": 5.2,
+       "lead": 0.059,
+       "tail": 0.117,
+       "env": "001699999978888787721555542027610006665203842431000001454355410000000000135756764568776553022872895000465464100975779951774014400138766311001432222111100000"
+      }
+     ]
+    },
+    {
+     "id": "R01_sky:4",
+     "text": "해님이 바람에게 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "해님이 바람에게 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_6b65bc9a73.mp3",
+       "dur": 2.24,
+       "lead": 0.053,
+       "tail": 0.095,
+       "env": "0013999999977788985341200356647777865157545344243111013211111100000"
+      }
+     ]
+    },
+    {
+     "id": "R01_sky:5",
+     "text": "\"내가 제일 따뜻해!\"",
+     "before": [
+      "sun:shine:1"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "sun",
+       "text": "내가 제일 따뜻해!",
+       "emotion": "happy:1.4",
+       "direction": "[warm, proud, gentle, sunny cheer]",
+       "clip": "voice/sun_7e5a139312.mp3",
+       "dur": 1.92,
+       "lead": 0.068,
+       "tail": 0.269,
+       "env": "003687844985015546666899850079600282001256344321000000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_sky:6",
+     "text": "바람도 해님에게 큰 소리로 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "바람도 해님에게 큰 소리로 말했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_7b56ed291b.mp3",
+       "dur": 2.96,
+       "lead": 0.076,
+       "tail": 0.092,
+       "env": "0015775997999629878966324596778888883187400043641355321883883764544334211002322111110000"
+      }
+     ]
+    },
+    {
+     "id": "R01_sky:7",
+     "text": "\"아니야, 내가 제일 세!\"",
+     "before": [
+      "wind:puff",
+      "fx:whoosh"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "wind",
+       "text": "아니야, 내가 제일 세!",
+       "emotion": "angry:1.3",
+       "direction": "[boastful, loud, cocky, puffing]",
+       "clip": "voice/wind_991dec3324.mp3",
+       "dur": 2.16,
+       "lead": 0.075,
+       "tail": 0.068,
+       "env": "0016776689988887775322100000001227886298613549976732239877311100"
+      }
+     ]
+    },
+    {
+     "id": "R01_sky:8",
+     "text": "해님과 바람은 서로 자기가 최고래요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "해님과 바람은 서로 자기가 최고래요.",
+       "emotion": null,
+       "direction": "[amused, playful, storytelling]",
+       "clip": "voice/nar_c74ec3cc63.mp3",
+       "dur": 3.04,
+       "lead": 0.07,
+       "tail": 0.09,
+       "env": "0002989998789699821456456655578888544443112786882146765147178301322458318775855444322211000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R02_bet",
+   "card": "내기",
+   "set": "high",
+   "enter": [
+    "man:walk:500,0",
+    "sun:at:200,120",
+    "wind:at:800,120",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R02_bet:1",
+     "text": "해님과 바람은 하늘에서 아래를 내려다보았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "해님과 바람은 하늘에서 아래를 내려다보았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_1b174e4c09.mp3",
+       "dur": 3.68,
+       "lead": 0.064,
+       "tail": 0.134,
+       "env": "00149999998994997125564565455687864332222457888848872157787034666578469974773664165301443200000332222111100000"
+      }
+     ]
+    },
+    {
+     "id": "R02_bet:2",
+     "text": "저 아래 길로 나그네가 걸어가요.",
+     "before": [
+      "man:walk:500,3000"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "저 아래 길로 나그네가 걸어가요.",
+       "emotion": null,
+       "direction": "[calm, gentle, storytelling]",
+       "clip": "voice/nar_784b3e5eeb.mp3",
+       "dur": 2.64,
+       "lead": 0.03,
+       "tail": 0.12,
+       "env": "0023799987776697111788887788898866447557528989982895113535420343333333221100000"
+      }
+     ]
+    },
+    {
+     "id": "R02_bet:3",
+     "text": "나그네는 터벅터벅, 느릿느릿 길을 걸었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "나그네는 터벅터벅, 느릿느릿 길을 걸었어요.",
+       "emotion": null,
+       "direction": "[calm, warm, storytelling]",
+       "clip": "voice/nar_a3312d0506.mp3",
+       "dur": 4.4,
+       "lead": 0.06,
+       "tail": 0.076,
+       "env": "005776149899988999999997410023241087764000012230024210001110000024477377888787765431445200000000124783999531353641111134322211110000"
+      }
+     ]
+    },
+    {
+     "id": "R02_bet:4",
+     "text": "나그네는 두툼한 외투를 입었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "나그네는 두툼한 외투를 입었어요.",
+       "emotion": null,
+       "direction": "[warm, light, storytelling]",
+       "clip": "voice/nar_e189698744.mp3",
+       "dur": 2.8,
+       "lead": 0.073,
+       "tail": 0.072,
+       "env": "005588616989988999878844420227500121779996854985102356687776155211102443333221100000"
+      }
+     ]
+    },
+    {
+     "id": "R02_bet:5",
+     "text": "바람이 말했어요. \"저 외투를 먼저 벗기는 쪽이 이기기!\"",
+     "before": [
+      "wind:puff"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "바람이 말했어요.",
+       "emotion": null,
+       "direction": "[bright, storytelling]",
+       "clip": "voice/nar_929d93a99b.mp3",
+       "dur": 1.52,
+       "lead": 0.066,
+       "tail": 0.256,
+       "env": "002667478989998464525411101443222111000000000"
+      },
+      {
+       "who": "wind",
+       "text": "저 외투를 먼저 벗기는 쪽이 이기기!",
+       "emotion": "toneup:1.4",
+       "direction": "[challenging, boastful, cocky, energetic]",
+       "clip": "voice/wind_fdee0bb123.mp3",
+       "dur": 2.72,
+       "lead": 0.065,
+       "tail": 0.061,
+       "env": "002489897499710114668874477775645961024410016788631139632377420037632684236321000"
+      }
+     ]
+    },
+    {
+     "id": "R02_bet:6",
+     "text": "\"저 외투쯤은 내가 휙 한 방에 날려 버릴걸!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "wind",
+       "text": "저 외투쯤은 내가 휙 한 방에 날려 버릴걸!",
+       "emotion": "toneup:1.3",
+       "direction": "[boastful, cocky, energetic]",
+       "clip": "voice/wind_9c30cde85c.mp3",
+       "dur": 3.44,
+       "lead": 0.061,
+       "tail": 0.098,
+       "env": "0042599877996102641156967777566333110034872873111378620003223653888679658856867979944963531038985210000"
+      }
+     ]
+    },
+    {
+     "id": "R02_bet:7",
+     "text": "해님이 웃었어요. \"좋아. 바람아, 너 먼저 해 봐.\"",
+     "before": [
+      "sun:smile"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "해님이 웃었어요.",
+       "emotion": null,
+       "direction": "[warm, bright, storytelling]",
+       "clip": "voice/nar_e17289225f.mp3",
+       "dur": 1.52,
+       "lead": 0.064,
+       "tail": 0.098,
+       "env": "000298888877899953655339621100664443322111000"
+      },
+      {
+       "who": "sun",
+       "text": "좋아. 바람아, 너 먼저 해 봐.",
+       "emotion": "happy:1.0",
+       "direction": "[calm, kind, warm, relaxed, smiling]",
+       "clip": "voice/sun_10b90fc0f2.mp3",
+       "dur": 2.8,
+       "lead": 0.09,
+       "tail": 0.286,
+       "env": "000216899998864210000000000002688866873321000000000159985776873753451044421000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R03_wind",
+   "card": "바람 차례",
+   "set": "field",
+   "enter": [
+    "man:walk:520,0",
+    "wind:at:150,120",
+    "sun:dim",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R03_wind:1",
+     "text": "나그네가 걷는 들판으로 바람이 불어왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "나그네가 걷는 들판으로 바람이 불어왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_2262a38c69.mp3",
+       "dur": 3.28,
+       "lead": 0.063,
+       "tail": 0.062,
+       "env": "00566742798986498517888888783367610155544442355677543101366547996899411547554311000343322222110000"
+      }
+     ]
+    },
+    {
+     "id": "R03_wind:2",
+     "text": "바람이 볼을 빵빵하게 부풀렸어요.",
+     "before": [
+      "wind:puff"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "바람이 볼을 빵빵하게 부풀렸어요.",
+       "emotion": "toneup:1.2",
+       "direction": "[playful, amused, building anticipation]",
+       "clip": "voice/nar_5782294768.mp3",
+       "dur": 2.88,
+       "lead": 0.07,
+       "tail": 0.067,
+       "env": "00156767887898999994101498487400045445540009855798298112410118877521100443332222110000"
+      }
+     ]
+    },
+    {
+     "id": "R03_wind:3",
+     "text": "후우! 바람이 힘껏 불자 풀잎이 휘청휘청 흔들렸어요.",
+     "before": [
+      "wind:blow:2",
+      "fx:whoosh"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "후우! 바람이 힘껏 불자 풀잎이 휘청휘청 흔들렸어요.",
+       "emotion": "toneup:1.2",
+       "direction": "[lively, whooshing]",
+       "clip": "voice/nar_3c33e6d5d4.mp3",
+       "dur": 6.32,
+       "lead": 0.098,
+       "tail": 0.275,
+       "env": "000014588875332222110000000000001238999888754321111000000000000000268689988983553552059710006886215877730000000001298796101469862366200145566653661023888823887688897311003432222211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_wind:4",
+     "text": "휘잉~ 나뭇잎이 날아가요!",
+     "before": [
+      "leaves:fly",
+      "pop:400,200,휘잉!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "휘잉~ 나뭇잎이 날아가요!",
+       "emotion": "toneup:1.3",
+       "direction": "[whooshing, lively, bright, storytelling]",
+       "clip": "voice/nar_7d48a914fa.mp3",
+       "dur": 2.8,
+       "lead": 0.048,
+       "tail": 0.24,
+       "env": "001124455544444322110000000045898767667775003667988758993299988887766764322100000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_wind:5",
+     "text": "\"앗, 내 모자!\" 모자가 훨훨 날아갔어요.",
+     "before": [
+      "wind:blow:3",
+      "man:hat:off",
+      "cut:hat"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "man",
+       "text": "앗, 내 모자!",
+       "emotion": "toneup:1.6",
+       "direction": "[startled, surprised, loud, comical]",
+       "clip": "voice/man_14bc1668c9_t1.mp3",
+       "dur": 1.56,
+       "lead": 0.083,
+       "tail": 0.243,
+       "env": "0009982000000102468887788993699987542100000000"
+      },
+      {
+       "who": "nar",
+       "text": "모자가 훨훨 날아갔어요.",
+       "emotion": null,
+       "direction": "[amused, light, storytelling]",
+       "clip": "voice/nar_113bd78933.mp3",
+       "dur": 2.24,
+       "lead": 0.057,
+       "tail": 0.073,
+       "env": "0257897189961999951212467776234998988575994993111177666554443221100"
+      }
+     ]
+    },
+    {
+     "id": "R03_wind:6",
+     "text": "외투 자락이 펄럭펄럭!",
+     "before": [
+      "man:face:cold",
+      "flap:on",
+      "pop:345,380,펄럭펄럭"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "외투 자락이 펄럭펄럭!",
+       "emotion": null,
+       "direction": "[lively, playful, storytelling]",
+       "clip": "voice/nar_9a41773a1b.mp3",
+       "dur": 2.16,
+       "lead": 0.05,
+       "tail": 0.199,
+       "env": "0379920227102897587512677820001386777797610014699555311111000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_wind:7",
+     "text": "\"으으, 추워!\" 나그네는 외투를 꽉 여몄어요.",
+     "before": [
+      "man:hold",
+      "cut:hold"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "man",
+       "text": "으으, 추워!",
+       "emotion": "sad:1.5",
+       "direction": "[shivering, cold, grumbling, hugging himself]",
+       "clip": "voice/man_64fd341b7c.mp3",
+       "dur": 3.12,
+       "lead": 0.083,
+       "tail": 0.256,
+       "env": "000068789957975232226401374333332796188314620000012224333343142267755318999996211100000000000"
+      },
+      {
+       "who": "nar",
+       "text": "나그네는 외투를 꽉 여몄어요.",
+       "emotion": null,
+       "direction": "[soft, amused, gentle storytelling]",
+       "clip": "voice/nar_a5cff03367.mp3",
+       "dur": 2.72,
+       "lead": 0.064,
+       "tail": 0.103,
+       "env": "005776169798877889878843433799201236367720000794663011776445631100343222111100000"
+      }
+     ]
+    },
+    {
+     "id": "R03_wind:8",
+     "text": "단추까지 꼭꼭 채웠어요. 외투는 꼼짝도 안 해요!",
+     "before": [
+      "man:button",
+      "pop:520,300,꽉!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "단추까지 꼭꼭 채웠어요. 외투는 꼼짝도 안 해요!",
+       "emotion": "tonedown:1.1",
+       "direction": "[amused, playful, storytelling]",
+       "clip": "voice/nar_318f652479.mp3",
+       "dur": 4.24,
+       "lead": 0.037,
+       "tail": 0.078,
+       "env": "0257778134510799515400003895000029711035567631111755433321110000000001027991012565656610069462019610089988546887665665522211000"
+      }
+     ]
+    },
+    {
+     "id": "R03_wind:9",
+     "text": "나그네는 몸을 웅크리고 비틀비틀 걸어갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "나그네는 몸을 웅크리고 비틀비틀 걸어갔어요.",
+       "emotion": null,
+       "direction": "[amused, gentle]",
+       "clip": "voice/nar_ffe9752281.mp3",
+       "dur": 4.08,
+       "lead": 0.091,
+       "tail": 0.075,
+       "env": "00157762498998788888897433347987999965767730354667620145554421000441001223444454026200024553131364653353111014332221111000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04_pant",
+   "card": "헉헉",
+   "set": "field",
+   "enter": [
+    "man:walk:520,0",
+    "man:hold",
+    "wind:at:150,120",
+    "sun:dim",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04_pant:1",
+     "text": "나그네는 아직 그 들판 길을 걷고 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "나그네는 아직 그 들판 길을 걷고 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_ac06535151.mp3",
+       "dur": 3.28,
+       "lead": 0.076,
+       "tail": 0.102,
+       "env": "00477751699999899889898734330045612751044951238750159888317748862243001676211242110033332222211000"
+      }
+     ]
+    },
+    {
+     "id": "R04_pant:2",
+     "text": "바람은 더 세게 불었어요. 쓱!",
+     "before": [
+      "wind:blow:5",
+      "fx:whoosh",
+      "flap:on"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "바람은 더 세게 불었어요. 쓱!",
+       "emotion": null,
+       "direction": "[determined, energetic, lively, storytelling]",
+       "clip": "voice/nar_8446bc3ae6.mp3",
+       "dur": 3.28,
+       "lead": 0.067,
+       "tail": 0.121,
+       "env": "00256748888998888540023367721115889299833737411013433221110000000000000000011122189620000122100000"
+      }
+     ]
+    },
+    {
+     "id": "R04_pant:3",
+     "text": "하지만 나그네는 외투를 꼭 붙잡고 끄떡도 하지 않았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "하지만 나그네는 외투를 꼭 붙잡고 끄떡도 하지 않았어요.",
+       "emotion": null,
+       "direction": "[amused, playful, storytelling]",
+       "clip": "voice/nar_fca953020f.mp3",
+       "dur": 4.48,
+       "lead": 0.03,
+       "tail": 0.058,
+       "env": "00148512899989957464178787666789878543321116991023758740000296300001510016730000136543100037100862000875671164443354111114332221111000"
+      }
+     ]
+    },
+    {
+     "id": "R04_pant:4",
+     "text": "바람은 숨이 차서 헉헉, 볼이 쭈글쭈글해졌어요.",
+     "before": [
+      "wind:pant",
+      "cut:pant"
+     ],
+     "after": [
+      "flap:off"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "바람은 숨이 차서 헉헉, 볼이 쭈글쭈글해졌어요.",
+       "emotion": "sad:1.0",
+       "direction": "[tired, soft, comical, panting lightly]",
+       "clip": "voice/nar_bae6a463c6.mp3",
+       "dur": 5.12,
+       "lead": 0.062,
+       "tail": 0.068,
+       "env": "001567388878999897332112212269999301367312863000111100002454321100000010000001322211000000000000000159859982001234179710266389445514422111343323222100000"
+      }
+     ]
+    },
+    {
+     "id": "R04_pant:5",
+     "text": "\"에이, 안 되네!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "wind",
+       "text": "에이, 안 되네!",
+       "emotion": "sad:1.5",
+       "direction": "[panting, exhausted, disappointed, huffs]",
+       "clip": "voice/wind_fe6ecaa865.mp3",
+       "dur": 3.52,
+       "lead": 0.083,
+       "tail": 0.188,
+       "env": "000012211100000000000000000012333211000000000000000000189899999963222223255666578579997988888887200000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_pant:6",
+     "text": "어? 날아간 모자가 나그네 머리에 쏙 떨어졌어요!",
+     "before": [
+      "man:hat:on",
+      "pop:520,250,쏙!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "어? 날아간 모자가 나그네 머리에 쏙 떨어졌어요!",
+       "emotion": null,
+       "direction": "[surprised, delighted, comical, storytelling]",
+       "clip": "voice/nar_6df4658c63.mp3",
+       "dur": 4.48,
+       "lead": 0.09,
+       "tail": 0.197,
+       "env": "00049976200000011009998922100000110249856699198467775179417988886115738617757656764678411101774300009778917721117877777765553210000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_pant:7",
+     "text": "나그네는 모자를 다시 쓰고 뚜벅뚜벅 걸어갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "나그네는 모자를 다시 쓰고 뚜벅뚜벅 걸어갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm, storytelling]",
+       "clip": "voice/nar_b722969b2c.mp3",
+       "dur": 4.08,
+       "lead": 0.062,
+       "tail": 0.052,
+       "env": "00467823999988889999996444499815996696127554224622111451114566754100000353069873000004410763000312546623521101132221111000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R05_sun",
+   "card": "해님 차례",
+   "set": "field",
+   "enter": [
+    "man:walk:520,0",
+    "man:hold",
+    "sun:at:850,120",
+    "wind:at:150,120",
+    "wind:pant",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R05_sun:1",
+     "text": "이번엔 해님 차례예요.",
+     "before": [
+      "sun:smile",
+      "classical:morning_mood_flute"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "이번엔 해님 차례예요.",
+       "emotion": "happy:1.1",
+       "direction": "[warm, bright, shifting to gentle]",
+       "clip": "voice/nar_61da3b8cdf.mp3",
+       "dur": 1.84,
+       "lead": 0.081,
+       "tail": 0.091,
+       "env": "0048719988989889743623567777773336755664433333321100000"
+      }
+     ]
+    },
+    {
+     "id": "R05_sun:2",
+     "text": "바람이 멈춘 들판에 나그네가 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "바람이 멈춘 들판에 나그네가 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_52e6f2679a.mp3",
+       "dur": 3.2,
+       "lead": 0.066,
+       "tail": 0.062,
+       "env": "002667489989999976564122885136630013544345676632100000045575149899853855410143110023322221111000"
+      }
+     ]
+    },
+    {
+     "id": "R05_sun:3",
+     "text": "해님이 방긋 웃으며 따스한 햇살을 반짝반짝 쏟아 주었어요.",
+     "before": [
+      "sun:shine:1",
+      "pop:850,120,반짝!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "해님이 방긋 웃으며 따스한 햇살을 반짝반짝 쏟아 주었어요.",
+       "emotion": "happy:1.1",
+       "direction": "[warm, bright, gentle]",
+       "clip": "voice/nar_d1a078587b.mp3",
+       "dur": 5.04,
+       "lead": 0.03,
+       "tail": 0.092,
+       "env": "0013999999799961135645552004872464111444446765431000000366541128888756961000776145555300234223200026300007644200165201159528861136531100043222111110000"
+      }
+     ]
+    },
+    {
+     "id": "R05_sun:4",
+     "text": "\"아, 따뜻하다~\" 나그네가 단추를 풀었어요.",
+     "before": [
+      "man:face:happy",
+      "man:unbutton"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "man",
+       "text": "아, 따뜻하다~",
+       "emotion": "happy:1.3",
+       "direction": "[relaxed, pleased, sighs happily, warm]",
+       "clip": "voice/man_1826f5e666.mp3",
+       "dur": 2.59,
+       "lead": 0.083,
+       "tail": 0.09,
+       "env": "00005999998665432211100004489787898876321100028662004960011782197664654321000"
+      },
+      {
+       "who": "nar",
+       "text": "나그네가 단추를 풀었어요.",
+       "emotion": null,
+       "direction": "[warm, gentle, storytelling]",
+       "clip": "voice/nar_3d77fc90f2.mp3",
+       "dur": 2.24,
+       "lead": 0.06,
+       "tail": 0.07,
+       "env": "0158782398999825988987320467778413366797101226861111155433321110000"
+      }
+     ]
+    },
+    {
+     "id": "R05_sun:5",
+     "text": "햇살이 점점 쨍쨍, 나그네 이마에 땀이 송골송골 맺혔어요.",
+     "before": [
+      "sun:shine:2",
+      "sweat",
+      "pop:850,120,쨍쨍!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "햇살이 점점 쨍쨍, 나그네 이마에 땀이 송골송골 맺혔어요.",
+       "emotion": null,
+       "direction": "[warm, building]",
+       "clip": "voice/nar_7fdbf1fdd6.mp3",
+       "dur": 5.6,
+       "lead": 0.053,
+       "tail": 0.091,
+       "env": "001671100999379884133356765277587201677665000244432111000000000000000068762697999997678666667878865100287767888321026654256666652229864466545520225311002544333222210000"
+      }
+     ]
+    },
+    {
+     "id": "R05_sun:6",
+     "text": "\"아이, 더워!\" 모자로 부채질을 해요.",
+     "before": [
+      "man:face:hot",
+      "man:fan"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "man",
+       "text": "아이, 더워!",
+       "emotion": "toneup:1.3",
+       "direction": "[warm, uncomfortable, puffing, fanning himself, mildly hot]",
+       "clip": "voice/man_7112792135.mp3",
+       "dur": 5.76,
+       "lead": 0.089,
+       "tail": 0.305,
+       "env": "0001388877764322110000000000001111111110001288886542111000000111111100000398997333211000111110035899998986321110000000000000000000478898852112000122158889997754200000000000"
+      },
+      {
+       "who": "nar",
+       "text": "모자로 부채질을 해요.",
+       "emotion": null,
+       "direction": "[amused, gentle, storytelling]",
+       "clip": "voice/nar_19fa188393.mp3",
+       "dur": 2.0,
+       "lead": 0.053,
+       "tail": 0.256,
+       "env": "025799912989949899511257103589425955765334333433221100000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_sun:7",
+     "text": "\"휴우, 햇볕이 쨍쨍하니 외투는 필요 없겠네.\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "man",
+       "text": "휴우, 햇볕이 쨍쨍하니 외투는 필요 없겠네.",
+       "emotion": "happy:1.2",
+       "direction": "[hot, relieved, fanning himself]",
+       "clip": "voice/man_3655e68a42.mp3",
+       "dur": 5.12,
+       "lead": 0.072,
+       "tail": 0.309,
+       "env": "000266858877665443210000000000000000002678649987754443332100001111110049410991366202554482169889866989721001579991149898602735999631079666766410000000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_sun:8",
+     "text": "훌러덩! 나그네가 외투를 벗었어요!",
+     "before": [
+      "sun:shine:3",
+      "cut:off",
+      "man:coat:off",
+      "pop:520,250,훌러덩!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "훌러덩! 나그네가 외투를 벗었어요!",
+       "emotion": "happy:1.4",
+       "direction": "[cheerful, amused, delighted]",
+       "clip": "voice/nar_a8aab41f40.mp3",
+       "dur": 3.36,
+       "lead": 0.061,
+       "tail": 0.253,
+       "env": "0001189999834953321000000000000000266662667775278767543698102275994115542552111575545444421100000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_sun:9",
+     "text": "바람이 깜짝 놀랐어요. \"우와, 해님이 해냈네!\"",
+     "before": [
+      "wind:smile"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "바람이 깜짝 놀랐어요.",
+       "emotion": null,
+       "direction": "[surprised, wide-eyed, storytelling]",
+       "clip": "voice/nar_6cd1b27292.mp3",
+       "dur": 2.08,
+       "lead": 0.054,
+       "tail": 0.053,
+       "env": "01256646668994100045733300049569897779621114665544454322110000"
+      },
+      {
+       "who": "wind",
+       "text": "우와, 해님이 해냈네!",
+       "emotion": "toneup:1.5",
+       "direction": "[impressed, breathless, admiring, laughs softly]",
+       "clip": "voice/wind_b438f4b3f4.mp3",
+       "dur": 3.99,
+       "lead": 0.1,
+       "tail": 0.278,
+       "env": "00001232222321117300000012221111000000001242675323110000000000000001265468978788779964227877998899997766665432100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06_who",
+   "card": "누가 이겼을까?",
+   "set": "field",
+   "enter": [
+    "man:walk:520,0",
+    "man:coat:off",
+    "sun:at:850,120",
+    "wind:at:150,120",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06_who:1",
+     "text": "외투를 벗은 나그네 위로 해님과 바람이 내려다보았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "외투를 벗은 나그네 위로 해님과 바람이 내려다보았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_dd67a68e58.mp3",
+       "dur": 4.32,
+       "lead": 0.047,
+       "tail": 0.084,
+       "env": "039991023759982898414999776651486776754555224577432200000135967889898763987770146654578888875476456416620244311000132222111110000"
+      }
+     ]
+    },
+    {
+     "id": "R06_who:2",
+     "text": "바람은 머리를 긁적긁적, 해님은 싱글벙글 웃었어요.",
+     "before": [
+      "wind:smile",
+      "sun:smile"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "바람은 머리를 긁적긁적, 해님은 싱글벙글 웃었어요.",
+       "emotion": null,
+       "direction": "[amused, warm]",
+       "clip": "voice/nar_81b09eb474.mp3",
+       "dur": 5.12,
+       "lead": 0.054,
+       "tail": 0.118,
+       "env": "013685888699999989977987388379994045441000013443322000125420000122200000000000000000159899987878767863123256644877518845532876548514631100254332222111000"
+      }
+     ]
+    },
+    {
+     "id": "R06_who:3",
+     "text": "나그네는 해님을 올려다보며 방긋 웃었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "나그네는 해님을 올려다보며 방긋 웃었어요.",
+       "emotion": null,
+       "direction": "[calm, warm, storytelling]",
+       "clip": "voice/nar_0386fcfacb.mp3",
+       "dur": 3.76,
+       "lead": 0.062,
+       "tail": 0.125,
+       "env": "0057761899998889998998444625497777777889877648851864115533334465420001455544200249511264227510000443322211110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R07_stream",
+   "card": "개울가",
+   "set": "stream",
+   "enter": [
+    "man:sit",
+    "man:coat:off",
+    "sun:at:850,120",
+    "wind:at:150,120",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R07_stream:1",
+     "text": "길을 걷던 나그네가 개울가에 다다랐어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "길을 걷던 나그네가 개울가에 다다랐어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_0d4b688502.mp3",
+       "dur": 3.2,
+       "lead": 0.065,
+       "tail": 0.054,
+       "env": "001499499955971009899777641565556404667764422100456898775018878992255415524421100243333321100000"
+      }
+     ]
+    },
+    {
+     "id": "R07_stream:2",
+     "text": "나그네는 개울가에서 쉬어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "나그네는 개울가에서 쉬어요.",
+       "emotion": null,
+       "direction": "[calm, relaxed, storytelling]",
+       "clip": "voice/nar_f0d4e38bf1.mp3",
+       "dur": 2.4,
+       "lead": 0.071,
+       "tail": 0.073,
+       "env": "005587624989987798887863340224699876510688766325752223276666443221110000"
+      }
+     ]
+    },
+    {
+     "id": "R07_stream:3",
+     "text": "시원한 물에 발을 퐁당 담갔어요.",
+     "before": [
+      "man:dip",
+      "fx:splash",
+      "pop:450,420,퐁당!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "시원한 물에 발을 퐁당 담갔어요.",
+       "emotion": null,
+       "direction": "[soft, refreshing, delighted, storytelling]",
+       "clip": "voice/nar_54b69649dc.mp3",
+       "dur": 3.04,
+       "lead": 0.044,
+       "tail": 0.134,
+       "env": "0012565689999899778865446777764102555426771001115644456357778823654434631000353333221110000"
+      }
+     ]
+    },
+    {
+     "id": "R07_stream:4",
+     "text": "졸졸졸 흐르는 물소리에 나그네는 콧노래를 흥얼흥얼.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "졸졸졸 흐르는 물소리에 나그네는 콧노래를 흥얼흥얼.",
+       "emotion": null,
+       "direction": "[soft, relaxed, storytelling]",
+       "clip": "voice/nar_1cef982c88.mp3",
+       "dur": 5.04,
+       "lead": 0.03,
+       "tail": 0.113,
+       "env": "0021799998369999983298888888884557578899889857652111765144455556664100000357651485565445555551311778888877864167766521331553443333333311275445322110000"
+      }
+     ]
+    },
+    {
+     "id": "R07_stream:5",
+     "text": "바람아, 이번엔 살살 불어 줄래?",
+     "before": [
+      "wind:gentle"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "바람아, 이번엔 살살 불어 줄래?",
+       "emotion": "whisper",
+       "direction": "[gentle, coaxing, soft, playful]",
+       "clip": "voice/nar_82dcc27527.mp3",
+       "dur": 3.519,
+       "lead": 0.069,
+       "tail": 0.18,
+       "env": "002666588778666432110000000009718997999899876412676666652158992134774113554366520000000000000001266000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_stream:6",
+     "text": "살랑살랑~ 부드러운 바람이 나그네 뺨을 간질였어요.",
+     "before": [
+      "breeze",
+      "pop:300,250,살랑~"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "살랑살랑~ 부드러운 바람이 나그네 뺨을 간질였어요.",
+       "emotion": "whisper",
+       "direction": "[gentle, soft, playful]",
+       "clip": "voice/nar_894c28d0af.mp3",
+       "dur": 5.12,
+       "lead": 0.053,
+       "tail": 0.058,
+       "env": "000268998888999996677214533322332221110000000000000000000015932998999989964555455544445678862100267750676886104855455557314655652374564110003432221111000"
+      }
+     ]
+    },
+    {
+     "id": "R07_stream:7",
+     "text": "\"아, 시원해. 고마워, 바람아!\"",
+     "before": [
+      "man:face:happy"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "man",
+       "text": "아, 시원해. 고마워, 바람아!",
+       "emotion": "happy:1.3",
+       "direction": "[relaxed, content, sighs happily, warm, grateful]",
+       "clip": "voice/man_9649bbca2e.mp3",
+       "dur": 3.44,
+       "lead": 0.059,
+       "tail": 0.293,
+       "env": "0037788887764332214666774899987887766510000000000001111100579799999989988631000465676567664210000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_stream:8",
+     "text": "나그네는 외투를 돌돌 말아 베고 벌렁 드러누웠어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "나그네는 외투를 돌돌 말아 베고 벌렁 드러누웠어요.",
+       "emotion": null,
+       "direction": "[soft, relaxed]",
+       "clip": "voice/nar_e348b36662.mp3",
+       "dur": 4.16,
+       "lead": 0.071,
+       "tail": 0.081,
+       "env": "0035775288898778887756433224997002263676302136778518888897554664057511156642000022457897998972236699778855311103322222111000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R08_friends",
+   "card": "사이좋게",
+   "set": "sky",
+   "enter": [
+    "sun:smile",
+    "wind:smile",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R08_friends:1",
+     "text": "나그네가 쉬는 동안, 하늘에서는 해님과 바람이 만났어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "나그네가 쉬는 동안, 하늘에서는 해님과 바람이 만났어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_08947e7c37.mp3",
+       "dur": 4.64,
+       "lead": 0.063,
+       "tail": 0.059,
+       "env": "0057773397999589733438888776296545555566543222200000002799995897218989998898874123677788677753976760145663889999656444444100004433222211100"
+      }
+     ]
+    },
+    {
+     "id": "R08_friends:2",
+     "text": "해님과 바람이 마주 보고 웃었어요.",
+     "before": [],
+     "after": [
+      "cut:shake",
+      "fx:ding"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "해님과 바람이 마주 보고 웃었어요.",
+       "emotion": "happy:1.1",
+       "direction": "[warm, tender, smiling, storytelling]",
+       "clip": "voice/nar_cacace9582.mp3",
+       "dur": 3.04,
+       "lead": 0.06,
+       "tail": 0.096,
+       "env": "0014999998889957999811545625554444678751000057674128633984168776552277311004643333222110000"
+      }
+     ]
+    },
+    {
+     "id": "R08_friends:3",
+     "text": "둘은 손을 꼭 잡고 흔들흔들, 악수를 했어요.",
+     "before": [
+      "pop:500,250,악수!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "둘은 손을 꼭 잡고 흔들흔들, 악수를 했어요.",
+       "emotion": "happy:1.1",
+       "direction": "[warm, tender]",
+       "clip": "voice/nar_21342dac4b.mp3",
+       "dur": 4.24,
+       "lead": 0.054,
+       "tail": 0.081,
+       "env": "0014875999889533231218788740002658850001885000001287762244146661999998645998515632100000000006421211684895661000154333322110000"
+      }
+     ]
+    },
+    {
+     "id": "R08_friends:4",
+     "text": "\"우리, 사이좋게 지내자!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "wind",
+       "text": "우리, 사이좋게 지내자!",
+       "emotion": "happy:1.4",
+       "direction": "[cheerful, friendly, warm, sincere]",
+       "clip": "voice/wind_cdb5957342.mp3",
+       "dur": 2.32,
+       "lead": 0.069,
+       "tail": 0.266,
+       "env": "005879999642110000000000000001257776477127933458874358876321000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_friends:5",
+     "text": "\"그래! 둘이 함께라면 더 좋아!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "sun",
+       "text": "그래! 둘이 함께라면 더 좋아!",
+       "emotion": "happy:1.3",
+       "direction": "[warm, cheerful, kind, sunny]",
+       "clip": "voice/sun_ab8c70e377.mp3",
+       "dur": 2.96,
+       "lead": 0.081,
+       "tail": 0.29,
+       "env": "0024779999998754221000000000122787996457850399698757798677113256762546774444422100000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_friends:6",
+     "text": "해님은 반짝반짝, 바람은 살랑살랑, 하늘이 환해졌어요.",
+     "before": [
+      "sun:shine:1",
+      "breeze"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "해님은 반짝반짝, 바람은 살랑살랑, 하늘이 환해졌어요.",
+       "emotion": null,
+       "direction": "[calm, warm, storytelling]",
+       "clip": "voice/nar_5f64c576f8.mp3",
+       "dur": 5.76,
+       "lead": 0.06,
+       "tail": 0.089,
+       "env": "0015999999899988740466335300277762000565530012323100000000000000025757864456888773125356668887676125654333221110000000000000138999973988422466677886198211006665454333221000"
+      }
+     ]
+    },
+    {
+     "id": "R08_friends:7",
+     "text": "해님과 바람은 오늘도 사이좋게 하늘을 지켜요.",
+     "before": [],
+     "after": [
+      "finale"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "해님과 바람은 오늘도 사이좋게 하늘을 지켜요.",
+       "emotion": null,
+       "direction": "[warm, content, calm, storytelling]",
+       "clip": "voice/nar_d7c351c26b.mp3",
+       "dur": 3.68,
+       "lead": 0.051,
+       "tail": 0.098,
+       "env": "00179999978878992155555665556888984333104777898617851255466761574000222666543569788658841230022243332222110000"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vo": {},
+ "cut": {
+  "scenes": [],
+  "lines": [
+   "바람이 불 때, 나그네는 외투를 꽉 여몄어요.",
+   "세게 미는 것보다 다정한 게 더 힘이 세요.",
+   "해님이 비출 때는 외투를 벗었지요."
+  ]
+ }
+}

@@ -1,0 +1,2237 @@
+{
+ "tale": "sunmoon",
+ "title": "해와 달이 된 오누이",
+ "source": "톡톡 동화극장 tales/sunmoon/read_script_el.json (voices: audio/el/sunmoon/)",
+ "gaps": {
+  "line": 0.7,
+  "scene": 1.5,
+  "seg": 0.12
+ },
+ "envHz": 30,
+ "scenes": [
+  {
+   "key": "R01_cottage",
+   "card": "오막살이",
+   "set": "cottage",
+   "enter": [
+    "mom:at:610,500",
+    "boy:at:235,510",
+    "girl:at:385,510",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R01_cottage:1",
+     "text": "옛날 옛날 산골 오막살이에 엄마와 오누이가 살았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "옛날 옛날 산골 오막살이에 엄마와 오누이가 살았어요.",
+       "emotion": null,
+       "direction": "[calm, warm, storytelling, once upon a time, slow]",
+       "clip": "voice/nar_926711cb3c.mp3",
+       "dur": 4.72,
+       "lead": 0.054,
+       "tail": 0.065,
+       "env": "016887999899999999865665566666677621347664028887297668874121166633444556665210000001765567877757777861787789989993285113323310001333222111100"
+      }
+     ]
+    },
+    {
+     "id": "R01_cottage:2",
+     "text": "오빠는 씩씩하고, 동생은 까르르 웃음이 많았지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "오빠는 씩씩하고, 동생은 까르르 웃음이 많았지요.",
+       "emotion": null,
+       "direction": "[warm, gentle, storytelling]",
+       "clip": "voice/nar_394936bd21.mp3",
+       "dur": 4.16,
+       "lead": 0.068,
+       "tail": 0.075,
+       "env": "0088100199899999823861212820034765012557553100000026655413763355544310048851885187777742885127667855544565400011454332221100"
+      }
+     ]
+    },
+    {
+     "id": "R01_cottage:3",
+     "text": "아침 해가 반짝 뜨자, 엄마는 부지런히 일하러 나갈 채비를 했어요.",
+     "before": [],
+     "after": [
+      "mom:wave"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아침 해가 반짝 뜨자, 엄마는 부지런히 일하러 나갈 채비를 했어요.",
+       "emotion": null,
+       "direction": "[warm, light, storytelling]",
+       "clip": "voice/nar_a94a567cb5.mp3",
+       "dur": 5.12,
+       "lead": 0.063,
+       "tail": 0.108,
+       "env": "001773013698999539941255556520177300038411576674321000000000028667776666768860122722486999999999953676599778886552056651132361575387343110023322111110000"
+      }
+     ]
+    },
+    {
+     "id": "R01_cottage:4",
+     "text": "\"다녀오세요!\" 오누이는 손을 흔들흔들 인사했어요.",
+     "before": [
+      "boy:wave",
+      "girl:wave",
+      "fx:pop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "boy",
+       "text": "다녀오세요!",
+       "emotion": "happy:1.2",
+       "direction": "[cheerful, bright, waving, childlike]",
+       "clip": "voice/boy_2701b07a7d.mp3",
+       "dur": 1.44,
+       "lead": 0.17,
+       "tail": 0.284,
+       "env": "0000014962489776228988888899998652000000000"
+      },
+      {
+       "who": "nar",
+       "text": "오누이는 손을 흔들흔들 인사했어요.",
+       "emotion": null,
+       "direction": "[warm, cheerful, storytelling]",
+       "clip": "voice/nar_17af15630b.mp3",
+       "dur": 3.04,
+       "lead": 0.057,
+       "tail": 0.074,
+       "env": "0078889999996887768633321116777776231256626877663899741465542204766513776511002432221111000"
+      }
+     ]
+    },
+    {
+     "id": "R01_cottage:5",
+     "text": "엄마가 말했어요. \"문 꼭 잠그고 엄마 기다려라~\"",
+     "before": [],
+     "after": [
+      "mom:face:right",
+      "mom:walk:1180,500"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "엄마가 말했어요.",
+       "emotion": null,
+       "direction": "[warm, gentle storytelling]",
+       "clip": "voice/nar_28d55bc8dc.mp3",
+       "dur": 1.36,
+       "lead": 0.051,
+       "tail": 0.088,
+       "env": "0087789998469865645463110034333322111000"
+      },
+      {
+       "who": "mom",
+       "text": "문 꼭 잠그고 엄마 기다려라~",
+       "emotion": "happy:0.9",
+       "direction": "[loving, tender, motherly, gentle, caring]",
+       "clip": "voice/mom_4d55c0ef72.mp3",
+       "dur": 3.44,
+       "lead": 0.255,
+       "tail": 0.108,
+       "env": "0000000077469999610013686550004457889944852178878888878942100068777898702252079856885465444334442000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_cottage:6",
+     "text": "엄마가 떠나자 오누이는 문을 꼭 잠갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "엄마가 떠나자 오누이는 문을 꼭 잠갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_0e5e916ab0.mp3",
+       "dur": 3.6,
+       "lead": 0.057,
+       "tail": 0.091,
+       "env": "005868999946961098867986118866665542112577656666555788995321336766774000019820000354333344111113321111100000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R02_kitchen",
+   "card": "부잣집 부엌",
+   "set": "kitchen",
+   "enter": [
+    "mom:at:300,520",
+    "mom:basket:off",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R02_kitchen:1",
+     "text": "엄마는 산길을 지나 부잣집 부엌에 도착했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "엄마는 산길을 지나 부잣집 부엌에 도착했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_cd06b8d009.mp3",
+       "dur": 3.68,
+       "lead": 0.056,
+       "tail": 0.079,
+       "env": "00577889988999988863115677502883888412655666778620002382598200274100115898710327422510233022211002432222111000"
+      }
+     ]
+    },
+    {
+     "id": "R02_kitchen:2",
+     "text": "엄마는 부잣집에서 하루 종일 부지런히 일했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "엄마는 부잣집에서 하루 종일 부지런히 일했어요.",
+       "emotion": null,
+       "direction": "[warm, light, storytelling, busy]",
+       "clip": "voice/nar_fc75cb228f.mp3",
+       "dur": 4.0,
+       "lead": 0.079,
+       "tail": 0.091,
+       "env": "004767798879888999874441124725982015736972157664224546355201212457887799888510021440358499987744451652100033222211110000"
+      }
+     ]
+    },
+    {
+     "id": "R02_kitchen:3",
+     "text": "싹싹 쌀을 씻고, 활활 불을 때고, 모락모락 떡을 쪘지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "싹싹 쌀을 씻고, 활활 불을 때고, 모락모락 떡을 쪘지요.",
+       "emotion": null,
+       "direction": "[warm, light, storytelling, busy]",
+       "clip": "voice/nar_ac8d595409.mp3",
+       "dur": 5.36,
+       "lead": 0.047,
+       "tail": 0.056,
+       "env": "0000776102101888303106978288832373000002377755421000014767899722699992012785999300486301254221000000000002589487777677656456552000079851988117740001113322221000"
+      }
+     ]
+    },
+    {
+     "id": "R02_kitchen:4",
+     "text": "저녁이 되자 부잣집 주인이 말랑말랑한 떡을 한 아름 내주었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "저녁이 되자 부잣집 주인이 말랑말랑한 떡을 한 아름 내주었어요.",
+       "emotion": null,
+       "direction": "[warm, gentle, storytelling]",
+       "clip": "voice/nar_cf434f86c8.mp3",
+       "dur": 5.2,
+       "lead": 0.03,
+       "tail": 0.093,
+       "env": "002487999963972697401778775432100011571994001730001477775667778752133443434689778998887864555410165311455665200135576689668896577511266411000442222211110000"
+      }
+     ]
+    },
+    {
+     "id": "R02_kitchen:5",
+     "text": "\"수고했어요. 떡 가져가요!\"",
+     "before": [],
+     "after": [
+      "cake:fly:5",
+      "mom:basket:on"
+     ],
+     "segs": [
+      {
+       "who": "rich",
+       "text": "수고했어요. 떡 가져가요!",
+       "emotion": "happy:1.1",
+       "direction": "[kind, cheerful, friendly, thankful, appreciative]",
+       "clip": "voice/rich_e5fa447a0f.mp3",
+       "dur": 2.4,
+       "lead": 0.108,
+       "tail": 0.256,
+       "env": "000124474598873001977889887766653200000000195006982694387666542100000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_kitchen:6",
+     "text": "떡을 바구니 가득 받았어요! \"우리 아이들이 좋아하겠다!\" 엄마는 서둘러 집으로 떠났어요.",
+     "before": [],
+     "after": [
+      "mom:walk:1180,500"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "떡을 바구니 가득 받았어요!",
+       "emotion": "happy:1.2",
+       "direction": "[delighted, warm, storytelling]",
+       "clip": "voice/nar_5aef9d68cf.mp3",
+       "dur": 2.64,
+       "lead": 0.085,
+       "tail": 0.14,
+       "env": "0049986178778887103557723654630044456794193106992892100596777665555432111000000"
+      },
+      {
+       "who": "mom",
+       "text": "우리 아이들이 좋아하겠다!",
+       "emotion": "happy:1.3",
+       "direction": "[happy, loving, motherly, warm, hopeful]",
+       "clip": "voice/mom_f79f5c926f.mp3",
+       "dur": 1.92,
+       "lead": 0.055,
+       "tail": 0.206,
+       "env": "038789789998766537498242589988775165100067445454210000000"
+      },
+      {
+       "who": "nar",
+       "text": "엄마는 서둘러 집으로 떠났어요.",
+       "emotion": null,
+       "direction": "[light, brisk, storytelling]",
+       "clip": "voice/nar_92cba015df.mp3",
+       "dur": 2.48,
+       "lead": 0.07,
+       "tail": 0.104,
+       "env": "00576779887989989744322237628777899202458227779403877775111124333221110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R03_hill1",
+   "card": "첫째 고개",
+   "set": "hill0",
+   "enter": [
+    "tiger:at:760,662",
+    "mom:at:-120,500",
+    "mom:face:right",
+    "cam:snap:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R03_hill1:1",
+     "text": "해가 뉘엿뉘엿 지고 있어요. 엄마가 첫째 고개를 넘어요.",
+     "before": [],
+     "after": [
+      "mom:walk:300,500"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "해가 뉘엿뉘엿 지고 있어요. 엄마가 첫째 고개를 넘어요.",
+       "emotion": null,
+       "direction": "[soft, calm, storytelling, evening, slow]",
+       "clip": "voice/nar_c93588f8f3.mp3",
+       "dur": 4.64,
+       "lead": 0.053,
+       "tail": 0.091,
+       "env": "0014961799998753468999999799866666200245622776411101544333322210000000000000066678987327877875420233810169826961895477456556555543221111000"
+      }
+     ]
+    },
+    {
+     "id": "R03_hill1:2",
+     "text": "그때 바위 뒤에서 무언가 불쑥! 커다란 호랑이였어요.",
+     "before": [
+      "fx:pop_out",
+      "pop:760,250,불쑥!",
+      "tiger:enter:0",
+      "cam:630,330,1.6"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그때 바위 뒤에서 무언가 불쑥! 커다란 호랑이였어요.",
+       "emotion": null,
+       "direction": "[hushed, surprised, playful, storytelling]",
+       "clip": "voice/nar_ff4bc1d5e5.mp3",
+       "dur": 4.4,
+       "lead": 0.067,
+       "tail": 0.089,
+       "env": "002820007987656200035578899722899941588544699856587100048994332379410000000000000000422448719858975222897974779732111755444442211000"
+      }
+     ]
+    },
+    {
+     "id": "R03_hill1:3",
+     "text": "\"어흥! 떡 한 개 주면 안 잡아먹지!\"",
+     "before": [],
+     "after": [
+      "cam:wide"
+     ],
+     "segs": [
+      {
+       "who": "tiger",
+       "text": "어흥! 떡 한 개 주면 안 잡아먹지!",
+       "emotion": "angry:1.6",
+       "direction": "[growls, gruff, grumbling, hungry but silly, bossy]",
+       "clip": "voice/tiger_c03f33ee8b.mp3",
+       "dur": 4.08,
+       "lead": 0.12,
+       "tail": 0.276,
+       "env": "00001446667767655432211100000000168899519999877422100000000000585147595678436789697677685893896883101499899776310000000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_hill1:4",
+     "text": "엄마는 덜덜 떨리는 손으로 떡 한 개를 꺼내 주었어요.",
+     "before": [],
+     "after": [
+      "cake:fly:1",
+      "fx:chomp"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "엄마는 덜덜 떨리는 손으로 떡 한 개를 꺼내 주었어요.",
+       "emotion": null,
+       "direction": "[soft, a little tense, storytelling]",
+       "clip": "voice/nar_9b8982951c.mp3",
+       "dur": 4.08,
+       "lead": 0.031,
+       "tail": 0.093,
+       "env": "00757789888999999984200223445510788510997576888998211675442367773210000782005546773782563026777983113431110022222111100000"
+      }
+     ]
+    },
+    {
+     "id": "R03_hill1:5",
+     "text": "호랑이는 떡 한 개를 꿀꺽! 배가 볼록해졌어요.",
+     "before": [
+      "tiger:belly:1.4"
+     ],
+     "after": [
+      "fx:whoosh",
+      "tiger:exit",
+      "mom:walk:1180,500"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "호랑이는 떡 한 개를 꿀꺽! 배가 볼록해졌어요.",
+       "emotion": null,
+       "direction": "[amused, playful, light, belly rumbling comedy]",
+       "clip": "voice/nar_0ac5466a9b.mp3",
+       "dur": 4.08,
+       "lead": 0.077,
+       "tail": 0.091,
+       "env": "00008989978988876695310099100556677589266200000499210086320000000000000000045615830001137999971046426221114433323322110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04_hill2",
+   "card": "둘째 고개",
+   "set": "hill1",
+   "enter": [
+    "tiger:at:760,662",
+    "mom:at:-120,500",
+    "mom:face:right",
+    "cam:snap:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04_hill2:1",
+     "text": "하늘이 붉어졌어요. 엄마가 둘째 고개를 넘어요.",
+     "before": [],
+     "after": [
+      "mom:walk:300,500"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "하늘이 붉어졌어요. 엄마가 둘째 고개를 넘어요.",
+       "emotion": "tonedown:1.0",
+       "direction": "[soft, calm, storytelling, dusk, slow]",
+       "clip": "voice/nar_2e9d5413b9.mp3",
+       "dur": 4.08,
+       "lead": 0.052,
+       "tail": 0.057,
+       "env": "00156989983971012589759943842111354443333222110000000000000684689987327877876420227972129842972785365445444444332211110000"
+      }
+     ]
+    },
+    {
+     "id": "R04_hill2:2",
+     "text": "그런데 또 바위 뒤에서 불쑥! 아까 그 호랑이가 또 나타났어요.",
+     "before": [
+      "fx:pop_out",
+      "pop:760,250,또 왔어!",
+      "tiger:enter:1",
+      "cam:630,330,1.6"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그런데 또 바위 뒤에서 불쑥! 아까 그 호랑이가 또 나타났어요.",
+       "emotion": null,
+       "direction": "[hushed, surprised, playful, storytelling]",
+       "clip": "voice/nar_4de2956f95.mp3",
+       "dur": 4.88,
+       "lead": 0.062,
+       "tail": 0.058,
+       "env": "00335997873777775422100006962035679799615978418310239963322598300000000000000000663049713773217968954673277763000698668501546862111565444554221100"
+      }
+     ]
+    },
+    {
+     "id": "R04_hill2:3",
+     "text": "\"어흥! 떡 두 개 주면 안 잡아먹지!\"",
+     "before": [],
+     "after": [
+      "cam:wide"
+     ],
+     "segs": [
+      {
+       "who": "tiger",
+       "text": "어흥! 떡 두 개 주면 안 잡아먹지!",
+       "emotion": "angry:1.6",
+       "direction": "[growls, gruff, grumbling, hungry but silly, bossy]",
+       "clip": "voice/tiger_13cf1f947a.mp3",
+       "dur": 5.04,
+       "lead": 0.121,
+       "tail": 0.255,
+       "env": "0000235556456664654321100000000114799878769999775100000000000000379864699876421000000000000068520012676777245698456676767947957831036997887641000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_hill2:4",
+     "text": "엄마는 바구니에서 떡 두 개를 주섬주섬 꺼내 주었어요.",
+     "before": [],
+     "after": [
+      "cake:fly:2",
+      "fx:chomp"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "엄마는 바구니에서 떡 두 개를 주섬주섬 꺼내 주었어요.",
+       "emotion": null,
+       "direction": "[soft, a little tense, storytelling]",
+       "clip": "voice/nar_9f15e78e2a.mp3",
+       "dur": 4.4,
+       "lead": 0.063,
+       "tail": 0.078,
+       "env": "007678999899988889733166661388899987721376650006940000113552297743567664101113223688888841531145443205777998311543111002221111110000"
+      }
+     ]
+    },
+    {
+     "id": "R04_hill2:5",
+     "text": "떡 두 개를 또 꿀꺽! 배가 더 볼록해졌어요.",
+     "before": [
+      "tiger:belly:1.9"
+     ],
+     "after": [
+      "fx:whoosh",
+      "tiger:exit",
+      "mom:walk:1180,500"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "떡 두 개를 또 꿀꺽! 배가 더 볼록해졌어요.",
+       "emotion": null,
+       "direction": "[amused, playful, light, belly rumbling comedy]",
+       "clip": "voice/nar_e1894bd28e.mp3",
+       "dur": 4.24,
+       "lead": 0.079,
+       "tail": 0.21,
+       "env": "0059310000112566528784763002951000016693100006942210000000000122000157816750222891007999881238618610004966666543333211110000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R05_hill3",
+   "card": "셋째 고개",
+   "set": "hill2",
+   "enter": [
+    "tiger:at:760,662",
+    "mom:at:-120,500",
+    "mom:face:right",
+    "cam:snap:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R05_hill3:1",
+     "text": "깜깜한 밤이 되었어요. 엄마가 셋째 고개를 넘어요.",
+     "before": [],
+     "after": [
+      "mom:walk:300,500"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "깜깜한 밤이 되었어요. 엄마가 셋째 고개를 넘어요.",
+       "emotion": "tonedown:1.3",
+       "direction": "[hushed, soft, storytelling, night, slow, gentle suspense]",
+       "clip": "voice/nar_b6e6b3efea.mp3",
+       "dur": 4.32,
+       "lead": 0.053,
+       "tail": 0.062,
+       "env": "006898620799999985266656897046664211114444333322110000000000000006667897872287787775341147500179717962876375446544444443321111000"
+      }
+     ]
+    },
+    {
+     "id": "R05_hill3:2",
+     "text": "바위 뒤에서 또다시 불쑥! 호랑이 눈이 어둠 속에서 번쩍번쩍 빛났어요.",
+     "before": [
+      "fx:pop_out",
+      "tiger:enter:2",
+      "cam:630,330,1.6"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "바위 뒤에서 또다시 불쑥! 호랑이 눈이 어둠 속에서 번쩍번쩍 빛났어요.",
+       "emotion": null,
+       "direction": "[hushed, night, gentle suspense, storytelling]",
+       "clip": "voice/nar_9ae7e3792f.mp3",
+       "dur": 5.76,
+       "lead": 0.052,
+       "tail": 0.109,
+       "env": "0146899998716999972147798400089579723751003999433228710000000000000000001496987789798766775783100000389628672036527611651000258541039400098721640004697787311113322222110000"
+      }
+     ]
+    },
+    {
+     "id": "R05_hill3:3",
+     "text": "\"어흥! 남은 떡 몽땅 주면 안 잡아먹지!\"",
+     "before": [],
+     "after": [
+      "cam:wide"
+     ],
+     "segs": [
+      {
+       "who": "tiger",
+       "text": "어흥! 남은 떡 몽땅 주면 안 잡아먹지!",
+       "emotion": "angry:1.7",
+       "direction": "[growls, gruff, grumbling, bossy, greedy]",
+       "clip": "voice/tiger_b5b6652d49.mp3",
+       "dur": 4.64,
+       "lead": 0.111,
+       "tail": 0.238,
+       "env": "0000235667666656555211100000000258987437988863100000000000000022355746776201941233236899521096485466897586776838939947830137998741100000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_hill3:4",
+     "text": "남은 떡을 몽땅 꿀꺽! 배가 빵빵해졌어요!",
+     "before": [
+      "cake:fly:3",
+      "fx:chomp",
+      "tiger:belly:3.4"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "남은 떡을 몽땅 꿀꺽! 배가 빵빵해졌어요!",
+       "emotion": null,
+       "direction": "[amused, playful, round, comically full]",
+       "clip": "voice/nar_148de335a7.mp3",
+       "dur": 4.16,
+       "lead": 0.062,
+       "tail": 0.068,
+       "env": "0058777987630899427678433359958851000393231000389630008432000000000000000003561584100095335200197347628721004765543443211100"
+      }
+     ]
+    },
+    {
+     "id": "R05_hill3:5",
+     "text": "엄마는 텅 빈 바구니를 꼭 끌어안고 부들부들 떨었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "엄마는 텅 빈 바구니를 꼭 끌어안고 부들부들 떨었어요.",
+       "emotion": null,
+       "direction": "[soft, hushed, storytelling, slow]",
+       "clip": "voice/nar_bed469fe57.mp3",
+       "dur": 4.64,
+       "lead": 0.051,
+       "tail": 0.12,
+       "env": "0057789999999999996531034488867789736675058667638850002358620005585877655420002554442100000123302555563014216530165546422211443222211100000"
+      }
+     ]
+    },
+    {
+     "id": "R05_hill3:6",
+     "text": "떡이 다 떨어지자 호랑이가 말했어요. \"떡이 없으면 너를 잡아먹어야지!\"",
+     "before": [],
+     "after": [
+      "shake",
+      "cut:roar"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "떡이 다 떨어지자 호랑이가 말했어요.",
+       "emotion": "tonedown:1.2",
+       "direction": "[soft, hushed, storytelling, slow]",
+       "clip": "voice/nar_5c31703116.mp3",
+       "dur": 3.52,
+       "lead": 0.145,
+       "tail": 0.182,
+       "env": "000049981489104877878720048542761332104267654221000000000000134867999796048414653143321112211111000000000"
+      },
+      {
+       "who": "tiger",
+       "text": "떡이 없으면 너를 잡아먹어야지!",
+       "emotion": "angry:1.8",
+       "direction": "[growls, gruff, sly, demanding, comically sinister]",
+       "clip": "voice/tiger_be75e8e127.mp3",
+       "dur": 3.92,
+       "lead": 0.106,
+       "tail": 0.218,
+       "env": "000013456676576665643100000000110000076775438885211336998898868854278597959841235579478649935998862259988644210000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_hill3:7",
+     "text": "호랑이는 엄마를 꿀꺽 잡아먹고 말았어요.",
+     "before": [
+      "mom:hide",
+      "cut:gulp"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "호랑이는 엄마를 꿀꺽 잡아먹고 말았어요.",
+       "emotion": "sad:1.0",
+       "direction": "[soft, gentle, quick, storytelling, not scary]",
+       "clip": "voice/nar_01ef9bf114.mp3",
+       "dur": 3.36,
+       "lead": 0.069,
+       "tail": 0.241,
+       "env": "0001496999999888878754210566778977475100037971000097200035663699798102876543421111332221111000000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_hill3:8",
+     "text": "호랑이는 엄마 옷을 입고, 오누이가 기다리는 집으로 갔어요.",
+     "before": [
+      "tiger:wear:scarf",
+      "cut:mimic"
+     ],
+     "after": [
+      "tiger:face:right",
+      "tiger:walk:1250,480"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "호랑이는 엄마 옷을 입고, 오누이가 기다리는 집으로 갔어요.",
+       "emotion": "tonedown:1.2",
+       "direction": "[hushed, sly, playful, storytelling, light suspense]",
+       "clip": "voice/nar_e3f151cd80.mp3",
+       "dur": 4.24,
+       "lead": 0.047,
+       "tail": 0.099,
+       "env": "0004959888998998879984088557897788851166264000001466565422100000088878889961983125269755667665123402535411210000122111111100000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06_door",
+   "card": "문밖의 호랑이",
+   "set": "door",
+   "enter": [
+    "boy:at:330,520",
+    "girl:at:470,520",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06_door:1",
+     "text": "집에서는 오누이가 엄마를 기다리고 있었어요. 등잔불이 가물가물 흔들렸지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "집에서는 오누이가 엄마를 기다리고 있었어요. 등잔불이 가물가물 흔들렸지요.",
+       "emotion": null,
+       "direction": "[soft, hushed, storytelling, slow]",
+       "clip": "voice/nar_42249d0717.mp3",
+       "dur": 6.4,
+       "lead": 0.055,
+       "tail": 0.092,
+       "env": "001377399815988989996997420079889999999418888375567898749711342688486156521143110033322222221100000000000000001368751787730266166665200345652235655556521454344553325956897653000122322111000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_door:2",
+     "text": "문밖에는 엄마 옷을 입은 호랑이가 서 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "문밖에는 엄마 옷을 입은 호랑이가 서 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_f6d50df7cc.mp3",
+       "dur": 3.44,
+       "lead": 0.089,
+       "tail": 0.083,
+       "env": "0015679989840019978889988644320088789999999872287587249893122765766886196222563213311112433333332110000"
+      }
+     ]
+    },
+    {
+     "id": "R06_door:3",
+     "text": "똑똑똑. \"얘들아~ 엄마 왔다. 문 열어라~\" 걸걸한 목소리예요.",
+     "before": [
+      "fx:knock"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "똑똑똑.",
+       "emotion": "whisper",
+       "direction": "[soft, knock-knock, hushed, storytelling]",
+       "clip": "voice/nar_ebfdec0091.mp3",
+       "dur": 2.0,
+       "lead": 0.087,
+       "tail": 0.38,
+       "env": "006730000842100094200000000000299110674000069986000000000000"
+      },
+      {
+       "who": "tiger",
+       "text": "얘들아~ 엄마 왔다. 문 열어라~",
+       "emotion": "tonedown:1.5",
+       "direction": "[fake sweet, gruff, rasping, pretending to be mom, sing-song]",
+       "clip": "voice/tiger_dd3afca56a.mp3",
+       "dur": 3.6,
+       "lead": 0.096,
+       "tail": 0.19,
+       "env": "000377781273979999998877544321000248755678998840000877777778878862100023476766898788839887878788974210000000"
+      },
+      {
+       "who": "nar",
+       "text": "걸걸한 목소리예요.",
+       "emotion": "whisper",
+       "direction": "[curious, hushed, light suspense]",
+       "clip": "voice/nar_8fec2eb78b.mp3",
+       "dur": 2.4,
+       "lead": 0.098,
+       "tail": 0.215,
+       "env": "000112255420000679863477649568996725511524487379875554454443210000000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_door:4",
+     "text": "오누이는 고개를 갸웃갸웃했어요. 엄마 목소리는 다정하고 부드러운데 말이에요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "오누이는 고개를 갸웃갸웃했어요. 엄마 목소리는 다정하고 부드러운데 말이에요.",
+       "emotion": null,
+       "direction": "[curious, hushed, storytelling]",
+       "clip": "voice/nar_1fa0f186d8.mp3",
+       "dur": 6.32,
+       "lead": 0.03,
+       "tail": 0.093,
+       "env": "006778998999899887887872231631676278730214564544300005655510125110004432211111100000000000000000000186689996783111687598999887888514445314786776304620121414869877964655544224332222222211000"
+      }
+     ]
+    },
+    {
+     "id": "R06_door:5",
+     "text": "오빠가 말했어요. \"우리 엄마 목소리가 아니에요! 손을 보여 주세요!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "오빠가 말했어요.",
+       "emotion": null,
+       "direction": "[light, storytelling]",
+       "clip": "voice/nar_f30eabf759.mp3",
+       "dur": 1.6,
+       "lead": 0.145,
+       "tail": 0.171,
+       "env": "000028400099619985665374110145543332211000000000"
+      },
+      {
+       "who": "boy",
+       "text": "우리 엄마 목소리가 아니에요! 손을 보여 주세요!",
+       "emotion": "toneup:1.3",
+       "direction": "[suspicious, firm, brave, boyish, determined]",
+       "clip": "voice/boy_4edae9863a.mp3",
+       "dur": 3.44,
+       "lead": 0.066,
+       "tail": 0.26,
+       "env": "0023448987445993265111067584399467543578766656776666642100000001227854997127768821542585676641000000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_door:6",
+     "text": "문틈으로 손 하나가 쑥 들어왔어요.",
+     "before": [],
+     "after": [
+      "door:hand:flour"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "문틈으로 손 하나가 쑥 들어왔어요.",
+       "emotion": null,
+       "direction": "[hushed, light suspense, storytelling]",
+       "clip": "voice/nar_16fe1ff48c.mp3",
+       "dur": 3.04,
+       "lead": 0.074,
+       "tail": 0.086,
+       "env": "0036889940349999967888886631121386678779952576312111334200000014348765521111444433332210000"
+      }
+     ]
+    },
+    {
+     "id": "R06_door:7",
+     "text": "그런데 문틈으로 들어온 손은… 하얀 밀가루 사이로 발톱이 쏙! 엄마 손이 아니에요!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그런데 문틈으로 들어온 손은… 하얀 밀가루 사이로 발톱이 쏙! 엄마 손이 아니에요!",
+       "emotion": "tonedown:1.3",
+       "direction": "[hushed, light suspense, storytelling, slow]",
+       "clip": "voice/nar_8c1cb9defa.mp3",
+       "dur": 6.72,
+       "lead": 0.08,
+       "tail": 0.055,
+       "env": "002327987884888876421005468974133687779831395988998221267788777331000000000000000035667797467766205985741146655377200157751027419411111995210000000000000000099334995147557977864345676655667665664321100"
+      }
+     ]
+    },
+    {
+     "id": "R06_door:8",
+     "text": "문밖에 누가 있는지 보고 싶어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "문밖에 누가 있는지 보고 싶어요.",
+       "emotion": "whisper",
+       "direction": "[hushed, curious, mischievous, whispers]",
+       "clip": "voice/nar_cfb1951fb1.mp3",
+       "dur": 2.519,
+       "lead": 0.057,
+       "tail": 0.075,
+       "env": "015789969831004887774335524989987898741351013520663310001344332221111000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_door:9",
+     "text": "오빠가 창호지에 손가락으로 살며시 콕, 구멍을 냈어요.",
+     "before": [],
+     "after": [
+      "door:hole"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "오빠가 창호지에 손가락으로 살며시 콕, 구멍을 냈어요.",
+       "emotion": null,
+       "direction": "[hushed, careful, storytelling]",
+       "clip": "voice/nar_201ad55cab.mp3",
+       "dur": 5.04,
+       "lead": 0.073,
+       "tail": 0.069,
+       "env": "0059200089851888887752012557879884123899876221255203875788302724755421112324634875222165100000023273000000000000000001125999997999555211003433333211000"
+      }
+     ]
+    },
+    {
+     "id": "R06_door:10",
+     "text": "구멍 너머에 커다랗고 동그란 눈이 깜빡깜빡! 호랑이예요!",
+     "before": [
+      "door:eye"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "구멍 너머에 커다랗고 동그란 눈이 깜빡깜빡! 호랑이예요!",
+       "emotion": "toneup:1.4",
+       "direction": "[hushed, wide-eyed, surprised, playful, storytelling]",
+       "clip": "voice/nar_96a2644e02.mp3",
+       "dur": 4.72,
+       "lead": 0.052,
+       "tail": 0.081,
+       "env": "011489997888877887667666620043111235047637510021641113577755768766765666301111004963019500884105431000000000000012597996467788777867753211000"
+      }
+     ]
+    },
+    {
+     "id": "R06_door:11",
+     "text": "오빠가 속삭였어요. \"쉿, 뒷문으로 살금살금 도망가자!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "오빠가 속삭였어요.",
+       "emotion": "whisper",
+       "direction": "[soft, hushed, storytelling]",
+       "clip": "voice/nar_e72fafb1a4.mp3",
+       "dur": 2.0,
+       "lead": 0.134,
+       "tail": 0.097,
+       "env": "000002400039961569876533212365344369653454321343222110000000"
+      },
+      {
+       "who": "boy",
+       "text": "쉿, 뒷문으로 살금살금 도망가자!",
+       "emotion": "whisper",
+       "direction": "[whispers, urgent, brave, boyish, secretive]",
+       "clip": "voice/boy_677aba1ebc.mp3",
+       "dur": 3.92,
+       "lead": 0.186,
+       "tail": 0.3,
+       "env": "000000278885300000000000001699540000000000000003789667765646645100000112897626543335972554100459998356725973000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R07_backyard",
+   "card": "뒷마당",
+   "set": "backyard",
+   "enter": [
+    "boy:at:260,520",
+    "girl:at:120,520",
+    "cam:snap:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R07_backyard:1",
+     "text": "깜깜한 뒷마당에 오누이가 발을 살금살금 내디뎠어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "깜깜한 뒷마당에 오누이가 발을 살금살금 내디뎠어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_1cc219a231.mp3",
+       "dur": 4.88,
+       "lead": 0.03,
+       "tail": 0.214,
+       "env": "00799773059999999614477667761565544677642000000000077876899973147665543001456514655311354223024996788312356333554335663262174111111211111100000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_backyard:2",
+     "text": "오누이는 뒷문으로 살금살금 나왔어요.",
+     "before": [],
+     "after": [
+      "kids:run"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "오누이는 뒷문으로 살금살금 나왔어요.",
+       "emotion": "happy:1.1",
+       "direction": "[hushed, suspense, storytelling]",
+       "clip": "voice/nar_e4711224d8.mp3",
+       "dur": 3.2,
+       "lead": 0.053,
+       "tail": 0.059,
+       "env": "037888999998899979843331004387889887787387642013432230217753451132340343323334431111022111100000"
+      }
+     ]
+    },
+    {
+     "id": "R07_backyard:3",
+     "text": "앗, 호랑이가 오는 소리! 커다란 장독 뒤로 숨어요!",
+     "before": [],
+     "after": [
+      "kids:hide:jar"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "앗, 호랑이가 오는 소리! 커다란 장독 뒤로 숨어요!",
+       "emotion": "happy:1.1",
+       "direction": "[urgent, whisper, suspense]",
+       "clip": "voice/nar_aa51dc8e0d.mp3",
+       "dur": 3.92,
+       "lead": 0.052,
+       "tail": 0.235,
+       "env": "048830000000000000115979846742998887985136446421100000000000032276198396413566516510276366123245798688867632100000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_backyard:4",
+     "text": "오누이는 숨을 꼭 참고 장독 뒤에 납작 붙어 있었어요. 가슴이 콩닥콩닥 뛰었지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "오누이는 숨을 꼭 참고 장독 뒤에 납작 붙어 있었어요. 가슴이 콩닥콩닥 뛰었지요.",
+       "emotion": null,
+       "direction": "[whisper, hushed, suspense, storytelling]",
+       "clip": "voice/nar_2f0ceb6af7.mp3",
+       "dur": 6.8,
+       "lead": 0.051,
+       "tail": 0.224,
+       "env": "037788999998898989884112349999941002458430003457872001565776211100157873076100148995245500003721012203255211131110232221110000000000000000001256311485871023215642651033168334100126652000133432100000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_backyard:5",
+     "text": "\"오빠, 무서워…\" 동생이 덜덜 떨며 오빠 손을 꼭 잡았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "girl",
+       "text": "오빠, 무서워…",
+       "emotion": "whisper",
+       "direction": "[whispers, scared, small voice, childlike]",
+       "clip": "voice/girl_263dcca02c.mp3",
+       "dur": 2.32,
+       "lead": 0.16,
+       "tail": 0.274,
+       "env": "000000012000002999998732110000000000011133375468756752212100000000000"
+      },
+      {
+       "who": "nar",
+       "text": "동생이 덜덜 떨며 오빠 손을 꼭 잡았어요.",
+       "emotion": null,
+       "direction": "[soft, hushed, storytelling]",
+       "clip": "voice/nar_012cf915dd.mp3",
+       "dur": 3.68,
+       "lead": 0.083,
+       "tail": 0.255,
+       "env": "00116667249989961032346795199620296655566666430010000584000984117888730002871000455224211002322222111000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_backyard:6",
+     "text": "\"얘들아~ 어디 갔니?\" 호랑이는 두리번두리번하다가 집 쪽으로 돌아갔어요.",
+     "before": [
+      "tiger:at:900,520"
+     ],
+     "after": [
+      "tiger:exit"
+     ],
+     "segs": [
+      {
+       "who": "tiger",
+       "text": "얘들아~ 어디 갔니?",
+       "emotion": "tonedown:1.3",
+       "direction": "[sly, gruff, puzzled, searching, fake sweet]",
+       "clip": "voice/tiger_3dcb9e51e9.mp3",
+       "dur": 2.4,
+       "lead": 0.158,
+       "tail": 0.217,
+       "env": "000003578623859999987766543211000000011234773883998999888877764000000000"
+      },
+      {
+       "who": "nar",
+       "text": "호랑이는 두리번두리번하다가 집 쪽으로 돌아갔어요.",
+       "emotion": null,
+       "direction": "[amused, light, storytelling]",
+       "clip": "voice/nar_3562027e8a.mp3",
+       "dur": 4.08,
+       "lead": 0.067,
+       "tail": 0.069,
+       "env": "00009989988998998679544301226379507888557774234473055543340344103566410000000168200038752866961226588535311002442211110000"
+      }
+     ]
+    },
+    {
+     "id": "R07_backyard:7",
+     "text": "휴~ 이제 우물가 큰 나무로 달려가요!",
+     "before": [],
+     "after": [
+      "kids:run"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "휴~ 이제 우물가 큰 나무로 달려가요!",
+       "emotion": "happy:1.1",
+       "direction": "[cheerful, encouraging]",
+       "clip": "voice/nar_a60238e246.mp3",
+       "dur": 3.44,
+       "lead": 0.074,
+       "tail": 0.068,
+       "env": "0001456543422211110000000000007721699963100000021798787501983002467645568995567796166577996165432211000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R08_tree",
+   "card": "우물가 나무",
+   "set": "tree",
+   "enter": [
+    "boy:at:460,560",
+    "girl:at:560,560",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R08_tree:1",
+     "text": "오누이는 장독 뒤를 떠나 우물가에 다다랐어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "오누이는 장독 뒤를 떠나 우물가에 다다랐어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_cedad36e04.mp3",
+       "dur": 3.6,
+       "lead": 0.11,
+       "tail": 0.052,
+       "env": "000589899999989998785643124567721752001477469610375434556676222378799984148777631444135333210001322211111000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tree:2",
+     "text": "우물가에 커다란 나무가 있어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "우물가에 커다란 나무가 있어요.",
+       "emotion": "happy:1.1",
+       "direction": "[cheerful, encouraging]",
+       "clip": "voice/nar_f839fcb6a8.mp3",
+       "dur": 3.207,
+       "lead": 0.052,
+       "tail": 0.188,
+       "env": "007889998500798887888840052223441875687995736667964986521100444333333211000000000000013930000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tree:3",
+     "text": "오누이는 영차영차, 나무를 타고 쑥쑥 올라갔어요.",
+     "before": [
+      "kids:climb"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "오누이는 영차영차, 나무를 타고 쑥쑥 올라갔어요.",
+       "emotion": null,
+       "direction": "[lively, bright, rhythmic, storytelling]",
+       "clip": "voice/nar_a06d6b4a4c.mp3",
+       "dur": 4.88,
+       "lead": 0.054,
+       "tail": 0.056,
+       "env": "03788999999999976795333236656788300134555544322444430002223455200000000000047886896685103686127777311015720112111784129988987375210014433322211000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tree:4",
+     "text": "오누이는 나무 꼭대기까지 올라갔어요!",
+     "before": [
+      "kids:top"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "오누이는 나무 꼭대기까지 올라갔어요!",
+       "emotion": "happy:1.2",
+       "direction": "[proud, delighted, bright, storytelling]",
+       "clip": "voice/nar_9b797fcbf1.mp3",
+       "dur": 2.88,
+       "lead": 0.06,
+       "tail": 0.085,
+       "env": "00788899988988765478433365777672029510039819710798147988778862751000666655544432111000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tree:5",
+     "text": "호랑이가 뒷마당에 왔어요. \"옳지! 우물 속에 숨었구나!\"",
+     "before": [
+      "tiger:enter:well"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "호랑이가 뒷마당에 왔어요.",
+       "emotion": "tonedown:1.2",
+       "direction": "[light, storytelling]",
+       "clip": "voice/nar_091b7e60c2.mp3",
+       "dur": 2.24,
+       "lead": 0.076,
+       "tail": 0.085,
+       "env": "0001497998889961476677431024587888987198787545411000444333322111000"
+      },
+      {
+       "who": "tiger",
+       "text": "옳지! 우물 속에 숨었구나!",
+       "emotion": "happy:1.4",
+       "direction": "[pleased, gruff, sly, triumphant, comical]",
+       "clip": "voice/tiger_f7b58b9304.mp3",
+       "dur": 3.2,
+       "lead": 0.105,
+       "tail": 0.249,
+       "env": "000156598899611357599887776684332000123381169977888312973951113465994211579998887654432000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tree:6",
+     "text": "호랑이가 우물 속을 들여다봤어요. 우물 물에 오누이 얼굴이 비쳤거든요!",
+     "before": [
+      "set:wellTop",
+      "tiger:well"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "호랑이가 우물 속을 들여다봤어요. 우물 물에 오누이 얼굴이 비쳤거든요!",
+       "emotion": null,
+       "direction": "[amused, curious, playful, storytelling]",
+       "clip": "voice/nar_ff51e12d56.mp3",
+       "dur": 5.36,
+       "lead": 0.068,
+       "tail": 0.064,
+       "env": "0001787898998328776775415798699851167468711436861651332110033222211100000000000000379678866767589998865416899766677897898951999913721466108843776777555554221100"
+      }
+     ]
+    },
+    {
+     "id": "R08_tree:7",
+     "text": "\"두레박으로 건져야지~\" 영차!",
+     "before": [
+      "tiger:bucket"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "tiger",
+       "text": "두레박으로 건져야지~ 영차!",
+       "emotion": "happy:1.3",
+       "direction": "[gruff, grunting, effort, fumbling, comical, heaving]",
+       "clip": "voice/tiger_4e70442a07.mp3",
+       "dur": 5.12,
+       "lead": 0.06,
+       "tail": 0.253,
+       "env": "000377789763100111100000001126967677510001111000000000020000032579963896358872182675748898952459989977631100000000011000003995643103567888786421000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tree:8",
+     "text": "첨벙! 두레박에는 물만 가득.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "첨벙! 두레박에는 물만 가득.",
+       "emotion": null,
+       "direction": "[amused, playful, splashy, storytelling]",
+       "clip": "voice/nar_2f03c64708.mp3",
+       "dur": 3.019,
+       "lead": 0.044,
+       "tail": 0.206,
+       "env": "014457777759732321100000000000114699955974166445765668443368989669875761334466201431000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tree:9",
+     "text": "나무 위에서 오누이가 그만 킥킥 웃고 말았어요.",
+     "before": [
+      "set:tree",
+      "kids:top"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "나무 위에서 오누이가 그만 킥킥 웃고 말았어요.",
+       "emotion": null,
+       "direction": "[amused, giggly, playful, storytelling]",
+       "clip": "voice/nar_904116490e.mp3",
+       "dur": 3.84,
+       "lead": 0.061,
+       "tail": 0.097,
+       "env": "0047876799878988997116777677787669888899985199712533464445400125461000013292023752000485588767410006643333321111000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tree:10",
+     "text": "\"어? 위에서 웃음소리가?\" 호랑이가 고개를 번쩍 들었어요.",
+     "before": [
+      "tiger:lookup"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "tiger",
+       "text": "어? 위에서 웃음소리가?",
+       "emotion": "toneup:1.3",
+       "direction": "[startled, puzzled, gruff, looking up]",
+       "clip": "voice/tiger_b5f886dc62.mp3",
+       "dur": 3.12,
+       "lead": 0.13,
+       "tail": 0.246,
+       "env": "000068974000000000000000024546787730000000000003346899871487533564279971149887368766100000000"
+      },
+      {
+       "who": "nar",
+       "text": "호랑이가 고개를 번쩍 들었어요.",
+       "emotion": null,
+       "direction": "[light, comical, storytelling]",
+       "clip": "voice/nar_6960eefff0.mp3",
+       "dur": 2.48,
+       "lead": 0.067,
+       "tail": 0.071,
+       "env": "00017878988996277776420023573499377200246885101792000263531111232222211000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tree:11",
+     "text": "호랑이가 올려다보며 물었어요. \"얘들아, 거기 어떻게 올라갔니?\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "호랑이가 올려다보며 물었어요.",
+       "emotion": null,
+       "direction": "[light, storytelling]",
+       "clip": "voice/nar_922b65f153.mp3",
+       "dur": 2.4,
+       "lead": 0.072,
+       "tail": 0.11,
+       "env": "000059598899983298778517887789955883065444454323455411101232221111100000"
+      },
+      {
+       "who": "tiger",
+       "text": "얘들아, 거기 어떻게 올라갔니?",
+       "emotion": "tonedown:1.2",
+       "direction": "[curious, gruff, fake friendly, slyly curious]",
+       "clip": "voice/tiger_c89583dc32.mp3",
+       "dur": 2.96,
+       "lead": 0.293,
+       "tail": 0.227,
+       "env": "0000000001248995689998775322110000000021685798458513751329889997568666567765663210000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tree:12",
+     "text": "오빠가 꾀를 냈어요. \"참기름 바르고 올라왔지!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "오빠가 꾀를 냈어요.",
+       "emotion": null,
+       "direction": "[playful, clever, light, storytelling]",
+       "clip": "voice/nar_272251bf55.mp3",
+       "dur": 1.92,
+       "lead": 0.074,
+       "tail": 0.18,
+       "env": "006930006997179998210178973865795411114544444322200000000"
+      },
+      {
+       "who": "boy",
+       "text": "참기름 바르고 올라왔지!",
+       "emotion": "happy:1.3",
+       "direction": "[clever, proud, boyish, confident, playful]",
+       "clip": "voice/boy_88261f72bc.mp3",
+       "dur": 2.24,
+       "lead": 0.123,
+       "tail": 0.235,
+       "env": "0000413852432998634498936316976686599688200012576567665311100000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tree:13",
+     "text": "호랑이는 참기름을 나무에 척척 바르고 영차, 올라가려 했어요.",
+     "before": [
+      "oil:pour"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "호랑이는 참기름을 나무에 척척 바르고 영차, 올라가려 했어요.",
+       "emotion": null,
+       "direction": "[playful, amused, storytelling]",
+       "clip": "voice/nar_fd762bcb55.mp3",
+       "dur": 5.36,
+       "lead": 0.094,
+       "tail": 0.078,
+       "env": "0000898998898988768843330235767617748789888753866455667840014443000000255620000334335311566300000000039899921015775531000000004988789954984863311000343222111000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tree:14",
+     "text": "미끌 쭈르륵! 호랑이는 자꾸자꾸 미끄러졌어요.",
+     "before": [
+      "tiger:oil:slip"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "미끌 쭈르륵! 호랑이는 자꾸자꾸 미끄러졌어요.",
+       "emotion": "happy:1.3",
+       "direction": "[amused, comical, bright, storytelling, slipping]",
+       "clip": "voice/nar_4eec8ba63a.mp3",
+       "dur": 4.64,
+       "lead": 0.063,
+       "tail": 0.111,
+       "env": "0055871000025877773000001499797377544201221000000000000000000386998899999976874310335640001762795101585366100487995195222215443332221110000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tree:15",
+     "text": "그때 동생이 깔깔 웃으며 말해 버렸어요. \"도끼로 콕콕 찍고 올라왔지~\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그때 동생이 깔깔 웃으며 말해 버렸어요.",
+       "emotion": null,
+       "direction": "[amused, light, storytelling]",
+       "clip": "voice/nar_2e50da0374.mp3",
+       "dur": 3.28,
+       "lead": 0.07,
+       "tail": 0.095,
+       "env": "00293000299999965521100276893399888610045565300495787762267667733975398268657410005654433221111000"
+      },
+      {
+       "who": "girl",
+       "text": "도끼로 콕콕 찍고 올라왔지~",
+       "emotion": "happy:1.4",
+       "direction": "[giggles, innocent, cheerful, childlike, blurts out, laughing]",
+       "clip": "voice/girl_a0f31990d4.mp3",
+       "dur": 3.68,
+       "lead": 0.07,
+       "tail": 0.249,
+       "env": "00134114641610256866552100059931000387278731000495000379100017500038778654399998200000475435543222211110000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tree:16",
+     "text": "오빠가 \"쉿!\" 했지만… 벌써 들어 버렸어요!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "오빠가",
+       "emotion": null,
+       "direction": "[light, storytelling]",
+       "clip": "voice/nar_b591d9d315.mp3",
+       "dur": 1.36,
+       "lead": 0.142,
+       "tail": 0.136,
+       "env": "0000285100019997159877776655321000000000"
+      },
+      {
+       "who": "boy",
+       "text": "쉿!",
+       "emotion": "whisper",
+       "direction": "[whispers urgently, panicked, shushing, boyish]",
+       "clip": "voice/boy_a18c6b958e.mp3",
+       "dur": 1.84,
+       "lead": 0.118,
+       "tail": 0.215,
+       "env": "0000146677888740001100000000002565669999500012200000000"
+      },
+      {
+       "who": "nar",
+       "text": "했지만… 벌써 들어 버렸어요!",
+       "emotion": "tonedown:1.3",
+       "direction": "[comical, light, storytelling, dismayed]",
+       "clip": "voice/nar_50f03b4b93.mp3",
+       "dur": 3.2,
+       "lead": 0.053,
+       "tail": 0.2,
+       "env": "001263000136799988887666543211100000000000001279942795024758971896783221397666654454321110000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_tree:17",
+     "text": "호랑이가 도끼로 콕콕 찍으며 올라와요! 오누이는 덜덜 떨었어요.",
+     "before": [
+      "tiger:axe:climb"
+     ],
+     "after": [
+      "boy:pose:hug",
+      "girl:pose:hug"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "호랑이가 도끼로 콕콕 찍으며 올라와요! 오누이는 덜덜 떨었어요.",
+       "emotion": "tonedown:1.4",
+       "direction": "[light suspense, soft, storytelling, trembling lightly, not scary]",
+       "clip": "voice/nar_62a36f0852.mp3",
+       "dur": 5.12,
+       "lead": 0.068,
+       "tail": 0.061,
+       "env": "000168699789842987753002582002565720025451000565000015616689977799999887654332211100000000000000078867878868875310223568618862067658522115754444442100000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R09_rope",
+   "card": "하늘 동아줄",
+   "set": "sky",
+   "enter": [
+    "boy:pose:hug",
+    "girl:pose:hug",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R09_rope:1",
+     "text": "나무 꼭대기에서 오누이는 서로 꼭 붙어 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "나무 꼭대기에서 오누이는 서로 꼭 붙어 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_fcc7ccd90e.mp3",
+       "dur": 4.0,
+       "lead": 0.059,
+       "tail": 0.098,
+       "env": "005877899503941003887239999952257766766538776777666557877854322111374761000025755100012600236795113511000443322211110000"
+      }
+     ]
+    },
+    {
+     "id": "R09_rope:2",
+     "text": "호랑이가 점점 가까이 올라와요. 오누이는 두 손을 모았어요.",
+     "before": [
+      "daeg"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "호랑이가 점점 가까이 올라와요. 오누이는 두 손을 모았어요.",
+       "emotion": "whisper",
+       "direction": "[soft, tense but gentle, storytelling, hopeful]",
+       "clip": "voice/nar_3af3ac4f12.mp3",
+       "dur": 4.72,
+       "lead": 0.074,
+       "tail": 0.047,
+       "env": "000149688999972477775300333468867399772345620048997999777655433322221100000000000000000599788888788776420002487427888997576763211133211110000"
+      }
+     ]
+    },
+    {
+     "id": "R09_rope:3",
+     "text": "\"하늘님, 튼튼한 동아줄을 내려 주세요!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "boy",
+       "text": "하늘님, 튼튼한 동아줄을 내려 주세요!",
+       "emotion": "sad:1.4",
+       "direction": "[earnest, praying, trembling, hopeful, boyish, brave]",
+       "clip": "voice/boy_8871bba3b1.mp3",
+       "dur": 3.36,
+       "lead": 0.151,
+       "tail": 0.243,
+       "env": "0000013565575645664344100000000000000128663148588551586569711372797349957995257426778776332100000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_rope:4",
+     "text": "그러자 하늘에서 굵은 동아줄이 스르르 내려왔어요!",
+     "before": [
+      "rope:good"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그러자 하늘에서 굵은 동아줄이 스르르 내려왔어요!",
+       "emotion": null,
+       "direction": "[wondrous, bright, storytelling]",
+       "clip": "voice/nar_370b5e6363.mp3",
+       "dur": 4.16,
+       "lead": 0.082,
+       "tail": 0.087,
+       "env": "0024689851787677755334677888849961289500111136899946768723766984101255267741112534366567637999688759978721114755444443321100"
+      }
+     ]
+    },
+    {
+     "id": "R09_rope:5",
+     "text": "오누이는 줄을 꼭 붙잡고 대롱대롱 매달렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "오누이는 줄을 꼭 붙잡고 대롱대롱 매달렸어요.",
+       "emotion": null,
+       "direction": "[bright, lively, storytelling]",
+       "clip": "voice/nar_c02c407443.mp3",
+       "dur": 3.92,
+       "lead": 0.064,
+       "tail": 0.092,
+       "env": "007888999999898887784421224457620001237651000460003851000124446541001245468999998487454544672466765411001432221111000"
+      }
+     ]
+    },
+    {
+     "id": "R09_rope:6",
+     "text": "줄을 꼭 잡고, 영차영차 올라가요!",
+     "before": [
+      "boy:pose:rope",
+      "girl:pose:rope"
+     ],
+     "after": [
+      "kids:rope:up"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "줄을 꼭 잡고, 영차영차 올라가요!",
+       "emotion": "happy:1.1",
+       "direction": "[cheerful, encouraging]",
+       "clip": "voice/nar_1cec46a5f4.mp3",
+       "dur": 3.76,
+       "lead": 0.035,
+       "tail": 0.085,
+       "env": "0133885998110269895110265300000166556741000000000006653342001356532111256664001367663100109987899439766454210000"
+      }
+     ]
+    },
+    {
+     "id": "R09_rope:7",
+     "text": "구름을 뚫고 쑥쑥!",
+     "before": [
+      "clouds:rise"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "구름을 뚫고 쑥쑥!",
+       "emotion": "happy:1.3",
+       "direction": "[bright, airy, lifting, delighted, storytelling]",
+       "clip": "voice/nar_827112eb47.mp3",
+       "dur": 2.48,
+       "lead": 0.083,
+       "tail": 0.162,
+       "env": "00016968854797102885410218978931000112777898511110079998867774200100000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_rope:8",
+     "text": "구름을 여섯 겹이나 뚫고, 오누이는 하늘 나라에 닿았어요!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "구름을 여섯 겹이나 뚫고, 오누이는 하늘 나라에 닿았어요!",
+       "emotion": "happy:1.3",
+       "direction": "[wondrous, amazed, delighted, soaring, storytelling]",
+       "clip": "voice/nar_4dc59b08ac.mp3",
+       "dur": 4.48,
+       "lead": 0.059,
+       "tail": 0.22,
+       "env": "00138789788878499863267410599258788510366510111565663100000110699777667666765455445774677559984887982276577641000887777665542110000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R10_sorghum",
+   "card": "수수밭",
+   "set": "sorghum",
+   "enter": [
+    "tiger:at:500,560",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R10_sorghum:1",
+     "text": "오누이가 떠난 나무에 호랑이만 남았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "오누이가 떠난 나무에 호랑이만 남았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_6434f8b3b5.mp3",
+       "dur": 3.12,
+       "lead": 0.074,
+       "tail": 0.123,
+       "env": "005887899998559710686687776565444433445665432100001126477888999864444423411111233222111110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_sorghum:2",
+     "text": "호랑이도 하늘에 빌었어요. 그랬더니 낡은 줄이 스르르 내려왔어요.",
+     "before": [
+      "rope:bad"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "호랑이도 하늘에 빌었어요. 그랬더니 낡은 줄이 스르르 내려왔어요.",
+       "emotion": null,
+       "direction": "[light, gentle, storytelling, comically sad]",
+       "clip": "voice/nar_ab5a454287.mp3",
+       "dur": 5.76,
+       "lead": 0.071,
+       "tail": 0.109,
+       "env": "0001897998889930689995456678883983133556311111433232222110000000000000002228710046555898942000000000477789718999821663688853112323376632654587467738766531100133222221110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_sorghum:3",
+     "text": "\"어흥, 나도 올라가야지!\" 호랑이는 신이 나서 줄을 덥석 잡았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "tiger",
+       "text": "어흥, 나도 올라가야지!",
+       "emotion": "happy:1.3",
+       "direction": "[gruff, eager, greedy, comical]",
+       "clip": "voice/tiger_5dcd1c5acc.mp3",
+       "dur": 2.72,
+       "lead": 0.043,
+       "tail": 0.229,
+       "env": "002788846999786442000110257673878520001114758629668799984587894127978753100000000"
+      },
+      {
+       "who": "nar",
+       "text": "호랑이는 신이 나서 줄을 덥석 잡았어요.",
+       "emotion": null,
+       "direction": "[playful, light, storytelling]",
+       "clip": "voice/nar_0705798752.mp3",
+       "dur": 3.04,
+       "lead": 0.074,
+       "tail": 0.076,
+       "env": "0000997988899998668643423356367877798711895013336586102463041119300255345211025432221100000"
+      }
+     ]
+    },
+    {
+     "id": "R10_sorghum:4",
+     "text": "호랑이는 낡은 줄을 타고 영차영차 올라갔어요.",
+     "before": [],
+     "after": [
+      "tiger:rope:bad",
+      "cut:creak"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "호랑이는 낡은 줄을 타고 영차영차 올라갔어요.",
+       "emotion": null,
+       "direction": "[playful, light, storytelling]",
+       "clip": "voice/nar_40b6fc4904.mp3",
+       "dur": 4.48,
+       "lead": 0.072,
+       "tail": 0.076,
+       "env": "00008989998999888687443244767983598772573885113453015665541010456434430001355554533312444666100133665421020999989854531110343221110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_sorghum:5",
+     "text": "삐걱삐걱… 뚝! 줄이 그만 끊어지고 말았어요.",
+     "before": [],
+     "after": [
+      "rope:snap",
+      "cut:snap",
+      "tiger:fall"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "삐걱삐걱… 뚝! 줄이 그만 끊어지고 말았어요.",
+       "emotion": null,
+       "direction": "[comical, light suspense, storytelling]",
+       "clip": "voice/nar_cf332d0b48.mp3",
+       "dur": 4.56,
+       "lead": 0.03,
+       "tail": 0.077,
+       "env": "0036213641000000002500313211111100000000000000000399310000000000000000000002279499723888988895026698981297297665455211115554433322210000"
+      }
+     ]
+    },
+    {
+     "id": "R10_sorghum:6",
+     "text": "호랑이는 수수밭에 쿵! 하고 떨어졌어요.",
+     "before": [
+      "fx:thud",
+      "shake",
+      "cut:bump"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "호랑이는 수수밭에 쿵! 하고 떨어졌어요.",
+       "emotion": null,
+       "direction": "[amused, comical, storytelling]",
+       "clip": "voice/nar_cce655d789.mp3",
+       "dur": 3.6,
+       "lead": 0.058,
+       "tail": 0.081,
+       "env": "000099899889988876864333122561175598100137850000003679998532110000000001256216300676577418411101432211110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_sorghum:7",
+     "text": "\"아이코 내 엉덩이! 아이코 내 머리!\" 호랑이 머리에 동그란 혹이 났어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "tiger",
+       "text": "아이코 내 엉덩이! 아이코 내 머리!",
+       "emotion": "sad:1.8",
+       "direction": "[groaning, comical, dazed, whining, gruff, unlucky]",
+       "clip": "voice/tiger_ea666b4d91.mp3",
+       "dur": 4.64,
+       "lead": 0.065,
+       "tail": 0.321,
+       "env": "0001225778877643211000000011211100254577873125649337996885573297557998874110000111111100576878621376662599622899986699889888742100000000000"
+      },
+      {
+       "who": "nar",
+       "text": "호랑이 머리에 동그란 혹이 났어요.",
+       "emotion": "happy:1.2",
+       "direction": "[amused, light, comical, storytelling]",
+       "clip": "voice/nar_61cd59f41a.mp3",
+       "dur": 2.96,
+       "lead": 0.082,
+       "tail": 0.252,
+       "env": "0001298999889999877535566677754200312679988668588786212176176699721111554333321110000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_sorghum:8",
+     "text": "호랑이는 혹을 달고 산속으로 줄행랑! 다시는 오지 않았대요.",
+     "before": [],
+     "after": [
+      "tiger:exit"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "호랑이는 혹을 달고 산속으로 줄행랑! 다시는 오지 않았대요.",
+       "emotion": "happy:1.3",
+       "direction": "[amused, gentle, light, comical, storytelling, wrapping up]",
+       "clip": "voice/nar_a8b53aba4d.mp3",
+       "dur": 4.88,
+       "lead": 0.073,
+       "tail": 0.13,
+       "env": "00008889878998877685452122981898637877731467621266665101982469831133799987778732110000000000000000045675334588998976751385433441000442222111110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R11_heaven",
+   "card": "해와 달",
+   "set": "heaven",
+   "enter": [
+    "sky:day",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R11_heaven:1",
+     "text": "그동안 오누이는 하늘 나라에서 무사히 함께 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그동안 오누이는 하늘 나라에서 무사히 함께 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_c685bd307c.mp3",
+       "dur": 4.08,
+       "lead": 0.058,
+       "tail": 0.096,
+       "env": "00385699899998667778598766678999953332223569889899987577776631135555332146522356667664455774017886111441110133222111111000"
+      }
+     ]
+    },
+    {
+     "id": "R11_heaven:2",
+     "text": "하늘 나라에 간 오빠는 해님이, 동생은 달님이 되었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "하늘 나라에 간 오빠는 해님이, 동생은 달님이 되었어요.",
+       "emotion": null,
+       "direction": "[warm, gentle, wondrous, storytelling, glowing]",
+       "clip": "voice/nar_ea4c6a484e.mp3",
+       "dur": 4.72,
+       "lead": 0.056,
+       "tail": 0.103,
+       "env": "001488898879997699997727877655100065544467765412246666689743333110000000000000256655216555456786531046566776997799227665311001543333222111000"
+      }
+     ]
+    },
+    {
+     "id": "R11_heaven:3",
+     "text": "오빠는 낮에 쨍쨍 환하게, 동생은 밤에 은은하게 세상을 비추었지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "오빠는 낮에 쨍쨍 환하게, 동생은 밤에 은은하게 세상을 비추었지요.",
+       "emotion": null,
+       "direction": "[warm, gentle, wondrous, storytelling]",
+       "clip": "voice/nar_366e8e3360.mp3",
+       "dur": 6.24,
+       "lead": 0.063,
+       "tail": 0.081,
+       "env": "0087100698799998999644576611882000565455300027877512465765777302221100000000000000001665415654444687754301335555666520476788999997434430233321000001298139989960272012256510001123211110000"
+      }
+     ]
+    },
+    {
+     "id": "R11_heaven:4",
+     "text": "동생이 말했어요. \"오빠, 나는 밤이 무서워요.\"",
+     "before": [
+      "sky:night"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "동생이 말했어요.",
+       "emotion": null,
+       "direction": "[soft, gentle, storytelling]",
+       "clip": "voice/nar_c7a2ac1ab8.mp3",
+       "dur": 1.52,
+       "lead": 0.044,
+       "tail": 0.241,
+       "env": "002778972897899775554641111344333222110000000"
+      },
+      {
+       "who": "girl",
+       "text": "오빠, 나는 밤이 무서워요.",
+       "emotion": "sad:1.2",
+       "direction": "[shy, sweet, small voice, a little afraid, tender, childlike]",
+       "clip": "voice/girl_c819c2e85a.mp3",
+       "dur": 3.04,
+       "lead": 0.052,
+       "tail": 0.093,
+       "env": "0242000008997666431000000000001165697767755663000123569763333122211399989986554322211000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_heaven:5",
+     "text": "\"그럼 우리 바꾸자!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "boy",
+       "text": "그럼 우리 바꾸자!",
+       "emotion": "happy:1.2",
+       "direction": "[kind, caring, warm, gentle, brotherly, cheerful]",
+       "clip": "voice/boy_4fac98e0ca.mp3",
+       "dur": 1.92,
+       "lead": 0.059,
+       "tail": 0.25,
+       "env": "001465998987834332000001157695134520025515876542100000000"
+      }
+     ]
+    },
+    {
+     "id": "R11_heaven:6",
+     "text": "오빠는 싱긋 웃으며 기꺼이 자리를 바꿔 주었어요.",
+     "before": [],
+     "after": [
+      "sky:day",
+      "fx:jingle"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "오빠는 싱긋 웃으며 기꺼이 자리를 바꿔 주었어요.",
+       "emotion": null,
+       "direction": "[kind, warm, gentle, storytelling]",
+       "clip": "voice/nar_6c845cd385.mp3",
+       "dur": 3.68,
+       "lead": 0.052,
+       "tail": 0.08,
+       "env": "03830039769988999822335566528841654122644455444210002373002999977234666497496135300288613674110014322222221000"
+      }
+     ]
+    },
+    {
+     "id": "R11_heaven:7",
+     "text": "그래서 동생은 해님, 오빠는 달님이 되었답니다.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그래서 동생은 해님, 오빠는 달님이 되었답니다.",
+       "emotion": "happy:1.1",
+       "direction": "[warm, cheerful, gentle, storytelling, content]",
+       "clip": "voice/nar_9cfda619a5.mp3",
+       "dur": 4.24,
+       "lead": 0.082,
+       "tail": 0.039,
+       "env": "0024799931992277777318977797878983234012388999965542222100000000196100076544478565310256567777985898126665000443332310222210000"
+      }
+     ]
+    },
+    {
+     "id": "R11_heaven:8",
+     "text": "해님 달님은 오늘도 하늘에서 우리를 환하게 비춰 준답니다.",
+     "before": [
+      "fx:finale"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "해님 달님은 오늘도 하늘에서 우리를 환하게 비춰 준답니다.",
+       "emotion": "happy:1.3",
+       "direction": "[warm, gentle, content, storytelling, slow, closing, loving]",
+       "clip": "voice/nar_7e5f5f2875.mp3",
+       "dur": 4.72,
+       "lead": 0.056,
+       "tail": 0.243,
+       "env": "001699998888938776577555556888754322048877998359945567777478741166665410022552751665312235646758862665026303285246642643332211221111000000000"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vo": {},
+ "cut": {
+  "scenes": [],
+  "lines": [
+   "반짝이는 굵은 줄이 튼튼한 동아줄이에요!"
+  ]
+ }
+}

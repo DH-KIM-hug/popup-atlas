@@ -2500,6 +2500,7 @@
      "id": "R10_feast:6",
      "text": "잘 먹겠습니다!",
      "before": [
+      "bgm:feast",
       "k10:finale"
      ],
      "after": [],

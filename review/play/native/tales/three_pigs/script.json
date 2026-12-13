@@ -1,0 +1,1628 @@
+{
+ "tale": "three_pigs",
+ "title": "아기 돼지 삼형제",
+ "source": "톡톡 동화극장 tales/three_pigs/read_script_el.json (voices: audio/el/three_pigs/)",
+ "gaps": {
+  "line": 0.7,
+  "scene": 1.5,
+  "seg": 0.12
+ },
+ "envHz": 30,
+ "scenes": [
+  {
+   "key": "R01_meadow",
+   "card": "삼 형제",
+   "set": "meadow",
+   "enter": [
+    "mom:at:300,520",
+    "pig1:at:520,540",
+    "pig2:at:640,540",
+    "pig3:at:760,540",
+    "cam:snap:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R01_meadow:1",
+     "text": "옛날 옛날에 아기 돼지 삼 형제가 살았어요.",
+     "before": [
+      "sfx:toy_flute:.4"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "옛날 옛날에 아기 돼지 삼 형제가 살았어요.",
+       "emotion": null,
+       "direction": "[warm, gentle storytelling]",
+       "clip": "voice/nar_edc4cedd8a.mp3",
+       "dur": 4.08,
+       "lead": 0.064,
+       "tail": 0.097,
+       "env": "00499866555799998875988666567774577776553200000005898215881189940357873225856997564148730178762126736752100377665565432000"
+      }
+     ]
+    },
+    {
+     "id": "R01_meadow:2",
+     "text": "첫째는 피리를 삐리리, 둘째는 바이올린을 깽깽, 셋째는 책을 읽는 걸 좋아했지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "첫째는 피리를 삐리리, 둘째는 바이올린을 깽깽, 셋째는 책을 읽는 걸 좋아했지요.",
+       "emotion": null,
+       "direction": "[warm, playful storytelling]",
+       "clip": "voice/nar_c2250cb0e1.mp3",
+       "dur": 8.24,
+       "lead": 0.067,
+       "tail": 0.087,
+       "env": "0053980006995578976665410033694697429998862000000689579951886431100000000000000000389851037974567753332000026789788899987577545876430000048656640004876543221000000000000001497000598446876544201743870699396655654435888732258888777730004636666533100"
+      }
+     ]
+    },
+    {
+     "id": "R01_meadow:3",
+     "text": "풀밭에 엄마 돼지와 삼 형제가 모였어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "풀밭에 엄마 돼지와 삼 형제가 모였어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_55cffb0a9f.mp3",
+       "dur": 3.68,
+       "lead": 0.08,
+       "tail": 0.105,
+       "env": "00129982699400015788777653200018966669985069950476866788765421245646897664478611785547887743211466656665321000"
+      }
+     ]
+    },
+    {
+     "id": "R01_meadow:4",
+     "text": "엄마 돼지가 말했어요. \"이제 너희도 다 컸구나. 세상에 나가서 각자 집을 지어 보렴.\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "엄마 돼지가 말했어요.",
+       "emotion": null,
+       "direction": "[warm storytelling]",
+       "clip": "voice/nar_ded3b14616.mp3",
+       "dur": 2.24,
+       "lead": 0.228,
+       "tail": 0.213,
+       "env": "0000000597666799717995046720587877346676276321016666666554221000000"
+      },
+      {
+       "who": "mom",
+       "text": "이제 너희도 다 컸구나. 세상에 나가서 각자 집을 지어 보렴.",
+       "emotion": "happy",
+       "direction": "[warm, loving, encouraging]",
+       "clip": "voice/mom_af8eb8966f.mp3",
+       "dur": 5.12,
+       "lead": 0.052,
+       "tail": 0.12,
+       "env": "039932899998876522959876386385123334510317300036874433344310000000000000000000119831985797998629851068877751001376100277402458668753337665123312222221000"
+      }
+     ]
+    },
+    {
+     "id": "R01_meadow:5",
+     "text": "\"튼튼하게 지어야 한다!\" 엄마 돼지는 삼 형제를 꼭 안아 주었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "mom",
+       "text": "튼튼하게 지어야 한다!",
+       "emotion": "happy",
+       "direction": "[warm, loving, encouraging]",
+       "clip": "voice/mom_766888e78a.mp3",
+       "dur": 1.6,
+       "lead": 0.068,
+       "tail": 0.095,
+       "env": "002378860129798724862125797878895368643531210000"
+      },
+      {
+       "who": "nar",
+       "text": "엄마 돼지는 삼 형제를 꼭 안아 주었어요.",
+       "emotion": null,
+       "direction": "[warm storytelling]",
+       "clip": "voice/nar_71bcf4319e.mp3",
+       "dur": 4.16,
+       "lead": 0.22,
+       "tail": 0.22,
+       "env": "0000002686665899507995155554577664343321101468689856526883587740000014899789930041277863588613267653311056655566654321000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_meadow:6",
+     "text": "삼 형제는 엄마께 인사하고 길을 떠났어요.",
+     "before": [],
+     "after": [
+      "pig1:walk:1200,540",
+      "pig2:walk:1200,540",
+      "pig3:walk:1200,540"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "삼 형제는 엄마께 인사하고 길을 떠났어요.",
+       "emotion": null,
+       "direction": "[warm, bright storytelling]",
+       "clip": "voice/nar_457e5aaa96.mp3",
+       "dur": 3.84,
+       "lead": 0.055,
+       "tail": 0.063,
+       "env": "0002695589756348974578765666421005966669730006888788775215776677510168986420000238927985106874476442015776666542100"
+      }
+     ]
+    },
+    {
+     "id": "R01_meadow:7",
+     "text": "셋은 나란히 총총, 신나게 걸어갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "셋은 나란히 총총, 신나게 걸어갔어요.",
+       "emotion": null,
+       "direction": "[bright, lively]",
+       "clip": "voice/nar_b275017837.mp3",
+       "dur": 3.68,
+       "lead": 0.048,
+       "tail": 0.063,
+       "env": "00034996136765544447779838996456650015245652001548664321000000136675677799721996123995885486211006766776643200"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R02_shop",
+   "card": "무엇으로?",
+   "set": "shop",
+   "enter": [
+    "pig1:at:200,540",
+    "pig2:at:300,540",
+    "pig3:at:400,540",
+    "cam:snap:300,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R02_shop:1",
+     "text": "삼 형제는 집 지을 재료를 사러 가게에 갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "삼 형제는 집 지을 재료를 사러 가게에 갔어요.",
+       "emotion": null,
+       "direction": "[calm, curious]",
+       "clip": "voice/nar_e0039c4c70.mp3",
+       "dur": 3.92,
+       "lead": 0.082,
+       "tail": 0.068,
+       "env": "000138757974542697446776556532200175720003578887616378659971897422556357766543003256875127999861565211015666556543200"
+      }
+     ]
+    },
+    {
+     "id": "R02_shop:2",
+     "text": "짚 한 묶음, 나무 한 더미, 벽돌 한 무더기가 나란히 있었지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "짚 한 묶음, 나무 한 더미, 벽돌 한 무더기가 나란히 있었지요.",
+       "emotion": null,
+       "direction": "[curious, playful]",
+       "clip": "voice/nar_7a2fc00841.mp3",
+       "dur": 6.0,
+       "lead": 0.065,
+       "tail": 0.116,
+       "env": "002879810004436665556100003876543220000000000003798964577786344666542987456765421000000000003697000009999644577778882898402772018877644210006789599986567775412674001444767764321000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R03_straw",
+   "card": "첫째 짚 집",
+   "set": "strawlot",
+   "enter": [
+    "pig1:at:360,540",
+    "pig1:set:build",
+    "cam:snap:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R03_straw:1",
+     "text": "가게를 떠난 첫째가 집 지을 터에 도착했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "가게를 떠난 첫째가 집 지을 터에 도착했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_046daebbad.mp3",
+       "dur": 3.76,
+       "lead": 0.052,
+       "tail": 0.127,
+       "env": "0136997169966983039855886435487000288611798766543200038882001668988710347877760358105561025521113777667654321000"
+      }
+     ]
+    },
+    {
+     "id": "R03_straw:2",
+     "text": "첫째는 짚으로 집을 짓기로 했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "첫째는 짚으로 집을 짓기로 했어요.",
+       "emotion": null,
+       "direction": "[cheerful, busy]",
+       "clip": "voice/nar_3612fe0ac1.mp3",
+       "dur": 3.064,
+       "lead": 0.05,
+       "tail": 0.165,
+       "env": "0146930027964477765565220015783000268679885014768526999426630002764876531000666667653210000"
+      }
+     ]
+    },
+    {
+     "id": "R03_straw:3",
+     "text": "사락사락, 짚을 휘리릭 얹으니 금방이었어요.",
+     "before": [
+      "pile:drop:straw"
+     ],
+     "after": [
+      "house:reveal:straw",
+      "sfxs:marimba_1,marimba_2,marimba_3:350:.5"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "사락사락, 짚을 휘리릭 얹으니 금방이었어요.",
+       "emotion": null,
+       "direction": "[cheerful, quick, light]",
+       "clip": "voice/nar_cfa8503939.mp3",
+       "dur": 4.48,
+       "lead": 0.051,
+       "tail": 0.085,
+       "env": "00014764851011112451464100000000000000016581000289887642661939991994000010786553565555555555200000457875479964567763210067666666432100"
+      }
+     ]
+    },
+    {
+     "id": "R03_straw:4",
+     "text": "뚝딱! 짚 집이 완성됐어요. 첫째는 피리를 불며 놀았어요.",
+     "before": [
+      "pig1:set:play",
+      "pop:500,300,삐리리~",
+      "sfx:ding_glock:.5",
+      "sfx:pig_flute:.35"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "뚝딱! 짚 집이 완성됐어요. 첫째는 피리를 불며 놀았어요.",
+       "emotion": null,
+       "direction": "[cheerful, playful]",
+       "clip": "voice/nar_44bcba26d7.mp3",
+       "dur": 6.08,
+       "lead": 0.071,
+       "tail": 0.095,
+       "env": "00492000039731000000000000000479830000000000376851578889875543975539721003877666665431000000000000000249500029854468755553100033196499649995018875446777654377758652100166655565432100"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04_wood",
+   "card": "둘째 나무 집",
+   "set": "woodlot",
+   "enter": [
+    "pig2:at:360,540",
+    "pig2:set:build",
+    "cam:snap:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04_wood:1",
+     "text": "그동안 둘째도 자기 집 지을 터에 도착했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그동안 둘째도 자기 집 지을 터에 도착했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_057fc317b6.mp3",
+       "dur": 3.84,
+       "lead": 0.08,
+       "tail": 0.068,
+       "env": "0022943985579976445552012698610589721788998766303657782178349810036699972024777773227502575103541100366666655442100"
+      }
+     ]
+    },
+    {
+     "id": "R04_wood:2",
+     "text": "둘째는 나무로 집을 짓기로 했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "둘째는 나무로 집을 짓기로 했어요.",
+       "emotion": null,
+       "direction": "[cheerful, rhythmic]",
+       "clip": "voice/nar_ef0748dac0.mp3",
+       "dur": 3.0,
+       "lead": 0.069,
+       "tail": 0.165,
+       "env": "001598610169853477644531110128597446867998401475932899515730015826665310004655565542100000"
+      }
+     ]
+    },
+    {
+     "id": "R04_wood:3",
+     "text": "뚝딱뚝딱, 망치질 몇 번에 나무 집이 뚝딱 섰어요.",
+     "before": [
+      "pile:drop:wood"
+     ],
+     "after": [
+      "house:reveal:wood"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "뚝딱뚝딱, 망치질 몇 번에 나무 집이 뚝딱 섰어요.",
+       "emotion": null,
+       "direction": "[cheerful, rhythmic]",
+       "clip": "voice/nar_e570220bd6.mp3",
+       "dur": 5.12,
+       "lead": 0.067,
+       "tail": 0.088,
+       "env": "004950000009975000000068100000386310000000000000079755428783489965899400049874588766433100016998569831667205887600001881000005952012358442118877776542100"
+      }
+     ]
+    },
+    {
+     "id": "R04_wood:4",
+     "text": "쿵쾅쿵쾅! 나무 집이 완성됐어요. 둘째는 바이올린을 켜며 놀았어요.",
+     "before": [
+      "pig2:set:play",
+      "pop:500,300,깽깽~",
+      "sfx:ding_glock:.5",
+      "sfx:pig_violin:.35"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "쿵쾅쿵쾅! 나무 집이 완성됐어요. 둘째는 바이올린을 켜며 놀았어요.",
+       "emotion": null,
+       "direction": "[cheerful, playful]",
+       "clip": "voice/nar_2c32db5271.mp3",
+       "dur": 6.64,
+       "lead": 0.066,
+       "tail": 0.118,
+       "env": "0038996289844410359952599843110000000000000000498845676125630377787799855448766479421006766666665431000000000000000269861028984467764443114567887789898786567720226643467653387567631100676555543220000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R05_brick",
+   "card": "셋째 벽돌 집",
+   "set": "bricklot",
+   "enter": [
+    "pig3:at:360,540",
+    "pig3:set:build",
+    "cam:snap:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R05_brick:1",
+     "text": "셋째도 자기 집 지을 터로 벽돌을 날랐어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "셋째도 자기 집 지을 터로 벽돌을 날랐어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_2ed80c51f8.mp3",
+       "dur": 3.76,
+       "lead": 0.059,
+       "tail": 0.071,
+       "env": "0014397000389930599999875420044779417851695100474499973024675167887510024971000799398557888877521114766666653210"
+      }
+     ]
+    },
+    {
+     "id": "R05_brick:2",
+     "text": "셋째는 벽돌로 집을 짓기로 했어요. 벽돌은 무거워서 열 장을 천천히 쌓아요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "셋째는 벽돌로 집을 짓기로 했어요. 벽돌은 무거워서 열 장을 천천히 쌓아요.",
+       "emotion": null,
+       "direction": "[slow, steady, patient]",
+       "clip": "voice/nar_506a46173c.mp3",
+       "dur": 7.12,
+       "lead": 0.05,
+       "tail": 0.106,
+       "env": "000249600039974577755555321003893000089999899701696932888356600158267654210056665665432000000000000014971000798478567556512999889753337888766421000079998610159753466652005322257756405548855774210766555655554221000"
+      }
+     ]
+    },
+    {
+     "id": "R05_brick:3",
+     "text": "영차, 영차. 셋째는 땀을 뻘뻘 흘리며 벽돌을 한 장씩 쌓았어요.",
+     "before": [
+      "pile:drop:brick",
+      "pop:400,330,영차!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "영차, 영차. 셋째는 땀을 뻘뻘 흘리며 벽돌을 한 장씩 쌓았어요.",
+       "emotion": null,
+       "direction": "[slow, steady, patient]",
+       "clip": "voice/nar_fdb20d2b2a.mp3",
+       "dur": 7.28,
+       "lead": 0.078,
+       "tail": 0.138,
+       "env": "00158875555431000367787533100000010587655543210017477632100000000000000000000027920016974457764455411039763577750000099999700019987436886676446776554310002397100029953997644456662795444467412115866642111677666654320000"
+      }
+     ]
+    },
+    {
+     "id": "R05_brick:4",
+     "text": "형들이 놀렸어요. \"아직도 해? 우리랑 놀자!\" 그래도 셋째는 천천히 벽돌을 쌓았어요.",
+     "before": [
+      "pig1:at:700,540",
+      "pig2:at:800,540"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "형들이 놀렸어요.",
+       "emotion": null,
+       "direction": "[calm storytelling]",
+       "clip": "voice/nar_46e2fa81db.mp3",
+       "dur": 1.92,
+       "lead": 0.154,
+       "tail": 0.276,
+       "env": "000001366666279729952499997698665423777776654432100000000"
+      },
+      {
+       "who": "piga",
+       "text": "아직도 해? 우리랑 놀자!",
+       "emotion": "happy",
+       "direction": "[teasing, cheeky, childlike, baby voice, lisping, very young child, giggly]",
+       "clip": "voice/piga_2446202064.mp3",
+       "dur": 2.56,
+       "lead": 0.05,
+       "tail": 0.071,
+       "env": "0013476247500047965579779541000000000004764475996454976641199987888765421100"
+      },
+      {
+       "who": "nar",
+       "text": "그래도 셋째는 천천히 벽돌을 쌓았어요.",
+       "emotion": null,
+       "direction": "[gentle, determined]",
+       "clip": "voice/nar_e60143ebdb.mp3",
+       "dur": 3.76,
+       "lead": 0.067,
+       "tail": 0.076,
+       "env": "0024879992289999987643338810038963477644333100452267552172798446777653002672000298548742128766411001666666543200"
+      }
+     ]
+    },
+    {
+     "id": "R05_brick:5",
+     "text": "\"튼튼하게 짓는 게 제일 중요해!\" 셋째는 씩씩하게 말했어요.",
+     "before": [],
+     "after": [
+      "sfxs:marimba_1,marimba_2,marimba_3,marimba_4,marimba_5,marimba_6,marimba_7,marimba_8,marimba_note,marimba_note:200:.5"
+     ],
+     "segs": [
+      {
+       "who": "pigc",
+       "text": "튼튼하게 짓는 게 제일 중요해!",
+       "emotion": "happy",
+       "direction": "[earnest, determined, childlike, baby voice, lisping, very young child, giggly]",
+       "clip": "voice/pigc_4c6b5fa478.mp3",
+       "dur": 2.88,
+       "lead": 0.07,
+       "tail": 0.123,
+       "env": "00128995115899863895122566655544318798521000014234567789999213336777666445566553110000"
+      },
+      {
+       "who": "nar",
+       "text": "셋째는 씩씩하게 말했어요.",
+       "emotion": null,
+       "direction": "[gentle, determined]",
+       "clip": "voice/nar_f049ddb2f5.mp3",
+       "dur": 2.48,
+       "lead": 0.05,
+       "tail": 0.106,
+       "env": "00128940006986468875466531234793166894003588149857877387421017776664332000"
+      }
+     ]
+    },
+    {
+     "id": "R05_brick:6",
+     "text": "벽돌을 열 장 다 쌓았어요. 튼튼한 벽돌 집이 완성됐어요!",
+     "before": [
+      "house:reveal:brick",
+      "fx:ding",
+      "sfx:drum:.3"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "벽돌을 열 장 다 쌓았어요. 튼튼한 벽돌 집이 완성됐어요!",
+       "emotion": null,
+       "direction": "[proud, cheerful]",
+       "clip": "voice/nar_33372fce4a.mp3",
+       "dur": 5.44,
+       "lead": 0.082,
+       "tail": 0.143,
+       "env": "0016860000587648887753699997102896333116677986200299877211137766666554320000000000000267563029569964524985000499862146511667873127997543984558953101887777653310000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06_huff_straw",
+   "card": "후~ 짚 집",
+   "set": "strawlot",
+   "enter": [
+    "house:reveal:straw",
+    "pig1:at:560,540",
+    "wolf:hide",
+    "cam:snap:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06_huff_straw:1",
+     "text": "첫째는 짚 집에서 놀고 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "첫째는 짚 집에서 놀고 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_4a8f8fc78b.mp3",
+       "dur": 3.04,
+       "lead": 0.032,
+       "tail": 0.117,
+       "env": "0044950005976468887555764220019772000167826997235887742799983278874345643101566666553221000"
+      }
+     ]
+    },
+    {
+     "id": "R06_huff_straw:2",
+     "text": "그때 배고픈 늑대가 킁킁 냄새를 맡으며 왔어요. \"아기 돼지야, 문 열어라!\"",
+     "before": [
+      "wolf:at:-100,540",
+      "wolf:walk:300,540",
+      "sfx:tiptoe_pizz:.5"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그때 배고픈 늑대가 킁킁 냄새를 맡으며 왔어요.",
+       "emotion": null,
+       "direction": "[playful, comic]",
+       "clip": "voice/nar_3b69d3463e.mp3",
+       "dur": 4.96,
+       "lead": 0.03,
+       "tail": 0.112,
+       "env": "0249100007887776553210000369920981024956688200007873048866532000000331453203232422221100000000499666534994896578720044567877668622112677766666432000"
+      },
+      {
+       "who": "wolf",
+       "text": "아기 돼지야, 문 열어라!",
+       "emotion": "angry:1.1",
+       "direction": "[comically sly, grumbling, hungry]",
+       "clip": "voice/wolf_dfcd44f958.mp3",
+       "dur": 2.08,
+       "lead": 0.081,
+       "tail": 0.229,
+       "env": "00276646964997336889877532110000002697888888798798733110000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_huff_straw:3",
+     "text": "첫째가 말했어요. \"싫어요, 싫어요!\" 늑대가 말했어요. \"그럼 후~ 불어서 날려 버릴 테야!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "첫째가 말했어요.",
+       "emotion": null,
+       "direction": "[calm storytelling]",
+       "clip": "voice/nar_e6d111c017.mp3",
+       "dur": 1.92,
+       "lead": 0.119,
+       "tail": 0.302,
+       "env": "000163970016998218988885568896675431158876664321000000000"
+      },
+      {
+       "who": "piga",
+       "text": "싫어요, 싫어요!",
+       "emotion": "happy",
+       "direction": "[defiant, childlike, cheerful, baby voice, lisping, very young child, giggly]",
+       "clip": "voice/piga_9034aa1032.mp3",
+       "dur": 2.08,
+       "lead": 0.064,
+       "tail": 0.237,
+       "env": "00012355399889977777776532100121224538787698668876542100000000"
+      },
+      {
+       "who": "nar",
+       "text": "늑대가 말했어요.",
+       "emotion": null,
+       "direction": "[playful]",
+       "clip": "voice/nar_1b98d154fd.mp3",
+       "dur": 1.84,
+       "lead": 0.132,
+       "tail": 0.24,
+       "env": "0000469410006984399536957658741008976766655432110000000"
+      },
+      {
+       "who": "wolf",
+       "text": "그럼 후~ 불어서 날려 버릴 테야!",
+       "emotion": "angry:1.1",
+       "direction": "[puffing up, comically huffy]",
+       "clip": "voice/wolf_2060345d9c.mp3",
+       "dur": 4.64,
+       "lead": 0.067,
+       "tail": 0.266,
+       "env": "0001211110000000000100003838977852111111100000000010000442369687511123379999986531000001110001368851882436687879945979961328787532000000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_huff_straw:4",
+     "text": "늑대는 볼을 빵빵하게 부풀렸어요. 후우~!",
+     "before": [
+      "wolf:set:blow"
+     ],
+     "after": [
+      "wolf:blow:1",
+      "fx:whoosh",
+      "pop:300,300,후우~"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "늑대는 볼을 빵빵하게 부풀렸어요. 후우~!",
+       "emotion": null,
+       "direction": "[playful, building up]",
+       "clip": "voice/nar_cefaea189b.mp3",
+       "dur": 4.72,
+       "lead": 0.065,
+       "tail": 0.251,
+       "env": "004893000199645777455543001279739871000075246300069858998319711384002498786432125655544210000000000000000124454455443332211111100000000000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_huff_straw:5",
+     "text": "짚 집이 훨훨 날아가 버렸어요!",
+     "before": [
+      "house:ruin:straw",
+      "cut:strawhat"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "짚 집이 훨훨 날아가 버렸어요!",
+       "emotion": null,
+       "direction": "[playful, whoosh, comic]",
+       "clip": "voice/nar_e1e0b6005e.mp3",
+       "dur": 3.2,
+       "lead": 0.059,
+       "tail": 0.086,
+       "env": "001676776200000000002666720566664111236889983124997644666847871798169748534212766556665544321000"
+      }
+     ]
+    },
+    {
+     "id": "R06_huff_straw:6",
+     "text": "첫째는 둘째네 집으로 달려갔어요.",
+     "before": [
+      "pig1:set:flee"
+     ],
+     "after": [
+      "pig1:walk:1200,540"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "첫째는 둘째네 집으로 달려갔어요.",
+       "emotion": null,
+       "direction": "[quick, lively]",
+       "clip": "voice/nar_9d853b1fbb.mp3",
+       "dur": 2.88,
+       "lead": 0.054,
+       "tail": 0.11,
+       "env": "00449400179744677645653210036996016875787226730484677215677879972773211156666665321000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R07_huff_wood",
+   "card": "후~ 나무 집",
+   "set": "woodlot",
+   "enter": [
+    "house:reveal:wood",
+    "pig1:at:520,540",
+    "pig2:at:620,540",
+    "wolf:hide",
+    "cam:snap:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R07_huff_wood:1",
+     "text": "첫째가 나무 집 안으로 후다닥 들어갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "첫째가 나무 집 안으로 후다닥 들어갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_1469774ce0.mp3",
+       "dur": 3.44,
+       "lead": 0.064,
+       "tail": 0.074,
+       "env": "0043970004995059987766421137899568761578339776556635888520012330999259620000037699717743201476666642100"
+      }
+     ]
+    },
+    {
+     "id": "R07_huff_wood:2",
+     "text": "늑대가 나무 집에도 왔어요. \"아기 돼지야, 문 열어라!\"",
+     "before": [
+      "wolf:at:-100,540",
+      "wolf:walk:300,540",
+      "sfx:tiptoe_pizz:.5"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "늑대가 나무 집에도 왔어요.",
+       "emotion": null,
+       "direction": "[playful, comic]",
+       "clip": "voice/nar_f53da4c050.mp3",
+       "dur": 2.48,
+       "lead": 0.058,
+       "tail": 0.112,
+       "env": "01479300008986069987767532239897668951865089922878765221117766666654321000"
+      },
+      {
+       "who": "wolf",
+       "text": "아기 돼지야, 문 열어라!",
+       "emotion": "angry:1.1",
+       "direction": "[comically sly, grumbling, hungry]",
+       "clip": "voice/wolf_dfcd44f958.mp3",
+       "dur": 2.08,
+       "lead": 0.081,
+       "tail": 0.229,
+       "env": "00276646964997336889877532110000002697888888798798733110000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_huff_wood:3",
+     "text": "첫째와 둘째가 말했어요. \"싫어요, 싫어요!\" 늑대가 말했어요. \"그럼 후~ 후~ 불어 주지!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "첫째와 둘째가 말했어요.",
+       "emotion": null,
+       "direction": "[calm storytelling]",
+       "clip": "voice/nar_4e07790b3b.mp3",
+       "dur": 2.48,
+       "lead": 0.131,
+       "tail": 0.233,
+       "env": "00004379000279999998887762034498610478723874677736733211366655533210000000"
+      },
+      {
+       "who": "pigb",
+       "text": "싫어요, 싫어요!",
+       "emotion": "happy",
+       "direction": "[defiant, childlike, cheerful, baby voice, lisping, very young child, giggly]",
+       "clip": "voice/pigb_81f94893f9.mp3",
+       "dur": 2.08,
+       "lead": 0.046,
+       "tail": 0.214,
+       "env": "01245558298897788778877532211144654868997897888887764211000000"
+      },
+      {
+       "who": "nar",
+       "text": "늑대가 말했어요.",
+       "emotion": null,
+       "direction": "[playful]",
+       "clip": "voice/nar_1b98d154fd.mp3",
+       "dur": 1.84,
+       "lead": 0.132,
+       "tail": 0.24,
+       "env": "0000469410006984399536957658741008976766655432110000000"
+      },
+      {
+       "who": "wolf",
+       "text": "그럼 후~ 후~ 불어 주지!",
+       "emotion": "angry:1.1",
+       "direction": "[puffing up, comically huffy]",
+       "clip": "voice/wolf_61e2f65ffa.mp3",
+       "dur": 4.72,
+       "lead": 0.075,
+       "tail": 0.266,
+       "env": "000122211110000000000000000058488876311100000000000000488874782112337998876661000000000249998877631000111100026999982387249999764421000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_huff_wood:4",
+     "text": "후~ 후~! 나무 집이 삐걱삐걱 흔들리더니…",
+     "before": [
+      "wolf:set:blow"
+     ],
+     "after": [
+      "wolf:blow:2",
+      "fx:whoosh",
+      "shake"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "후~ 후~! 나무 집이 삐걱삐걱 흔들리더니…",
+       "emotion": null,
+       "direction": "[building suspense, playful]",
+       "clip": "voice/nar_7cbc460574.mp3",
+       "dur": 4.96,
+       "lead": 0.059,
+       "tail": 0.111,
+       "env": "0011234333332221111000000000123359876433211100000000000000000002699956896167650078887600000894089820000007821997301312664499866971398866677777542000"
+      }
+     ]
+    },
+    {
+     "id": "R07_huff_wood:5",
+     "text": "나무 집이 와르르 무너졌어요!",
+     "before": [
+      "house:ruin:wood",
+      "fx:crash",
+      "cut:planks"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "나무 집이 와르르 무너졌어요!",
+       "emotion": null,
+       "direction": "[comic, playful]",
+       "clip": "voice/nar_b21c365f9a.mp3",
+       "dur": 2.8,
+       "lead": 0.079,
+       "tail": 0.229,
+       "env": "001287865566404553046666664334768875999189963447766997288343228766776655543110000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_huff_wood:6",
+     "text": "아기 돼지 둘은 막내네 집으로 달려갔어요.",
+     "before": [
+      "pig1:set:flee",
+      "pig2:set:flee"
+     ],
+     "after": [
+      "pigs:run:1200"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아기 돼지 둘은 막내네 집으로 달려갔어요.",
+       "emotion": null,
+       "direction": "[quick, lively]",
+       "clip": "voice/nar_bf1f7eae6d.mp3",
+       "dur": 3.36,
+       "lead": 0.052,
+       "tail": 0.095,
+       "env": "0179851487149971667301256458874565421000279867658857986166620793677504557877984585221127666666432100"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R08_inside",
+   "card": "벽돌 집 안",
+   "set": "brick_in",
+   "enter": [
+    "pig1:at:350,540",
+    "pig2:at:450,540",
+    "pig3:at:550,540",
+    "cam:snap:450,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R08_inside:1",
+     "text": "두 형은 셋째의 벽돌 집 문 앞에 도착했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "두 형은 셋째의 벽돌 집 문 앞에 도착했어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_fbd853f0a3.mp3",
+       "dur": 3.92,
+       "lead": 0.068,
+       "tail": 0.087,
+       "env": "001289986247864567865666421111239910014999998401597000029997146855666756875000137776302670055720256311116666666532100"
+      }
+     ]
+    },
+    {
+     "id": "R08_inside:2",
+     "text": "두 형은 숨이 차서 헉헉!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "두 형은 숨이 차서 헉헉!",
+       "emotion": null,
+       "direction": "[panting, concerned]",
+       "clip": "voice/nar_eaad991707.mp3",
+       "dur": 2.32,
+       "lead": 0.068,
+       "tail": 0.004,
+       "env": "001279863798544777545543112124498999105577555985210000000000167753210"
+      }
+     ]
+    },
+    {
+     "id": "R08_inside:3",
+     "text": "셋째가 문을 활짝 열어 주었어요. 형들은 후다닥 뛰어 들어갔지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "셋째가 문을 활짝 열어 주었어요. 형들은 후다닥 뛰어 들어갔지요.",
+       "emotion": null,
+       "direction": "[quick, relieved]",
+       "clip": "voice/nar_3c5da7df28.mp3",
+       "dur": 5.6,
+       "lead": 0.072,
+       "tail": 0.078,
+       "env": "000339810028971498776664333478657877411376785000289644578784998123576432112665566643100000000000000049555349828974443311344188945971000019999941886851662001444665532100"
+      }
+     ]
+    },
+    {
+     "id": "R08_inside:4",
+     "text": "삼 형제는 문을 꼭 닫고 빗장을 철컥 걸었어요.",
+     "before": [],
+     "after": [
+      "sfx:latch_click:.5"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "삼 형제는 문을 꼭 닫고 빗장을 철컥 걸었어요.",
+       "emotion": null,
+       "direction": "[relieved, warm]",
+       "clip": "voice/nar_ae3850e768.mp3",
+       "dur": 4.48,
+       "lead": 0.053,
+       "tail": 0.113,
+       "env": "00126857985542997468865665322459966998200039991000065740000026876630000000276100487446663002746970006883000000425837644223465554321000"
+      }
+     ]
+    },
+    {
+     "id": "R08_inside:5",
+     "text": "삼 형제는 모두 모였어요.",
+     "before": [],
+     "after": [
+      "sfxs:marimba_1,marimba_2,marimba_3:350:.5"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "삼 형제는 모두 모였어요.",
+       "emotion": null,
+       "direction": "[cheerful, counting]",
+       "clip": "voice/nar_49cbbe2c9a.mp3",
+       "dur": 2.302,
+       "lead": 0.055,
+       "tail": 0.209,
+       "env": "000159658975643797347775544555999840786678888774311157666565321000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_inside:6",
+     "text": "\"셋이서 함께라서 무섭지 않아!\"",
+     "before": [
+      "pig3:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "pigc",
+       "text": "셋이서 함께라서 무섭지 않아!",
+       "emotion": "happy",
+       "direction": "[brave, cheerful, childlike, baby voice, lisping, very young child, giggly]",
+       "clip": "voice/pigc_20620d6d32.mp3",
+       "dur": 3.36,
+       "lead": 0.067,
+       "tail": 0.221,
+       "env": "0000000002668834886108984496341017884787631035679998842222564169600001197755553233766555542111000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R09_knock",
+   "card": "쿵쿵쿵!",
+   "set": "brick_out",
+   "enter": [
+    "house:reveal:brick",
+    "wolf:at:300,540",
+    "cam:snap:450,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R09_knock:1",
+     "text": "삼 형제가 숨은 벽돌 집 밖에서 발소리가 났어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "삼 형제가 숨은 벽돌 집 밖에서 발소리가 났어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_a5257ebfed.mp3",
+       "dur": 4.32,
+       "lead": 0.051,
+       "tail": 0.11,
+       "env": "000148868996662498402998887753211135778976650379400019997146810056620005774335776541003578864436992883686577621112777777765432000"
+      }
+     ]
+    },
+    {
+     "id": "R09_knock:2",
+     "text": "늑대가 벽돌 집에 왔어요. \"아기 돼지야, 문 열어라!\"",
+     "before": [
+      "pop:450,250,쿵쿵쿵!",
+      "sfx:knock:.5"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "늑대가 벽돌 집에 왔어요.",
+       "emotion": null,
+       "direction": "[playful, comic]",
+       "clip": "voice/nar_20cb1b35cc.mp3",
+       "dur": 2.8,
+       "lead": 0.053,
+       "tail": 0.232,
+       "env": "013474100005763178678998710025661000689961574498789531100488777766665554322100000000"
+      },
+      {
+       "who": "wolf",
+       "text": "아기 돼지야, 문 열어라!",
+       "emotion": "angry:1.1",
+       "direction": "[comically sly, huffy]",
+       "clip": "voice/wolf_7899dd3490.mp3",
+       "dur": 2.16,
+       "lead": 0.079,
+       "tail": 0.29,
+       "env": "0046764685698733689988853210000000378878888879969863321100000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_knock:3",
+     "text": "\"싫어요, 싫어요!\" \"그럼 후~ 후~ 불어 주지!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "pigc",
+       "text": "싫어요, 싫어요!",
+       "emotion": "happy",
+       "direction": "[defiant, brave, childlike, baby voice, lisping, very young child, giggly]",
+       "clip": "voice/pigc_f854716975.mp3",
+       "dur": 2.16,
+       "lead": 0.05,
+       "tail": 0.256,
+       "env": "0023448769987788666766543211102344386599878886677665421100000000"
+      },
+      {
+       "who": "wolf",
+       "text": "그럼 후~ 후~ 불어 주지!",
+       "emotion": "angry:1.1",
+       "direction": "[puffing up, comically huffy]",
+       "clip": "voice/wolf_61e2f65ffa.mp3",
+       "dur": 4.72,
+       "lead": 0.075,
+       "tail": 0.266,
+       "env": "000122211110000000000000000058488876311100000000000000488874782112337998876661000000000249998877631000111100026999982387249999764421000000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_knock:4",
+     "text": "후~ 후~ 후~! 늑대는 얼굴이 새빨개지도록 불고 또 불었어요.",
+     "before": [
+      "wolf:set:blow"
+     ],
+     "after": [
+      "sfxs:marimba_1,marimba_2,marimba_3,marimba_4,marimba_5,marimba_6,marimba_7,marimba_8:200:.5",
+      "wolf:blow:8"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "후~ 후~ 후~! 늑대는 얼굴이 새빨개지도록 불고 또 불었어요.",
+       "emotion": null,
+       "direction": "[playful, effortful]",
+       "clip": "voice/nar_2a1f3e11da.mp3",
+       "dur": 7.2,
+       "lead": 0.048,
+       "tail": 0.076,
+       "env": "001333322221111000000000123333322111000000000111100013589999986542111000000000000000000497000089744577645532026989721673776421244100009998519970565117661898400000012279888710498771000048999500236797452126766664422100"
+      }
+     ]
+    },
+    {
+     "id": "R09_knock:5",
+     "text": "늑대는 숨이 차서 털썩 주저앉았어요.",
+     "before": [
+      "wolf:set:tired",
+      "fx:thud",
+      "sfx:sad_trombone:.5"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "늑대는 숨이 차서 털썩 주저앉았어요.",
+       "emotion": null,
+       "direction": "[playful, tired]",
+       "clip": "voice/nar_ed34ea7a0b.mp3",
+       "dur": 3.44,
+       "lead": 0.044,
+       "tail": 0.117,
+       "env": "0479300069875687756665421225798997007587444777500000565787753269510002558249877554575432236655544220000"
+      }
+     ]
+    },
+    {
+     "id": "R09_knock:6",
+     "text": "\"흥, 그럼 다른 수를 써야지!\" 늑대는 눈을 데굴데굴 굴렸어요.",
+     "before": [],
+     "after": [
+      "cut:crawl"
+     ],
+     "segs": [
+      {
+       "who": "wolf",
+       "text": "흥, 그럼 다른 수를 써야지!",
+       "emotion": "angry:1.1",
+       "direction": "[comically sly, scheming]",
+       "clip": "voice/wolf_6a6f366c5a.mp3",
+       "dur": 2.72,
+       "lead": 0.058,
+       "tail": 0.269,
+       "env": "001177877531000000000000138987665217567998962387972249999733477766553211000000000"
+      },
+      {
+       "who": "nar",
+       "text": "늑대는 눈을 데굴데굴 굴렸어요.",
+       "emotion": null,
+       "direction": "[playful, sneaky]",
+       "clip": "voice/nar_e8106c8ddf.mp3",
+       "dur": 3.12,
+       "lead": 0.069,
+       "tail": 0.07,
+       "env": "004793000099755787645754233389766987610012446215889998200788219873132787786432116666666532100"
+      }
+     ]
+    },
+    {
+     "id": "R09_knock:7",
+     "text": "늑대는 지붕으로 살금살금 올라갔어요. 굴뚝으로 몰래 들어가려고요.",
+     "before": [
+      "sfx:tiptoe_pizz:.5"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "늑대는 지붕으로 살금살금 올라갔어요. 굴뚝으로 몰래 들어가려고요.",
+       "emotion": null,
+       "direction": "[whispers, sneaky, playful]",
+       "clip": "voice/nar_2558a8824d.mp3",
+       "dur": 6.64,
+       "lead": 0.069,
+       "tail": 0.068,
+       "env": "0037920001997458886567653100269783068755784598877432254446123977565541225577402775543399999986167412115766666432000000000000000002399620048720673699876410013355577887788710257499935983885004554442100"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R10_pot",
+   "card": "보글보글",
+   "set": "chimney",
+   "enter": [
+    "pig1:at:350,540",
+    "pig2:at:450,540",
+    "pig3:at:550,540",
+    "cam:snap:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R10_pot:1",
+     "text": "지붕에서 바스락바스락 소리가 났어요. 삼 형제는 귀를 쫑긋 세웠지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "지붕에서 바스락바스락 소리가 났어요. 삼 형제는 귀를 쫑긋 세웠지요.",
+       "emotion": null,
+       "direction": "[hushed, suspense]",
+       "clip": "voice/nar_698b4f64dc.mp3",
+       "dur": 6.48,
+       "lead": 0.065,
+       "tail": 0.107,
+       "env": "00279881178658884356777774000025664124436875100003652133367610224299595099468633212887787765420000000000000000013895899676269956698666632000243957997200018845630049950000012268997100264776442000"
+      }
+     ]
+    },
+    {
+     "id": "R10_pot:2",
+     "text": "집 안의 삼 형제는 굴뚝 아래에 솥을 놓았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "집 안의 삼 형제는 굴뚝 아래에 솥을 놓았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_92454b589c.mp3",
+       "dur": 3.92,
+       "lead": 0.059,
+       "tail": 0.11,
+       "env": "001588818997359873247768985642698665777567642000012699510299649887278777887652122891028599756878872210167667665211000"
+      }
+     ]
+    },
+    {
+     "id": "R10_pot:3",
+     "text": "아기 돼지들은 큰 솥에 물을 팔팔 끓였어요.",
+     "before": [
+      "fire:big",
+      "pot:boil"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아기 돼지들은 큰 솥에 물을 팔팔 끓였어요.",
+       "emotion": null,
+       "direction": "[busy, cheerful]",
+       "clip": "voice/nar_2fba6d1646.mp3",
+       "dur": 4.08,
+       "lead": 0.067,
+       "tail": 0.08,
+       "env": "00179841597179961576108945987556643100025399987458840001388887644368529987200046767667000177797104783984432137677776533100"
+      }
+     ]
+    },
+    {
+     "id": "R10_pot:4",
+     "text": "장작을 넣자 불이 활활 타올랐어요.",
+     "before": [],
+     "after": [
+      "sfx:drumroll_crash:.5"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "장작을 넣자 불이 활활 타올랐어요.",
+       "emotion": null,
+       "direction": "[busy, cheerful]",
+       "clip": "voice/nar_a981e9827d.mp3",
+       "dur": 3.36,
+       "lead": 0.052,
+       "tail": 0.101,
+       "env": "0134776652898348766876100153677665420002266476651014676898513688852036569999997421112766666665432100"
+      }
+     ]
+    },
+    {
+     "id": "R10_pot:5",
+     "text": "보글보글 물이 끓어요! 그때 굴뚝에서 늑대가 쑥 내려왔어요.",
+     "before": [
+      "pop:500,300,보글보글"
+     ],
+     "after": [
+      "cut:chimney",
+      "cut:splash"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "보글보글 물이 끓어요! 그때 굴뚝에서 늑대가 쑥 내려왔어요.",
+       "emotion": null,
+       "direction": "[building suspense, playful]",
+       "clip": "voice/nar_ed7a174e07.mp3",
+       "dur": 6.0,
+       "lead": 0.069,
+       "tail": 0.084,
+       "env": "001397219999405972017887777344478859700067579987777765555321000000000002371000078766543200000237751005653896225777764345940000686137543211113783000000168873998885211136665554321000"
+      }
+     ]
+    },
+    {
+     "id": "R10_pot:6",
+     "text": "늑대 엉덩이가 뜨거운 솥에 닿았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "늑대 엉덩이가 뜨거운 솥에 닿았어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_59b9c24be5.mp3",
+       "dur": 3.12,
+       "lead": 0.062,
+       "tail": 0.113,
+       "env": "004783000199998656546875566401777665520000486269987775226710016630355667632111566555554221000"
+      }
+     ]
+    },
+    {
+     "id": "R10_pot:7",
+     "text": "\"앗, 뜨거워!\"",
+     "before": [
+      "sfx:comic_brass:.5"
+     ],
+     "after": [
+      "sfx:zip_away:.5",
+      "cut:launch",
+      "fx:whoosh"
+     ],
+     "segs": [
+      {
+       "who": "wolf",
+       "text": "앗, 뜨거워!",
+       "emotion": "angry:1.1",
+       "direction": "[yelps, startled, comic]",
+       "clip": "voice/wolf_4584505897_t1.mp3",
+       "dur": 1.37,
+       "lead": 0.08,
+       "tail": 0.25,
+       "env": "00357885210000158259899997663100000000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_pot:8",
+     "text": "늑대는 굴뚝으로 휙! 날아가서 멀리멀리 도망쳤어요. 다시는 오지 않았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "늑대는 굴뚝으로 휙! 날아가서 멀리멀리 도망쳤어요. 다시는 오지 않았어요.",
+       "emotion": null,
+       "direction": "[playful, comic]",
+       "clip": "voice/nar_dbe3a96560.mp3",
+       "dur": 6.88,
+       "lead": 0.063,
+       "tail": 0.114,
+       "env": "00479300039853577545541024884003751667972138997100000000000276646640553123775200000002488888999999997799775771236769742255533222555444321000000000000001568756776666876444547794157756644763310156655544321000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R11_village",
+   "card": "벽돌 마을",
+   "set": "sunset",
+   "enter": [
+    "pig1:at:300,540",
+    "pig2:at:500,540",
+    "pig3:at:700,540",
+    "cam:snap:500,280,1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R11_village:1",
+     "text": "늑대가 떠난 뒤, 삼 형제는 집 밖으로 나왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "늑대가 떠난 뒤, 삼 형제는 집 밖으로 나왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_b6bfef55d5.mp3",
+       "dur": 4.0,
+       "lead": 0.056,
+       "tail": 0.083,
+       "env": "004794000199549930198536764442157776665421100111575798665149754576544420005782000985000496677557667763111156666664322000"
+      }
+     ]
+    },
+    {
+     "id": "R11_village:2",
+     "text": "이제 늑대는 오지 않아요. 아기 돼지들은 벽돌 집을 더 지었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "이제 늑대는 오지 않아요. 아기 돼지들은 벽돌 집을 더 지었어요.",
+       "emotion": null,
+       "direction": "[calm, warm]",
+       "clip": "voice/nar_90958a5726.mp3",
+       "dur": 5.68,
+       "lead": 0.062,
+       "tail": 0.079,
+       "env": "00675126998886458710002996457744779980258756764576666766654221000000000000047962278229971367413981797644443210268400059898135841499885014237996038657765221116655555432100"
+      }
+     ]
+    },
+    {
+     "id": "R11_village:3",
+     "text": "첫째도 둘째도 영차영차, 이번엔 벽돌을 한 장씩 차곡차곡 쌓았지요.",
+     "before": [
+      "sfxs:pop_appear,marimba_2,marimba_3:700:.5",
+      "house:build:1",
+      "house:build:2",
+      "house:build:3"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "첫째도 둘째도 영차영차, 이번엔 벽돌을 한 장씩 차곡차곡 쌓았지요.",
+       "emotion": null,
+       "direction": "[cheerful, steady]",
+       "clip": "voice/nar_9a93602545.mp3",
+       "dur": 7.44,
+       "lead": 0.054,
+       "tail": 0.068,
+       "env": "0052970002899504999998720227764101477610489885310000069766654210064876432100006985542100648641000000000000000377279864688754444133981000398759984467553488444434437873000002545710799710001426630487301211876761001444766553200"
+      }
+     ]
+    },
+    {
+     "id": "R11_village:4",
+     "text": "저녁 해가 뉘엿뉘엿, 굴뚝에서는 연기가 모락모락 피어올랐어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "저녁 해가 뉘엿뉘엿, 굴뚝에서는 연기가 모락모락 피어올랐어요.",
+       "emotion": null,
+       "direction": "[warm, gentle, slow]",
+       "clip": "voice/nar_c19adab276.mp3",
+       "dur": 6.32,
+       "lead": 0.112,
+       "tail": 0.191,
+       "env": "000247996798500358731599988774432588999888774544456766542000000000000000002598400588189934587556787655555321139985653485169864535774988764445677467751000231899988886674210146666666432100000"
+      }
+     ]
+    },
+    {
+     "id": "R11_village:5",
+     "text": "삼 형제는 튼튼한 집에서 오래오래 행복하게 살았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "삼 형제는 튼튼한 집에서 오래오래 행복하게 살았어요.",
+       "emotion": null,
+       "direction": "[warm, gentle, slow, conclusive]",
+       "clip": "voice/nar_a9f95a8a82.mp3",
+       "dur": 4.88,
+       "lead": 0.051,
+       "tail": 0.118,
+       "env": "00128857985551797556876566633000339773039789986525561387632157887643200027878895988887776267766542001255562980046761486215646743100377666665321000"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vo": {},
+ "cut": {
+  "scenes": [],
+  "lines": [
+   "가게에서 바람을 불어 보기로 했어요.",
+   "나무는 흔들흔들! 조금 튼튼해요.",
+   "벽돌은 끄떡없어요! 아주 아주 튼튼해요.",
+   "짚은 훨훨 날아가요. 아주 가벼워요.",
+   "하나, 둘, 셋! 튼튼한 벽돌 집이 세 채가 되었어요.",
+   "후~ 후~ 여덟 번이나 불었지만 벽돌 집은 끄떡없어요!"
+  ]
+ }
+}

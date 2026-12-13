@@ -1,0 +1,1481 @@
+{
+ "tale": "turnip",
+ "title": "커다란 순무",
+ "source": "톡톡 동화극장 tales/turnip/read_script_el.json (voices: audio/el/turnip/)",
+ "gaps": {
+  "line": 0.7,
+  "scene": 1.5,
+  "seg": 0.12
+ },
+ "envHz": 30,
+ "scenes": [
+  {
+   "key": "R01_seed",
+   "card": "봄",
+   "set": "spring",
+   "enter": [
+    "cast:grandpa:at:600,500,.7",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R01_seed:1",
+     "text": "봄이 왔어요. 할아버지가 텃밭에 구멍을 팠어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "봄이 왔어요. 할아버지가 텃밭에 구멍을 팠어요.",
+       "emotion": "happy:1.0",
+       "direction": "[calm, warm, storytelling, springtime]",
+       "clip": "voice/nar_b8838b91a9.mp3",
+       "dur": 4.24,
+       "lead": 0.069,
+       "tail": 0.134,
+       "env": "0014999999888631111555444355432100000000000000014679715851554169888874100226000197200114663022369978787610133211123333332110000"
+      }
+     ]
+    },
+    {
+     "id": "R01_seed:2",
+     "text": "할아버지 손바닥 위에 작은 씨앗 하나가 또르르 굴렀어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "할아버지 손바닥 위에 작은 씨앗 하나가 또르르 굴렀어요.",
+       "emotion": null,
+       "direction": "[calm, warm, storytelling, springtime]",
+       "clip": "voice/nar_aaa897bdc9.mp3",
+       "dur": 4.8,
+       "lead": 0.079,
+       "tail": 0.148,
+       "env": "000139799717963468643179505993597312345567777763211000335556523768665542888600113777651445544210000165536633555442013247666432213333232321100000"
+      }
+     ]
+    },
+    {
+     "id": "R01_seed:3",
+     "text": "\"순무야, 크게 자라라.\"",
+     "before": [],
+     "after": [
+      "seed:plant"
+     ],
+     "segs": [
+      {
+       "who": "grandpa",
+       "text": "순무야, 크게 자라라.",
+       "emotion": "happy:1.0",
+       "direction": "[gentle, kind, old man, hopeful, whispers to the seed]",
+       "clip": "voice/grandpa_15b923d90a.mp3",
+       "dur": 2.72,
+       "lead": 0.227,
+       "tail": 0.132,
+       "env": "000000026886899675666686653210000000000000068998888831898719586546732675332100000"
+      }
+     ]
+    },
+    {
+     "id": "R01_seed:4",
+     "text": "씨앗이 흙 속으로 쏙 들어갔어요.",
+     "before": [
+      "pop:600,330,쏙!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "씨앗이 흙 속으로 쏙 들어갔어요.",
+       "emotion": null,
+       "direction": "[soft, tender, storytelling]",
+       "clip": "voice/nar_a574f05455.mp3",
+       "dur": 2.88,
+       "lead": 0.053,
+       "tail": 0.09,
+       "env": "00146758999955663899885322448024227982165576321110188100000325786276332123333343321000"
+      }
+     ]
+    },
+    {
+     "id": "R01_seed:5",
+     "text": "할아버지는 흙을 토닥토닥 덮어 주고 집으로 돌아갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "할아버지는 흙을 토닥토닥 덮어 주고 집으로 돌아갔어요.",
+       "emotion": null,
+       "direction": "[soft, tender, storytelling]",
+       "clip": "voice/nar_f1e73e829b.mp3",
+       "dur": 4.64,
+       "lead": 0.066,
+       "tail": 0.126,
+       "env": "0013768993896245899969889985333132864899873002141587410002154187500013320015632322113787552000000046887368599612276784374111123432332110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R02_grow",
+   "card": "무럭무럭",
+   "set": "spring",
+   "enter": [
+    "sprout:show",
+    "cast:grandpa:at:420,500,.7",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R02_grow:1",
+     "text": "며칠 뒤, 할아버지가 씨앗을 심은 텃밭에 나왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "며칠 뒤, 할아버지가 씨앗을 심은 텃밭에 나왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_9393251763.mp3",
+       "dur": 4.4,
+       "lead": 0.081,
+       "tail": 0.155,
+       "env": "002699611666776316888777543110000000000157998279714572498888753355576999951179747558987860225000188200147654444531111333333331100000"
+      }
+     ]
+    },
+    {
+     "id": "R02_grow:2",
+     "text": "파란 싹이 났어요! 물도 주고 햇볕도 줘요.",
+     "before": [
+      "water",
+      "sun"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "파란 싹이 났어요! 물도 주고 햇볕도 줘요.",
+       "emotion": "happy:1.2",
+       "direction": "[bright, delighted, storytelling]",
+       "clip": "voice/nar_f43ccefd11.mp3",
+       "dur": 3.7,
+       "lead": 0.068,
+       "tail": 0.591,
+       "env": "001568979987201998278898611116777877755564221000032101347877538762224411588778731245001970002000000000000000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_grow:3",
+     "text": "할아버지는 날마다 텃밭에 나와 싹을 요리조리 들여다보았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "할아버지는 날마다 텃밭에 나와 싹을 요리조리 들여다보았어요.",
+       "emotion": null,
+       "direction": "[gentle, warm, storytelling]",
+       "clip": "voice/nar_25b60ee4b6.mp3",
+       "dur": 5.04,
+       "lead": 0.07,
+       "tail": 0.144,
+       "env": "0013768992697245799888788864321224786689882983013720029700127677554546787652000101887226887743223667657842456557761132598549720465432111223333321110000"
+      }
+     ]
+    },
+    {
+     "id": "R02_grow:4",
+     "text": "싹은 쑥쑥, 잎은 넓적넓적 자라났지요.",
+     "before": [
+      "grow:leaves",
+      "pop:600,300,쑥쑥!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "싹은 쑥쑥, 잎은 넓적넓적 자라났지요.",
+       "emotion": "happy:1.2",
+       "direction": "[bright, delighted, storytelling]",
+       "clip": "voice/nar_1ce4e90fcb.mp3",
+       "dur": 4.4,
+       "lead": 0.059,
+       "tail": 0.098,
+       "env": "000004987326998998411149401111112543100000000000000036610012678998642233553000016778899799996300003584003466546788640003535343311000"
+      }
+     ]
+    },
+    {
+     "id": "R02_grow:5",
+     "text": "여름이 되었어요. 순무 잎이 할아버지 키만큼 자랐어요!",
+     "before": [
+      "set:summer",
+      "grow:big"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "여름이 되었어요. 순무 잎이 할아버지 키만큼 자랐어요!",
+       "emotion": "toneup:1.2",
+       "direction": "[amazed, bright, storytelling]",
+       "clip": "voice/nar_55919334e8.mp3",
+       "dur": 4.8,
+       "lead": 0.077,
+       "tail": 0.219,
+       "env": "003787768899972678652221365444445543221000000000000012218999977884000125667768544456566893398248303542676741649964455454110055455666532110000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_grow:6",
+     "text": "땅속 뿌리도 무럭무럭, 커다랗게 자랐지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "땅속 뿌리도 무럭무럭, 커다랗게 자랐지요.",
+       "emotion": "toneup:1.1",
+       "direction": "[amazed, bright, storytelling]",
+       "clip": "voice/nar_31a71bdab0.mp3",
+       "dur": 4.16,
+       "lead": 0.076,
+       "tail": 0.274,
+       "env": "0069889822870000376778316789985442222455788898989998545743000000000001532223378199978500033652356657630035354443332100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R03_grandpa",
+   "card": "영차!",
+   "set": "summer",
+   "enter": [
+    "turnip:at:600,500,1",
+    "cast:grandpa:at:600,500,.7,pull",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R03_grandpa:1",
+     "text": "여름날, 할아버지가 커다란 순무 앞에 섰어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "여름날, 할아버지가 커다란 순무 앞에 섰어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_a7d304835e.mp3",
+       "dur": 4.0,
+       "lead": 0.065,
+       "tail": 0.133,
+       "env": "005998588998875443221000000000001387995288434641787788532103322221941884888951234889989986001343334223214333333332100000"
+      }
+     ]
+    },
+    {
+     "id": "R03_grandpa:2",
+     "text": "\"이제 뽑을 때가 되었구나.\" 할아버지가 손바닥을 탁탁 쳤어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "\"이제 뽑을 때가 되었구나.\" 할아버지가 손바닥을 탁탁 쳤어요.",
+       "emotion": null,
+       "direction": "[warm, lively, storytelling]",
+       "clip": "voice/nar_d9e9ab2f23.mp3",
+       "dur": 5.44,
+       "lead": 0.145,
+       "tail": 0.181,
+       "env": "0000487357988776520006893799400985287222466400023444543210000000000000000000157798169625551899999532321697019935863188641000065200000364000025133321264332221000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_grandpa:3",
+     "text": "할아버지가 순무 잎을 꽉 잡았어요.",
+     "before": [],
+     "after": [
+      "pull:1",
+      "pop:600,330,영차!"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "할아버지가 순무 잎을 꽉 잡았어요.",
+       "emotion": null,
+       "direction": "[encouraging, lively, storytelling]",
+       "clip": "voice/nar_f370ea5e4f.mp3",
+       "dur": 3.006,
+       "lead": 0.071,
+       "tail": 0.21,
+       "env": "001277899539843564278777774321133999999886200026620000056584000357525531111432323311000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_grandpa:4",
+     "text": "영차! 할아버지가 잎을 힘껏 당겼어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "영차! 할아버지가 잎을 힘껏 당겼어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_46d6fe0772.mp3",
+       "dur": 4.0,
+       "lead": 0.062,
+       "tail": 0.133,
+       "env": "003688899710004799955421000000000000001376885177424423987763101584000157732124563784000398100275677474322153323331100000"
+      }
+     ]
+    },
+    {
+     "id": "R03_grandpa:5",
+     "text": "순무는 꿈쩍도 안 해요.",
+     "before": [
+      "turnip:wobble"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "순무는 꿈쩍도 안 해요.",
+       "emotion": "tonedown:1.1",
+       "direction": "[amused, gentle, storytelling]",
+       "clip": "voice/nar_ad6379c47e.mp3",
+       "dur": 2.32,
+       "lead": 0.059,
+       "tail": 0.245,
+       "env": "000122699999877878877754200135861038600018733333456654432222110000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_grandpa:6",
+     "text": "아이코! 할아버지가 엉덩방아를 찧었어요.",
+     "before": [
+      "grandpa:fall"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "grandpa",
+       "text": "아이코!",
+       "emotion": "toneup:1.5",
+       "direction": "[startled, comical, old man grunts, flops]",
+       "clip": "voice/grandpa_19ce1315cb_t1.mp3",
+       "dur": 0.93,
+       "lead": 0.132,
+       "tail": 0.149,
+       "env": "000027998721489998533100000"
+      },
+      {
+       "who": "nar",
+       "text": "할아버지가 엉덩방아를 찧었어요.",
+       "emotion": null,
+       "direction": "[amused, playful, storytelling]",
+       "clip": "voice/nar_91554e1ea4.mp3",
+       "dur": 2.88,
+       "lead": 0.071,
+       "tail": 0.15,
+       "env": "00022869981598235541497787776331003577897396895996688547610355794233225543222221110000"
+      }
+     ]
+    },
+    {
+     "id": "R03_grandpa:7",
+     "text": "혼자서는 안 되겠어요. 할아버지가 할머니를 불러요!",
+     "before": [],
+     "after": [
+      "pop:620,230,할머니~!",
+      "vo:call_grandma"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "혼자서는 안 되겠어요. 할아버지가 할머니를 불러요!",
+       "emotion": null,
+       "direction": "[gentle, thoughtful, inviting]",
+       "clip": "voice/nar_8992ec1f04.mp3",
+       "dur": 4.24,
+       "lead": 0.06,
+       "tail": 0.119,
+       "env": "0001899699722797887864435547526522225654444433322100000000000003596995189514441687788652476877898899758621125655544433332210000"
+      }
+     ]
+    },
+    {
+     "id": "R03_grandpa:8",
+     "text": "할머니는 앞치마를 두른 채 부엌에서 후다닥 뛰어나왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "할머니는 앞치마를 두른 채 부엌에서 후다닥 뛰어나왔어요.",
+       "emotion": null,
+       "direction": "[warm, lively, storytelling]",
+       "clip": "voice/nar_b70b40b29e.mp3",
+       "dur": 4.56,
+       "lead": 0.063,
+       "tail": 0.292,
+       "env": "0013799899868879988878754200675001563998866964126367872364478753100001248875135322563111232498246410001489877876532211133222321100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04_grandma",
+   "card": "할머니~!",
+   "set": "summer",
+   "enter": [
+    "turnip:at:600,500,1",
+    "cast:grandpa:at:600,500,.7,pull",
+    "cast:grandma:at:1100,500,.7",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04_grandma:1",
+     "text": "텃밭에서 할아버지가 순무 곁에 기다리고 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "텃밭에서 할아버지가 순무 곁에 기다리고 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_dff5c4feeb.mp3",
+       "dur": 4.32,
+       "lead": 0.116,
+       "tail": 0.274,
+       "env": "000037500298101275211677778853333466699615851436137776533210311328999987339620001354412344387576229533122221112323334221000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_grandma:2",
+     "text": "할머니가 달려왔어요. \"같이 해 봐요!\"",
+     "before": [
+      "cast:grandma:walk:760,500,900"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "할머니가 달려왔어요.",
+       "emotion": null,
+       "direction": "[warm, lively, storytelling]",
+       "clip": "voice/nar_62247242d1.mp3",
+       "dur": 2.08,
+       "lead": 0.059,
+       "tail": 0.296,
+       "env": "00146979998898415987771057766777998642321354333343321000000000"
+      },
+      {
+       "who": "grandma",
+       "text": "같이 해 봐요!",
+       "emotion": "happy:1.2",
+       "direction": "[warm, cheerful, encouraging, kind]",
+       "clip": "voice/grandma_2ef20b4dbc.mp3",
+       "dur": 1.12,
+       "lead": 0.067,
+       "tail": 0.091,
+       "env": "002793014797696199998966764221000"
+      }
+     ]
+    },
+    {
+     "id": "R04_grandma:3",
+     "text": "할머니가 할아버지 허리를 꽉 잡았어요. 영차!",
+     "before": [
+      "line:2"
+     ],
+     "after": [
+      "pull:2",
+      "turnip:rise:12"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "할머니가 할아버지 허리를 꽉 잡았어요. 영차!",
+       "emotion": null,
+       "direction": "[lively, rhythmic, storytelling]",
+       "clip": "voice/nar_0107bfde1a.mp3",
+       "dur": 4.56,
+       "lead": 0.064,
+       "tail": 0.262,
+       "env": "0013797999878742797889874333466979834982466323654644674000003687850000556326411113332233100000000000000000168989820004769866421000000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_grandma:4",
+     "text": "순무가 한 뼘 올라왔어요! 그래도 안 뽑혀요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "순무가 한 뼘 올라왔어요! 그래도 안 뽑혀요.",
+       "emotion": "toneup:1.1",
+       "direction": "[excited, then gently disappointed, storytelling]",
+       "clip": "voice/nar_1393390fe1.mp3",
+       "dur": 3.84,
+       "lead": 0.051,
+       "tail": 0.132,
+       "env": "0011329999883798886456768400987676788998974221476676666543320000000000003665589419972345404720110567643332222110000"
+      }
+     ]
+    },
+    {
+     "id": "R04_grandma:5",
+     "text": "\"손녀야, 이리 와서 좀 도와주렴!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "grandma",
+       "text": "손녀야, 이리 와서 좀 도와주렴!",
+       "emotion": "toneup:1.3",
+       "direction": "[calling out, warm, loud and cheerful]",
+       "clip": "voice/grandma_39f80bbe44.mp3",
+       "dur": 2.64,
+       "lead": 0.058,
+       "tail": 0.056,
+       "env": "0001689888998987865321000000003987999986214778987157874125887821341454332211100"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R05_girl",
+   "card": "손녀",
+   "set": "summer",
+   "enter": [
+    "turnip:at:600,500,1",
+    "line:2",
+    "cast:girl:at:1100,500,.7",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R05_girl:1",
+     "text": "텃밭의 할아버지와 할머니는 손녀를 기다렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "텃밭의 할아버지와 할머니는 손녀를 기다렸어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_065c301eb9.mp3",
+       "dur": 3.84,
+       "lead": 0.053,
+       "tail": 0.14,
+       "env": "0027500098400137788444768871587334476898623466876555544456677532110002212999998835663034326543532211123333332110000"
+      }
+     ]
+    },
+    {
+     "id": "R05_girl:2",
+     "text": "마당에서 놀던 손녀가 깡충깡충 달려왔어요.",
+     "before": [
+      "cast:girl:walk:860,500,900"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "마당에서 놀던 손녀가 깡충깡충 달려왔어요.",
+       "emotion": null,
+       "direction": "[bright, lively, storytelling]",
+       "clip": "voice/nar_d6997bc7ad.mp3",
+       "dur": 4.0,
+       "lead": 0.066,
+       "tail": 0.318,
+       "env": "004678619889995269789999529765215887778612987853210000663662064286666610586750326742776678778742111233333433210000000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_girl:3",
+     "text": "\"손녀야~!\" 손녀가 할머니 허리를 잡았어요. 영차!",
+     "before": [
+      "line:3"
+     ],
+     "after": [
+      "pull:3",
+      "turnip:rise:12"
+     ],
+     "segs": [
+      {
+       "who": "grandma",
+       "text": "손녀야~!",
+       "emotion": "toneup:1.3",
+       "direction": "[calling out, warm, loud and cheerful]",
+       "clip": "voice/grandma_e294f371a7.mp3",
+       "dur": 1.28,
+       "lead": 0.099,
+       "tail": 0.167,
+       "env": "00000463435899898999999998754211000000"
+      },
+      {
+       "who": "nar",
+       "text": "손녀가 할머니 허리를 잡았어요. 영차!",
+       "emotion": null,
+       "direction": "[lively, warm, storytelling]",
+       "clip": "voice/nar_7151c2afee.mp3",
+       "dur": 3.92,
+       "lead": 0.056,
+       "tail": 0.252,
+       "env": "001214899999932898888854337648789878985232268498398533442353111144333343312000000000000002976731000016786531100000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_girl:4",
+     "text": "조금 더 올라왔어요!",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "조금 더 올라왔어요!",
+       "emotion": null,
+       "direction": "[bright, curious, hopeful]",
+       "clip": "voice/nar_d3deba1187.mp3",
+       "dur": 1.637,
+       "lead": 0.098,
+       "tail": 0.094,
+       "env": "0000326946999398867768988872111776567688642221000"
+      }
+     ]
+    },
+    {
+     "id": "R05_girl:5",
+     "text": "세 사람이 영차영차 당겨도 순무는 땅속에 꼭 박혀 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "세 사람이 영차영차 당겨도 순무는 땅속에 꼭 박혀 있었어요.",
+       "emotion": "tonedown:1.1",
+       "direction": "[amused, gentle, storytelling]",
+       "clip": "voice/nar_39e3b261f8.mp3",
+       "dur": 5.76,
+       "lead": 0.059,
+       "tail": 0.122,
+       "env": "0012279831898798788888888763466566410463555454236477501632540344456447521467763100000000001228999989999898400078676212623850000036859400004452005366533343221233332222110000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06_dog",
+   "card": "멍멍!",
+   "set": "summer",
+   "enter": [
+    "turnip:at:600,500,1",
+    "line:3",
+    "cast:dog:hide",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06_dog:1",
+     "text": "세 사람이 당기는 텃밭 옆에서 소리가 났어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "세 사람이 당기는 텃밭 옆에서 소리가 났어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_e449a7b927.mp3",
+       "dur": 3.6,
+       "lead": 0.046,
+       "tail": 0.274,
+       "env": "001238993189789979862676885376777776013250002986777730012543325553322211959517767532222244333332211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_dog:2",
+     "text": "덤불 뒤에서 멍멍!",
+     "before": [
+      "bush:rustle",
+      "fx:bark"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "덤불 뒤에서 멍멍!",
+       "emotion": null,
+       "direction": "[mysterious, playful, curious whisper]",
+       "clip": "voice/nar_d7495ca7b7.mp3",
+       "dur": 1.863,
+       "lead": 0.069,
+       "tail": 0.187,
+       "env": "0012333565266530333444222232331000058899879988963100000"
+      }
+     ]
+    },
+    {
+     "id": "R06_dog:3",
+     "text": "강아지가 뛰어나왔어요. \"나도 도울게요!\"",
+     "before": [
+      "dog:bushout"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "강아지가 뛰어나왔어요.",
+       "emotion": null,
+       "direction": "[lively, warm, storytelling]",
+       "clip": "voice/nar_923b617162.mp3",
+       "dur": 2.16,
+       "lead": 0.052,
+       "tail": 0.285,
+       "env": "0237677888923753188777200029999879987663211144443455321100000000"
+      },
+      {
+       "who": "dog",
+       "text": "나도 도울게요!",
+       "emotion": "happy:1.4",
+       "direction": "[eager, excited, panting, cheerful, playful bark, childlike, baby voice, lisping, very young child, giggly]",
+       "clip": "voice/dog_3541de2275.mp3",
+       "dur": 3.26,
+       "lead": 0.124,
+       "tail": 0.113,
+       "env": "0000121100011111102553210000122129994411100000000001250017997406651695456893006987588877884321000"
+      }
+     ]
+    },
+    {
+     "id": "R06_dog:4",
+     "text": "\"멍멍! 저도 힘이 아주 세요!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "dog",
+       "text": "멍멍! 저도 힘이 아주 세요!",
+       "emotion": "happy:1.4",
+       "direction": "[eager, excited, cheerful, playful bark, childlike, baby voice, lisping, very young child, giggly]",
+       "clip": "voice/dog_3e5abf3127.mp3",
+       "dur": 3.12,
+       "lead": 0.057,
+       "tail": 0.244,
+       "env": "013996333299933210000000000002325951687784200011165477510024457713673100779977788654210000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_dog:5",
+     "text": "강아지가 손녀 치마를 꼭 붙잡았어요. 영차!",
+     "before": [
+      "line:4"
+     ],
+     "after": [
+      "pull:4",
+      "turnip:rise:12"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "강아지가 손녀 치마를 꼭 붙잡았어요. 영차!",
+       "emotion": null,
+       "direction": "[lively, encouraging, rhythmic]",
+       "clip": "voice/nar_8acbb11652.mp3",
+       "dur": 4.16,
+       "lead": 0.066,
+       "tail": 0.083,
+       "env": "0014677788822452199899743213169999992046569877447610000366760000136104893453121253323332310000000000000158457300156985631000"
+      }
+     ]
+    },
+    {
+     "id": "R06_dog:6",
+     "text": "순무가 꿈틀, 조금 더 올라왔지만 아직도 뽑히지 않았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "순무가 꿈틀, 조금 더 올라왔지만 아직도 뽑히지 않았어요.",
+       "emotion": null,
+       "direction": "[bright, then gently disappointed, storytelling]",
+       "clip": "voice/nar_b5712cfad8.mp3",
+       "dur": 5.36,
+       "lead": 0.056,
+       "tail": 0.297,
+       "env": "0002319999998617988400014587500011144332211100000000000001218538999599789998977765102736676666765331100135745630027300671013744574333453332144433332221100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R07_cat",
+   "card": "야옹!",
+   "set": "summer",
+   "enter": [
+    "turnip:at:600,500,1",
+    "line:4",
+    "cast:cat:at:655,129,1.2,sit",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R07_cat:1",
+     "text": "텃밭에서는 강아지까지 넷이 힘을 쓰고 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "텃밭에서는 강아지까지 넷이 힘을 쓰고 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_cdc960456d.mp3",
+       "dur": 4.0,
+       "lead": 0.066,
+       "tail": 0.139,
+       "env": "002770029930149445988988887886532135777899972571007985134678843356889776686566299987443371587432243321123333344432110000"
+      }
+     ]
+    },
+    {
+     "id": "R07_cat:2",
+     "text": "헛간 지붕에서 야옹!",
+     "before": [
+      "fx:meow"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "헛간 지붕에서 야옹!",
+       "emotion": null,
+       "direction": "[mysterious, playful, curious whisper]",
+       "clip": "voice/nar_5261dae3bc.mp3",
+       "dur": 2.024,
+       "lead": 0.069,
+       "tail": 0.186,
+       "env": "001181000697994544445776643235576310011494667859654322100000"
+      }
+     ]
+    },
+    {
+     "id": "R07_cat:3",
+     "text": "고양이가 지붕에서 폴짝 내려왔어요.",
+     "before": [
+      "cat:roofdown"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "고양이가 지붕에서 폴짝 내려왔어요.",
+       "emotion": null,
+       "direction": "[smooth, light, playful, storytelling]",
+       "clip": "voice/nar_780bdf6fcc.mp3",
+       "dur": 3.44,
+       "lead": 0.1,
+       "tail": 0.281,
+       "env": "0002189999978874278748853210257675478887632279800001118992000049820003677478776411112322233211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_cat:4",
+     "text": "어? 강아지랑 고양이가 서로 째려봐요.",
+     "before": [
+      "line:5"
+     ],
+     "after": [
+      "cut:glare"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "어? 강아지랑 고양이가 서로 째려봐요.",
+       "emotion": "tonedown:1.2",
+       "direction": "[amused, comical, playful, sly whisper]",
+       "clip": "voice/nar_719af83d16.mp3",
+       "dur": 3.82,
+       "lead": 0.101,
+       "tail": 0.265,
+       "env": "000036667995200000124541045886447863545778343225676787223545664200111286652001577958996109987779977665532100000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_cat:5",
+     "text": "\"흥, 알았어!\" 그래도 고양이가 강아지 꼬리를 꼭 잡았어요.",
+     "before": [],
+     "after": [
+      "pull:5",
+      "turnip:rise:10"
+     ],
+     "segs": [
+      {
+       "who": "cat",
+       "text": "흥, 알았어!",
+       "emotion": "angry:1.2",
+       "direction": "[sulky, snooty, young girl, short and clear]",
+       "clip": "voice/cat_71163fcc2f.mp3",
+       "dur": 1.52,
+       "lead": 0.046,
+       "tail": 0.068,
+       "env": "001109941000000001100556876971000898898763100"
+      },
+      {
+       "who": "nar",
+       "text": "그래도 고양이가 강아지 꼬리를 꼭 잡았어요.",
+       "emotion": null,
+       "direction": "[amused, warm, storytelling]",
+       "clip": "voice/nar_3fd9b6c780.mp3",
+       "dur": 3.84,
+       "lead": 0.072,
+       "tail": 0.29,
+       "env": "0023759983256677777542100022498998899722998754101246667776356001464353374000134950005344245212113332222111000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_cat:6",
+     "text": "다섯이 영차영차 당겨도 순무는 꼼짝하지 않았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다섯이 영차영차 당겨도 순무는 꼼짝하지 않았어요.",
+       "emotion": null,
+       "direction": "[amused, gentle, storytelling]",
+       "clip": "voice/nar_d0ae96d97a.mp3",
+       "dur": 4.72,
+       "lead": 0.055,
+       "tail": 0.137,
+       "env": "003568437985764667776543210014677897105546788776144760345567438630367876310000000113499999999886200056375067920436545744345423233432221110000"
+      }
+     ]
+    },
+    {
+     "id": "R07_cat:7",
+     "text": "휴우, 모두 지쳐서 털썩 주저앉았어요.",
+     "before": [
+      "sit:all"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "휴우, 모두 지쳐서 털썩 주저앉았어요.",
+       "emotion": "sad:1.0",
+       "direction": "[tired, soft, comical, sighs]",
+       "clip": "voice/nar_fa06987608.mp3",
+       "dur": 4.0,
+       "lead": 0.052,
+       "tail": 0.282,
+       "env": "001346454342211110000000000037988952772376630164763438899753111024242994532299200145363599776634522222222223221000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R08_mouse",
+   "card": "아주 작은 생쥐",
+   "set": "summer",
+   "enter": [
+    "turnip:at:600,500,1",
+    "line:5",
+    "sit:all",
+    "cast:mouse:hide",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R08_mouse:1",
+     "text": "다섯이 텃밭에 앉아 쉬는데 작은 소리가 났어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "다섯이 텃밭에 앉아 쉬는데 작은 소리가 났어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_dfb142b62c.mp3",
+       "dur": 4.08,
+       "lead": 0.039,
+       "tail": 0.095,
+       "env": "02468622985775677789730023700079800148887677469755755889877642677764210000000336778516999631887916765443322234443333221000"
+      }
+     ]
+    },
+    {
+     "id": "R08_mouse:2",
+     "text": "흙구멍에서 찍찍 소리가 나요.",
+     "before": [
+      "vo:squeak_mouse"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "흙구멍에서 찍찍 소리가 나요.",
+       "emotion": "whisper",
+       "direction": "[curious, hushed, playful]",
+       "clip": "voice/nar_66ee52dc6b.mp3",
+       "dur": 2.406,
+       "lead": 0.072,
+       "tail": 0.158,
+       "env": "000160004899997787422777877520016720001572132138395176564443333332100000"
+      }
+     ]
+    },
+    {
+     "id": "R08_mouse:3",
+     "text": "아주 작은 생쥐가 쪼르르 나왔어요.",
+     "before": [
+      "mouse:holeout"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "아주 작은 생쥐가 쪼르르 나왔어요.",
+       "emotion": null,
+       "direction": "[soft, tender, amused, storytelling]",
+       "clip": "voice/nar_aa55b57cf4.mp3",
+       "dur": 3.44,
+       "lead": 0.072,
+       "tail": 0.31,
+       "env": "0002677134454037367887348999612889836372278765310000012876199529987655465664553111124433332110000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_mouse:4",
+     "text": "\"너무 작아서 안 될 거야~\"",
+     "before": [
+      "cast:mouse:walk:980,500,700"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "cat",
+       "text": "너무 작아서 안 될 거야~",
+       "emotion": "tonedown:1.2",
+       "direction": "[teasing, smug, drawling, doubtful, childlike, baby voice, lisping, very young child, giggly]",
+       "clip": "voice/cat_a3f0d3e578.mp3",
+       "dur": 3.12,
+       "lead": 0.116,
+       "tail": 0.12,
+       "env": "000111223956853348511165928810579511399999889888777676445319867200388876788998776655443221000"
+      }
+     ]
+    },
+    {
+     "id": "R08_mouse:5",
+     "text": "\"나도 할래요!\" 생쥐가 고양이 꼬리를 꼭 잡았어요.",
+     "before": [],
+     "after": [
+      "line:6"
+     ],
+     "segs": [
+      {
+       "who": "mouse",
+       "text": "나도 할래요!",
+       "emotion": "toneup:1.5",
+       "direction": "[determined, brave, small voice, squeaky, cheerful, childlike, baby voice, lisping, very young child, giggly]",
+       "clip": "voice/mouse_78407df3c6.mp3",
+       "dur": 1.42,
+       "lead": 0.15,
+       "tail": 0.176,
+       "env": "000001656872089989987889978877666431100000"
+      },
+      {
+       "who": "nar",
+       "text": "생쥐가 고양이 꼬리를 꼭 잡았어요.",
+       "emotion": null,
+       "direction": "[warm, gentle, storytelling]",
+       "clip": "voice/nar_db1a63a8de.mp3",
+       "dur": 3.28,
+       "lead": 0.059,
+       "tail": 0.294,
+       "env": "00013799973565149877575320021589889799830037644633654100024668400164541552111133332232211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_mouse:6",
+     "text": "모두 벌떡 일어나 앞사람을 꼭 붙잡았어요.",
+     "before": [
+      "cheer:all",
+      "line:6"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "모두 벌떡 일어나 앞사람을 꼭 붙잡았어요.",
+       "emotion": null,
+       "direction": "[warm, lively, storytelling]",
+       "clip": "voice/nar_80eef66fb2.mp3",
+       "dur": 3.52,
+       "lead": 0.059,
+       "tail": 0.106,
+       "env": "016898975389410224789400009932585765789763100123077402218977878983000009961000136203874453222233222221000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R09_pop",
+   "card": "다 함께 영차!",
+   "set": "summer",
+   "enter": [
+    "turnip:at:600,500,1",
+    "line:6",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R09_pop:1",
+     "text": "텃밭에 선 여섯은 순무를 다시 당겼어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "텃밭에 선 여섯은 순무를 다시 당겼어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_d3611fbecf.mp3",
+       "dur": 3.36,
+       "lead": 0.062,
+       "tail": 0.086,
+       "env": "0027700089500149943258887766433365223378877532101113189999985489610255546753676764433211223223321000"
+      }
+     ]
+    },
+    {
+     "id": "R09_pop:2",
+     "text": "이번엔 여섯이 다 함께!",
+     "before": [],
+     "after": [
+      "pull:6"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "이번엔 여섯이 다 함께!",
+       "emotion": "toneup:1.3",
+       "direction": "[excited, big build-up, lively, encouraging]",
+       "clip": "voice/nar_f8e20ae530.mp3",
+       "dur": 3.074,
+       "lead": 0.03,
+       "tail": 0.076,
+       "env": "00005758985899854322157982188566840156786677781027531000000000000000113888887489853000119200"
+      }
+     ]
+    },
+    {
+     "id": "R09_pop:3",
+     "text": "영차, 영차! 순무가 흔들흔들 움직이기 시작했어요.",
+     "before": [
+      "turnip:wobble",
+      "vo:cut_heave",
+      "cut:heave"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "영차, 영차! 순무가 흔들흔들 움직이기 시작했어요.",
+       "emotion": "toneup:1.3",
+       "direction": "[excited, big build-up, lively]",
+       "clip": "voice/nar_b9ff76f98d.mp3",
+       "dur": 5.28,
+       "lead": 0.06,
+       "tail": 0.259,
+       "env": "01478778862001558867652100000268999800567994631000000000000000000001123999987427877775213438966995798774576653799976461563135544235302132111233333221100000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_pop:4",
+     "text": "쑥! 커다란 순무가 뽑혔어요! 모두 벌렁 넘어졌어요.",
+     "before": [
+      "turnip:out",
+      "cut:pop",
+      "flop:all",
+      "pop:520,260,벌렁!",
+      "vo:flop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "쑥! 커다란 순무가 뽑혔어요! 모두 벌렁 넘어졌어요.",
+       "emotion": "happy:1.5",
+       "direction": "[exclaims, joyful, comical, lively storytelling]",
+       "clip": "voice/nar_08637dc7c9.mp3",
+       "dur": 5.28,
+       "lead": 0.08,
+       "tail": 0.264,
+       "env": "00000111127899544203420000011331024233687099687731216556875930296013931117888877877863211000000002566796286200122468999976877883696193221486665566432100000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_pop:5",
+     "text": "작은 생쥐까지 모두 힘을 모았더니 뽑혔어요!",
+     "before": [
+      "cheer:all",
+      "confetti"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "작은 생쥐까지 모두 힘을 모았더니 뽑혔어요!",
+       "emotion": "happy:1.3",
+       "direction": "[warm, proud, delighted, storytelling]",
+       "clip": "voice/nar_088330846e.mp3",
+       "dur": 3.76,
+       "lead": 0.043,
+       "tail": 0.247,
+       "env": "0135677429895168893480006972143566565365577329946417988888777761004644669854100009910269211029765556632210000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_pop:6",
+     "text": "\"고맙다, 얘들아! 생쥐야, 너도 정말 고맙구나.\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "grandpa",
+       "text": "고맙다, 얘들아! 생쥐야, 너도 정말 고맙구나.",
+       "emotion": "happy:1.2",
+       "direction": "[cheerful, old man, warm, grateful]",
+       "clip": "voice/grandpa_7fb2595866.mp3",
+       "dur": 4.32,
+       "lead": 0.061,
+       "tail": 0.133,
+       "env": "014388989410079988866877317377777765321000000000000000237989569988744310000000226644951542445898998871447778610014664455454210000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R10_feast",
+   "card": "순무 잔치",
+   "set": "feast",
+   "enter": [
+    "feast:table",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R10_feast:1",
+     "text": "순무를 뽑은 여섯은 집에 모였어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "순무를 뽑은 여섯은 집에 모였어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_4cc15e4362.mp3",
+       "dur": 2.88,
+       "lead": 0.051,
+       "tail": 0.085,
+       "env": "00012289999987468720088336677654432154222366765322102665648976645565322113332332111000"
+      }
+     ]
+    },
+    {
+     "id": "R10_feast:2",
+     "text": "할아버지는 순무를 숭덩숭덩 썰고, 할머니는 커다란 냄비를 꺼냈어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "할아버지는 순무를 숭덩숭덩 썰고, 할머니는 커다란 냄비를 꺼냈어요.",
+       "emotion": null,
+       "direction": "[cozy, warm, storytelling]",
+       "clip": "voice/nar_54e7f71abc.mp3",
+       "dur": 6.32,
+       "lead": 0.071,
+       "tail": 0.149,
+       "env": "001285996399524478877778875323122699998756887632222179888649778888612168762656632253332114877521000000000000139979876887777989532100132212225459959879854567737557505765763211033333322110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_feast:3",
+     "text": "맛있는 순무국을 끓였어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "맛있는 순무국을 끓였어요.",
+       "emotion": null,
+       "direction": "[cozy, warm, delighted, storytelling]",
+       "clip": "voice/nar_4aaf80c65f.mp3",
+       "dur": 2.48,
+       "lead": 0.098,
+       "tail": 0.3,
+       "env": "00046665565899999885221799887500265339861056387321104444333333221000000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_feast:4",
+     "text": "보글보글, 구수한 냄새가 온 집 안에 퍼졌어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "보글보글, 구수한 냄새가 온 집 안에 퍼졌어요.",
+       "emotion": null,
+       "direction": "[cozy, warm, storytelling]",
+       "clip": "voice/nar_137ba36727.mp3",
+       "dur": 4.72,
+       "lead": 0.058,
+       "tail": 0.313,
+       "env": "000168514998888204641234322221110000000000000001224631219999899977762177227778754210039779999815785628678885011145436231214333333211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_feast:5",
+     "text": "순무국을 한 그릇씩 나눠 줘요.",
+     "before": [],
+     "after": [
+      "feast:soup:6"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "순무국을 한 그릇씩 나눠 줘요.",
+       "emotion": null,
+       "direction": "[warm, cozy, inviting]",
+       "clip": "voice/nar_9f7135452b.mp3",
+       "dur": 2.492,
+       "lead": 0.048,
+       "tail": 0.168,
+       "env": "00111499999862664238888899534658884686845456456544457763355443343343110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_feast:6",
+     "text": "모두 함께 맛있게 먹었답니다.",
+     "before": [
+      "finale",
+      "feast:eat",
+      "pop:500,260,냠냠!"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "모두 함께 맛있게 먹었답니다.",
+       "emotion": "happy:1.3",
+       "direction": "[gentle, warm, content, storytelling, slow, closing]",
+       "clip": "voice/nar_dd0d34e4d1.mp3",
+       "dur": 2.8,
+       "lead": 0.062,
+       "tail": 0.262,
+       "env": "004799986146975489970001999887652115679677300028977864396004856654322444332000000000"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vo": {
+  "call_grandma": {
+   "clip": "voice/grandpa_841c24e4ff.mp3",
+   "dur": 1.52,
+   "lead": 0.103,
+   "tail": 0.249,
+   "env": "000001378985699747777777787899964311000000000"
+  },
+  "squeak_mouse": {
+   "clip": "voice/mouse_399f7873bd.mp3",
+   "dur": 1.5,
+   "lead": 0.119,
+   "tail": 0.055,
+   "env": "000038700000000000110000000396200000159964200"
+  },
+  "cut_heave": {
+   "clip": "voice/grandpa_cc99ce5356.mp3",
+   "dur": 3.2,
+   "lead": 0.075,
+   "tail": 0.225,
+   "env": "000387898888972210000111111010000013899996420000000000125799988721000026785899998876321000000000"
+  },
+  "flop": {
+   "clip": "voice/mouse_ca1f9735c1.mp3",
+   "dur": 1.84,
+   "lead": 0.095,
+   "tail": 0.189,
+   "env": "0002689999963101310000000000000137889789963200001000000"
+  }
+ },
+ "cut": {
+  "scenes": [],
+  "lines": [
+   "여섯 그릇, 여섯 명! 딱 맞아요."
+  ]
+ }
+}

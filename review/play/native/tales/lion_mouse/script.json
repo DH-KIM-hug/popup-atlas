@@ -1099,11 +1099,11 @@
        "text": "신난다!",
        "emotion": "happy:1.6",
        "direction": "[thrilled, delighted, childlike, shouting with joy, baby voice, lisping, very young child, giggly]",
-       "clip": "voice/mouse_0eefd0b6c3.mp3",
-       "dur": 4.4,
-       "lead": 0.172,
-       "tail": 0.216,
-       "env": "000001345364444377633219998988655421000000000023536533348852322699999888532221100000000012345366433338973221698889877645432100000000"
+       "clip": "voice/mouse_0eefd0b6c3_t1.mp3",
+       "dur": 1.2,
+       "lead": 0.072,
+       "tail": 0.076,
+       "env": "001345374444377633319999988655421000"
       }
      ]
     },

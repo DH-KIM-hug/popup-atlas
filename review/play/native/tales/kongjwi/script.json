@@ -1546,7 +1546,9 @@
      "id": "R10_wedding:7",
      "text": "모두 둘러앉아 맛있게 먹었어요.",
      "before": [],
-     "after": [],
+     "after": [
+      "finale"
+     ],
      "segs": [
       {
        "who": "nar",

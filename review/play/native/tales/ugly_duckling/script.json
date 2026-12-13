@@ -1843,7 +1843,9 @@
      "id": "R11_family:6",
      "text": "다르게 생겼던 아기 오리는 이렇게 멋진 백조로 자랐답니다.",
      "before": [],
-     "after": [],
+     "after": [
+      "finale"
+     ],
      "segs": [
       {
        "who": "nar",

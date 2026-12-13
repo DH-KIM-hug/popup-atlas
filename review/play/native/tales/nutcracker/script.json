@@ -985,7 +985,8 @@
      ],
      "after": [
       "wait:1800",
-      "bgm:off:2.5"
+      "bgm:off:2.5",
+      "finale"
      ],
      "segs": [
       {

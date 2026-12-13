@@ -1,0 +1,1602 @@
+{
+ "tale": "patjuk",
+ "title": "팥죽할멈과 호랑이",
+ "source": "톡톡 동화극장 tales/patjuk/read_script_el.json (voices: audio/el/patjuk/)",
+ "gaps": {
+  "line": 0.7,
+  "scene": 1.5,
+  "seg": 0.12
+ },
+ "envHz": 30,
+ "scenes": [
+  {
+   "key": "R01_field",
+   "card": "팥밭",
+   "set": "A",
+   "enter": [
+    "granny:hoe",
+    "granny:at:cook",
+    "granny:cook",
+    "tiger:hide",
+    "cam:300,400,1.3"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R01_field:1",
+     "text": "옛날 옛날, 깊은 산골에 팥죽을 아주 잘 쑤는 할멈이 살았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "옛날 옛날, 깊은 산골에 팥죽을 아주 잘 쑤는 할멈이 살았어요.",
+       "emotion": "smart",
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_11129128e8.mp3",
+       "dur": 6.48,
+       "lead": 0.069,
+       "tail": 0.296,
+       "env": "00499899999999998987886566555443321000000000000000003339600028997215787402985689874211000001356000346317989930024344444022771442444677645323689777875235588899868852124344210013333344321000000000"
+      }
+     ]
+    },
+    {
+     "id": "R01_field:2",
+     "text": "팥밭에는 빨간 팥이 주렁주렁 열렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "팥밭에는 빨간 팥이 주렁주렁 열렸어요.",
+       "emotion": "smart",
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_e9f1ddaec1.mp3",
+       "dur": 3.92,
+       "lead": 0.114,
+       "tail": 0.167,
+       "env": "000149200098301278898888787443210004999971997940156200356456775102542346878888984554766765455767632111443333322100000"
+      }
+     ]
+    },
+    {
+     "id": "R01_field:3",
+     "text": "할멈은 호미로 콕콕 김을 매며 콧노래를 흥얼흥얼 불렀지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "할멈은 호미로 콕콕 김을 매며 콧노래를 흥얼흥얼 불렀지요.",
+       "emotion": "smart",
+       "direction": "[gentle, slow, bedtime storytelling]",
+       "clip": "voice/nar_62b0837cbc.mp3",
+       "dur": 5.6,
+       "lead": 0.061,
+       "tail": 0.157,
+       "env": "001379978999788888777754232110889986477500002221100000031460000331679877676544444576531000000315999987589726888874122213777777776511075443333111454554000343333221100000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R02_tiger",
+   "card": "어흥!",
+   "set": "A",
+   "enter": [
+    "granny:cook",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R02_tiger:1",
+     "text": "그날도 할멈은 팥밭에서 일을 하고 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그날도 할멈은 팥밭에서 일을 하고 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_c4627a4a51.mp3",
+       "dur": 3.84,
+       "lead": 0.068,
+       "tail": 0.256,
+       "env": "0025999888842788899535599889877899987643211002472000983001663215776730346957895455127632123332112333344321100000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_tiger:2",
+     "text": "어흥! 어느 날 커다란 호랑이가 나타났어요. \"할멈, 잡아먹어야겠다!\"",
+     "before": [
+      "fx:growl",
+      "tiger:enter",
+      "granny:scared",
+      "pop:tiger,170,어흥!",
+      "cam:pair"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "어흥! 어느 날 커다란 호랑이가 나타났어요.",
+       "emotion": "tonedown:1.3",
+       "direction": "[low voice, ominous]",
+       "clip": "voice/nar_1a943cfef6.mp3",
+       "dur": 4.32,
+       "lead": 0.061,
+       "tail": 0.3,
+       "env": "000156767877997653200000000000000000000366666667776542100000000055322334818758999312279799999528433310254642432323223221000000000"
+      },
+      {
+       "who": "tiger",
+       "text": "할멈, 잡아먹어야겠다!",
+       "emotion": "angry:1.2",
+       "direction": "[growls, menacing, hungry]",
+       "clip": "voice/tiger_932b7a47f6.mp3",
+       "dur": 3.36,
+       "lead": 0.112,
+       "tail": 0.266,
+       "env": "0000123565665432111000000000000003676799997667633100000001100046676697699659898397201986754100000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_tiger:3",
+     "text": "할멈은 깜짝 놀라 호미를 떨어뜨렸어요. 다리가 후들후들 떨렸지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "할멈은 깜짝 놀라 호미를 떨어뜨렸어요. 다리가 후들후들 떨렸지요.",
+       "emotion": "smart",
+       "direction": "[low voice, a little tense]",
+       "clip": "voice/nar_99f60a39b9.mp3",
+       "dur": 5.6,
+       "lead": 0.067,
+       "tail": 0.127,
+       "env": "001369889996777778763000065356102895999777788631000012297999456206866950223642221133333232210000000000000004555252166522223211999833231465201687668620035433332332110000"
+      }
+     ]
+    },
+    {
+     "id": "R02_tiger:4",
+     "text": "할멈은 떨리는 목소리로 말했어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "할멈은 떨리는 목소리로 말했어요.",
+       "emotion": "smart",
+       "direction": "[low voice, a little tense]",
+       "clip": "voice/nar_c7ad2f98f7.mp3",
+       "dur": 2.96,
+       "lead": 0.052,
+       "tail": 0.225,
+       "env": "0013477899778987778865421100037978769999899642121134345123344432322311123322211100000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_tiger:5",
+     "text": "\"호랑이야, 동짓날에 맛있는 팥죽을 쑤어 줄게. 그때까지 기다려 다오.\" 호랑이는 어슬렁어슬렁 돌아갔어요.",
+     "before": [
+      "granny:cook",
+      "cam:wide"
+     ],
+     "after": [
+      "tiger:exit"
+     ],
+     "segs": [
+      {
+       "who": "halmi",
+       "text": "호랑이야, 동짓날에 맛있는 팥죽을 쑤어 줄게. 그때까지 기다려 다오.",
+       "emotion": "sad:1.4",
+       "direction": "[sad, trembling, pleading]",
+       "clip": "voice/halmi_4e86a149c3.mp3",
+       "dur": 6.04,
+       "lead": 0.048,
+       "tail": 0.049,
+       "env": "0012388699866467788777654200000000122597775235666578567644899745534655542264440014431664333357774133430001444433210000100000006992019960027941354002376179956886059998777655443321000"
+      },
+      {
+       "who": "nar",
+       "text": "호랑이는 어슬렁어슬렁 돌아갔어요.",
+       "emotion": "smart",
+       "direction": "[warm storytelling]",
+       "clip": "voice/nar_a2bfddd4e4.mp3",
+       "dur": 3.6,
+       "lead": 0.099,
+       "tail": 0.275,
+       "env": "000001897999898899999999865431122444323345555665555544555333255434433332111145765154211123332222211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R02_tiger:6",
+     "text": "할멈은 호랑이가 사라진 산길을 한참 바라보았어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "할멈은 호랑이가 사라진 산길을 한참 바라보았어요.",
+       "emotion": "smart",
+       "direction": "[gentle, slow, bedtime storytelling]",
+       "clip": "voice/nar_f1bd8441d5.mp3",
+       "dur": 4.48,
+       "lead": 0.051,
+       "tail": 0.282,
+       "env": "00137988999799888887643212011897998998349811156776156775114676102652567742001113212332016415778851346467413765332222333233321000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R03_solstice",
+   "card": "동짓날 저녁",
+   "set": "B1",
+   "enter": [
+    "daylight:dusk",
+    "granny:ladle",
+    "granny:at:cook",
+    "granny:cry",
+    "tiger:hide",
+    "cam:240,430,1.6"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R03_solstice:1",
+     "text": "어느덧 찬바람 부는 겨울이 왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "어느덧 찬바람 부는 겨울이 왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_e3d6b3b3ff.mp3",
+       "dur": 3.12,
+       "lead": 0.13,
+       "tail": 0.227,
+       "env": "000057899985199988882000000546799899969899446998799853347654676787654221113343333332111000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_solstice:2",
+     "text": "드디어 동짓날이 되었어요. 할멈은 팥죽을 쑤면서 훌쩍훌쩍 울었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "드디어 동짓날이 되었어요. 할멈은 팥죽을 쑤면서 훌쩍훌쩍 울었어요.",
+       "emotion": "sad:1.1",
+       "direction": "[sad, softly]",
+       "clip": "voice/nar_3d01d2df4f.mp3",
+       "dur": 6.64,
+       "lead": 0.036,
+       "tail": 0.267,
+       "env": "0135882488898876542112599994689999966622567643321365544555433210000000000000000026786899677877676643103464002474586321126766553215653100001119720004495002113310133430013333642111114332222211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R03_solstice:3",
+     "text": "동짓날 저녁, 할멈은 집 안 부엌에 있었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "동짓날 저녁, 할멈은 집 안 부엌에 있었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_4fe6c73a5d.mp3",
+       "dur": 4.16,
+       "lead": 0.066,
+       "tail": 0.142,
+       "env": "0027999845699988876242444444432000000000000000012987999868777778764321100355747977861111688872356642112322111332223432110000"
+      }
+     ]
+    },
+    {
+     "id": "R03_solstice:4",
+     "text": "보글보글, 구수한 팥죽 냄새가 부엌에 가득했지요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "보글보글, 구수한 팥죽 냄새가 부엌에 가득했지요.",
+       "emotion": "smart",
+       "direction": "[gentle, slow, bedtime storytelling]",
+       "clip": "voice/nar_bc352e11f1.mp3",
+       "dur": 4.96,
+       "lead": 0.055,
+       "tail": 0.161,
+       "env": "0001575039988983147513343332211100000000000000000011213532226999985024620135899998784227513665654321001227996223540245584148105372003644433322200000"
+      }
+     ]
+    },
+    {
+     "id": "R03_solstice:5",
+     "text": "\"오늘 밤 호랑이가 오면 나는 어떡하지.\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "halmi",
+       "text": "오늘 밤 호랑이가 오면 나는 어떡하지.",
+       "emotion": "sad:1.4",
+       "direction": "[crying softly, worried]",
+       "clip": "voice/halmi_229198d50a.mp3",
+       "dur": 3.38,
+       "lead": 0.047,
+       "tail": 0.118,
+       "env": "02689889930099855312388699756641268776544445554433200001111012997655545556300353002244301223566531000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R04_bam_jara",
+   "card": "알밤과 자라",
+   "set": "B1",
+   "enter": [
+    "granny:cry",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R04_bam_jara:1",
+     "text": "그때 부엌문 밖에서 작은 소리가 들렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "그때 부엌문 밖에서 작은 소리가 들렸어요.",
+       "emotion": "smart",
+       "direction": "[playful, lively storytelling]",
+       "clip": "voice/nar_3b72e746dc.mp3",
+       "dur": 3.76,
+       "lead": 0.055,
+       "tail": 0.136,
+       "env": "0037400008877778532210001215999898998896154200356423377654220034556762467973239596176112443533322133333332110000"
+      }
+     ]
+    },
+    {
+     "id": "R04_bam_jara:2",
+     "text": "데굴데굴~ 알밤이 굴러왔어요. \"할멈, 팥죽 한 그릇 주면 도와줄게!\" 알밤은 팥죽을 얻어먹고 뜨거운 아궁이 속에 쏙 숨었어요.",
+     "before": [
+      "fx:jingle",
+      "friend:bam:enter",
+      "cam:friend:bam",
+      "granny:offer"
+     ],
+     "after": [
+      "granny:cry"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "데굴데굴~ 알밤이 굴러왔어요.",
+       "emotion": "smart",
+       "direction": "[warm storytelling]",
+       "clip": "voice/nar_84e0a6a590.mp3",
+       "dur": 3.44,
+       "lead": 0.068,
+       "tail": 0.154,
+       "env": "0013677411465555255521133332223345542000000000000047799962998899712117988999863211066554433454222100000"
+      },
+      {
+       "who": "bam",
+       "text": "할멈, 팥죽 한 그릇 주면 도와줄게!",
+       "emotion": "happy:1.3",
+       "direction": "[cheerful, childlike]",
+       "clip": "voice/bam_20bdfada81.mp3",
+       "dur": 1.756,
+       "lead": 0.039,
+       "tail": 0.083,
+       "env": "0013237951000110230125435451022389310015961331299400"
+      },
+      {
+       "who": "nar",
+       "text": "알밤은 팥죽을 얻어먹고 뜨거운 아궁이 속에 쏙 숨었어요.",
+       "emotion": "smart",
+       "direction": "[warm storytelling]",
+       "clip": "voice/nar_7925a2716d.mp3",
+       "dur": 5.52,
+       "lead": 0.106,
+       "tail": 0.261,
+       "env": "000577025668862997796777787876542003555000358469887561575865300002377753100000001675399999998844552249987322225314655310123222343552014332299851111254332221110000000"
+      }
+     ]
+    },
+    {
+     "id": "R04_bam_jara:3",
+     "text": "엉금엉금~ 자라가 기어왔어요. \"나도 팥죽 한 그릇 주면 도와줄게!\" 자라는 팥죽을 얻어먹고 물독 속에 퐁당 숨었어요.",
+     "before": [
+      "cam:wide",
+      "fx:jingle",
+      "friend:jara:enter",
+      "cam:friend:jara",
+      "granny:offer"
+     ],
+     "after": [
+      "granny:cry"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "엉금엉금~ 자라가 기어왔어요.",
+       "emotion": "smart",
+       "direction": "[warm storytelling]",
+       "clip": "voice/nar_498b7e0f89.mp3",
+       "dur": 3.68,
+       "lead": 0.125,
+       "tail": 0.299,
+       "env": "00002678998998469999988898733455444443321000000000000225664576405766303355887778853110015433333322211000000000"
+      },
+      {
+       "who": "jara",
+       "text": "나도 팥죽 한 그릇 주면 도와줄게!",
+       "emotion": "happy:1.3",
+       "direction": "[cheerful, childlike]",
+       "clip": "voice/jara_09a425076e.mp3",
+       "dur": 1.866,
+       "lead": 0.038,
+       "tail": 0.071,
+       "env": "03320730356003640344464978203279996115775246200256520000"
+      },
+      {
+       "who": "nar",
+       "text": "자라는 팥죽을 얻어먹고 물독 속에 퐁당 숨었어요.",
+       "emotion": "smart",
+       "direction": "[warm storytelling]",
+       "clip": "voice/nar_db35a90620.mp3",
+       "dur": 4.64,
+       "lead": 0.07,
+       "tail": 0.25,
+       "env": "0033567758989999513760023762988966528778641000146777643310000458963018812111562367674000001121144576387533232216998422114543333322100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R05_three",
+   "card": "쇠똥, 송곳, 절구",
+   "set": "B1",
+   "enter": [
+    "granny:cry",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R05_three:1",
+     "text": "알밤과 자라가 숨은 부엌으로 또 친구들이 왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "알밤과 자라가 숨은 부엌으로 또 친구들이 왔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_485dadd465.mp3",
+       "dur": 4.16,
+       "lead": 0.044,
+       "tail": 0.291,
+       "env": "0357898479977765998323345456522687763221112225998799711158877213636666532100177602763466297185566543111113332233211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_three:2",
+     "text": "철퍼덕! 쇠똥이 왔어요. \"팥죽 한 그릇 주면 나도 도울게!\" 쇠똥은 팥죽을 얻어먹고 부엌 바닥에 납작 엎드려 숨었어요.",
+     "before": [
+      "fx:jingle",
+      "friend:ddong:enter",
+      "cam:friend:ddong",
+      "granny:offer"
+     ],
+     "after": [
+      "granny:cry"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "철퍼덕! 쇠똥이 왔어요.",
+       "emotion": "smart",
+       "direction": "[warm storytelling]",
+       "clip": "voice/nar_9d5d1ecfc1.mp3",
+       "dur": 2.8,
+       "lead": 0.086,
+       "tail": 0.293,
+       "env": "001434796012693497888776320000000000001232880019979998764110055544444444221000000000"
+      },
+      {
+       "who": "ddong",
+       "text": "팥죽 한 그릇 주면 나도 도울게!",
+       "emotion": "happy:1.3",
+       "direction": "[cheerful, childlike]",
+       "clip": "voice/ddong_5e1ebbe7ac.mp3",
+       "dur": 2.25,
+       "lead": 0.002,
+       "tail": 0.023,
+       "env": "0346001571235969859989101245534885645553237410457964472000467942000"
+      },
+      {
+       "who": "nar",
+       "text": "쇠똥은 팥죽을 얻어먹고 부엌 바닥에 납작 엎드려 숨었어요.",
+       "emotion": "smart",
+       "direction": "[warm storytelling]",
+       "clip": "voice/nar_27226cfa33.mp3",
+       "dur": 5.36,
+       "lead": 0.102,
+       "tail": 0.267,
+       "env": "0000003298000699989888889876531036660015682998996535869752000026877632100000011599820049734873178775214761000034863364100047254422331897543223443222222100000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_three:3",
+     "text": "콕콕! 송곳이 왔어요. \"팥죽 한 그릇 주면 도와줄게!\" 송곳은 팥죽을 얻어먹고 바닥 틈에 뾰족 숨었어요.",
+     "before": [
+      "cam:wide",
+      "fx:jingle",
+      "friend:songgot:enter",
+      "cam:friend:songgot",
+      "granny:offer"
+     ],
+     "after": [
+      "granny:cry"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "콕콕! 송곳이 왔어요.",
+       "emotion": "smart",
+       "direction": "[warm storytelling]",
+       "clip": "voice/nar_8220033b91.mp3",
+       "dur": 2.72,
+       "lead": 0.13,
+       "tail": 0.224,
+       "env": "000142920002459888521001000000000000013319998598663986531101555443445443211000000"
+      },
+      {
+       "who": "songgot",
+       "text": "팥죽 한 그릇 주면 도와줄게!",
+       "emotion": "happy:1.3",
+       "direction": "[cheerful, childlike]",
+       "clip": "voice/songgot_0d5172029c.mp3",
+       "dur": 2.14,
+       "lead": 0.05,
+       "tail": 0.103,
+       "env": "0179100271025782127958300012111689410013346940123210002565541000"
+      },
+      {
+       "who": "nar",
+       "text": "송곳은 팥죽을 얻어먹고 바닥 틈에 뾰족 숨었어요.",
+       "emotion": "smart",
+       "direction": "[warm storytelling]",
+       "clip": "voice/nar_606663f9be.mp3",
+       "dur": 4.8,
+       "lead": 0.093,
+       "tail": 0.288,
+       "env": "000000229999589733389989987542102668100246818989756267786420000258876310000015762673001327987750000125550259730232225996332225543333211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_three:4",
+     "text": "쿵더쿵! 절구가 왔어요. \"팥죽 한 그릇 주면 도와줄게!\" 절구는 팥죽을 얻어먹고 문 위로 올라가 숨었어요.",
+     "before": [
+      "cam:wide",
+      "fx:jingle",
+      "friend:jeolgu:enter",
+      "cam:friend:jeolgu",
+      "granny:offer"
+     ],
+     "after": [
+      "granny:cry"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "쿵더쿵! 절구가 왔어요.",
+       "emotion": "smart",
+       "direction": "[warm storytelling]",
+       "clip": "voice/nar_9cd3dc5291.mp3",
+       "dur": 2.96,
+       "lead": 0.094,
+       "tail": 0.276,
+       "env": "0000123389995983002339875442210000000000000043488874387399877521101554333344321100000000"
+      },
+      {
+       "who": "jeolgu",
+       "text": "팥죽 한 그릇 주면 도와줄게!",
+       "emotion": "happy:1.3",
+       "direction": "[cheerful, childlike]",
+       "clip": "voice/jeolgu_9da6e85c73.mp3",
+       "dur": 2.21,
+       "lead": 0.028,
+       "tail": 0.096,
+       "env": "018500027711249723437946620022445469744011454797228974001453210000"
+      },
+      {
+       "who": "nar",
+       "text": "절구는 팥죽을 얻어먹고 문 위로 올라가 숨었어요.",
+       "emotion": "smart",
+       "direction": "[warm storytelling]",
+       "clip": "voice/nar_5f597bfdf2.mp3",
+       "dur": 4.4,
+       "lead": 0.09,
+       "tail": 0.268,
+       "env": "000333688832578888886643210035730025772988965327676541000256786000000588898999998497676554554124552223416985222224432222221100000000"
+      }
+     ]
+    },
+    {
+     "id": "R05_three:5",
+     "text": "할멈은 친구들에게 팥죽을 듬뿍듬뿍 떠 주며 조금씩 힘이 났어요.",
+     "before": [
+      "cam:wide"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "할멈은 친구들에게 팥죽을 듬뿍듬뿍 떠 주며 조금씩 힘이 났어요.",
+       "emotion": "smart",
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_800d523632.mp3",
+       "dur": 5.6,
+       "lead": 0.066,
+       "tail": 0.138,
+       "env": "000379869996788888877533157589759518489722888730013650003352377510002149987100297000187720272002986232344457764200000132553456544553620112439999998641111233333332100000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R06_yard",
+   "card": "마당",
+   "set": "B2",
+   "enter": [
+    "granny:at:door",
+    "granny:cry",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R06_yard:1",
+     "text": "할멈은 부엌에서 마당 쪽 문가로 나갔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "할멈은 부엌에서 마당 쪽 문가로 나갔어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_8d53ea7182.mp3",
+       "dur": 3.76,
+       "lead": 0.06,
+       "tail": 0.292,
+       "env": "0012499799878977889855322101129999526853217788761256761787950286104456996106974665444235221112332332211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_yard:2",
+     "text": "똑똑똑! 마당에도 친구들이 찾아왔어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "똑똑똑! 마당에도 친구들이 찾아왔어요.",
+       "emotion": "smart",
+       "direction": "[playful, lively storytelling]",
+       "clip": "voice/nar_13baca04c9.mp3",
+       "dur": 3.68,
+       "lead": 0.114,
+       "tail": 0.142,
+       "env": "00039400293000799751000000000000000000468674598788973156667685302562774882693850322523876631111444333333210000"
+      }
+     ]
+    },
+    {
+     "id": "R06_yard:3",
+     "text": "펄럭펄럭~ 멍석이 왔어요. \"팥죽 한 그릇 주면 도와줄게!\" 멍석은 팥죽을 얻어먹고 마당에 돌돌 말려 숨었어요.",
+     "before": [
+      "fx:jingle",
+      "friend:myeongseok:enter",
+      "cam:friend:myeongseok",
+      "granny:offer"
+     ],
+     "after": [
+      "granny:cry"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "펄럭펄럭~ 멍석이 왔어요.",
+       "emotion": "smart",
+       "direction": "[warm storytelling]",
+       "clip": "voice/nar_2be57cbde9.mp3",
+       "dur": 3.2,
+       "lead": 0.054,
+       "tail": 0.263,
+       "env": "001236678889962001146667676555443321000000000000597889962798159898411004865555455443211000000000"
+      },
+      {
+       "who": "myeongseok",
+       "text": "팥죽 한 그릇 주면 도와줄게!",
+       "emotion": "happy:1.3",
+       "direction": "[cheerful, childlike]",
+       "clip": "voice/myeongseok_f35e66aa6d.mp3",
+       "dur": 2.0,
+       "lead": 0.05,
+       "tail": 0.078,
+       "env": "011630014302562215859401325997660267799223441000334556630000"
+      },
+      {
+       "who": "nar",
+       "text": "멍석은 팥죽을 얻어먹고 마당에 돌돌 말려 숨었어요.",
+       "emotion": "smart",
+       "direction": "[warm storytelling]",
+       "clip": "voice/nar_d289a6fc94.mp3",
+       "dur": 5.28,
+       "lead": 0.248,
+       "tail": 0.293,
+       "env": "00000003888899528852599888988654200356400147829989765178686520000268875310000004656326545556810111113556778468877984444433443323319986221115433323211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_yard:4",
+     "text": "성큼성큼! 지게가 왔어요. \"팥죽 한 그릇 주면 도와줄게!\" 지게는 팥죽을 얻어먹고 담벼락에 기대어 숨었어요.",
+     "before": [
+      "cam:wide",
+      "fx:jingle",
+      "friend:jige:enter",
+      "cam:friend:jige",
+      "granny:offer"
+     ],
+     "after": [
+      "granny:cry"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "성큼성큼! 지게가 왔어요.",
+       "emotion": "smart",
+       "direction": "[warm storytelling]",
+       "clip": "voice/nar_d6c4616e26.mp3",
+       "dur": 3.2,
+       "lead": 0.102,
+       "tail": 0.276,
+       "env": "000000135568961005778993379961156874432210000000000001555848971898774210026544444443221000000000"
+      },
+      {
+       "who": "jige",
+       "text": "팥죽 한 그릇 주면 도와줄게!",
+       "emotion": "happy:1.3",
+       "direction": "[cheerful, childlike]",
+       "clip": "voice/jige_d90b72b7cd.mp3",
+       "dur": 2.29,
+       "lead": 0.05,
+       "tail": 0.094,
+       "env": "00124100014200116601001534500011102650001223687500133200006999961000"
+      },
+      {
+       "who": "nar",
+       "text": "지게는 팥죽을 얻어먹고 담벼락에 기대어 숨었어요.",
+       "emotion": "smart",
+       "direction": "[warm storytelling]",
+       "clip": "voice/nar_9b39ac0e3f.mp3",
+       "dur": 4.4,
+       "lead": 0.087,
+       "tail": 0.264,
+       "env": "000365784798899999998654102566001448549899655187885410001377665320000256787129977962584033441454454322218975222214432233221100000000"
+      }
+     ]
+    },
+    {
+     "id": "R06_yard:5",
+     "text": "할멈은 눈물을 닦고 친구들에게 소곤소곤 속삭였어요.",
+     "before": [
+      "cam:wide",
+      "granny:cook"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "할멈은 눈물을 닦고 친구들에게 소곤소곤 속삭였어요.",
+       "emotion": "smart",
+       "direction": "[gentle, slow, bedtime storytelling]",
+       "clip": "voice/nar_ff3009e625.mp3",
+       "dur": 4.8,
+       "lead": 0.055,
+       "tail": 0.102,
+       "env": "001368889987997888997653335779999874786156410000226655443200000015638635523846530134444223111203667752212103344321110332541342332222223222110000"
+      }
+     ]
+    },
+    {
+     "id": "R06_yard:6",
+     "text": "\"얘들아, 도와줘!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "halmi",
+       "text": "얘들아, 도와줘!",
+       "emotion": "sad:1.5",
+       "direction": "[sad, trembling, pleading]",
+       "clip": "voice/halmi_9c541854d8.mp3",
+       "dur": 1.58,
+       "lead": 0.057,
+       "tail": 0.093,
+       "env": "01589840583799854200002367899995023566765420000"
+      }
+     ]
+    },
+    {
+     "id": "R06_yard:7",
+     "text": "\"호랑이가 오면 모두 힘을 모아 주렴.\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "halmi",
+       "text": "호랑이가 오면 모두 힘을 모아 주렴.",
+       "emotion": "whisper",
+       "direction": "[whispering, grateful, hopeful]",
+       "clip": "voice/halmi_5d75845372.mp3",
+       "dur": 3.22,
+       "lead": 0.0,
+       "tail": 0.0,
+       "env": "122446775556621466554333343432234333332211355590654345657998998865546986236345458999875544322210"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R07_night",
+   "card": "깜깜한 밤",
+   "set": "B1",
+   "enter": [
+    "daylight:night",
+    "friends:all:hidden",
+    "granny:at:cook",
+    "granny:cook",
+    "tiger:hide",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R07_night:1",
+     "text": "할멈은 다시 부엌으로 들어가 친구들과 호랑이를 기다렸어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "할멈은 다시 부엌으로 들어가 친구들과 호랑이를 기다렸어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_8f3bffb479.mp3",
+       "dur": 4.72,
+       "lead": 0.067,
+       "tail": 0.137,
+       "env": "001359969996888887774321036665764610113799830316567215365520678653000000004649982961677513998774122297787887523431352176354222112222221110000"
+      }
+     ]
+    },
+    {
+     "id": "R07_night:2",
+     "text": "깜깜한 밤이 되었어요. 어흥! 호랑이가 어슬렁어슬렁 찾아왔어요!",
+     "before": [
+      "fx:growl",
+      "tiger:at:door",
+      "pop:860,340,어흥!",
+      "granny:scared"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "깜깜한 밤이 되었어요. 어흥! 호랑이가 어슬렁어슬렁 찾아왔어요!",
+       "emotion": "tonedown:1.4",
+       "direction": "[whispers, ominous]",
+       "clip": "voice/nar_eb528785a4.mp3",
+       "dur": 6.24,
+       "lead": 0.056,
+       "tail": 0.29,
+       "env": "0066799404886877672455547872365432222223333333221000000000000006889753379865554310000000000000001177686677622777631001110666422359999999999987423355675641555648976532224533345421000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_night:3",
+     "text": "\"할멈, 약속대로 왔다. 팥죽을 먹고 나서 너를 잡아먹겠다!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "tiger",
+       "text": "할멈, 약속대로 왔다. 팥죽을 먹고 나서 너를 잡아먹겠다!",
+       "emotion": "angry:1.2",
+       "direction": "[growls, menacing, hungry]",
+       "clip": "voice/tiger_80cdea8fdc.mp3",
+       "dur": 5.12,
+       "lead": 0.062,
+       "tail": 0.29,
+       "env": "001478788764211000000000000005852218610497888863003975410000000000000000002781002576997788101988862399974300000375799897313658659859730861019622100000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_night:4",
+     "text": "\"호랑아, 팥죽 먹기 전에 아궁이 불 좀 봐주렴.\" 할멈의 말에 호랑이가 아궁이 앞에 쪼그려 앉았어요.",
+     "before": [],
+     "after": [
+      "tiger:walk:0",
+      "granny:at:corner",
+      "cam:station:0"
+     ],
+     "segs": [
+      {
+       "who": "halmi",
+       "text": "호랑아, 팥죽 먹기 전에 아궁이 불 좀 봐주렴.",
+       "emotion": "happy:0.9",
+       "direction": "[sweet, pretending to be kind]",
+       "clip": "voice/halmi_1f85964d2c.mp3",
+       "dur": 4.15,
+       "lead": 0.05,
+       "tail": 0.108,
+       "env": "0016875599843599999876652000010045561002434556410133126543698200000039888412655442102455541245332348852124425897556532221000"
+      },
+      {
+       "who": "nar",
+       "text": "할멈의 말에 호랑이가 아궁이 앞에 쪼그려 앉았어요.",
+       "emotion": "smart",
+       "direction": "[warm storytelling]",
+       "clip": "voice/nar_8099f6a445.mp3",
+       "dur": 3.873,
+       "lead": 0.115,
+       "tail": 0.204,
+       "env": "00001389899988999787772677777764331011188887687414987760356741358888772001620125731948976675443211223322232221000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_night:5",
+     "text": "할멈은 부엌 구석으로 살금살금 물러났어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "할멈은 부엌 구석으로 살금살금 물러났어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_2dd9436806.mp3",
+       "dur": 4.16,
+       "lead": 0.06,
+       "tail": 0.287,
+       "env": "0013778899979988889985422101125999610024313762155478642211233211014554345542212444124576533458888876642322123222221100000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_night:6",
+     "text": "알밤이 아궁이에서 톡! 튀어나와 호랑이 눈을 딱 때렸어요!",
+     "before": [
+      "friend:bam:strike",
+      "cut:bam"
+     ],
+     "after": [
+      "tiger:eyehurt",
+      "tiger:hop"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "알밤이 아궁이에서 톡! 튀어나와 호랑이 눈을 딱 때렸어요!",
+       "emotion": "happy:1.3",
+       "direction": "[cheerful]",
+       "clip": "voice/nar_bd46e77507.mp3",
+       "dur": 4.88,
+       "lead": 0.159,
+       "tail": 0.284,
+       "env": "00000578994598768789994454874245987786214830000469600000000000245787767644697763100000128969778977668787100000586510000058949521127532321000000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_night:7",
+     "text": "\"앗, 뜨거워! 눈이야!\" 호랑이가 눈을 씻으려고 물독에 얼굴을 쏙 넣었어요.",
+     "before": [],
+     "after": [
+      "tiger:walk:1",
+      "cam:station:1",
+      "tiger:dip"
+     ],
+     "segs": [
+      {
+       "who": "tiger",
+       "text": "앗, 뜨거워! 눈이야!",
+       "emotion": "toneup:1.2",
+       "direction": "=[sharp yelp of pain] 앗, 뜨거워! ... [panicked, high-pitched cry] 눈이야!",
+       "clip": "voice/tiger_9e6547f8d5_t1.mp3",
+       "dur": 2.39,
+       "lead": 0.043,
+       "tail": 0.236,
+       "env": "00013687730000066397887666311000000000011032378858898999976532100000000"
+      },
+      {
+       "who": "nar",
+       "text": "호랑이가 눈을 씻으려고 물독에 얼굴을 쏙 넣었어요.",
+       "emotion": "smart",
+       "direction": "[warm storytelling]",
+       "clip": "voice/nar_241f915035.mp3",
+       "dur": 4.459,
+       "lead": 0.205,
+       "tail": 0.196,
+       "env": "0000000119799889863288777776444578998886554521152377411367886321124797300564379853457621534532110143696198876566421124332233321000000"
+      }
+     ]
+    },
+    {
+     "id": "R07_night:8",
+     "text": "물독 속 자라가 호랑이 입을 앙! 물었어요!",
+     "before": [
+      "friend:jara:strike",
+      "cut:jara"
+     ],
+     "after": [
+      "tiger:shiver"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "물독 속 자라가 호랑이 입을 앙! 물었어요!",
+       "emotion": "happy:1.3",
+       "direction": "[cheerful]",
+       "clip": "voice/nar_47f141b75e.mp3",
+       "dur": 4.08,
+       "lead": 0.115,
+       "tail": 0.253,
+       "env": "00025688620793111850036774775128987742100122896996778866743489630000079978867532210000004666799810003997665565311100000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R08_kitchen",
+   "card": "부엌 소동",
+   "set": "B1",
+   "enter": [
+    "daylight:night",
+    "friends:all:hidden",
+    "granny:at:corner",
+    "granny:scared",
+    "tiger:at:1",
+    "cam:station:1"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R08_kitchen:1",
+     "text": "물독에 입을 넣었던 호랑이가 부엌에서 몸을 부르르 떨었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "물독에 입을 넣었던 호랑이가 부엌에서 몸을 부르르 떨었어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_d1fb3e83a5.mp3",
+       "dur": 4.72,
+       "lead": 0.061,
+       "tail": 0.122,
+       "env": "015799986199747997588965999999998400297862125657666543137876321000000111799710456436965675677874200032366974786544100998685343344322333110000"
+      }
+     ]
+    },
+    {
+     "id": "R08_kitchen:2",
+     "text": "\"아야야!\" 호랑이가 깜짝 놀라 뒷걸음질을 쳤어요.",
+     "before": [],
+     "after": [
+      "tiger:walk:2",
+      "cam:station:2"
+     ],
+     "segs": [
+      {
+       "who": "tiger",
+       "text": "아야야!",
+       "emotion": "sad:1.2",
+       "direction": "[pained, yelping]",
+       "clip": "voice/tiger_4f5b1a7d1f_t1.mp3",
+       "dur": 1.19,
+       "lead": 0.125,
+       "tail": 0.229,
+       "env": "00013469887899788998866741100000000"
+      },
+      {
+       "who": "nar",
+       "text": "호랑이가 깜짝 놀라 뒷걸음질을 쳤어요.",
+       "emotion": "smart",
+       "direction": "[warm storytelling]",
+       "clip": "voice/nar_d724e22d3e.mp3",
+       "dur": 3.294,
+       "lead": 0.096,
+       "tail": 0.201,
+       "env": "00000166887677632877640000555471000497579976667765421156610089968974555743412321144333333321000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_kitchen:3",
+     "text": "호랑이가 쇠똥을 밟고 쭈르륵~ 미끄러졌어요!",
+     "before": [
+      "fx:slide",
+      "tiger:walk:3",
+      "tiger:pose:fallen",
+      "fx:thud",
+      "shake",
+      "cut:ddong"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "호랑이가 쇠똥을 밟고 쭈르륵~ 미끄러졌어요!",
+       "emotion": "happy:1.3",
+       "direction": "[cheerful]",
+       "clip": "voice/nar_99cec42239.mp3",
+       "dur": 4.56,
+       "lead": 0.146,
+       "tail": 0.287,
+       "env": "0000008979988997329988988731123940008889997256542000027896310000005435555455555555550000000001479500479898278333258887667665321100000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_kitchen:4",
+     "text": "미끌! 호랑이가 꽈당 넘어졌어요.",
+     "before": [],
+     "after": [
+      "cam:station:3"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "미끌! 호랑이가 꽈당 넘어졌어요.",
+       "emotion": "happy:1.2",
+       "direction": "[cheerful]",
+       "clip": "voice/nar_381c75849c.mp3",
+       "dur": 3.402,
+       "lead": 0.232,
+       "tail": 0.156,
+       "env": "000000035862000069998987742321000000000000198898898625877840017567294798866876355321246434333211100000"
+      }
+     ]
+    },
+    {
+     "id": "R08_kitchen:5",
+     "text": "송곳이 호랑이 엉덩이를 콕! 찔렀어요!",
+     "before": [
+      "friend:songgot:strike",
+      "pop:495,440,콕!",
+      "cut:songgot"
+     ],
+     "after": [
+      "tiger:pose:none",
+      "tiger:hop:100"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "송곳이 호랑이 엉덩이를 콕! 찔렀어요!",
+       "emotion": "happy:1.3",
+       "direction": "[cheerful]",
+       "clip": "voice/nar_035133c47d.mp3",
+       "dur": 3.68,
+       "lead": 0.151,
+       "tail": 0.295,
+       "env": "00000131888839866655678877431114978886789974575676777579951000006888200000000002479999311008754334332000000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_kitchen:6",
+     "text": "\"엉엉, 아파!\" 호랑이가 문 쪽으로 도망가요.",
+     "before": [],
+     "after": [
+      "tiger:walk:4",
+      "cam:station:4"
+     ],
+     "segs": [
+      {
+       "who": "tiger",
+       "text": "엉엉, 아파!",
+       "emotion": "sad:1.2",
+       "direction": "[crying, sobbing, whimpering]",
+       "clip": "voice/tiger_84d9d66be7.mp3",
+       "dur": 4.0,
+       "lead": 0.053,
+       "tail": 0.28,
+       "env": "000011111100000000134554400012343316200000001456641006648688555559987776466422111107888971000021899987699866442000000000"
+      },
+      {
+       "who": "nar",
+       "text": "호랑이가 문 쪽으로 도망가요.",
+       "emotion": "smart",
+       "direction": "[warm storytelling]",
+       "clip": "voice/nar_edb010ce66.mp3",
+       "dur": 2.382,
+       "lead": 0.132,
+       "tail": 0.167,
+       "env": "00000149899879973288678883336898403896286661215897777566433332332100000"
+      }
+     ]
+    },
+    {
+     "id": "R08_kitchen:7",
+     "text": "절구가 문 위에서 쿵! 호랑이 머리 위로 떨어졌어요!",
+     "before": [
+      "friend:jeolgu:strike",
+      "fx:bonk",
+      "shake",
+      "cut:jeolgu"
+     ],
+     "after": [
+      "tiger:dizzy"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "절구가 문 위에서 쿵! 호랑이 머리 위로 떨어졌어요!",
+       "emotion": "happy:1.3",
+       "direction": "[cheerful]",
+       "clip": "voice/nar_b0e79f489d.mp3",
+       "dur": 4.48,
+       "lead": 0.119,
+       "tail": 0.252,
+       "env": "00003267963246339988885334778999888951284000005659994321100000000000000119968658785967759986993564008887971763232566656655532100000000"
+      }
+     ]
+    },
+    {
+     "id": "R08_kitchen:8",
+     "text": "호랑이는 눈앞이 빙글빙글 돌아 비틀비틀 걸었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "호랑이는 눈앞이 빙글빙글 돌아 비틀비틀 걸었어요.",
+       "emotion": "smart",
+       "direction": "[playful, lively storytelling]",
+       "clip": "voice/nar_aeb41f1483.mp3",
+       "dur": 4.8,
+       "lead": 0.09,
+       "tail": 0.289,
+       "env": "000019888988888999987853321146789887101366002316888866999998157776387621333456654100000033620012499991463001236542432544322211333222210000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R09_sea",
+   "card": "마당과 바다",
+   "set": "B2",
+   "enter": [
+    "friends:all:hidden",
+    "granny:hide",
+    "tiger:hide",
+    "cam:wide"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R09_sea:1",
+     "text": "쿵! 절구에 맞은 호랑이가 마당으로 도망쳐 쭉 뻗어 버렸어요.",
+     "before": [
+      "tiger:at:door",
+      "tiger:walk:5",
+      "cam:station:5"
+     ],
+     "after": [
+      "tiger:dizzy:off",
+      "tiger:pose:flat",
+      "fx:thud"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "쿵! 절구에 맞은 호랑이가 마당으로 도망쳐 쭉 뻗어 버렸어요.",
+       "emotion": "happy:1.2",
+       "direction": "[cheerful]",
+       "clip": "voice/nar_5ab8685da0.mp3",
+       "dur": 5.175,
+       "lead": 0.121,
+       "tail": 0.205,
+       "env": "00015699895432100000000000000033478864359997898426784367576566511896652211137685597777567415578644123165000001324577630003969199439645322213322222211000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_sea:2",
+     "text": "멍석이 호랑이를 돌돌돌 말아 버렸어요!",
+     "before": [
+      "fx:roll",
+      "pop:560,400,돌돌돌!",
+      "cut:myeongseok"
+     ],
+     "after": [
+      "friend:myeongseok:roll",
+      "tiger:rolled"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "멍석이 호랑이를 돌돌돌 말아 버렸어요!",
+       "emotion": "happy:1.3",
+       "direction": "[cheerful]",
+       "clip": "voice/nar_185825cf07.mp3",
+       "dur": 3.92,
+       "lead": 0.256,
+       "tail": 0.241,
+       "env": "000000015878887249842366898522269879857872689862002115778997199988726889973675775994599686221087666677665521100000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_sea:3",
+     "text": "돌돌돌! 호랑이가 멍석에 꽁꽁 말렸어요.",
+     "before": [],
+     "after": [
+      "cam:station:6"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "돌돌돌! 호랑이가 멍석에 꽁꽁 말렸어요.",
+       "emotion": "happy:1.2",
+       "direction": "[cheerful]",
+       "clip": "voice/nar_e9fa11a313.mp3",
+       "dur": 4.461,
+       "lead": 0.089,
+       "tail": 0.207,
+       "env": "0002888982999961799889996633210000000000000000088688778742498888773355556632343157600001464344640003967776444535421013433222221000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_sea:4",
+     "text": "\"으악, 답답해! 꺼내 줘!\"",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "tiger",
+       "text": "으악, 답답해! 꺼내 줘!",
+       "emotion": "sad:1.2",
+       "direction": "[muffled, panicked]",
+       "clip": "voice/tiger_3ac70b995f.mp3",
+       "dur": 2.64,
+       "lead": 0.092,
+       "tail": 0.283,
+       "env": "0000999877640210122120025910077211899642100011110067975872499777984431000000000"
+      }
+     ]
+    },
+    {
+     "id": "R09_sea:5",
+     "text": "지게가 호랑이를 번쩍 지고 가서 바다에 풍덩! 던져 버렸어요!",
+     "before": [
+      "friend:jige:carry",
+      "cam:880,440,1.4"
+     ],
+     "after": [
+      "tiger:splash",
+      "cut:jige"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "지게가 호랑이를 번쩍 지고 가서 바다에 풍덩! 던져 버렸어요!",
+       "emotion": "toneup:1.4",
+       "direction": "[excited, dramatic]",
+       "clip": "voice/nar_5a4b3efd5c.mp3",
+       "dur": 5.36,
+       "lead": 0.053,
+       "tail": 0.105,
+       "env": "0035656359941798885311119968877874785000135899100016830002555288154322188631000000014651545898000003539999788433331000000000002378995993596653322364444553211000"
+      }
+     ]
+    },
+    {
+     "id": "R09_sea:6",
+     "text": "호랑이는 허우적허우적 헤엄쳐 멀리멀리 달아났어요. 다시는 할멈 집에 오지 않았답니다.",
+     "before": [],
+     "after": [
+      "cam:wide"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "호랑이는 허우적허우적 헤엄쳐 멀리멀리 달아났어요. 다시는 할멈 집에 오지 않았답니다.",
+       "emotion": "smart",
+       "direction": "[gentle, slow, bedtime storytelling]",
+       "clip": "voice/nar_9300401ed5.mp3",
+       "dur": 7.68,
+       "lead": 0.089,
+       "tail": 0.3,
+       "env": "00005868877777787887643221212457888942575454320521387542398400000000024998665134489611226544456579999999866754431355567676321112222222110000000000000000002466655666999979852236978995862443387544424443345640047566531122211000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R10_feast",
+   "card": "팥죽 잔치",
+   "set": "B2",
+   "enter": [
+    "tiger:hide",
+    "rolled:hide",
+    "granny:at:door",
+    "granny:happy",
+    "friends:all:party",
+    "cam:600,430,1.4"
+   ],
+   "staged": true,
+   "lines": [
+    {
+     "id": "R10_feast:1",
+     "text": "호랑이가 떠나자 친구들이 마당으로 모였어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "호랑이가 떠나자 친구들이 마당으로 모였어요.",
+       "emotion": null,
+       "direction": "[calm, warm storytelling]",
+       "clip": "voice/nar_003f172ae3.mp3",
+       "dur": 3.6,
+       "lead": 0.095,
+       "tail": 0.301,
+       "env": "000029899989984399104967877513688863332100047589828724746777435655418887884784544454332213333322211000000000"
+      }
+     ]
+    },
+    {
+     "id": "R10_feast:2",
+     "text": "만세! 호랑이를 물리쳤어요! 할멈은 친구들과 맛있는 팥죽을 나누어 먹었답니다.",
+     "before": [
+      "fx:win",
+      "confetti",
+      "granny:walk:560"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "만세! 호랑이를 물리쳤어요! 할멈은 친구들과 맛있는 팥죽을 나누어 먹었답니다.",
+       "emotion": "happy:1.4",
+       "direction": "[cheerful]",
+       "clip": "voice/nar_39e47fe668.mp3",
+       "dur": 6.72,
+       "lead": 0.133,
+       "tail": 0.153,
+       "env": "000037866672199999864442000011101398697568779723599685036620009877778987542100000000000000248878876677786754212454664751655427877731133444454577765411224000236327663254546677757751630043222211235520000"
+      }
+     ]
+    },
+    {
+     "id": "R10_feast:3",
+     "text": "할멈은 마당으로 총총 나와 친구들을 꼬옥 안아 주었어요.",
+     "before": [],
+     "after": [],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "할멈은 마당으로 총총 나와 친구들을 꼬옥 안아 주었어요.",
+       "emotion": "happy",
+       "direction": "[warm, happy, relieved]",
+       "clip": "voice/nar_d042f7f408.mp3",
+       "dur": 4.96,
+       "lead": 0.06,
+       "tail": 0.132,
+       "env": "0013899799988988887997643224878359779867751032135541004259987864566997541000000375994464255476300002366777799400200467568862436534311233333322110000"
+      }
+     ]
+    },
+    {
+     "id": "R10_feast:4",
+     "text": "\"고맙다, 얘들아. 너희 덕분에 살았구나.\"",
+     "before": [
+      "granny:hop"
+     ],
+     "after": [],
+     "segs": [
+      {
+       "who": "halmi",
+       "text": "고맙다, 얘들아. 너희 덕분에 살았구나.",
+       "emotion": "happy:1.3",
+       "direction": "[joyful, tearful, grateful]",
+       "clip": "voice/halmi_a2104e85a4.mp3",
+       "dur": 3.83,
+       "lead": 0.004,
+       "tail": 0.0,
+       "env": "004864467761000999544588512557887766655554321001112203599988675198410024478412557589710002435897665665555544310001"
+      }
+     ]
+    },
+    {
+     "id": "R10_feast:5",
+     "text": "알밤도, 자라도, 쇠똥도, 송곳도, 절구도, 멍석도, 지게도 모두 후루룩 배불리 먹었지요.",
+     "before": [
+      "friends:all:hop"
+     ],
+     "after": [
+      "fx:finale",
+      "cam:wide"
+     ],
+     "segs": [
+      {
+       "who": "nar",
+       "text": "알밤도, 자라도, 쇠똥도, 송곳도, 절구도, 멍석도, 지게도 모두 후루룩 배불리 먹었지요.",
+       "emotion": "happy",
+       "direction": "[warm, happy, relieved]",
+       "clip": "voice/nar_9b1a94fddf.mp3",
+       "dur": 9.52,
+       "lead": 0.051,
+       "tail": 0.162,
+       "env": "026767784399668884488888876431003255453555411477686751000000011394000179787753577888885420010117999539610000045321000000000422567773124310488888740000039998997328600000066532000000000156795389932478975743477799922686310000000123368434543000000000224776589996968546165200353543333210000"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vo": {},
+ "cut": {
+  "scenes": [],
+  "lines": []
+ }
+}

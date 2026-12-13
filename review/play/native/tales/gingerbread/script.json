@@ -1501,7 +1501,8 @@
       "go:S11-6"
      ],
      "after": [
-      "tail:11"
+      "tail:11",
+      "finale"
      ],
      "segs": [
       {
