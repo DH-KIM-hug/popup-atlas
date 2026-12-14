@@ -1,9 +1,9 @@
 // Each role is cast from its own v3w sheet. Two foxes can have different skeletons.
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {paperKit} from '../../cast/paper.js'
-import {group,disk,patch,trim,oval,soft,petal,inks,ink,wood,rose,red,ivory,gold,shade,sides,sin,cos,has} from './paper.js?v=tales1'
-import {expression} from './people.js?v=tales1'
-import {pigment} from './markings.js?v=tales1'
+import {V,group,disk,patch,trim,oval,soft,petal,inks,ink,wood,rose,red,ivory,gold,shade,sides,sin,cos,has} from './paper.js?v=tales2'
+import {expression} from './people.js?v=tales2'
+import {pigment} from './markings.js?v=tales2'
 export const upright=new Set([
   'goldilocks.dad','goldilocks.mom','goldilocks.baby',
   'witch_candy.bear','witch_candy.fox','witch_candy.rabbit','witch_candy.cat',
@@ -14,9 +14,9 @@ export const upright=new Set([
 export function playerAnimal(H,spec){
   const {id,kind:k,name,size}=spec
   const party=id==='witch_candy',bear=k==='bear',pig=k==='pig',goat=k==='goat',tiger=k==='tiger',bunny=k==='rabbit',fox=k==='fox',mouse=k==='mouse'
-  const c=party&&bear?'#ba7942':fox?'#f78329':pig?'#fca49e':pigment(spec)
+  const c=tiger?'#f68c28':party&&bear?'#ba7942':fox?'#f78329':pig?'#fca49e':pigment(spec)
   const cat=k==='cat'
-  const toe=party&&bunny?red:pig?'#a74555':goat||fox||party&&bear?'#492932':c
+  const toe=tiger?'#ffe0ac':party&&bunny?red:pig?'#a74555':goat||fox||party&&bear?'#492932':c
   const apron=name==='mom'||has(name,'pigb pigc')
   const cloth=pig?(name==='pigb'?'#418cc2':red):goat?'#ac2933':'#ef7831'
   const rig=paperBody(H.scene,name,size,{hip:.41,stance:.172,ankle:.093,thigh:.166,shin:.157,shoulder:.346,shoulderY:1.01,shoulderZ:.07,upper:.257,fore:.23,step:.253,swing:.196,footRoll:.39})
@@ -47,7 +47,7 @@ export function playerAnimal(H,spec){
       })
       for(const d of sides)trim(body,.234*d,.962,.237,.093,.289,ivory,-.16*d)
     }
-  }else if(!pig)disk(body,0,.661,.303,.279,.323,bear?cream:ivory)
+  }else if(!pig&&!tiger)disk(body,0,.661,.303,.279,.323,bear?cream:ivory)
   for(const {arm,leg,hand,foot,s} of limbs){
     for(const chain of [arm,leg]){
       const w=chain===arm?.11:.128
@@ -56,7 +56,12 @@ export function playerAnimal(H,spec){
         disk(p,0,0,.039,w,w,c)
       }
     }
-    const tip=fox||goat?toe:c
+    const tip=fox||goat||tiger?toe:c
+    if(tiger){
+      for(const p of [arm.base,arm.joint,leg.base]){
+        patch(p,0,0,.113,[[-.103,-.021],[.122,-.109],[-.068,-.102]],'#512e21')
+      }
+    }
     disk(hand,0,0,.045,.116,.136,tip,(o,a,r,l)=>{
       for(const d of sides)l(shade(tip,.52),.011,[.033*d,-.051],[.042*d,-.107])
     })
@@ -66,6 +71,10 @@ export function playerAnimal(H,spec){
     if(pig)disk(hand,0,-.064,.093,.103,.073,toe,(o,a,r,l)=>l('#712331',.014,[0,-.079],[0,-.035]))
     const ear=group(h,s*.357,.263,pig?.131:-.035);ears.push(ear)
     const ew=mouse?.236:bunny?.121:.162,eh=bunny?.365:goat?.246:.164
+    if(tiger){
+      disk(ear,0,.105,.012,.144,.154,'#573021',o=>o('#ffe0ae',0,.006,.079,.09))
+      continue
+    }
     if(goat){
       ear.position.set(s*.344,.184,.061)
       ear.scale.x=s
@@ -97,7 +106,8 @@ export function playerAnimal(H,spec){
     disk(h,0,-.097,.294,.147,.092,'#e76873')
     for(const s of sides)disk(h,s*.051,-.09,.32,.024,.036,'#9f3949')
   }else{
-    disk(h,0,-.136,.265,.19,.144,bear?'#ffe2bc':ivory)
+    if(tiger)patch(h,0,-.147,.26,soft([[-.482,.069],[-.364,.141],[-.143,.103],[0,.181],[.154,.092],[.395,.13],[.482,.063],[.313,-.191],[0,-.269],[-.312,-.178]],2),'#ffdfa1')
+    else disk(h,0,-.136,.265,.19,.144,bear?'#ffe2bc':ivory)
     if(fox)for(const s of sides)disk(h,s*.224,-.163,.253,.222,.108,ivory).rotation.z=s*.184
     disk(h,0,-.079,.308,bear?.075:.053,bear?.053:.04,mouse||bunny?rose:ink)
   }
@@ -158,12 +168,38 @@ export function playerAnimal(H,spec){
   }
   if(fox||tiger||k==='squirrel'||mouse){
     const w=mouse?.036:tiger?.092:.221
-    patch(tail,0,0,0,soft([[-.083,0],[-.552,-.23-w],[-.879,-.07-w],[-1.045,.64],[-.71,.304+w],[-.492,.031+w],[.053,.168]],2),c,(o,a,r,l)=>{
+    patch(tail,0,0,0,soft(tiger?[[-.062,.031],[-.697,-.267],[-1.124,-.088],[-1.137,.621],[-.953,.652],[-.898,.443],[-.929,.086],[-.583,-.056],[-.084,.184]]:[[-.083,0],[-.552,-.23-w],[-.879,-.07-w],[-1.045,.64],[-.71,.304+w],[-.492,.031+w],[.053,.168]],2),c,(o,a,r,l)=>{
       if(fox)r(ivory,-1.13,.328,.58,.381)
-      if(tiger)for(let j=0;j<4;j++)l(ink,.059,[-.883,j*.169-.118],[-1.13,j*.169-.07])
+      if(tiger){r(ink,-1.24,.489,.44,.25);for(let j=0;j<4;j++)l(ink,.076,[-.818,j*.163-.146],[-1.193,j*.163-.09])}
     })
   }
-  if(tiger)for(const s of sides)for(let j=0;j<3;j++)trim(h,s*(.409-.044*j),.201-j*.079,.261,.15,.034,ink,s*.413)
+  const disguise=tiger?group(body):null
+  if(tiger){
+    const band='#542d24'
+    for(const s of sides){
+      const side=group(h)
+      side.scale.x=s
+      for(let j=0;j<3;j++)patch(side,.467,.244-j*.084,.268,[[-.034,.042],[-.138,-.044],[.013,-.013]],band)
+      for(let j=0;j<2;j++)patch(side,0,.387-.075*j,.267,[[-.019,.002],[.115,.014],[.185,-.062],[.053,-.025]],band)
+      for(let j=0;j<3;j++)patch(body,.396*s,.53+.158*j,.219,[[.013*s,.079],[-.165*s,.031],[0,-.014]],band)
+    }
+    patch(h,0,.357,.272,[[-.053,.056],[.052,.059],[.019,-.148],[-.017,-.161]],band)
+    const bump=group(h,.058,.414,.081)
+    disk(bump,0,0,0,.129,.129,'#db5a4c',o=>o('#ffae87',-.043,.065,.051,.026,.422))
+    h.userData.bump=bump
+    const belly=group(body,0,.654,.301)
+    wrap(belly,'rounded breast','#ffe1a2',[[-.351,.118,.068],[-.273,.231,.114],[-.037,.316,.176],[.179,.281,.128],[.309,.176,.069],[.358,.089,.041]])
+    body.userData.full=belly
+    wrap(disguise,'sm charcoal skirt','#51434b',[[.213,.555,.421],[.487,.491,.394],[.804,.403,.347]])
+    wrap(disguise,'sm jacket','#f89493',[[.772,.455,.371],[1.071,.322,.284],[1.218,.179,.183]])
+    for(const d of sides){
+      trim(disguise,d*.129,1.003,.346,.073,.377,ivory,-.664*d)
+      const l=limbs[d<0?0:1]
+      l.sleeve=wrap(l.arm.base,'sm sleeve','#ec878b',[[-.306,.161,.148],[.055,.129,.134]])
+    }
+    trim(disguise,.067,.661,.438,.084,.426,'#ae394a',.197)
+    trim(disguise,.094,.837,.421,.292,.083,'#ae394a',.154)
+  }
   function pose(t,o){
     const {walk}=o
     const hands=sides.map(s=>[s*(o.pull?.135:.481),.968+.122*o.surprise,o.pull?.553:.454])
@@ -173,8 +209,26 @@ export function playerAnimal(H,spec){
     const crouch=o.haunch||0,crawl=o.crawl||0
     const {sway,turn}=rig.pose({x:o.x,y:o.y,z:o.z,yaw:o.yaw,lean:o.lean+1.742*crawl,down:o.down+.234*crouch,roll:o.tilt||0,dist:walk.d/size,distance:walk.total/size,heading:walk.dir,
       hands:o.hands||hands,weights:o.weights||weights,worldHands:o.worldHands,twist:o.twist||0})
-    for(const l of limbs)l.leg.base.visible=!o.hideFeet
-    h.rotation.set(-.078+o.nod-1.139*crawl+.06*o.level,-.41*sin(turn)+.189*o.look+(o.focus||0),.061*sway+.031*sin(t*2+o.phase)+.095*o.sad,'YXZ')
+    for(const l of limbs){
+      l.leg.base.visible=!o.hideFeet
+      if(l.sleeve)l.sleeve.visible=!!o.disguise
+      if(o.seat||o.climb){
+        const lift=o.climb?.5+.5*l.s*sin(o.climb):.4
+        const dest=V(l.s*(o.seat?.331:.154),.115+.244*lift,.221+.064*lift)
+        l.legError=l.leg.aim(l.support.clone().lerp(dest,o.seat||o.tuck||1),0)
+        l.leg.end.rotation.x=-(o.seat||.19)*.761
+      }
+    }
+    if(disguise){
+      disguise.visible=!!o.disguise
+      h.userData.bump.scale.setScalar(o.bump||0)
+      h.userData.bump.position.set(.115,.459,.228)
+      const full=o.belly||0
+      body.userData.full.scale.set(1+.287*full,1+.067*full,1+.597*full)
+      body.userData.full.visible=!o.disguise
+      body.userData.full.position.z=.196+.074*full
+    }
+    h.rotation.set(-.078+o.nod-1.139*crawl+.06*o.level,-(tiger?.116:.41)*sin(turn)+.189*o.look+(o.focus||0),.061*sway+.031*sin(t*2+o.phase)+.095*o.sad,'YXZ')
     tail.rotation.z=.159*sin(3*t+o.phase)+.143*sway+.237*crouch
     ears.forEach((e,i)=>e.rotation.z=sides[i]*((goat?-.035:bunny?-.219:-.357)-.134*o.sad+.072*sin(t*3.2+o.phase+i)+.137*sway))
     face(t,o)

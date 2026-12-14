@@ -1,9 +1,9 @@
 // A play is evaluated from the audio clock, including during a reverse seek.
 // A director blocks the actors first. Only then can the props follow the actual
 // pins in the hands or the mouth. All positions below are in the book's units.
-import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=tales1'
-import {makeActor} from './animals.js?v=tales1'
-import {prop} from './props.js?v=tales1'
+import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=tales2'
+import {makeActor} from './animals.js?v=tales2'
+import {prop} from './props.js?v=tales2'
 export const floor=.078
 export const clamp=u=>Math.max(0,Math.min(1,u))
 export const pulse=(t,a,b,r=.32)=>ease(t,a-r,a)*(1-ease(t,b,b+r))
@@ -150,6 +150,12 @@ export function stage(H,b,actors,props){
         o.tilt+=.033*sin(now*3.1+o.phase)
       }
       obj.pose(now,o)
+      // Reflections and portraits keep the actor's own face and expression.
+      if(!!o.portrait!==!!obj.cameo){
+        obj.cameo=!!o.portrait
+        obj.root.traverse(n=>{if(n.isMesh)n.layers.set(obj.cameo?2:0)})
+        obj.head.traverse(n=>{if(n.isMesh)n.layers.set(0)})
+      }
       obj.root.visible=!o.absent
     }
     for(const callback of queue)callback()

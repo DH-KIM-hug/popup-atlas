@@ -46,8 +46,8 @@ export const shots={
  ],
  "ant_grasshopper": [
   "개미와 베짱이",
-  4,
-  "소나기"
+  9,
+  "겨울 음악회"
  ],
  "bremen": [
   "브레멘 음악대",

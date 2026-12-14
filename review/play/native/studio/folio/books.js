@@ -14,7 +14,7 @@ function book(id,inks,company,pages){
     return {place,players,prop,act}
   })}
 }
-book('ant_grasshopper','fern gold brick','ant.ant.wood ants.ant.wood.82 baby.ant.brick.57 hop.hopper.fern',`
+book('ant_grasshopper','fern gold brick','ant.ant.wood ants.ant.wood.82 baby.ant.brick.58 hop.hopper.fern helper.ant.wood.87 pal.ant.wood.80',`
 grass/ad/wheat/play grass/abd/grain/carry grass/bd/fiddle/play rain/ad/leaf/shelter amber/ab/grain/carry snow/ad/leaf/shiver den/acd/door/knock den/abcd/grain/feast den/abcd/fiddle/play blossom/ad/fiddle/dance`)
 book('beauty_beast','pine rose honey','beast.beast.cocoa.119 belle.apron.fern.93.wood father.elder.moss prince.prince.navy sisa.dress.plum.91 sisb.dress.lime.92',`
 cottage/cbef/box house/bcef/rose/give blizzard/c/lantern/walk roses/ca/rose/pick hearth/bc/rose/give castle/ba/door/enter hall/ba/meal/feast royal/ba/mirror/show house/bcef/ring/show roses/ba/spring/sleep castle/bad/rose/change`)

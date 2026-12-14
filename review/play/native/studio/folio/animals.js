@@ -1,14 +1,16 @@
-import {wolf} from './wolf.js?v=tales1'
-import {playerAnimal,upright} from './roles.js?v=tales1'
-import {pigment,markings} from './markings.js?v=tales1'
+import {insect} from './insects.js?v=tales2'
+import {wolf} from './wolf.js?v=tales2'
+import {playerAnimal,upright} from './roles.js?v=tales2'
+import {pigment,markings} from './markings.js?v=tales2'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
-import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales1'
-import {expression,person} from './people.js?v=tales1'
+import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales2'
+import {expression,person} from './people.js?v=tales2'
 
 export function makeActor(H,spec){
   const {id,name,kind:k,color,size,hair}=spec
   if(has(k,'apron elder prince dress bandit cap scholar fairy lady royal elf cobbler king witch noble hanbok girl boy mer santa soldier braid dwarf coat kid'))return person(H,spec)
+  if(id==='ant_grasshopper')return insect(H,spec)
   if(k==='wolf')return wolf(H,spec)
   if(upright.has(id+'.'+name))return playerAnimal(H,spec)
   const c=pigment(spec),accent=inks[hair]||shade(c),pale=k==='wolf'?inks.oat:ivory
