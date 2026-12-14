@@ -1,6 +1,6 @@
 // Blocking that depends on a particular line in the recorded Korean text.
 // Dates and seconds never travel from one book to another.
-import {mix,sin,cos,pi,has} from './paper.js'
+import {mix,sin,cos,pi,has} from './paper.js?v=fold2'
 export function playPart(c){
   const {id,page,i,n,name,o,step,during,fit,move,t,at,until,scene,g,actor}=c
   const first=i===0,last=i===n-1
@@ -204,6 +204,10 @@ export function playPart(c){
       }
       break
     case 'sunmoon':
+      if(page===8){
+        if(last){o.absent=t<at(5);move(-3.366,-1.862,step(5,2.097));o.lean=.287*during(6);o.nod=.329*during(6)-.516*step(9)}
+        else{o.y=.074+1.808*fit(3,4);o.yaw=first?.58:-.61;o.pull=fit(2,3)*(1-step(4));o.reach=.231;o.z=-.026}
+      }
       if(page===9&&!last){o.y=.971+1.463*fit(5,8);o.pull=step(5)}
       if(page===10){
         const up=step(4,1.775),drop=step(5,.893,1.029)
@@ -215,7 +219,7 @@ export function playPart(c){
       break
     case 'three_pigs':
       if(page===10&&first){
-        o.absent=t<at(5);o.y=1.041+2.833*(1-step(6,.746,-.321))+4.06*step(8,.913)
+        o.absent=t<at(5);o.y=.931+2.833*(1-step(6,.746,-.321))+4.06*step(8,.913)
         o.z=-.175;o.x=-.661;o.surprise=step(6)
       }
       break
@@ -242,7 +246,7 @@ export function playPart(c){
         const soak=step(7)*(1-step(8))
         move(-1.621,.041,fit(2,5));o.z=-.613
         o.y=.084-.716*soak;o.roll=.477*soak;o.sad=step(7)
-        if(t>at(9))move(.041,3.11,fit(9,9))
+        if(t>at(9))move(.041,2.041,fit(9,9))
       }
       break
   }

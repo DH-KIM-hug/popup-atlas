@@ -1,7 +1,7 @@
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
-import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js'
-import {expression,person} from './people.js'
+import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=fold2'
+import {expression,person} from './people.js?v=fold2'
 
 export function makeActor(H,spec){
   const {name,kind:k,color,size,hair}=spec
@@ -100,6 +100,9 @@ export function makeActor(H,spec){
         const path=round||tall?oval(0,H*.53,w,H):soft([[-w,-.11],[.028,.375],[w+.034,-.097]],1)
         patch(ear,0,0,0,path,c)
         patch(ear,0,0,.036,path,k==='wolf'||k==='fox'?ink:rose).scale.set(.58,.68,1)
+        if(k==='deer'){
+          for(const j of [0,1])trim(ear,(.019-j*.101)*s,.253+j*.111,0,.052,.254,wood,-s*.743)
+        }
         if(k==='deer'||k==='goat'||k==='ox')trim(ear,-s*.083,.178,0,.081,k==='deer'?.547:.319,wood,-s*.18)
       }
       ear.rotation.z=-s*(k==='dog'?1.84:.38)
@@ -149,7 +152,7 @@ export function makeActor(H,spec){
     if(torso.userData.belly)torso.userData.belly.scale.set(1+o.puff,1+.71*o.puff,1)
     for(const {pivot,foot,j,s} of legs){
       const f=g.feet[(j||1)*s>0?1:0]
-      pivot.rotation.x=-Math.atan2(f.z,Math.max(.04,y0-f.y))
+      pivot.rotation.x=-Math.atan2(f.z,Math.max(.04,y0-f.y))+(k==='deer'&&o.fly?-.581*j:0)
       pivot.position.y=y0*cos(pivot.rotation.x)+f.y
       foot.rotation.x=-pivot.rotation.x
       pivot.visible=!o.hideFeet&&sleep<.58

@@ -1,4 +1,4 @@
-import {group,cut,soft,petal,board,block,oval,rect,disk,sides,seed,slotted,put,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,pine,sky,inks,shade,has,patch,trim,leaf} from './paper.js'
+import {group,cut,soft,petal,board,block,oval,rect,disk,sides,seed,slotted,put,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,pine,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=fold2'
 import {paperKit} from '../../cast/paper.js'
 export function prop(H,k){
   const g=group(H.scene),pieces=[]
@@ -103,7 +103,14 @@ export function prop(H,k){
   }else if(has(k,'ship coach sleigh')){
     panel(soft([[-1.74,.941],[-1.227,0],[1.224,0],[1.799,.896],[.403,.46],[-.987,.425]]),k==='ship'?wood:red,0,0,.123)
     if(k==='ship'){bar(0,1.449,.069,2.417,wood);panel([[.047,.812],[1.208,.944],[.059,2.644]],ivory)}
-    else for(const s of sides)dot(s*.834,.094,.237,.241,ink,.151)
+    else if(k==='sleigh'){
+      for(const s of sides)bar(s*.827,.046,.085,.424,gold)
+      bar(0,-.075,3.366,.097,gold);bar(1.761,.016,.292,.083,gold,.768)
+      for(let j=0;j<5;j++)dot((j-2)*.373,.257,.049,.049,gold,.158)
+    }else{
+      panel(oval(0,.926,1.136,.833),inks.ochre,0,0,-.053,(o)=>o(sky,0,1.049,.69,.472))
+      for(const s of sides)dot(s*.834,.094,.237,.241,ink,.151)
+    }
   }else if(has(k,'shoes shoe leather')){
     for(const s of k==='shoes'?sides:[1]){
       const m=panel(soft([[-.413,0],[.456,0],[.39,.261],[.111,.263],[-.021,.579],[-.414,.521]],1),k==='shoe'?sky:inks.brick,k==='shoes'?s*.494:0,0,0,(o,a,r)=>{r(wood,-.44,.017,.94,.066);o(gold,-.08,.297,.093)})

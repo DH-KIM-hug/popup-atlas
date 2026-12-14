@@ -1,9 +1,10 @@
-import {playPart} from './cues.js'
-import {books} from './books.js'
-import {makeActor} from './animals.js'
-import {scenery} from './scenery.js'
-import {prop} from './props.js'
-import {T,group,pi,sin,cos,mix,ease,rise,has} from './paper.js'
+import {ensemble} from './ensembles.js?v=fold2'
+import {playPart} from './cues.js?v=fold2'
+import {books} from './books.js?v=fold2'
+import {makeActor} from './animals.js?v=fold2'
+import {scenery} from './scenery.js?v=fold2'
+import {prop} from './props.js?v=fold2'
+import {T,group,pi,sin,cos,mix,ease,rise,has} from './paper.js?v=fold2'
 const clamp=u=>Math.max(0,Math.min(1,u))
 const ground=.078
 const moving='run race chase walk join enter leave pass win escape'
@@ -15,6 +16,7 @@ export function makeFilm(H,tl,id){
   const b=books[id],world=scenery(H,b),actors={},props={}
   if(b.pages.length!==tl.scenes.length)throw Error(id+' page count')
   const {camera}=H
+  const extras=ensemble(H,id)
   let current=-1
   function render(t,voices,cover,lens){
     const poster=cover!==undefined
@@ -180,8 +182,8 @@ export function makeFilm(H,tl,id){
         else if(a==='pass'){o.sleep=1;o.x=-.776;o.z=-.875}
         else move(-3.758,.932,fit(4,sc.lines.length))
       }
-      if(flight){
-        o.y+=.591+.267*sin(2*t+phase);o.hideFeet=true;o.fly=1
+      if(flight&&(obj.bird||k==='sleigh'||kind==='mer')){
+        o.y+=.591+.267*sin(2*t+phase);o.hideFeet=kind!=='deer';o.fly=1
         o.x+=1.56*(u-.5);o.yaw=1.035
         if(k==='sleigh'){o.x=g.position.x+(i?1.349:-.461);o.y=g.position.y+(i?.033:.406);o.z=.037}
       }
@@ -244,7 +246,7 @@ export function makeFilm(H,tl,id){
       if(k==='mattresses'&&a==='grow')o.x=-2.663
       if(k==='ladder'&&i===0)o.x=-2.491
       if(place==='tower'&&a==='show'&&i===1){o.x=1.523;o.y=2.945;o.z=-1.794;o.hideFeet=true}
-      if(a==='ride'&&k==='stars'){o.x=-1.849+3.729*u;o.y=(i?.382:1.634)+.124*sin(t*2);o.z=i?0:-.388;o.yaw=.972;o.hideFeet=!i}
+      if(a==='ride'&&k==='stars'){o.x=-1.849+3.729*u-(i?0:.344);o.y=(i?.374:1.085)+.124*sin(t*2);o.z=i?0:-.204;o.yaw=.972;o.hideFeet=!i}
       if(k==='pot'&&a==='chimney'&&i>0){o.x=1.231*(i-2)+.839;o.z=-.678}
       if(a==='huff'&&!i)o.x=-2.479
       if(k==='braid'&&a==='snip')o.z=-.474
@@ -267,8 +269,8 @@ export function makeFilm(H,tl,id){
         const hide=step(i?2:4,1.342);move(x,i?-4.771:-3.04,hide)
         visible=hide<.959;o.z=-.336
       }
-      if(a==='fall'&&i===0){o.roll=-1.262*result;o.y-=1.68*result}
-      if(a==='chimney'&&name==='wolf'){o.x=0;o.y+=3.52*(1-fit(1,4))+4.897*end;o.hideFeet=true}
+      
+      if(a==='chimney'&&name==='wolf')o.hideFeet=false
       if(a==='rescue'&&i===1){o.sleep=1-fit(2,sc.lines.length);o.roll=.963*o.sleep}
       if(a==='change'&&has(id,'frog_prince beauty_beast cinderella ugly_duckling nutcracker')){
         const pair=id==='nutcracker'?[1,2]:id==='cinderella'?[0,2]:[n-2,n-1]
@@ -341,6 +343,7 @@ export function makeFilm(H,tl,id){
       g.visible=idx===8||t<at(sc.lines.length)
     }
     if(poster&&k==='net')g.visible=false
+    extras({idx,actors,step,fit,during,t,at,sc,props,bodies,poster})
     return bodies
   }
   return {render,actors,props}
