@@ -17,6 +17,9 @@ export function score(D){
     D.plan.push({url:new URL('../'+key,import.meta.url).href,key,t:start+t,dur:dur/rate,rate,gain,bus:'SFX'})
   }
   for(let j=0;j<11;j++)D.sound('paper.pat',start+j*.474,{gain_db:-11+j*.207,rate:1.038-(j%2)*.183})
+  for(const cue of D.plan)if(cue.key.startsWith('sound/pat_')){
+    cue.url=new URL('../effects/'+cue.key.split('/').pop(),import.meta.url).href
+  }
   sound('flutter',1.317,.168)
   sound('flutter',3.135,.203,1.17)
   sound('flutter',4.031,.213,1.318)
