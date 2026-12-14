@@ -16,9 +16,9 @@ function book(id,inks,company,pages){
 }
 book('ant_grasshopper','fern gold brick','ant.ant.wood ants.ant.wood.82 baby.ant.brick.58 hop.hopper.fern helper.ant.wood.87 pal.ant.wood.80',`
 grass/ad/wheat/play grass/abd/grain/carry grass/bd/fiddle/play rain/ad/leaf/shelter amber/ab/grain/carry snow/ad/leaf/shiver den/acd/door/knock den/abcd/grain/feast den/abcd/fiddle/play blossom/ad/fiddle/dance`)
-book('beauty_beast','pine rose honey','beast.beast.cocoa.119 belle.apron.fern.93.wood father.elder.moss prince.prince.navy sisa.dress.plum.91 sisb.dress.lime.92',`
+book('beauty_beast','pine rose honey','beast.beast.cocoa.119 belle.apron.fern.93.wood father.elder.moss prince.prince.navy sisa.dress.plum.91 sisb.dress.lime.92 horse.horse.wood.102',`
 cottage/cbef/box house/bcef/rose/give blizzard/c/lantern/walk roses/ca/rose/pick hearth/bc/rose/give castle/ba/door/enter hall/ba/meal/feast royal/ba/mirror/show house/bcef/ring/show roses/ba/spring/sleep castle/bad/rose/change`)
-book('bremen','moss brick gold','boss.bandit.rust cat.cat.honey.65 dog.dog.ivory.80 donkey.donkey.slate.112 miller.cap.oat robber.bandit.pine rooster.rooster.brick.51',`
+book('bremen','moss brick gold','boss.bandit.rust cat.cat.honey.65 dog.dog.ivory.80 donkey.donkey.slate.112 miller.cap.oat robber.bandit.pine rooster.rooster.ivory.54 brown.bandit.wood.92',`
 mill/de/sack/leave lane/dc/bush/join wall/dcb/fence/join farm/dcbg/fence/join grass/dcbg/notes/play dusk/dcbg/lantern/walk nightHouse/dcbg/window/tower nightRoom/afg/meal/peek nightHouse/dcbgf/window/tower nightRoom/cbgf/stool/scare farm/dcbg/notes/dance`)
 book('byeoljubu','jade coral navy','boar.boar.cocoa crab.crab.coral.60 doctor.scholar.ivory gull.gull.ivory.64 jara.turtle.olive.91 king.dragon.teal.115 octo.octopus.coral.74 rabbit.rabbit.oat.84 sage.elder.ivory squirrel.squirrel.rust.62',`
 reef/cf/fan/sick palace/egf/scroll/show beach/de/shell/walk pine/aehj/acorn/join glade/eh/pouch/show ocean/eh/waves/ride reef/beh/gate/ride palace/ehf/throne/bow palace/ehf/pouch/show beach/eh/shell/leave pine/ei/herb/give palace/ef/herb/dance`)

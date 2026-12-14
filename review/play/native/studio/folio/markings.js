@@ -1,8 +1,8 @@
 // Signatures from the animal sheets. Keep the prints on the articulated
 // part that carries them, including tails, bibs and headwear.
-import {group,patch,trim,disk,soft,petal,pi,sin,cos,sides,inks,ink,ivory,red,gold,sky,rose,navy,wood,fern,shade,has} from './paper.js?v=tales2'
+import {group,patch,trim,disk,soft,petal,pi,sin,cos,sides,inks,ink,ivory,red,gold,sky,rose,navy,wood,fern,shade,has} from './paper.js?v=tales3'
 const furs={
-  'frog_prince.frog':'#42774b','turnip.cat':'#efb134','bremen.cat':'#e9a333','ugly_duckling.cat':'#f3be40',
+  'bremen.rooster':'#fff7e8','bremen.dog':'#fff3d5','frog_prince.frog':'#42774b','turnip.cat':'#efb134','bremen.cat':'#e9a333','ugly_duckling.cat':'#f3be40',
   'red_hen.cat':'#a68f83','witch_candy.cat':'#e87e23','kongjwi.ox':'#3e3130','gingerbread.cow':'#fbedd6',
   'goldilocks.dad':'#603629','goldilocks.mom':'#7a4931','goldilocks.baby':'#a96539',
   'kkultteok.dark':'#4d4250','beauty_beast.beast':'#835130','byeoljubu.king':'#32908c',
@@ -28,7 +28,7 @@ export function markings({id,kind:k,name},h,torso,c,y,strip){
     for(const s of sides){
       disk(h,.396*s,.073,-.016,.145,.236,'#d49658').rotation.z=s*.416
       for(let j=0;j<3;j++)disk(torso,.361*s,y+.32+j*.052,-.37+j*.16,.075,.07,'#dcaa70').rotation.y=s*pi/2
-      if(has(id,'turnip kkultteok')){
+      if(has(id,'turnip kkultteok bremen')){
         trim(torso,.373*s,y+.231,.03,.105,.61,'#2675bf').rotation.y=s*pi/2
         trim(torso,.387*s,y+.339,.107,.68,.089,'#2675bf').rotation.y=s*pi/2
       }

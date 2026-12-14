@@ -1,15 +1,17 @@
-import {insect} from './insects.js?v=tales2'
-import {wolf} from './wolf.js?v=tales2'
-import {playerAnimal,upright} from './roles.js?v=tales2'
-import {pigment,markings} from './markings.js?v=tales2'
+import {equine} from './equine.js?v=tales3'
+import {insect} from './insects.js?v=tales3'
+import {wolf} from './wolf.js?v=tales3'
+import {playerAnimal,upright} from './roles.js?v=tales3'
+import {pigment,markings} from './markings.js?v=tales3'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
-import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales2'
-import {expression,person} from './people.js?v=tales2'
+import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales3'
+import {expression,person} from './people.js?v=tales3'
 
 export function makeActor(H,spec){
   const {id,name,kind:k,color,size,hair}=spec
   if(has(k,'apron elder prince dress bandit cap scholar fairy lady royal elf cobbler king witch noble hanbok girl boy mer santa soldier braid dwarf coat kid'))return person(H,spec)
+  if(has(k,'horse donkey deer unicorn'))return equine(H,spec)
   if(id==='ant_grasshopper')return insect(H,spec)
   if(k==='wolf')return wolf(H,spec)
   if(upright.has(id+'.'+name))return playerAnimal(H,spec)
@@ -160,6 +162,34 @@ export function makeActor(H,spec){
     for(const s of sides)patch(h,0,-.374,.081,[[0,0],[s*.123,.082],[s*.136,-.069]],tie)
   }
   markings(spec,h,torso,c,y0,strip)
+  if(k==='dog'){
+    h.userData.tongue=disk(h,0,-.218,.306,.061,.144,'#ff9f97',(o,a,r,l)=>l('#b34b50',.012,[0,.042],[0,-.076]))
+    for(const s of sides){
+      disk(torso,.167*s,.855,.664,.137,.178,ivory).rotation.z=s*.576
+    }
+  }
+  if(k==='cat'){
+    tail.children[0].visible=false
+    patch(tail,0,0,.01,soft([[-.033,0],[-.18,.026],[-.21,.674],[-.116,.961],[.092,1.069],[.157,.912],[.008,.867],[-.084,.639],[.064,.081]],2),c,(o,a,r,l)=>{
+      for(let j=0;j<4;j++)l('#cf6023',.078,[-.269,j*.211+.18],[.079,j*.222+.124])
+    },pi/2)
+    tail.rotation.x=-.228
+    for(const d of sides){
+      patch(h,.16*d,.278,.214,[[-.076,.036],[.055,.018],[.029,-.101]],'#bd5a21')
+      trim(h,.314*d,.116,.225,.148,.045,'#cf6a28',d*.338)
+    }
+  }
+  if(k==='rooster'){
+    for(const [j,d] of [red,gold,ink,red,gold].entries()){
+      const feather=patch(torso,0,.611+j*.051,-.261,soft([[0,-.151],[-.379,-.077],[-.717,.352],[-.994,.273],[-1.094,-.129],[-1.207,.213],[-1.041,.549],[-.793,.642],[-.265,.318],[.014,.024]],1),d,null,-pi/2)
+      feather.scale.setScalar(.744+.055*j)
+      feather.rotation.x=.154*j
+    }
+    for(let j=-1;j<=1;j++)disk(h,j*.138,.368,.092,.144,.193,red).rotation.z=-.556*j
+    disk(h,0,-.307,.236,.104,.144,red)
+    disk(h,0,-.081,.387,.151,.073,gold)
+    for(const d of sides)for(let j=-1;j<=1;j++)disk(torso,.192*d,.832+.101*j,-.121,.145,.209,ivory).rotation.z=-d*.319
+  }
   const sizeY=hy+(airy?.8:.433)
   function pose(t,o){
     const {walk,sleep,phase}=o
@@ -200,11 +230,12 @@ export function makeActor(H,spec){
       pivot.visible=!o.hideFeet&&sleep<.58
     }
     for(const [i,w] of wings.entries())w.rotation.z=sides[i]*(.16+.09*sin(t*2.3+phase)+o.reach*.93+o.fly*(1.35+.573*sin(t*8)))
-    h.rotation.set(-.104+.069*sin(2.3*t+phase)+o.nod+.1*o.level,-.69*sin(o.yaw)+.21*o.look+(o.focus||0),.06*g.q+.177*sleep,'YXZ')
+    h.rotation.set(-.104-(k==='cat'||k==='dog'?.171*sleep:0)+.069*sin(2.3*t+phase)+o.nod+.1*o.level,-.69*sin(o.yaw)+.21*o.look+(o.focus||0),.06*g.q+.177*sleep,'YXZ')
+    if(k==='dog'){h.userData.tongue.visible=!!o.pant;h.userData.tongue.scale.y=o.pant||0;h.userData.tongue.position.y=-.139-.117*(o.pant||0)}
     if(k==='goat')h.rotation.x+=.716*(o.rear||0)
     if(tail)tail.rotation.y=.25*sin(t*3+phase)+.36*g.q+.4*o.surprise
     for(const [ear,s,z] of ears)ear.rotation.z=z+s*((o.perk||0)*.49+.065*sin(t*3+phase)+.132*g.q-.31*o.sad+.211*o.surprise)
     face(t,o)
   }
-  return {root,pose,head:h,height:sizeY*size,quad,bird,airy}
+  return {root,pose,head:h,height:sizeY*size,quad,bird,airy,legs}
 }

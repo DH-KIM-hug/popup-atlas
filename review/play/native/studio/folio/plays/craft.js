@@ -1,6 +1,6 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales2'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales2'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales2'
+import {T,V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales3'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales3'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales3'
 
 // Sheet components reusable at any angle. Keep lines anchored to the
 // endpoints of the handles so paper never stretches between moving wrists.
@@ -143,4 +143,20 @@ export function music(s,key,p,w=1,n=5,color=gold){
     m.rotation.z=.39*sin(a*7.136+j*1.319)
     m.scale.setScalar(w*arc(a))
   })
+}
+
+// A lamp going out or a light washing over the whole folding stage.
+// This is local to the play, so a seek cannot change the next scene's light.
+export function dim(s,w,c='#0b132a'){
+  if(w<=0)return
+  const g=s.use('gel '+c,p=>{
+    const m=new T.Mesh(new T.PlaneGeometry(2,2),new T.MeshBasicMaterial({color:c,depthTest:false,depthWrite:false,transparent:true}))
+    m.renderOrder=1001
+    m.frustumCulled=false
+    p.add(m)
+  })
+  const camera=s.H.camera
+  g.position.copy(camera.position).add(camera.getWorldDirection(V()))
+  g.quaternion.copy(camera.quaternion)
+  g.children[0].material.opacity=clamp(w)
 }

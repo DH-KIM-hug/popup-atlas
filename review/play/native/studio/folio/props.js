@@ -1,4 +1,4 @@
-import {group,cut,soft,petal,board,block,oval,rect,disk,sides,seed,slotted,put,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,pine,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales2'
+import {group,cut,soft,petal,board,block,oval,rect,disk,sides,seed,slotted,put,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,pine,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales3'
 import {paperKit} from '../../cast/paper.js'
 export function prop(H,k){
   const g=group(H.scene),pieces=[]
@@ -32,7 +32,7 @@ export function prop(H,k){
       for(let j=0;j<4;j++)l('#c48e5b',.024,[-.536+j*.075,.29-j*.177],[-.293+j*.039,.287-j*.177])
     })
     sprig(0,.739,1.098,inks.lime)
-  }else if(k==='spring'||k==='shell'){bowl(0,0,k==='spring'?2.12:1.2,sky)}else if(k==='chalk'){bar(0,.24,.144,.489,ivory,.317)}else if(has(k,'net cage')){
+  }else if(k==='bowl'){bowl(0,0,1.13,ivory)}else if(k==='spring'||k==='shell'){bowl(0,0,k==='spring'?2.12:1.2,sky)}else if(k==='chalk'){bar(0,.24,.144,.489,ivory,.317)}else if(has(k,'net cage')){
     if(k==='net')for(const s of sides)for(let j=-3;j<=3;j++)bar(j*.261,.953, .039,2.17,inks.ochre,s*.511,s*.018)
     else for(let j=-3;j<=3;j++)bar(j*.295,.818,.069,1.635,ink)
     for(const y of [.104,1.678])bar(0,y,2.153,.066,wood)

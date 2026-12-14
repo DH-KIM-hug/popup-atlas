@@ -51,8 +51,8 @@ export const shots={
  ],
  "bremen": [
   "브레멘 음악대",
-  6,
-  "캄캄한 숲"
+  7,
+  "탑 쌓기"
  ],
  "elves_shoemaker": [
   "구두장이와 요정",

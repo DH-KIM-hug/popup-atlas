@@ -1,7 +1,7 @@
-import {wardrobe,finishDoll} from './tailoring.js?v=tales2'
+import {wardrobe,finishDoll} from './tailoring.js?v=tales3'
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {outfit,bellSkirt} from '../../cast/paper-outfit.js?v=fern2'
-import {V,group,cut,oval,rect,soft,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim} from './paper.js?v=tales2'
+import {V,group,cut,oval,rect,soft,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim} from './paper.js?v=tales3'
 
 export function expression(head,z,w,y,kind){
   const eyes=[],brows=[],tears=[],joy=[]
@@ -73,7 +73,7 @@ function hairdo(h,k,c,hair,v){
   if(v.who==='sunmoon.mom'){
     for(const d of sides)disk(h,d*.289,-.059,-.09,.189,.442,hair).rotation.z=d*.143
   }
-  if(v.who==='sunmoon.mom'||v.who==='sunmoon.girl'||v.kerchief||v.hat||v.who.startsWith('witch_candy.'))return
+  if(v.who==='bremen.miller'||v.who==='sunmoon.mom'||v.who==='sunmoon.girl'||v.kerchief||v.hat||v.who.startsWith('witch_candy.'))return
   if(v.crown){
     patch(h,0,.388,.116,[[-.167,0],[-.23,.236],[-.083,.114],[0,.283],[.093,.101],[.233,.245],[.159,0]],gold,(o,a,r)=>{r('#b96725',-.17,.024,.34,.018);o(red,0,.098,.036,.047)})
   }else if(has(k,'witch fairy elf dwarf santa girl cap bandit')){
@@ -146,6 +146,7 @@ export function person(H,spec){
     root.rotation.z=o.roll
     const {turn,sway}=rig.pose({x,y,z,yaw,dist:walk.d/size,distance:walk.total/size,heading:walk.dir,
       hands:o.hands||hands,weights:o.weights||weights,worldHands:o.worldHands,lean,down,roll:(o.tilt||0)+.021*sin(t*2+o.phase),twist:o.twist||(pull?-.16:0)})
+    if(head.userData.hat)head.userData.hat.visible=!o.noHat
     if(dress){
       dress.fit()
       // Roll the folded skirt forward about its waistband when sitting.
@@ -159,6 +160,11 @@ export function person(H,spec){
       const goal=V(l.s*.141,.235+hang*.43,.282+hang*.914)
       l.legError=l.leg.aim(l.support.clone().lerp(goal,o.seat),0)
       l.leg.end.rotation.set(-.29*o.seat-.9*hang,l.s*.119,0)
+    }
+    if(o.ride)for(const l of limbs){
+      const hoof=V(l.s*.396,.261,.122)
+      l.legError=l.leg.aim(l.support.clone().lerp(hoof,o.ride),0)
+      l.leg.end.rotation.set(-.269,.105*l.s,0)
     }
     if(o.climb)for(const l of limbs){
       const swing=sin(o.climb)*l.s
