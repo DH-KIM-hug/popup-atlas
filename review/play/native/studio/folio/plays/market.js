@@ -1,4 +1,4 @@
-import {group,disk,patch,leaf,petal,trim,gold,rose,wood,ivory,inks,ink,fern,red,shade,sky,soft,pi,sin,cos,sides} from '../paper.js?v=tales13'
+import {group,disk,patch,leaf,petal,trim,gold,rose,wood,ivory,inks,ink,fern,red,shade,sky,soft,pi,sin,cos,sides} from '../paper.js?v=tales14'
 import {paperKit} from '../../../cast/paper.js'
 // Free pieces, without the tables from the older prop drawer.
 export function sack(H,g,col='#c98448'){

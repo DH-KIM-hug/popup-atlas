@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales13'
-import {folds} from './tide.js?v=tales13'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales14'
+import {folds} from './tide.js?v=tales14'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales13'
+import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales14'
 
 // The first fold opens from the breast. The outer vanes hinge a moment
 // later and trail on the upstroke. Feet tuck beneath the belly in flight.
@@ -9,6 +9,7 @@ const charcoal='#232333',buttermilk='#fff3dc',indigo='#203565',beak='#dc8d2f'
 const kinds={
   swallow:[indigo,'#6585a9',charcoal,buttermilk],
   bluebird:['#526e9a','#96acc4',beak,buttermilk],
+  robin:['#e4652d','#b2391a','#f5af36','#ffecc5'],
   sparrow:['#984826','#c17c37',beak,'#ffeaca'],
   owl:['#764327','#b08052',beak,'#f8d69b'],
   magpie:[charcoal,'#354979','#504546',buttermilk],
@@ -71,7 +72,7 @@ function satchel(body,h,fold){
 }
 export function songbird(H,spec){
   const {name,kind:k,id}=spec
-  const species=k==='chick'||has(name,'chick nestling')?'fledgling':k==='bird'?id==='hansel'?'bluebird':'sparrow':k
+  const species=k==='chick'||has(name,'chick nestling')?'fledgling':k==='bird'?id==='rapunzel'?'robin':id==='hansel'?'bluebird':'sparrow':k
   const swallow=species==='swallow',owl=species==='owl',magpie=species==='magpie',baby=species==='fledgling',sparrow=species==='sparrow'
   const [c,edge,bill,chest]=kinds[species]
   const fold=folds(H,id==='magpie'?.638:.868),root=group(H.scene),body=group(root),h=group(root)

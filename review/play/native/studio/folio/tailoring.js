@@ -1,6 +1,6 @@
 // Colour separations and costume pieces taken from the character studies
 // in tools/native/cutbook/figures.txt. A costume belongs to a story and role.
-import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,fern,sky,inks,shade,has,sin,cos,pi,petal} from './paper.js?v=tales13'
+import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,fern,sky,inks,shade,has,sin,cos,pi,petal} from './paper.js?v=tales14'
 const swatch={
   'cinderella.step':['#50253b','#553227','#dfc6ac'],
   'cinderella.fairy':['#a98dc9','#f9e4ce','#faf0d4'],
@@ -98,6 +98,9 @@ const swatch={
   'hansel.father':['#b44924','#663f28','#ffe3ad','#633922'],
   'hansel.step':['#983d38','#685448','#ffe5ae'],
   'hansel.witch':['#63235b','#bdb0ae','#cc5e77','#432132'],
+  'rapunzel.prince':['#f8e6b6','#683822','#73432c','#273a63'],
+  'rapunzel.father':['#774424','#693820','#ffe2ab','#283956'],
+  'rapunzel.mother':['#eeb941','#67402a','#ffe9c6','#ffe8c1'],
   'rapunzel.rap':['#abba4c','#efbd32','#fff2c9'],
   'rapunzel.gothel':['#224839','#aba69e','#5f361d'],
   'sleeping_beauty.king':['#f2e3bf','#6a3623','#ce9929'],
@@ -648,6 +651,80 @@ export function finishDoll({head:h,body,wrap,limbs},spec,v,locks){
   if(who==='turnip.girl'){
     disk(h,0,.306,-.304,.236,.239,locks)
     trim(h,0,.322,-.239,.322,.076,edge||red)
+  }
+  if(id==='rapunzel'){
+    // A little curl below the temples changes to a full bob when the braid is cut.
+    if(name==='rap'){
+      const bob=group(h)
+      wrap(bob,'short locks',locks,[[-.341,.301,.124,.061,0,-.129],[-.257,.479,.182,.098,0,-.123],[.026,.452,.167,.066,0,-.09],[.342,.277,.119,.081,0,-.092]])
+      for(const d of sides){
+        disk(h,.387*d,-.076,.054,.096,.164,locks).rotation.z=.396*d
+        disk(bob,.415*d,-.148,.012,.117,.181,locks).rotation.z=.277*d
+        disk(bob,.344*d,-.24,-.017,.146,.102,'#eeb435')
+        disk(body,d*.079,1.054,.169,.098,.112,ivory).rotation.z=.492*d
+      }
+      wrap(body,'lime silk',c,[[.589,.246,.167,.083],[.717,.242,.163,.067],[1.046,.237,.147,.058]])
+      h.userData.style=(_,o)=>{bob.visible=!!o.cropped}
+      return
+    }
+    if(name==='gothel'||name==='mother'){
+      const mother=name==='mother'
+      const bun=group(h,mother?-.242:.044,mother?-.017:.409,mother?-.273:-.131)
+      wrap(bun,'coil',locks,[[-.171,.153,.114,.071],[-.067,.221,.194,.09],[.082,.201,.178,.086],[.183,.097,.089,.056]])
+      for(let i=0;i<3;i++)disk(bun,.066*(i-1),.065,.142,.084,.096,shade(locks,.92+.069*i)).rotation.z=-.406
+      for(const d of sides){
+        disk(h,.375*d,.063,.145,.086,.184,locks).rotation.z=.389*d
+        for(let i=0;i<4;i++)disk(h,d*(.386+.036*sin(2.276*i)),-.123-.069*i,.052,.068,.072,locks)
+      }
+      if(mother){
+        wrap(body,'waist ribbon','#d39725',[[.735,.238,.179,.094],[.822,.239,.174,.094]])
+        bow(body,-.231,.78,-.101,'#efaf32',1.296)
+        return
+      }
+    }
+    if(name==='father'){
+      const cap=group(h,0,.298,.063)
+      cap.rotation.z=.102
+      wrap(cap,'flatcap','#865031',[[-.05,.452,.326,.181],[.043,.495,.344,.182],[.136,.457,.302,.217],[.23,.302,.191,.093],[.251,.183,.123,.081]])
+      disk(cap,.017,-.02,.216,.478,.248,'#603419').rotation.x=-1.359
+      patch(h,0,-.191,.187,soft([[-.373,.112],[-.266,.036],[-.16,.066],[-.059,.069],[0,.023],[.085,.074],[.149,.059],[.294,.013],[.374,.118],[.299,-.114],[.014,-.196],[-.247,-.135]]),locks)
+      for(const d of sides)disk(h,.079*d,-.147,.224,.077,.032,locks).rotation.z=-.262*d
+      wrap(body,'cord','#f0cd88',[[.738,.235,.165,.066],[.776,.234,.163,.063]])
+      for(const d of sides)trim(body,.151+.046*d,.674,.147,.039,.212,'#f0cd88',.41*d)
+      return
+    }
+    // The mantle hangs from the same yoke as the sleeve. Cut in three
+    // facets, it trails the rider, billows in the spell and gathers to climb.
+    const prince=name==='prince',dye=prince?'#be2026':c
+    const lining=shade(dye,.818),cloak=group(body,0,1.129,-.115)
+    patch(cloak,0,0,-.046,soft([[-.242,.063],[.243,.063],[.463,-.869],[.099,-.966],[-.391,-.927]],1),lining)
+    for(const d of sides){
+      const panel=group(cloak,d*.116,.034,-.029)
+      panel.rotation.y=d*.35
+      patch(panel,0,0,0,soft([[-.114,.026],[.074,.015],[.235,-.138],[.415,-.872],[.22,-.956],[-.122,-.922]].map(([x,y])=>[x*d,y]),1),dye,(o,a,r,l)=>{
+        l(lining,.027,[.064*d,-.246],[d*.246,-.897])
+      })
+      disk(body,.143*d,1.102,.103,.204,.089,dye).rotation.z=.398*d
+      if(!prince)patch(body,0,0,.173,[[.099*d,1.131],[.251*d,1.093],[.379*d,.249],[.24*d,.241]],dye,null,d*.234)
+    }
+    disk(body,0,1.053,.198,.073,.072,gold,o=>o('#fff09c',-.019,.019,.027,.026))
+    if(prince){
+      const crown=group(h,.111,.44,.06)
+      crown.rotation.z=-.197
+      wrap(crown,'gold band',gold,[[0,.148,.114,.052],[.091,.171,.12,.048]])
+      patch(crown,0,.027,.122,[[-.176,0],[-.226,.188],[-.089,.087],[.012,.238],[.079,.073],[.222,.184],[.163,0]],gold)
+      wrap(body,'belt','#673422',[[.735,.236,.166,.066],[.831,.238,.164,.064]])
+      trim(body,0,.791,.192,.124,.093,gold)
+      trim(body,0,.791,.215,.067,.051,wood)
+      for(const l of limbs)wrap(l.leg.joint,'boot cuff','#a05a30',[[-.157,.101,.098,.037],[-.042,.108,.104,.042]])
+    }
+    h.userData.style=(t,o)=>{
+      const speed=Math.min(1,Math.max(0,Math.min(o.walk.d,o.walk.total-o.walk.d))*4.37)
+      const wind=(o.wind||0)+.32*(o.ride||0),pull=o.tuck||0
+      cloak.rotation.set(.203+.302*speed+.447*wind+.058*sin(4*t)*(.16+speed+wind)+.211*pull,0,.079*sin(t*5)*wind)
+      cloak.scale.set(1-.096*pull,1-.186*pull,1)
+    }
+    return
   }
   if(id==='princess_pea'){
     if(name==='pea'){

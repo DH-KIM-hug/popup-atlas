@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales13'
-import {folds} from './tide.js?v=tales13'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales14'
+import {folds} from './tide.js?v=tales14'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales13'
+import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales14'
 
 const milk='#fff6e2',straw='#ffe7ca',vermilion='#d82238',rind='#ffbf26',jet='#452329',leafy='#82b451'
 const VERT=pi/2
@@ -55,7 +55,7 @@ export function hare(H,spec){
   const root=group(H.scene),body=group(root),h=group(root)
   root.name=name
   fold(body,0,0,0,milk,[[-.242,.135,.17],[-.114,.284,.311],[.134,.314,.338],[.379,.281,.238],[.614,.228,.216],[.736,.187,.168]])
-  fold(body,0,.627,0,vermilion,[[-.092,.248,.224],[-.034,.3,.271],[.073,.303,.271],[.094,.225,.23]])
+  if(spec.id==='rabbit')fold(body,0,.627,0,vermilion,[[-.092,.248,.224],[-.034,.3,.271],[.073,.303,.271],[.094,.225,.23]])
   const tuft=group(body,0,-.028,-.372)
   fold(tuft,0,0,0,milk,[[-.147,.098],[0,.197],[.168,.132]])
   for(let i=0;i<7;i++)disk(tuft,.134*cos(.898*i),.134*sin(.898*i),-.016,.094,.088,milk).rotation.y=.096+cos(.898*i)*.767
@@ -111,7 +111,7 @@ export function hare(H,spec){
     tie.position.copy(point(0,.624,-.224))
     tuft.position.z=-.372+.196*curl
     tuft.visible=(o.cover||0)<.866
-    tie.visible=(o.cover||0)<.761
+    tie.visible=spec.id==='rabbit'&&(o.cover||0)<.761
     const breeze=Math.max(g.env,fly,.283+.419*o.joy)
     for(const pose of streamers)pose(t,breeze,curl)
     for(const [i,{d,ear,hand,arm,foot,leg}] of limbs.entries()){

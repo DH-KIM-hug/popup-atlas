@@ -146,8 +146,8 @@ export const shots={
  ],
  "red_hen": [
   "빨간 암탉",
-  1,
-  "누가 심어 줄래?"
+  9,
+  "다 같이 샌드위치"
  ],
  "sleeping_beauty": [
   "잠자는 숲속의 공주",
