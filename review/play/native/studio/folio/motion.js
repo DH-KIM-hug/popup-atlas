@@ -1,0 +1,87 @@
+// The silent reel is the same WebGL performance as the narrated book.
+// A clip is measured from the start of its first line to the end of its last.
+import {catalog} from './catalog.js?v=act1'
+export const clips={
+  witch_candy:[['솥에서 퐁퐁',4,4,6],['초대장',1,1,3],['가게 문 앞',1,4,5],['불씨를 톡',2,2,4],['달밤 비행',7,1,3],['유령 행진',9,3,4],['여섯 변신',10,3,5],['손잡고 폴짝',10,7,9]],
+  goldilocks:[['후후, 뜨거워!',2,2,4],['숲의 나비',3,2,4],['똑똑똑',4,3,6],['세 그릇',5,3,8],['의자 세 개',6,3,9],['이불 속',9,3,6],['함께 수리해요',10,5,8]]
+}
+const $=q=>document.querySelector(q),menu=$('select'),box=$('iframe'),slider=$('input'),label=$('output')
+const titles=new Map(catalog.map(([key,name])=>[key,name]))
+for(const id of Object.keys(clips))menu.add(new Option(titles.get(id),id))
+let book,choice,clock,lines,elapsed=0,from,to,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,previous=0,serial=0
+function seek(offset){
+  if(!clock)return
+  if(offset<elapsed){clock.restart();clock.step(from+offset)}
+  else clock.step(offset-elapsed)
+  elapsed=offset
+  slider.value=offset
+  label.textContent=Math.floor(elapsed)+' / '+Math.ceil(to-from)+'초'
+  const t=from+elapsed
+  const text=lines.find(l=>l.t0<=t&&l.t1+.15>t)?.text||''
+  if($('#spoken').textContent!==text)$('#spoken').textContent=text
+}
+function tick(now){
+  if(clock&&!paused&&!document.hidden){
+    const next=elapsed+Math.min(.1,Math.max(0,(now-previous)/1000))
+    seek(next>to-from?0:next)
+  }
+  previous=now
+  requestAnimationFrame(tick)
+}
+function pause(stop){
+  paused=stop;$('#pause').textContent=stop?'계속 보기':'멈춤'
+}
+async function open(){
+  const [title,number]=location.hash.slice(1).split('/')
+  const id=Object.hasOwn(clips,title)?title:'witch_candy'
+  choice=clips[id][Number(number)-1]?Number(number)-1:0
+  const [name,chapter,start,stop]=clips[id][choice]
+  const rev=++serial
+  menu.value=id
+  $('#title').textContent=titles.get(id)
+  $('nav').replaceChildren(...clips[id].map(([label],i)=>{
+    const a=document.createElement('a')
+    a.textContent=label;a.href='#'+id+'/'+(i+1)
+    a.setAttribute('aria-current',String(i===choice))
+    return a
+  }))
+  const status=$('#status')
+  status.textContent='종이 무대를 펼치고 있어요'
+  status.hidden=false
+  clock=null;$('#spoken').textContent=''
+  const url='play.html?v=act1&book='+id
+  $('#play').href=url
+  if(book!==id){
+    book=id
+    box.src=url+'&capture&cap=0'
+  }
+  const timeout=performance.now()+36000
+  while(rev===serial){
+    const win=box.contentWindow,api=win?.__tale
+    if(api?.ready&&api.tale===id){
+      const tl=api.timeline,sc=tl.scenes[chapter-1]
+      lines=tl.lines.filter(l=>l.scene===sc.key)
+      from=Math.max(sc.tIn,lines[start-1].t0-.318)
+      to=Math.min(sc.tOut,lines[stop-1].t1+.771)
+      slider.max=to-from;elapsed=Infinity
+      $('#play').href=url+'&t='+from.toFixed(3)
+      clock=win.__papercraft
+      seek(0);previous=performance.now()
+      status.hidden=true
+      return
+    }
+    if(performance.now()>timeout){
+      status.textContent='장면을 열지 못했어요. 아래에서 동화를 열어 주세요.'
+      return
+    }
+    await new Promise(done=>setTimeout(done,36))
+  }
+}
+menu.onchange=()=>location.hash=menu.value
+slider.oninput=()=>seek(+slider.value)
+$('#pause').onclick=()=>pause(!paused)
+$('#again').onclick=()=>{seek(0);pause(false)}
+addEventListener('hashchange',open)
+pause(paused)
+open()
+requestAnimationFrame(tick)

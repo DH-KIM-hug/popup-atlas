@@ -1,12 +1,14 @@
-import {pigment,markings} from './markings.js?v=pop3'
+import {playerAnimal,upright} from './roles.js?v=act1'
+import {pigment,markings} from './markings.js?v=act1'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
-import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=pop3'
-import {expression,person} from './people.js?v=pop3'
+import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=act1'
+import {expression,person} from './people.js?v=act1'
 
 export function makeActor(H,spec){
   const {id,name,kind:k,color,size,hair}=spec
   if(has(k,'apron elder prince dress bandit cap scholar fairy lady royal elf cobbler king witch noble hanbok girl boy mer santa soldier braid dwarf coat kid'))return person(H,spec)
+  if(upright.has(id+'.'+name))return playerAnimal(H,spec)
   const c=pigment(spec),accent=inks[hair]||shade(c),pale=k==='wolf'?inks.oat:ivory
   const root=group(H.scene),torso=group(root),K=paperKit(H,{T:.022,ppu:144})
   root.name=name;root.scale.setScalar(size)
@@ -18,9 +20,10 @@ export function makeActor(H,spec){
   const obj=has(k,'chestnut mound mortar frame mat pin cookie')
   const long=has(k,'horse donkey unicorn deer ox')
   const cat=has(k,'wolf fox dog cat squirrel tiger')
-  const quad=long||cat||has(k,'lion boar turtle goat sheep pig bear')
+  const quad=long||cat||has(k,'lion boar turtle goat sheep pig bear mouse')
   const low=has(k,'frog turtle mouse ant crab')
-  const legs=[],wings=[]
+  const legs=[],wings=[],ears=[]
+  let tail
   const y0=long?.68:low?.276:quad?.464:.389
   const z0=quad?.428:0,deep=quad?.69:.311
   const hy=y0+(long?.924:k==='crane'||k==='swan'||k==='goose'?1.103:low?.682:quad?.737:.916)
@@ -38,7 +41,7 @@ export function makeActor(H,spec){
     }
     if(hy>y0+.868)strip(torso,'neck',c,y0+.71,.162,.16,.427).position.z=z0
     if(quad){
-      const tail=group(torso,0,y0+.32,-.585)
+      tail=group(torso,0,y0+.32,-.585)
       const bushy=has(k,'fox squirrel wolf')
       patch(tail,0,0,0,leaf(bushy?.54:.175,bushy?.82:.5),accent,(o,a,r)=>{if(bushy)r(ivory,-.23,.56,.46,.3)},pi/2)
       tail.rotation.x=-.86
@@ -107,6 +110,7 @@ export function makeActor(H,spec){
         if(k==='deer'||k==='goat'||k==='ox')trim(ear,-s*.083,.178,0,.081,k==='deer'?.547:.319,wood,-s*.18)
       }
       ear.rotation.z=-s*(k==='dog'?1.84:.38)
+      ears.push([ear,s,ear.rotation.z])
       if(k==='tiger')for(let j=0;j<3;j++)trim(h,s*(.293-j*.028),.206-j*.077,.226,.173,.031,ink,s*.394)
     }
     if(bird){
@@ -161,6 +165,8 @@ export function makeActor(H,spec){
     }
     for(const [i,w] of wings.entries())w.rotation.z=sides[i]*(.16+.09*sin(t*2.3+phase)+o.reach*.93+o.fly*(1.35+.573*sin(t*8)))
     h.rotation.set(-.104+.069*sin(2.3*t+phase)+o.nod+.1*o.level,-.69*sin(o.yaw)+.21*o.look,.06*g.q+.177*sleep,'YXZ')
+    if(tail)tail.rotation.y=.25*sin(t*3+phase)+.36*g.q+.4*o.surprise
+    for(const [ear,s,z] of ears)ear.rotation.z=z+s*(.065*sin(t*3+phase)+.132*g.q-.31*o.sad+.211*o.surprise)
     face(t,o)
   }
   return {root,pose,head:h,height:sizeY*size,quad,bird,airy}

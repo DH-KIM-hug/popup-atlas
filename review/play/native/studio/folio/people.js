@@ -1,10 +1,10 @@
-import {wardrobe,finishDoll} from './tailoring.js?v=pop3'
+import {wardrobe,finishDoll} from './tailoring.js?v=act1'
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {outfit,bellSkirt} from '../../cast/paper-outfit.js?v=fern2'
-import {group,cut,oval,rect,soft,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim} from './paper.js?v=pop3'
+import {V,group,cut,oval,rect,soft,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim} from './paper.js?v=act1'
 
 export function expression(head,z,w,y,kind){
-  const eyes=[],brows=[],tears=[]
+  const eyes=[],brows=[],tears=[],joy=[]
   for(const s of sides){
     const x=s*w
     disk(head,x*1.42,y-.091,z+.002,.074,.055,'#f29373',(o)=>{for(const a of sides)o('#ffce9e',a*.016,0,.006,.019,-.33)})
@@ -12,24 +12,29 @@ export function expression(head,z,w,y,kind){
     const eye=group(head,cup?s*.289:x,cup?.288:y,cup?.283:z+.015)
     disk(eye,0,0,0,cup?.052:.042,cup?.06:.052,ink,(o)=>{o(ivory,-.01,.017,.01);o('#a9633e',.007,-.026,.012,.006)})
     eyes.push(eye)
+    joy.push(patch(head,x,y,z+.038,soft([[-.061,-.024],[-.038,.031],[.001,.047],[.044,.028],[.062,-.023],[.026,.005],[0,.014],[-.021,.009]],1),ink))
     brows.push(disk(head,x,y+.092,z+.012,.061,.011,'#653629'));brows.at(-1).visible=!cup
     tears.push(patch(head,x*1.22,y-.093,z+.027,soft([[0,.056],[-.037,-.017],[0,-.061],[.04,-.016]]),sky))
   }
   const smile=patch(head,0,y-.170,z+.052,soft([[-.073,.023],[0,-.016],[.073,.023],[.047,-.026],[0,-.043],[-.047,-.026]]),ink)
+  const laugh=patch(head,0,y-.174,z+.062,soft([[-.094,.046],[0,.021],[.094,.046],[.055,-.063],[0,-.081],[-.055,-.063]],1),'#722137',o=>o('#ff9181',0,-.069,.06,.037))
   const talk=disk(head,0,y-.165,z+.059,.061,.055,'#722137',o=>o(rose,0,-.032,.046,.024))
   return (t,o)=>{
-    const shut=Math.max(o.sleep||0,1-Math.abs((t+o.phase)%3.89-.18)/.126)
+    const shut=Math.max(o.shut||0,o.sleep||0,1-Math.abs((t+o.phase)%3.89-.18)/.126)
     eyes.forEach((e,i)=>{
       const s=sides[i]
       e.scale.y=1-.904*shut;e.position.x=(has(kind,'frog crab')?.289:w)*s+.029*o.look
+      joy[i].visible=o.joy>.51;e.visible=!joy[i].visible
       brows[i].rotation.z=-s*(.08+.42*o.sad-.37*o.angry)
       brows[i].position.y=y+.094+.033*o.surprise-.025*shut
       tears[i].visible=o.cry>.3
       tears[i].position.y=y-.093-.254*((t+i*.23)%1)**2
     })
-    talk.visible=o.open||o.surprise>.74
-    smile.visible=!talk.visible;smile.rotation.z=o.sad>.38?pi:0
-    talk.scale.y=.51+.65*Math.max(o.level,o.surprise)
+    laugh.visible=o.joy>.58
+    laugh.scale.y=.71+.433*(o.open?o.level:.22)
+    talk.visible=!laugh.visible&&(o.open||o.surprise>.74)
+    smile.visible=!talk.visible&&!laugh.visible;smile.rotation.z=o.sad>.38?pi:0
+    talk.scale.y=.51+.65*Math.max(o.level,o.surprise,o.joy||0)
   }
 }
 function hairdo(h,k,c,hair,v){
@@ -38,7 +43,7 @@ function hairdo(h,k,c,hair,v){
     for(const s of sides){
       const lock=group(h,s*.317,-.096,-.09)
       disk(lock,0,0,0,.152,k==='mer'?.67:.368,hair)
-      if(k==='apron'||k==='girl'){
+      if((k==='apron'||k==='girl')&&v.who!=='goldilocks.goldi'){
         disk(lock,.072*s,-.148,.071,.132,.152,hair)
         disk(lock,.098*s,-.026,.108,.081,.042,c).rotation.z=s*.63
       }
@@ -56,7 +61,8 @@ function hairdo(h,k,c,hair,v){
   }else if(has(k,'witch fairy elf dwarf santa girl cap bandit')){
     const tall=has(k,'witch fairy dwarf'),hat=k==='santa'?red:c
     if(k!=='girl'){
-      patch(h,0,.312,.128,soft([[-.41,0],[-.233,.319],[tall?.125:-.016,tall?.717:.34],[.354,tall?.555:.235],[.39,0]],1),hat,(o,a,r)=>r(k==='santa'?ivory:gold,-.38,.059,.78,.06))
+      const cone=patch(h,0,.312,.128,soft([[-.41,0],[-.233,.319],[tall?.125:-.016,tall?.717:.34],[.354,tall?.555:.235],[.39,0]],1),hat,(o,a,r)=>r(k==='santa'?ivory:gold,-.38,.059,.78,.06))
+      if(v.who.startsWith('witch_candy.')){cone.position.z=.281;cone.rotation.z=.19}
       disk(h,0,.306,.161,tall?.57:.42,.068,k==='santa'?ivory:shade(hat))
       if(!tall)disk(h,.302,.55,.137,.087,.086,ivory)
     }else if(v.who!=='turnip.girl')disk(h,.19,.453,0,.224,.203,hair)
@@ -74,8 +80,9 @@ export function person(H,spec){
   const skirt=!v.shorts&&has(k,'apron lady fairy witch girl dress royal hanbok braid')
   const rig=paperBody(H.scene,name,size,skirt?{step:.279,swing:.104,footRoll:.33}:{}),{body,neck,root,limbs}=rig
   const trimColor=v.edge||(has(k,'prince soldier king noble royal')?gold:ivory)
-  const wrap=outfit(H,rig,{sleeve:v.who==='turnip.grandma'?ivory:c,cuff:trimColor,skin,hose:v.hose||(skirt?ivory:navy),shortSleeve:v.who==='turnip.girl'||k==='elf'||v.who==='hansel.hans',leather:has(k,'girl royal apron')?red:shade(wood),sole:ink,trim:trimColor,boots:!skirt})
-  const dress=skirt&&bellSkirt(H,rig,{hem:.253,dress:v.who==='kongjwi.kong'?'#f3dfb3':c,apron:k==='apron'?ivory:null,trim:trimColor})
+  const wrap=outfit(H,rig,{sleeve:v.who==='turnip.grandma'?ivory:c,cuff:trimColor,skin,hose:v.hose||(skirt?ivory:navy),shortSleeve:id==='witch_candy'||v.who==='turnip.girl'||k==='elf'||v.who==='hansel.hans',leather:v.who==='goldilocks.goldi'?wood:v.who==='witch_candy.kid'||has(k,'girl royal apron')?red:shade(wood),sole:ink,trim:trimColor,boots:!skirt})
+  const dress=skirt&&bellSkirt(H,rig,{hem:.253,dress:v.who==='witch_candy.kid'?'#ffdc98':v.who==='kongjwi.kong'?'#f3dfb3':c,apron:k==='apron'?ivory:null,trim:trimColor})
+  if(v.who==='witch_candy.witch')dress.cloth.scale.x=1.194
   const jacket=id==='sunmoon'&&name==='mom'?rose:id==='heungbu'&&name==='nwife'?inks.wine:k==='hanbok'&&color!=='yellow'?ivory:c
   wrap(body,'coat',jacket,[[.569,.235,.157,.079],[.826,.22,.15,.067],[1.089,.264,.149,.071],[1.18,.097,.08,.032]])
   wrap(body,'neck',skin,[[1.106,.089,.071,.032],[1.354,.099,.072,.029]])
@@ -89,6 +96,7 @@ export function person(H,spec){
     for(let j=0;j<3;j++)disk(body,0,.86+.073*j,.179,.02,.02,trimColor)
   }
   const head=group(neck,0,.392,0)
+  if(id==='witch_candy'||v.who==='goldilocks.goldi')head.scale.setScalar(name==='witch'?1.079:1.133)
   wrap(head,'face',skin,[[-.339,.113,.092,.057],[-.283,.294,.155,.084],[-.109,.394,.182,.094],[.21,.38,.173,.078],[.354,.183,.101,.042]])
   wrap(head,'hair',locks,[[.209,.39,.18,.078],[.368,.323,.173,.069],[.462,.181,.143,.044],[.49,.081,.072,.027]])
   for(const s of sides)disk(head,s*.381,-.067,.024,.082,.096,skin,o=>o('#f0966b',0,0,.034,.048))
@@ -117,16 +125,32 @@ export function person(H,spec){
     const hands=sides.map(s=>[s*(pull?.137:.357),pull?.991:.99+.204*o.surprise+.071*sin(3*t),pull?.545:.364])
     root.rotation.z=o.roll
     const {turn,sway}=rig.pose({x,y,z,yaw,dist:walk.d/size,distance:walk.total/size,heading:walk.dir,
-      hands,weights,lean,down,roll:.021*sin(t*2+o.phase),twist:pull?-.16:0})
-    if(dress)dress.fit()
+      hands:o.hands||hands,weights:o.weights||weights,worldHands:o.worldHands,lean,down,roll:(o.tilt||0)+.021*sin(t*2+o.phase),twist:o.twist||(pull?-.16:0)})
+    if(dress){
+      dress.fit()
+      // Roll the folded skirt forward about its waistband when sitting.
+      const sit=o.seat||0,angle=.852*sit
+      dress.cloth.rotation.x=-angle
+      dress.cloth.position.y+=.806*(1-cos(angle))
+      dress.cloth.position.z=.806*sin(angle)
+    }
+    if(o.seat)for(const l of limbs){
+      const hang=.088*sin(t*5.841+l.i*pi)*(o.kick||0)
+      const goal=V(l.s*.141,.235+hang*.43,.282+hang*.914)
+      l.legError=l.leg.aim(l.support.clone().lerp(goal,o.seat),0)
+      l.leg.end.rotation.set(-.29*o.seat-.9*hang,l.s*.119,0)
+    }
     extra.visible=!o.uncoat
     if(k==='braid')head.getObjectByName('plait').visible=!o.short
     head.rotation.set(-.104+.017*cos(t*2)+.072*o.level+o.nod,-.53*sin(turn)+.157*look,.039*sway+.029*sin(2*t+o.phase)+.21*sleep,'YXZ')
     face(t,o)
     for(const l of limbs){
       l.leg.base.visible=!tail&&!o.hideFeet
-      l.gesture.show(pull>.34||o.hold&&l.i===side?'hold':weights[l.i]>.54?'open':'rest',0,weights[l.i]*l.s*1.68)
+      const w=(o.weights||weights)[l.i]
+      const style=o.signs?.[l.i]||(pull>.34||o.hold&&l.i===side?'hold':w>.54?'open':'rest')
+      const angle=style==='point'?l.s*1.63:style==='open'?undefined:w*l.s*.81
+      l.gesture.show(style,0,angle)
     }
   }
-  return {root,pose,rig,head,height:2.09*size}
+  return {root,pose,rig,head,human:true,dress,height:2.09*size}
 }

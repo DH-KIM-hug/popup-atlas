@@ -1,7 +1,7 @@
 // Only the studio selects the new takes. The main shelf still has its own
 // edit of the recordings. The clip and its envelope must use the same clock.
 export async function readings(source){
-  const response=await fetch(new URL('./readings.json?v=pop3',import.meta.url))
+  const response=await fetch(new URL('./readings.json?v=act1',import.meta.url))
   if(!response.ok)throw Error('녹음 정보를 읽을 수 없어요.')
   const edits=(await response.json())[source.tale]
   if(!edits)return false
@@ -16,7 +16,7 @@ export async function readings(source){
 }
 
 export async function routeVoices(id,plan){
-  const response=await fetch(new URL('./packs/'+id+'.bin?v=pop3',import.meta.url))
+  const response=await fetch(new URL('./packs/'+id+'.bin?v=act1',import.meta.url))
   if(!response.ok)throw Error('녹음을 열 수 없어요. '+response.status)
   const data=await response.blob()
   const length=new DataView(await data.slice(0,4).arrayBuffer()).getUint32(0,true)

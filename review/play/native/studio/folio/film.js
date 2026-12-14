@@ -1,10 +1,11 @@
-import {ensemble} from './ensembles.js?v=pop3'
-import {playPart} from './cues.js?v=pop3'
-import {books} from './books.js?v=pop3'
-import {makeActor} from './animals.js?v=pop3'
-import {press} from './printshop.js?v=pop3'
-import {prop} from './props.js?v=pop3'
-import {T,group,pi,sin,cos,mix,ease,rise,has} from './paper.js?v=pop3'
+import {stage} from './stage.js?v=act1'
+import {ensemble} from './ensembles.js?v=act1'
+import {playPart} from './cues.js?v=act1'
+import {books} from './books.js?v=act1'
+import {makeActor} from './animals.js?v=act1'
+import {press} from './printshop.js?v=act1'
+import {prop} from './props.js?v=act1'
+import {T,group,pi,sin,cos,mix,ease,rise,has} from './paper.js?v=act1'
 const clamp=u=>Math.max(0,Math.min(1,u))
 const ground=.078
 const moving='run race chase walk join enter leave pass win escape'
@@ -12,10 +13,11 @@ const high='stars notes rainbow cloud bolt moon kite sun'
 const tables='meal bowls plate plates dough sandwich bread cookie porridge'
 const handled='rose letter scroll map shoe nut apple herb pearl lantern seed broom hoe ball fiddle scarf cakes pouch gift basket bag'
 const aliases={gown:'cind',girl:'mer',white:'hero',wife:'snake'}
-export function makeFilm(H,tl,id,sheets){
+export function makeFilm(H,tl,id,sheets,play){
   const b=books[id],world=press(H,id,sheets),actors={},props={}
   if(b.pages.length!==tl.scenes.length)throw Error(id+' page count')
   const {camera}=H
+  const direct=stage(H,b,actors,props)
   const extras=ensemble(H,id)
   let current=-1
   function render(t,voices,cover,lens){
@@ -38,7 +40,7 @@ export function makeFilm(H,tl,id,sheets){
     const spoken=sc.lines[lineIndex],words=poster?'':spoken?.text||''
     const cue=(pattern,fallback)=>{const j=sc.lines.findIndex(l=>pattern.test(l.text));return j<0?fallback:j+1}
 
-    if(current!==stageId){
+    if(!play&&current!==stageId){
       for(const x of Object.values(actors))x.root.visible=false
       for(const x of Object.values(props))x.g.visible=false
 
@@ -48,7 +50,7 @@ export function makeFilm(H,tl,id,sheets){
     const turn=poster?1:rise(age)
     const collapse=a==='huff'?step(5,.71):0
 
-    const {g,pieces}=props[k]
+    const {g,pieces}=props[k]||{}
     const cast=[...p.players],n=cast.length
     let width=Math.max(7.08,3.13+n*1.22)
     if(n>6)width=10.73
@@ -64,6 +66,7 @@ export function makeFilm(H,tl,id,sheets){
     const aspect=16/9
     camera.aspect=aspect
     width=Math.max(width,upper?11.12:outdoors?10.22:9.25)
+    if(play?.width)width=play.width(idx+1)
     const middle=upper?2.09:airborne?1.82:width*.168
     const pitch=upper?.174:.276
     camera.fov=28;camera.near=.124;camera.far=110
@@ -73,6 +76,7 @@ export function makeFilm(H,tl,id,sheets){
     lens.target.set(0,middle,0);lens.setFocus(0,middle,0)
     const plate=world.show({idx,t,at,age,poster,camera})
     lens.fitShadow(lens.lights,lens.target)
+    if(play)return direct(play,{idx,t,sc,step,during,fit,at,until,plate,poster,idle,voices,age,duration,width,turn,world})
     const pull=a==='pull'||a==='uproot',pop=a==='uproot'?step(4,.539):0
     const effort=pull&&!poster?Math.max(0,...sc.lines.map((l,j)=>/영차|당기|당겼|잡아|잡았/.test(l.text)?during(j+1)*(.73+.23*sin(6*t)):0)):0
     const pullingX=-2.864+.054*effort-.186*pop

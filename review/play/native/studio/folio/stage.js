@@ -1,0 +1,144 @@
+// A play is evaluated from the audio clock, including during a reverse seek.
+// A director blocks the actors first. Only then can the props follow the actual
+// pins in the hands or the mouth. All positions below are in the book's units.
+import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=act1'
+import {makeActor} from './animals.js?v=act1'
+import {prop} from './props.js?v=act1'
+export const floor=.078
+export const clamp=u=>Math.max(0,Math.min(1,u))
+export const pulse=(t,a,b,r=.32)=>ease(t,a-r,a)*(1-ease(t,b,b+r))
+export const arc=u=>4*u*(1-u)
+export function go(o,x,z,u,endFace,startFace=o.yaw){
+  const dx=x-o.x,dz=z-o.z,d=Math.hypot(dx,dz)
+  if(!d||u<=0)return
+  const heading=Math.atan2(dx,dz),dir=Math.sign(dx)||1
+  const face=heading*(o.obj.quad?.98:.91)
+  const turn=(a,b,p)=>a+Math.atan2(sin(b-a),cos(b-a))*p
+  const enter=ease(u,0,Math.min(.36,.14/d)),exit=ease(u,Math.max(.6,1-.19/d),1)
+  o.x+=dx*u;o.z+=dz*u;o.walk={d:d*u,total:d,dir:heading}
+  o.yaw=turn(turn(startFace,face,enter),endFace??face,exit)
+  o.look=mix(mix(o.look,dir,enter),Math.sign(endFace??dir),exit)
+  o.lean+=.087*enter*(1-exit)
+}
+// A hand target measured on the paper body. Weight 0 returns the free arm
+// to the counter-swing of the opposite foot.
+export function arm(o,s,x,y,z,w=1,style){
+  if(w<=0)return
+  const i=s<0?0:1
+  o.hands??=[null,null];o.weights??=[0,0];o.signs??=[]
+  o.hands[i]=[s*x,y,z];o.weights[i]=w;o.signs[i]=style
+  o.reach=Math.max(o.reach,w)
+}
+export function grasp(o,s,point,w=1){
+  if(w<=0)return
+  o.worldHands??=[null,null];o.signs??=[]
+  o.weights??=[0,0]
+  const i=s<0?0:1
+  o.worldHands[i]=point.toArray();o.weights[i]=w;o.signs[i]='hold'
+}
+export function both(o,x,y,z,w=1,style){for(const s of sides)arm(o,s,x,y,z,w,style)}
+export function jump(o,u,h=.36){
+  if(u<=0||u>=1)return
+  // Crouch on both soles, extend, then land and absorb the impact.
+  const a=clamp((u-.18)/.61)
+  const compression=u<.18?sin(pi*u/.18):u>.79?sin(pi*(u-.79)/.21):0
+  o.y+=h*arc(a);o.down+=.081*compression;o.lean+=.136*compression
+  o.fly+=arc(a);o.nod-=.103*sin(2*pi*a)
+}
+export function wave(o,s,u){
+  const w=ease(u,0,.2)*(1-ease(u,.78,1)),p=sin(5*pi*u)
+  arm(o,s,.566+.106*p,1.294-.061*p,.269,w,'open')
+  o.tilt+=s*.105*w;o.nod-=.102*w;o.fly=Math.max(o.fly,w*.55)
+}
+export function startle(o,w){
+  o.surprise=Math.max(o.surprise,w);o.lean-=.349*w;o.nod-=.105*w
+  both(o,.536,1.164,.281,w,'open')
+}
+export function peek(o,w){
+  o.lean+=.397*w;o.nod+=.231*w;o.down+=.077*w
+  o.tilt+=.097*w*o.look
+}
+export function hug(o,w){
+  both(o,.157,1.174,.404,w)
+  o.shut=Math.max(o.shut,w);o.nod+=.168*w
+}
+export function head(o,x=0,y=0,z=0){
+  return o.obj.head.localToWorld(V(x,y,z))
+}
+export function mouth(o){
+  return head(o,0,o.obj.human?-.206:-.153,o.obj.human?.283:.386)
+}
+export function wrist(o,s=1){
+  const hand=o.obj.rig?.limbs[s<0?0:1].hand
+  if(hand)return hand.getWorldPosition(V())
+  return o.obj.root.localToWorld(V(.277*s,.693,.436))
+}
+export function axis(m,a,b){
+  const v=V().subVectors(b,a)
+  m.position.copy(a)
+  m.scale.y=v.length()
+  if(m.scale.y>1e-7)m.quaternion.setFromUnitVectors(V(0,1,0),v.normalize())
+  return m
+}
+export function inFrame(m,x,y,z,scale=1,tilt=0,yaw=0){
+  m.position.set(x,y,z);m.scale.setScalar(scale);m.rotation.set(0,yaw,tilt)
+  return m
+}
+export function stage(H,b,actors,props){
+  const stock=new Map()
+  const use=(key,make)=>{
+    if(!stock.has(key)){
+      const g=group(H.scene)
+      g.name=key
+      g.userData.parts=make(g)||{}
+      stock.set(key,g)
+    }
+    const g=stock.get(key)
+    g.visible=true
+    return g
+  }
+  const item=(name,x=0,y=floor,z=0,scale=1,tilt=0,yaw=0,key=name)=>{
+    const {g}=props[key]??=prop(H,name)
+    g.visible=true
+    return inFrame(g,x,y,z,scale,tilt,yaw)
+  }
+  const aliases={girl:'mer',gown:'cind',white:'hero',wife:'snake'}
+  return function direct(play,ctx){
+    const {t,sc,voices,poster,at,until,idx}=ctx
+    const now=poster?ctx.idle:t
+    for(const {root} of Object.values(actors))root.visible=false
+    for(const {g} of Object.values(props))g.visible=false
+    for(const g of stock.values())g.visible=false
+    const cast={},queue=[],after=f=>queue.push(f)
+    const actor=(ch,x,z=0,yaw=-Math.sign(x)*.413,y=floor)=>{
+      const def=b.cast[ch],{name,size}=def
+      const obj=actors[ch]??=makeActor(H,def)
+      const phase=(ch.charCodeAt(0)-97)*1.693+.231
+      const voice=voices.find(v=>v.who===name||v.who===aliases[name])
+      const o={ch,obj,name,size,x,y,z,yaw,phase,level:voice?.level||0,open:!!voice?.open,speaking:!!voice,
+        lean:.021*sin(now*1.73+phase),nod:.025*cos(now*2.04+phase),look:Math.sign(yaw),tilt:0,roll:0,reach:0,down:0,
+        sleep:0,shut:0,sad:0,cry:0,angry:0,surprise:0,fly:0,pull:0,puff:0,walk:{d:0,total:0,dir:0}}
+      cast[ch]=o
+      return o
+    }
+    const span=(n,a=0)=>mix(at(n),until(n),a)
+    const over=(n,a=0,b=1)=>ease(t,span(n,a),span(n,b))
+    const beat=(n,a=0,b=1,r=.29)=>pulse(t,span(n,a),span(n,b),r)
+    const progress=(n,d=1,offset=0)=>clamp((t-at(n)-offset)/d)
+    const s={...ctx,H,b,now,actor,cast,after,use,item,span,over,beat,progress,page:idx+1}
+    play(s)
+    const bodies=Object.values(cast)
+    for(const o of bodies){
+      const {obj}=o
+      obj.root.scale.setScalar(o.size*(o.scale??1))
+      if(o.speaking&&!o.sleep){
+        o.nod+=.056*o.level
+        o.tilt+=.033*sin(now*3.1+o.phase)
+      }
+      obj.pose(now,o)
+      obj.root.visible=!o.absent
+    }
+    for(const callback of queue)callback()
+    return bodies
+  }
+}

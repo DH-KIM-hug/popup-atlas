@@ -1,7 +1,10 @@
 // Colour separations and costume pieces taken from the character studies
 // in tools/native/cutbook/figures.txt. A costume belongs to a story and role.
-import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,inks,shade,has,pi,petal} from './paper.js?v=pop3'
+import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,inks,shade,has,pi,petal} from './paper.js?v=act1'
 const swatch={
+  'witch_candy.kid':['#59307a','#4b2820','#f3af35','#fff1ca'],
+  'witch_candy.witch':['#562870','#43baa3','#eda738','#ffe6ab'],
+  'goldilocks.goldi':['#cf2830','#ffbf39','#fff1ce','#fff1d6'],
   'kkultteok.nuna':['#2f835c','#392527','#fff1cf','#28538f'],
   'kkultteok.oppa':['#51b4df','#322329','#ffd74c','#51b4df'],
   'kkultteok.agi':['#fff2da','#392727','#f4c744','#ecbd53'],
@@ -90,7 +93,7 @@ export function finishDoll({head:h,body,wrap,limbs},spec,v,locks){
   if(has(who,'goldilocks.goldi sunmoon.girl cinderella.sisa')||k==='elf'&&name==='elfb'){
     for(const s of sides){
       disk(h,.435*s,.15,-.045,.181,.206,locks)
-      bow(h,.392*s,.274,.109,who==='goldilocks.goldi'?red:rose,.7)
+      if(who!=='goldilocks.goldi')bow(h,.392*s,.274,.109,rose,.7)
     }
   }
   if(who==='turnip.girl'||who==='patjuk.halmi'||who==='cinderella.gown'){
@@ -104,8 +107,49 @@ export function finishDoll({head:h,body,wrap,limbs},spec,v,locks){
   if(has(k,'bandit')||has(who,'magic_jar.rich kongjwi.won beauty_beast.father')){
     for(const s of sides)disk(h,.093*s,-.149,.247,.121,.048,k==='bandit'?ink:locks).rotation.z=-.34*s
   }
+  if(id==='witch_candy'){
+    for(const {leg} of limbs)for(const y of [-.166,-.068,.017]){
+      wrap(leg.joint,'candy stripes','#ee8833',[[y,.069,.071,.032],[y+.041,.069,.071,.032]])
+    }
+    // A separate brim encircles the crown, at a jaunty angle.
+    const brim=disk(h,0,.327,.031,.621,.426,c)
+    brim.rotation.set(-1.458,.038,0)
+    if(name==='kid'){
+      for(const s of sides)patch(body,0,1.14,-.108,soft([[0,.022],[s*.258,-.028],[s*.517,-.432],[s*.293,-.509],[0,-.361]]),c)
+      bow(body,0,1.027,.213,'#f18a23',1.21)
+      for(const s of sides)disk(h,s*.396,-.19,.024,.124,.199,locks).rotation.z=s*.351
+    }else{
+      for(let i=-1;i<2;i++)patch(body,.142*i,.833,.221,petal(5,0,0,.071,.071,.333),gold)
+    }
+  }
+  if(who==='goldilocks.goldi'){
+    for(const s of sides){
+      disk(h,s*.451,-.152,-.018,.195,.191,locks)
+      disk(h,s*.301,-.343,-.101,.157,.133,locks)
+      disk(h,s*.236,.278,.172,.139,.128,locks)
+      disk(h,s*.064,.322,.191,.103,.103,locks)
+      disk(body,s*.097,1.092,.169,.098,.083,ivory)
+    }
+    // The original has one bow above the right curl, not two pigtails.
+    bow(h,.362,.307,.259,red,1.284)
+    for(const s of sides)disk(h,.431*s,-.101,.107,.176,.191,locks,(o,a,r,l)=>{
+      l('#c78b1b',.016,...Array.from({length:32},(_,j)=>[j*.004*Math.cos(.29*j),j*.004*Math.sin(.29*j)]))
+    })
+  }
   if(who==='witch_candy.witch'){
-    for(let i=0;i<10;i++)disk(h,.419*Math.cos(.35*i),.395*Math.sin(.35*i),.164,.121,.12,'#6bc8b2',(o)=>o('#399d97',-.026,.023,.053))
+    for(const s of sides){
+      for(let i=0;i<=6;i++){
+        const x=.362+.237*Math.sin(.449*i)
+        const y=.217-.094*i
+        const m=disk(h,s*x,y,.066+.036*(i%2),.163,.159,i%2?'#5fcbb8':'#7cdfbf',(o,a,r,l)=>{
+          l('#287c72',.024,...Array.from({length:24},(_,j)=>[j*.0044*Math.cos(j*.388),j*.0044*Math.sin(j*.388)]))
+        })
+        m.rotation.z=i
+      }
+      for(let i=0;i<3;i++)disk(h,s*(.116+i*.144),.232-.049*i,.248,.116,.106,'#6bd2bb',(o)=>o('#399d97',-.026,.023,.036))
+      disk(body,.104*s,1.093,.187,.117,.117,ivory)
+    }
+    trim(body,0,.819,.182,.578,.129,'#db7620')
   }
   if(id==='kkultteok'){
     const kid=who==='kkultteok.nuna'
@@ -128,8 +172,8 @@ export function finishDoll({head:h,body,wrap,limbs},spec,v,locks){
     if(kid)for(const s of sides)disk(h,s*.351,-.083,-.115,.185,.338,locks).rotation.z=.353*s
   }
   if(has(who,'unicorn.kid witch_candy.kid')){
-    patch(h,0,who==='unicorn.kid'?.47:.549,.247,petal(5,0,0,.099,.095,.41),gold)
-    bow(body,0,.919,.224,who==='unicorn.kid'?red:gold,.76)
+    patch(h,0,who==='unicorn.kid'?.47:.549,.341,petal(5,0,0,.099,.095,.41),gold)
+    if(who==='unicorn.kid')bow(body,0,.919,.224,red,.76)
   }
   if(has(k,'royal fairy prince king')&&edge)disk(body,0,1.022,.204,.048,.061,gold,o=>o('#8dcac5',0,0,.029,.04))
 }

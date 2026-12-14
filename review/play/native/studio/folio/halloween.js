@@ -3,9 +3,9 @@
 // One drawing unit = 100 units on the 928 × 522 elevation.
 import {printCard} from 'papercraft/lib/paperkit-2d.js'
 import {paperMaterial} from 'papercraft/lib/paperkit-3d.js'
-import {T,paint,group,block,disk,trim,rect,soft,petal,cut,seed,pi,sin,cos,sides,ease} from './paper.js?v=pop3'
-import {lightCue} from './lighting.js?v=pop3'
-import {plates} from './plates.js?v=pop3'
+import {T,paint,group,block,disk,trim,rect,soft,petal,cut,seed,pi,sin,cos,sides,ease} from './paper.js?v=act1'
+import {lightCue} from './lighting.js?v=act1'
+import {plates} from './plates.js?v=act1'
 // Use a finer sheet on wide dark cards. Otherwise a single fibre on the
 // 22-unit floor prints at the size of a thumb rather than a thread.
 function board(p,x,y,z,w,h,c,draw){
@@ -26,6 +26,7 @@ const patch=(p,x,y,z,path,c,draw,yaw=0,ppu=146)=>{
 }
 const night='#1f294e',tile='#713e74',lintel='#784532',brass='#f7b347',milk='#ffe5ad',clay='#db7545',ink='#312439',plum='#542b55'
 const arch=(r,h)=>[[-r,0],[r,0],...Array.from({length:21},(_,j)=>[r*cos(j*pi/20),h-r+r*sin(j*pi/20)])]
+const white=new T.Color('#fff')
 const glow=(card,k=.54)=>{
   card.traverse(m=>{
     if(!m.isMesh)return
@@ -111,6 +112,7 @@ function maple(p,x,y,z,scale){
   }
 }
 function street(g){
+  const windows=[]
   stars(g,-1.59)
   moon(g,8.37,2.98,.418)
   houses(g)
@@ -132,7 +134,13 @@ function street(g){
     const win=(x,y,w,h)=>glow(board(home,x,y,.212,w,h,'#ffbd53',(o,a,r,l)=>{
       r(lintel,-.016,0,.032,h);r(lintel,-w/2,h*.45,w,.026)
     }))
-    win(-.421,.518,.382,.379)
+    const pane=win(-.421,.518,.382,.379)
+    if(i===4){
+      pane.traverse(m=>{if(m.isMesh)for(const mat of [m.material].flat())windows.push(mat)})
+      // The end of the street is dark until Dahyeon reads the card.
+      const shutters=group(home,-.421,.721,.27)
+      for(const s of sides)board(shutters,s*.263,-.211,0,.086,.433,plum)
+    }
     if(i===1||i===4)patch(home,.373,0,.227,arch(.209,.867),plum,o=>o(brass,-.12,.482,.024))
     else win(.41,.518,.291,.38)
     if(i===0||i===2)for(const x of [-.719,-.137])board(home,x,.489,.211,.147,.455,plum)
@@ -161,7 +169,17 @@ function street(g){
   }
   for(const x of [1.16,5.56,8.48])pumpkin(g,x,.02,.148,.97)
   const cutouts=bats(g,[[6.4,2.997,-.72,-.18],[7.115,2.679,-.71,.446]])
-  return t=>cutouts.forEach((m,i)=>m.rotation.y=.44*sin(t*3+i))
+  return (t,elapsed,lit)=>{
+    for(const mat of windows){
+      mat.color.set('#51315d').lerp(white,lit)
+      mat.emissiveIntensity=2.31*lit
+    }
+    cutouts.forEach((m,i)=>{
+      m.rotation.y=.63*sin(t*4+i)
+      m.position.x=5.65+i*.711+1.73*cos(t*.65+i*.77)
+      m.position.y=2.826+.219*sin(2.813*t+i)
+    })
+  }
 }
 function spiral(o,a,r,l){
   const points=[]
@@ -241,7 +259,7 @@ function shop(g){
   }
   const flock=bats(g,[[3.04,2.159,.219,0],[3.81,2.171,.221,0],[5.71,2.159,.212,0]],true)
   return (t,elapsed)=>{
-    door.rotation.y=.139+.951*ease(elapsed,-.13,.7)
+    door.rotation.y=-.009-1.385*ease(elapsed,-.13,1.12)
     flock.forEach((m,i)=>m.rotation.z=.071*sin(t*1.811+i))
   }
 }
@@ -389,13 +407,16 @@ export function candyStage(H,root){
     set.rotation.x=-pitch
     set.position.set(-4.64*scale,camera.position.y-d*(sin(pitch)+y*cos(pitch)),camera.position.z-d*(cos(pitch)-y*sin(pitch)))
     const elapsed=line?t-at(line)+.18:age
-    animate(t,poster||idx!==0?2:elapsed)
+    const lit=idx===0?ease(t,at(3)+.73,at(3)+1.24):1
+    const fire=idx===1?ease(t,at(3)-.217,at(3)+.43):1
+    animate(t,poster||idx!==0?2:elapsed,lit)
     const stove=build===kitchen
     // The invitation reaches the shop as the light spills out through the opening.
     if(build===shop&&idx===0)flame.color.set('#ffb953')
     else flame.color.set('#ffae48')
     flame.position.set(stove?.21:build===street?3.177:0,stove?.861:1.177,stove?.893:set.position.z+.47)
-    flame.intensity=build===shop?2.049:stove?.865+.087*sin(t*5.1):build===street?2.301:0
+    flame.intensity=build===shop?2.049:stove?fire*(1.742+.216*sin(t*8.1)):build===street?3.722*lit:0
+    root.userData.sill=set.localToWorld(new T.Vector3(4.64,.094,.391))
     return key
   }
   return {show,root}
