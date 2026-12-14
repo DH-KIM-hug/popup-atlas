@@ -161,8 +161,8 @@ export const shots={
  ],
  "sun_wind": [
   "해와 바람",
-  3,
-  "바람 차례"
+  8,
+  "사이좋게"
  ],
  "three_pigs": [
   "아기 돼지 삼형제",

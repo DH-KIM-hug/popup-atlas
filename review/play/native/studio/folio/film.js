@@ -1,11 +1,11 @@
-import {stage} from './stage.js?v=tales15'
-import {ensemble} from './ensembles.js?v=tales15'
-import {playPart} from './cues.js?v=tales15'
-import {books} from './books.js?v=tales15'
-import {makeActor} from './animals.js?v=tales15'
-import {press} from './printshop.js?v=tales15'
-import {prop} from './props.js?v=tales15'
-import {T,group,pi,sin,cos,mix,ease,rise,has} from './paper.js?v=tales15'
+import {stage} from './stage.js?v=tales16'
+import {ensemble} from './ensembles.js?v=tales16'
+import {playPart} from './cues.js?v=tales16'
+import {books} from './books.js?v=tales16'
+import {makeActor} from './animals.js?v=tales16'
+import {press} from './printshop.js?v=tales16'
+import {prop} from './props.js?v=tales16'
+import {T,group,pi,sin,cos,mix,ease,rise,has} from './paper.js?v=tales16'
 const clamp=u=>Math.max(0,Math.min(1,u))
 const ground=.078
 const moving='run race chase walk join enter leave pass win escape'
@@ -74,7 +74,7 @@ export function makeFilm(H,tl,id,sheets,play){
     camera.position.set(0,middle+dist*sin(pitch),dist*cos(pitch))
     camera.lookAt(0,middle,0);camera.updateProjectionMatrix()
     lens.target.set(0,middle,0);lens.setFocus(0,middle,0)
-    const plate=world.show({idx,t,at,age,poster,camera})
+    const plate=world.show({idx,t,at:play?.cueSet?i=>play.cueSet(idx+1,i,at):at,age,poster,camera})
     lens.fitShadow(lens.lights,lens.target)
     if(play)return direct(play,{idx,t,sc,step,during,fit,at,until,plate,poster,idle,voices,age,duration,width,turn,world})
     const pull=a==='pull'||a==='uproot',pop=a==='uproot'?step(4,.539):0

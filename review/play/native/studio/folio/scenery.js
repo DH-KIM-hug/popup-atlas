@@ -1,4 +1,4 @@
-import {group,cut,soft,petal,board,block,oval,rect,disk,sides,seed,slotted,put,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,pine,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales15'
+import {group,cut,soft,petal,board,block,oval,rect,disk,sides,seed,slotted,put,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,pine,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales16'
 const inside='den cottage hearth hall royal nightRoom salon ball shop workshop kitchen bedroom bakery works loom court christmas loft cauldron'
 const night='nightHouse nightRoom night moon dusk blizzard storm lantern workshop roof deep cauldron christmas'
 const wet='pond spring stream well reeds lake falls'
@@ -233,4 +233,4 @@ export function scenery(H,b){
     if(facade)facade.rotation.x=-(1-rise)*1.53+collapse*1.557
   }}
 }
-import {wings} from './details.js?v=tales15'
+import {wings} from './details.js?v=tales16'

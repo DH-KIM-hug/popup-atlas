@@ -1,12 +1,12 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales15'
-import {folds} from './tide.js?v=tales15'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales16'
+import {folds} from './tide.js?v=tales16'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales15'
+import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales16'
 
-import {bentStrip} from './marionette.js?v=tales15'
+import {bentStrip} from './marionette.js?v=tales16'
 
 const cream='#fff7e2',toast='#f4af51',honey='#e59436',truffle='#38221d',blue='#1969b6'
-function harness(body,fold){
+export function harness(body,fold){
   // The blue strap and its return travel with the ribs, leaving the shoulder free.
   for(const at of [.267,.665]){
     const length=at>.5?.304:.267
@@ -22,7 +22,7 @@ function harness(body,fold){
   trim(body,0,.498,-.293,.133,.542,blue)
   trim(body,0,.523,.287,.108,.563,blue)
 }
-function puppyFace(h,fold,brown=false){
+export function puppyFace(h,fold,brown=false){
   const toast=brown?'#8a4b2c':'#f4af51',honey=brown?'#71381e':'#e59436'
   fold(h,0,0,0,cream,[[-.283,.162,.169],[-.136,.354,.298],[.112,.359,.301],[.247,.288,.236],[.336,.141,.123]])
   const ears=[]

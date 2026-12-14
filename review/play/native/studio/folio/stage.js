@@ -1,9 +1,9 @@
 // A play is evaluated from the audio clock, including during a reverse seek.
 // A director blocks the actors first. Only then can the props follow the actual
 // pins in the hands or the mouth. All positions below are in the book's units.
-import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=tales15'
-import {makeActor} from './animals.js?v=tales15'
-import {prop} from './props.js?v=tales15'
+import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=tales16'
+import {makeActor} from './animals.js?v=tales16'
+import {prop} from './props.js?v=tales16'
 export const floor=.078
 export const clamp=u=>Math.max(0,Math.min(1,u))
 export const pulse=(t,a,b,r=.32)=>ease(t,a-r,a)*(1-ease(t,b,b+r))
@@ -72,7 +72,7 @@ export function mouth(o){
   return head(o,0,o.obj.human?-.206:-.153,o.obj.muzzle??(o.obj.human?.283:.386))
 }
 export function wrist(o,s=1){
-  const hand=o.obj.rig?.limbs[s<0?0:1].hand
+  const hand=o.obj.rig?.limbs[s<0?0:1].hand||o.obj.hands?.[s<0?0:1]
   if(hand)return hand.getWorldPosition(V())
   return o.obj.root.localToWorld(V(.277*s,.693,.436))
 }

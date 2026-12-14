@@ -1,5 +1,5 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales15'
-import {folds} from './tide.js?v=tales15'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales16'
+import {folds} from './tide.js?v=tales16'
 import {gaitAt} from '../../cast/rig.js'
 
 // A section of folded tubing with two socket ends. Its local +Y runs
@@ -24,10 +24,10 @@ export function hinge(fold,parent,c,d,r1,r2,r3,sign,length){
   fold(join,0,0,0,c,[[-r2*.826,r2*.666],[0,r2*1.069],[r2*.811,r2*.742]])
   const direction=V(),joint=V()
   let excess=0
-  return {get excess(){return excess},show(on){top.m.visible=low.m.visible=join.visible=on},pose(p,q){
+  return {get excess(){return excess},show(on){top.m.visible=low.m.visible=join.visible=on},pose(p,q,projection=length){
     const delta=direction.subVectors(q,p)
     excess=Math.max(0,delta.length()-2*length)
-    const height=Math.sqrt(Math.max(.0001,length**2-.25*delta.lengthSq()))
+    const height=Math.sqrt(Math.max(.0001,projection**2-.25*delta.lengthSq()))
     joint.lerpVectors(p,q,.5)
     direction.set(0,delta.z,-delta.y).normalize()
     joint.addScaledVector(direction,height*sign)

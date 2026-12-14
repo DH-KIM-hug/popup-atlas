@@ -1,8 +1,9 @@
 // Colour separations and costume pieces taken from the character studies
 // in tools/native/cutbook/figures.txt. A costume belongs to a story and role.
-import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,fern,sky,inks,shade,has,sin,cos,pi,petal} from './paper.js?v=tales15'
-import {briarCostume} from './briar.js?v=tales15'
-import {appleCostume} from './ebony.js?v=tales15'
+import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,fern,sky,inks,shade,has,sin,cos,pi,petal} from './paper.js?v=tales16'
+import {briarCostume} from './briar.js?v=tales16'
+import {onTheRoad} from './zephyr.js?v=tales16'
+import {appleCostume} from './ebony.js?v=tales16'
 const swatch={
   'snow_white.dwarfa':['#f7be25','#fff3d8','#b08042','#da921a'],
   'snow_white.dwarfb':['#258549','#fff7d9','#2c6242','#226335'],
@@ -136,13 +137,13 @@ const swatch={
   'sleeping_beauty.queen':['#1e3672','#663920','#e0ba4c'],
   'sleeping_beauty.prince':['#246044','#563122','#e9bf50','#ffedd3'],
   'sleeping_beauty.old':['#bcb39e','#ebe6dd','#f8ebca'],
-  'sun_wind.man':['#b73620','#33251d','#8d9b54','#573323']
+  'sun_wind.man':['#77a352','#493026','#487b3d','#643824']
 }
 export function wardrobe(spec){
   const {id,name,kind:k}=spec,who=id+'.'+name
   const [color,hair,edge,hose]=k==='goblin'?['#88a7c4','#482927','#c78521','#85a1c1']:swatch[who]||[]
   const crown=id!=='nutcracker'&&has(k,'king royal prince lady')&&name!=='gown'&&name!=='old'&&name!=='gothel'&&name!=='step'
-  const hat=has(who,'turnip.grandpa beauty_beast.father sun_wind.man ugly_duckling.farmer magic_jar.farmer hansel.father snow_white.hunter sleeping_beauty.grandpa elves_shoemaker.custa elves_shoemaker.custc')
+  const hat=has(who,'turnip.grandpa beauty_beast.father ugly_duckling.farmer magic_jar.farmer hansel.father snow_white.hunter sleeping_beauty.grandpa elves_shoemaker.custa elves_shoemaker.custc')
   const kerchief=has(who,'bremen.brown turnip.grandma elves_shoemaker.wife bremen.boss bremen.robber sleeping_beauty.granny')
   const plait=has(who,'frog_prince.prin hansel.gret sleeping_beauty.princess kongjwi.kong kongjwi.bride')
   const shorts=id==='kkultteok'||who==='hansel.hans'
@@ -160,7 +161,7 @@ export function finishDoll({head:h,body,wrap,limbs},spec,v,locks){
   const {name,id,kind:k}=spec,{c,edge,who,plait,hat,kerchief}=v
   if(hat){
     const flat=who==='turnip.grandpa'||who==='elves_shoemaker.custc'
-    const a=group(h,0,.374,.007),straw=has(who,'magic_jar.farmer ugly_duckling.farmer sun_wind.man sleeping_beauty.grandpa')
+    const a=group(h,0,.374,.007),straw=has(who,'magic_jar.farmer ugly_duckling.farmer sleeping_beauty.grandpa')
     const felt=flat?'#683624':straw?'#dfa552':who==='snow_white.hunter'?c:'#69412b'
     h.userData.hat=a
     a.rotation.z=flat?-.139:-.057
@@ -168,6 +169,55 @@ export function finishDoll({head:h,body,wrap,limbs},spec,v,locks){
     disk(a,0,-.009,.029,flat?.48:.563,.389,felt).rotation.x=-1.501
     if(!flat)wrap(a,'band',who==='magic_jar.farmer'?wood:straw?red:shade(felt),[[.016,.428,.284,.098],[.089,.409,.28,.098]])
   }
+  if(id==='turnip'){
+    // These three face into the page in profile. The back of each cap,
+    // scarf or bun carries as much of the silhouette as the printed front.
+    if(name==='grandpa'){
+      const peak=group(h.userData.hat,0,-.052,.196)
+      wrap(peak,'peak','#572d1e',[[0,.429,.234,.117],[.047,.43,.262,.126]])
+      wrap(h,'side whiskers',locks,[[-.448,.123,.071,.042,0,.126],[-.348,.319,.121,.076,0,.081],[-.246,.396,.117,.067,0,.06],[-.113,.384,.093,.076,0,.037]])
+      for(const d of sides){
+        for(let j=0;j<3;j++)disk(h,d*(.113+.079*j),-.344+.035*j,.187,.107,.104,locks)
+        disk(h,d*.31,-.16,.145,.094,.146,locks)
+        disk(h,d*.168,.081,.219,.089,.026,locks).rotation.z=d*.162
+      }
+      wrap(h,'berry nose','#ed8a69',[[-.153,.062,.067,.047,0,.252],[-.096,.106,.101,.092,0,.254],[-.027,.06,.08,.057,0,.24]])
+      wrap(body,'gathered jacket',c,[[.554,.352,.224,.129],[.733,.284,.192,.106],[.852,.269,.169,.071]])
+      wrap(body,'saffron belt',edge,[[.746,.302,.206,.102],[.834,.291,.202,.087]])
+      trim(body,.146,.665,.227,.066,.245,edge,.247)
+      trim(body,.064,.688,.239,.064,.222,edge,-.27)
+    }else if(name==='grandma'){
+      const hood=group(h,0,.028,-.096)
+      hood.rotation.x=.351
+      wrap(hood,'scarlet kerchief',red,[[-.149,.381,.209,.084],[.139,.493,.326,.16],[.378,.416,.303,.151],[.493,.227,.19,.095],[.512,.107,.107,.082]])
+      for(const d of sides){
+        disk(h,.26*d,.127,.22,.218,.087,locks).rotation.z=-.509*d
+        disk(body,.092*d,1.096,.182,.113,.071,ivory).rotation.z=.572*d
+      }
+      for(const d of sides){
+        const back=group(h,.378*d,.032,-.124)
+        back.rotation.y=d*pi/2
+        disk(back,0,0,.062,.216,.273,red).rotation.z=-.388*d
+        disk(back,-.127*d,-.056,.089,.058,.192,locks).rotation.z=-.516*d
+      }
+      const knot=group(h,.194,-.217,-.27)
+      knot.rotation.y=-.896
+      bow(knot,0,0,0,red,1.132)
+      wrap(body,'apron tie',ivory,[[.794,.301,.223,.101],[.853,.279,.197,.091]])
+      bow(body,.154,.829,-.189,ivory,.768)
+    }else{
+      const bun=group(h,0,.374,-.215)
+      bun.rotation.x=-.611
+      wrap(bun,'puff',locks,[[-.122,.084,.081,.04],[.092,.229,.174,.106],[.264,.194,.155,.097],[.321,.117,.098,.079]])
+      wrap(bun,'hair tie',red,[[-.051,.197,.142,.081],[.027,.212,.151,.083]])
+      for(const d of sides){
+        disk(h,.21*d,.159,.187,.232,.081,locks).rotation.z=-.608*d
+        disk(h,.392*d,-.183,-.054,.068,.133,locks).rotation.z=.428*d
+      }
+    }
+    return
+  }
+  if(id==='sun_wind')return onTheRoad(h,body,wrap,limbs,locks)
   if(id==='snow_white')return appleCostume({h,body,wrap,limbs},spec,v,locks)
   if(id==='magpie'){
     if(name==='sch'){
@@ -678,10 +728,6 @@ export function finishDoll({head:h,body,wrap,limbs},spec,v,locks){
     trim(bun,0,.014,.021,.712,.029,'#bc822c',.127)
     disk(bun,.368,.063,.029,.044,.036,'#d1962c')
     for(const d of sides)disk(h,d*.201,.243,.216,.26,.103,locks).rotation.z=-.541*d
-  }
-  if(who==='turnip.girl'){
-    disk(h,0,.306,-.304,.236,.239,locks)
-    trim(h,0,.322,-.239,.322,.076,edge||red)
   }
   if(id==='rapunzel'){
     // A little curl below the temples changes to a full bob when the braid is cut.
