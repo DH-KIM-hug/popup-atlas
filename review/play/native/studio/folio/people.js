@@ -1,7 +1,7 @@
-import {wardrobe,finishDoll} from './tailoring.js?v=tales3'
+import {wardrobe,finishDoll} from './tailoring.js?v=tales4'
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {outfit,bellSkirt} from '../../cast/paper-outfit.js?v=fern2'
-import {V,group,cut,oval,rect,soft,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim} from './paper.js?v=tales3'
+import {V,group,cut,oval,rect,soft,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim} from './paper.js?v=tales4'
 
 export function expression(head,z,w,y,kind){
   const eyes=[],brows=[],tears=[],joy=[]
@@ -53,7 +53,7 @@ export function expression(head,z,w,y,kind){
   }
 }
 function hairdo(h,k,c,hair,v){
-  const long=!v.kerchief&&!v.plait&&!has(v.who,'turnip.girl patjuk.halmi')&&has(k,'apron girl dress mer royal braid lady fairy witch')
+  const long=!v.who.startsWith('cinderella.')&&!v.kerchief&&!v.plait&&!has(v.who,'turnip.girl patjuk.halmi')&&has(k,'apron girl dress mer royal braid lady fairy witch')
   if(long){
     for(const s of sides){
       const lock=group(h,s*.317,-.096,-.09)
@@ -73,7 +73,7 @@ function hairdo(h,k,c,hair,v){
   if(v.who==='sunmoon.mom'){
     for(const d of sides)disk(h,d*.289,-.059,-.09,.189,.442,hair).rotation.z=d*.143
   }
-  if(v.who==='bremen.miller'||v.who==='sunmoon.mom'||v.who==='sunmoon.girl'||v.kerchief||v.hat||v.who.startsWith('witch_candy.'))return
+  if(v.who==='cinderella.fairy'||v.who==='bremen.miller'||v.who==='sunmoon.mom'||v.who==='sunmoon.girl'||v.kerchief||v.hat||v.who.startsWith('witch_candy.'))return
   if(v.crown){
     patch(h,0,.388,.116,[[-.167,0],[-.23,.236],[-.083,.114],[0,.283],[.093,.101],[.233,.245],[.159,0]],gold,(o,a,r)=>{r('#b96725',-.17,.024,.34,.018);o(red,0,.098,.036,.047)})
   }else if(has(k,'witch fairy elf dwarf santa girl cap bandit')){
@@ -97,7 +97,7 @@ export function person(H,spec){
   const skirt=!v.shorts&&has(k,'apron lady fairy witch girl dress royal hanbok braid')
   const rig=paperBody(H.scene,name,size,skirt?{step:.279,swing:.104,footRoll:.33}:{}),{body,neck,root,limbs}=rig
   const trimColor=v.edge||(has(k,'prince soldier king noble royal')?gold:ivory)
-  const wrap=outfit(H,rig,{sleeve:v.who==='sunmoon.mom'?'#fa9c9b':v.who==='turnip.grandma'?ivory:c,cuff:trimColor,skin,hose:v.hose||(skirt?ivory:navy),shortSleeve:id==='witch_candy'||v.who==='turnip.girl'||k==='elf'||v.who==='hansel.hans',leather:v.who==='goldilocks.goldi'?wood:v.who==='witch_candy.kid'||has(k,'girl royal apron')?red:shade(wood),sole:ink,trim:trimColor,boots:!skirt})
+  const wrap=outfit(H,rig,{sleeve:v.who==='sunmoon.mom'?'#fa9c9b':v.who==='turnip.grandma'?ivory:c,cuff:trimColor,skin,hose:v.hose||(skirt?ivory:navy),shortSleeve:id==='witch_candy'||v.who==='turnip.girl'||k==='elf'||v.who==='hansel.hans',leather:v.who==='cinderella.gown'?'#bbeeff':v.who==='cinderella.cind'?wood:v.who==='goldilocks.goldi'?wood:v.who==='witch_candy.kid'||has(k,'girl royal apron')?red:shade(wood),sole:v.who==='cinderella.gown'?'#619dd6':ink,trim:trimColor,boots:!skirt})
   const dress=skirt&&bellSkirt(H,rig,{hem:.253,dress:v.who==='witch_candy.kid'?'#ffdc98':v.who==='kongjwi.kong'?'#f3dfb3':c,apron:k==='apron'?ivory:null,trim:trimColor})
   if(v.who==='witch_candy.witch')dress.cloth.scale.x=1.194
   const jacket=id==='sunmoon'&&name==='mom'?'#fa9c9b':v.who==='sunmoon.girl'?'#ffb1b3':id==='heungbu'&&name==='nwife'?inks.wine:k==='hanbok'&&color!=='yellow'?ivory:c
@@ -119,6 +119,10 @@ export function person(H,spec){
   if(id==='witch_candy'||v.who==='goldilocks.goldi')head.scale.setScalar(name==='witch'?1.079:1.133)
   wrap(head,'face',skin,[[-.339,.113,.092,.057],[-.283,.294,.155,.084],[-.109,.394,.182,.094],[.21,.38,.173,.078],[.354,.183,.101,.042]])
   wrap(head,'hair',locks,[[.209,.39,.18,.078],[.368,.323,.173,.069],[.462,.181,.143,.044],[.49,.081,.072,.027]])
+  // Join the front fringe and the back paper cut around the temples.
+  // The folded return stays visible in profile during a full turn.
+  wrap(head,'nape',locks,[[-.323,.128,.052,.031,0,-.153],[-.204,.321,.079,.046,0,-.14],[.109,.423,.098,.063,0,-.121],[.293,.384,.108,.063,0,-.104],[.428,.267,.097,.059,0,-.094],[.487,.142,.074,.039,0,-.087]])
+  for(const d of sides)wrap(head,'temple',locks,[[-.063,.022,.084,.033,d*.389,.104],[.134,.048,.185,.075,d*.384,.013],[.301,.089,.184,.077,d*.323,.011],[.446,.077,.148,.079,d*.159,.01]])
   for(const s of sides)disk(head,s*.381,-.067,.024,.082,.096,skin,o=>o('#f0966b',0,0,.034,.048))
   hairdo(head,k,c,locks,v)
   finishDoll({head,body,wrap,limbs},spec,v,locks)

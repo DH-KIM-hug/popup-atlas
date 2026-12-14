@@ -11,8 +11,8 @@ export const shots={
  ],
  "cinderella": [
   "신데렐라",
-  4,
-  "커다란 호박"
+  7,
+  "첫째 밤"
  ],
  "night_before": [
   "크리스마스 전날 밤",
@@ -21,8 +21,8 @@ export const shots={
  ],
  "byeoljubu": [
   "별주부전",
-  11,
-  "산신령의 약"
+  6,
+  "풍덩!"
  ],
  "kkultteok": [
   "구름 공장",

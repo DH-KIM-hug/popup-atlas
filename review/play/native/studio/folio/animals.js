@@ -1,15 +1,17 @@
-import {equine} from './equine.js?v=tales3'
-import {insect} from './insects.js?v=tales3'
-import {wolf} from './wolf.js?v=tales3'
-import {playerAnimal,upright} from './roles.js?v=tales3'
-import {pigment,markings} from './markings.js?v=tales3'
+import {court,turtle} from './tide.js?v=tales4'
+import {equine} from './equine.js?v=tales4'
+import {insect} from './insects.js?v=tales4'
+import {wolf} from './wolf.js?v=tales4'
+import {playerAnimal,upright} from './roles.js?v=tales4'
+import {pigment,markings} from './markings.js?v=tales4'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
-import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales3'
-import {expression,person} from './people.js?v=tales3'
+import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales4'
+import {expression,person} from './people.js?v=tales4'
 
 export function makeActor(H,spec){
   const {id,name,kind:k,color,size,hair}=spec
+  if(id==='byeoljubu'&&court[name])return court[name](H,spec)
   if(has(k,'apron elder prince dress bandit cap scholar fairy lady royal elf cobbler king witch noble hanbok girl boy mer santa soldier braid dwarf coat kid'))return person(H,spec)
   if(has(k,'horse donkey deer unicorn'))return equine(H,spec)
   if(id==='ant_grasshopper')return insect(H,spec)
@@ -162,6 +164,19 @@ export function makeActor(H,spec){
     for(const s of sides)patch(h,0,-.374,.081,[[0,0],[s*.123,.082],[s*.136,-.069]],tie)
   }
   markings(spec,h,torso,c,y0,strip)
+  if(k==='boar'){
+    disk(h,0,-.112,.302,.173,.141,'#bb8574')
+    for(const d of sides){
+      disk(h,d*.072,-.108,.33,.031,.048,inks.cocoa)
+      patch(h,d*.17,-.169,.321,soft([[0,-.061],[d*.166,.009],[d*.137,.228],[d*.086,.059]],1),ivory)
+      for(let j=0;j<3;j++)trim(h,.441*d,-.051-.071*j,0,.116,.219,c,-d*.561)
+    }
+    for(let j=0;j<5;j++)patch(torso,0,1.113+.042*j,.421-.131*j,[[.192,0],[.051,.253],[0,-.069]],ink,null,pi/2)
+  }
+  if(k==='gull')for(const d of sides){
+    patch(torso,0,.674,-.216,leaf(.376,.863),inks.slate,null,d*.268).rotation.x=-1.387
+    for(let j=0;j<3;j++)disk(wings[d<0?0:1],.127-.072*j,-.347-.055*j,0,.123,.246,j?'#98918b':inks.slate).rotation.z=.31
+  }
   if(k==='dog'){
     h.userData.tongue=disk(h,0,-.218,.306,.061,.144,'#ff9f97',(o,a,r,l)=>l('#b34b50',.012,[0,.042],[0,-.076]))
     for(const s of sides){
@@ -230,6 +245,7 @@ export function makeActor(H,spec){
       pivot.visible=!o.hideFeet&&sleep<.58
     }
     for(const [i,w] of wings.entries())w.rotation.z=sides[i]*(.16+.09*sin(t*2.3+phase)+o.reach*.93+o.fly*(1.35+.573*sin(t*8)))
+    if(k==='gull'&&o.signal)wings[0].rotation.z=-1.669*o.signal
     h.rotation.set(-.104-(k==='cat'||k==='dog'?.171*sleep:0)+.069*sin(2.3*t+phase)+o.nod+.1*o.level,-.69*sin(o.yaw)+.21*o.look+(o.focus||0),.06*g.q+.177*sleep,'YXZ')
     if(k==='dog'){h.userData.tongue.visible=!!o.pant;h.userData.tongue.scale.y=o.pant||0;h.userData.tongue.position.y=-.139-.117*(o.pant||0)}
     if(k==='goat')h.rotation.x+=.716*(o.rear||0)
