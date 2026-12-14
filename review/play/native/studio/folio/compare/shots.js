@@ -31,8 +31,8 @@ export const shots={
  ],
  "unicorn": [
   "유니콘을 찾아서",
-  12,
-  "잘 자요"
+  10,
+  "진짜 유니콘"
  ],
  "sunmoon": [
   "해와 달이 된 오누이",
@@ -171,8 +171,8 @@ export const shots={
  ],
  "ugly_duckling": [
   "미운 아기 오리",
-  3,
-  "농장 마당"
+  10,
+  "물에 비친 나"
  ],
  "wolf_goats": [
   "늑대와 일곱 마리 아기 염소",

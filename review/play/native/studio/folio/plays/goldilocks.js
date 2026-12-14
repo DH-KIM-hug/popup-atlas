@@ -1,8 +1,8 @@
 // 골디락스와 곰 세 마리. First the child discovers things in threes.
 // After her nap the family discovers the consequences in the same order.
-import {V,pi,sin,cos,sides,cut,group,board,block,patch,trim,disk,petal,oval,soft,leaf,ink,ivory,wood,red,fern,sky,gold,inks,mix,ease} from '../paper.js?v=tales16'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales16'
-import {table,bowl,spoon,chair,chairs,bed} from './furniture.js?v=tales16'
+import {V,pi,sin,cos,sides,cut,group,board,block,patch,trim,disk,petal,oval,soft,leaf,ink,ivory,wood,red,fern,sky,gold,inks,mix,ease} from '../paper.js?v=tales17'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales17'
+import {table,bowl,spoon,chair,chairs,bed} from './furniture.js?v=tales17'
 const bears='bda',places=[-1.727,0,1.727],radii=[1.187,.984,.777]
 function kitchen(s){
   const {actor,t,page,step,progress,at,beat,over}=s

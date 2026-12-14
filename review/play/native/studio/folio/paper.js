@@ -15,6 +15,14 @@ export const has=(w,list)=>list.split(' ').includes(w)
 export const leaf=(w,h)=>soft([[0,0],[-w*.56,h*.55],[0,h],[w*.56,h*.55]],1)
 export function patch(p,x,y,z,pts,c,draw,yaw=0,ppu=138){
   const m=cut(p,pts,c,draw,x,y,z,{pxPerUnit:ppu,edgeWidth:.008,thickness:.025})
+  // The two lids of this extrusion have the same local XY coordinates.
+  // Looking at the reverse already mirrors the artwork. Flipping the UVs
+  // again samples the bare margin on an asymmetric cut (manes, leaves).
+  const front=m.material[0]?.map,back=m.material[2]?.map
+  if(front&&back&&front.image===back.image){
+    back.repeat.copy(front.repeat)
+    back.offset.copy(front.offset)
+  }
   m.rotation.y=yaw
   return m
 }
