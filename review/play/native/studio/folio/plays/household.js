@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales8'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales8'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales8'
-import {weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales8'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales9'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales9'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales9'
+import {weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales9'
 
 export function lettering(s,label,p,w,h,c=ivory,tone=wood,key=label){
   const g=s.use('label '+key,g=>{
@@ -110,13 +110,15 @@ export function lie(s,o,x,y,z,w,dir=1){
   both(o,.103,.935,.396,w)
 }
 export function sweep(s,o,u,k=1){
+  if(k<=.001)return
   const p=sin(u*4*pi)
   o.lean+=.189*k;o.tilt+=.169*k*p
   arm(o,1,.289+.179*p,1.107,.432,k,'hold')
   arm(o,-1,.078-.113*p,.781,.48,k,'hold')
   s.after(()=>{
     const a=wrist(o,1),b=wrist(o,-1),dir=b.clone().sub(a).normalize()
-    const low=V(b.x+dir.x*.473,floor+.012,b.z+.053)
+    const low=b.clone().addScaledVector(dir,Math.min(1.19,Math.max(.22,(b.y-floor-.019)/Math.max(.281,-dir.y))))
+    low.y=floor+.019
     const broom=s.use('broom '+o.ch,g=>{
       board(g,0,.145,0,.058,1.194,'#a86838')
       patch(g,0,0,0,soft([[-.244,0],[-.089,.394],[.06,.393],[.249,0]],1),'#e0a13a',(o,a,r,l)=>{
@@ -126,8 +128,7 @@ export function sweep(s,o,u,k=1){
     })
     const high=a.clone().lerp(b,-.616)
     axis(broom,low,high)
-    broom.scale.y/=1.339
-    broom.scale.multiplyScalar(k)
+    broom.scale.set(k,broom.scale.y*k/1.339,k)
     for(let j=0;j<3;j++)sprinkle(s,'dust '+j,low.x,.146,low.z+.03,clamp((u-.093-.305*j)*4.538),inks.ash,6,.224,.94,.061)
   })
 }

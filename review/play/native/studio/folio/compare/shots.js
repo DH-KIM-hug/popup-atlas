@@ -96,13 +96,13 @@ export const shots={
  ],
  "kongjwi": [
   "콩쥐팥쥐",
-  2,
-  "밭"
+  4,
+  "독 안"
  ],
  "lion_mouse": [
   "사자와 생쥐",
-  4,
-  "하하하!"
+  6,
+  "사각사각"
  ],
  "little_mermaid": [
   "인어공주",

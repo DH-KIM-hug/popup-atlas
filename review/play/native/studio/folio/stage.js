@@ -1,9 +1,9 @@
 // A play is evaluated from the audio clock, including during a reverse seek.
 // A director blocks the actors first. Only then can the props follow the actual
 // pins in the hands or the mouth. All positions below are in the book's units.
-import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=tales8'
-import {makeActor} from './animals.js?v=tales8'
-import {prop} from './props.js?v=tales8'
+import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=tales9'
+import {makeActor} from './animals.js?v=tales9'
+import {prop} from './props.js?v=tales9'
 export const floor=.078
 export const clamp=u=>Math.max(0,Math.min(1,u))
 export const pulse=(t,a,b,r=.32)=>ease(t,a-r,a)*(1-ease(t,b,b+r))
@@ -105,7 +105,7 @@ export function stage(H,b,actors,props){
     g.visible=true
     return inFrame(g,x,y,z,scale,tilt,yaw)
   }
-  const aliases={girl:'mer',gown:'cind',white:'hero',wife:'snake'}
+  const aliases={girl:'mer',gown:'cind',white:'hero',wife:'snake',bride:'kong'}
   return function direct(play,ctx){
     const {t,sc,voices,poster,at,until,idx}=ctx
     const now=poster?ctx.idle:t

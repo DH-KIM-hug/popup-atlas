@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales8'
-import {folds} from './tide.js?v=tales8'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales9'
+import {folds} from './tide.js?v=tales9'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,bentStrip,hinge,eyes,gait,align,finger} from './marionette.js?v=tales8'
+import {tube,bentStrip,hinge,eyes,gait,align,finger} from './marionette.js?v=tales9'
 
 const pine='#336844',pear='#acd042',wheat='#ffe8b8',pink='#ffa099'
 function toeFan(parent,r,c){
@@ -65,6 +65,10 @@ export function frog(H,spec){
   const h=group(root)
   fold(h,0,0,0,c,[[-.322,.21,.172],[-.212,.452,.297],[.017,.564,.362],[.178,.436,.298],[.251,.251,.216]])
   const blink=frogEyes(h,c)
+  if(id==='kongjwi')for(const d of sides){
+    for(let j=0;j<4;j++)disk(body,.364*d,-.211+j*.113,.227,.038,.051,'#587c21').rotation.y=.57*d
+    for(let j=0;j<2;j++)disk(h,(j?.138:.061)*d,.206-j*.082,.262+j*.05,.041,.04,'#5d8023')
+  }
   const cheeks=[]
   for(const d of sides){
     const a=group(h,d*.367,-.069,.26)
@@ -173,6 +177,10 @@ export function bull(H,spec){
   const root=group(H.scene),fold=folds(H),body=group(root),h=group(root)
   root.name=spec.name
   const named=new Map()
+  const black=spec.id==='kongjwi'
+  const clay=black?'#30313b':'#bd612d'
+  const cocoa=black?'#1a1422':'#663625'
+  const cream=black?'#f7c997':'#f6c88a'
   fold(body,0,0,0,clay,[[-.49,.187,.593],[-.381,.392,.791],[-.131,.468,.893],[.168,.467,.876],[.433,.348,.727],[.517,.236,.591]])
   fold(body,0,-.369,0,cream,[[-.142,.186,.536],[-.089,.306,.671],[.001,.377,.708]])
   fold(body,0,.181,.542,clay,[[-.362,.312,.36],[-.023,.458,.417],[.354,.37,.33],[.557,.26,.18]])
@@ -212,8 +220,18 @@ export function bull(H,spec){
       legs.push({d,fore,hoof,chain})
     }
   }
-  for(let j=-1;j<=1;j++)patch(h,.103*j,.371,.326,leaf(.264,.216+.072*cos(j*1.732)),'#823b1c').rotation.z=pi+.633*j
-  const shadow=shadowInks(root,named)
+  for(let j=-1;j<=1;j++)patch(h,.103*j,.371,.326,leaf(.264,.216+.072*cos(j*1.732)),black?'#201d28':'#823b1c').rotation.z=pi+.633*j
+  if(black){
+    fold(body,0,.018,.475,'#bc7538',[[-.348,.404,.431],[.012,.513,.493],[.361,.378,.404]])
+    for(const d of sides){
+      const yoke=group(body,.455*d,.023,.451)
+      yoke.rotation.y=pi*.5*d
+      disk(yoke,0,0,.068,.116,.123,'#653719')
+      disk(yoke,0,0,.099,.058,.059,'#ffdf7a')
+    }
+    for(let j=-1;j<=1;j++)disk(h,.167*j,.371,.187,.162,.136,cocoa)
+  }
+  const shadow=black?()=>{}:shadowInks(root,named)
   function pose(t,o){
     const {walk,yaw,nod,tilt,fly,level,kneel=0,down,wag=0,stamp=0}=o
     const g=gait(o,.82,.654)
@@ -249,6 +267,6 @@ export function bull(H,spec){
     smile.rotation.z=o.sad>.43?pi:0
     shadow(o.light)
   }
-  return {root,head:h,pose,tips,tuft,legs,quad:true,muzzle:.476,height:spec.size*2.174}
+  return {root,head:h,body,pose,tips,tuft,legs,quad:true,muzzle:.476,height:spec.size*2.174}
 }
 

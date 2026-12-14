@@ -1,5 +1,5 @@
-import {V,group,sin,cos,pi,disk,patch,trim,block,ink,ivory,red,rose,wood,gold,sky,inks,soft,sides,ease,mix} from '../paper.js?v=tales8'
-import {inFrame,arm,both,wrist,head,mouth,axis,arc,floor,clamp} from '../stage.js?v=tales8'
+import {V,group,sin,cos,pi,disk,patch,trim,block,ink,ivory,red,rose,wood,gold,sky,inks,soft,sides,ease,mix} from '../paper.js?v=tales9'
+import {inFrame,arm,both,wrist,head,mouth,axis,arc,floor,clamp} from '../stage.js?v=tales9'
 // A pin always measures the final solved joint, including turns and breathing.
 export function pin(s,o,side,token,scale=1,y=0,tilt=0,x=0,z=.021,key=token,yaw=0){
   s.after(()=>{
@@ -89,7 +89,7 @@ export function concert(s,o,k,play=1,show=1){
       const direction=pos.sub(start).normalize()
       direction.x=Math.min(-.68,direction.x)
       axis(g,start,start.clone().addScaledVector(direction.normalize(),o.size*1.027))
-      g.scale.multiplyScalar(show)
+      g.scale.set(show,g.scale.y*show,show)
     })
   }else if(k==='fiddle'){
     arm(o,1,.508,1.021-.071*f*w,.393,show,'hold')

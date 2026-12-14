@@ -1,23 +1,30 @@
-import {puppy,raincloud} from './puppy.js?v=tales8'
-import {songbird} from './songbird.js?v=tales8'
-import {ginger} from './gingersnap.js?v=tales8'
-import {livestock} from './farm.js?v=tales8'
-import {frog,bull} from './pondlife.js?v=tales8'
-import {fableFox} from './fablefox.js?v=tales8'
-import {waterbird} from './waterbirds.js?v=tales8'
-import {court,turtle} from './tide.js?v=tales8'
-import {equine} from './equine.js?v=tales8'
-import {insect} from './insects.js?v=tales8'
-import {wolf} from './wolf.js?v=tales8'
-import {playerAnimal,upright} from './roles.js?v=tales8'
-import {pigment,markings} from './markings.js?v=tales8'
+import {lion,fieldMouse} from './savanna.js?v=tales9'
+import {puppy,raincloud} from './puppy.js?v=tales9'
+import {songbird} from './songbird.js?v=tales9'
+import {ginger} from './gingersnap.js?v=tales9'
+import {livestock} from './farm.js?v=tales9'
+import {frog,bull} from './pondlife.js?v=tales9'
+import {fableFox} from './fablefox.js?v=tales9'
+import {waterbird} from './waterbirds.js?v=tales9'
+import {court,turtle} from './tide.js?v=tales9'
+import {equine} from './equine.js?v=tales9'
+import {insect} from './insects.js?v=tales9'
+import {wolf} from './wolf.js?v=tales9'
+import {playerAnimal,upright} from './roles.js?v=tales9'
+import {pigment,markings} from './markings.js?v=tales9'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
-import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales8'
-import {expression,person} from './people.js?v=tales8'
+import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales9'
+import {expression,person} from './people.js?v=tales9'
 
 export function makeActor(H,spec){
   const {id,name,kind:k,color,size,hair}=spec
+  if(id==='lion_mouse')return k==='lion'?lion(H,spec):fieldMouse(H,spec)
+  if(id==='kongjwi'){
+    if(k==='bird')return songbird(H,spec)
+    if(k==='ox')return bull(H,spec)
+    if(k==='frog')return frog(H,spec)
+  }
   if(id==='kkultteok'){
     if(k==='dog')return puppy(H,spec)
     if(k==='cloud')return raincloud(H,spec)

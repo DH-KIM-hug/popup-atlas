@@ -1,8 +1,8 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales8'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales8'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales8'
-import {cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales8'
-import {foreground} from '../stage.js?v=tales8'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales9'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales9'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales9'
+import {cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales9'
+import {foreground} from '../stage.js?v=tales9'
 const colors=[ivory,'#f991ab','#b4cd6c','#fff0cd','#ffca4f','#c19bdf']
 const child=['a','b']
 // Each dumpling has a place in the basket, even during a hand-off.
@@ -618,7 +618,7 @@ function heaven(s){
       o.tilt=.141*sin(t*3.931)*beat(5)
       inset(s,o,p)
     }
-    halo(s,'light'+i,p,over(7,i?.068:.346,i?.649:.989),9,i?gold:ivory,1.282)
+    halo(s,'light'+i,p,over(7,i?.068:.346,i?.649:.989),i?gold:ivory,9,1.282)
   }
 }
 export default function play(s){

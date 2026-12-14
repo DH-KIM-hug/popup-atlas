@@ -1,8 +1,8 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales8'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales8'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales8'
-import {weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales8'
-import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales8'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales9'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales9'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales9'
+import {weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales9'
+import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales9'
 
 const wine='#8e1d35',amber='#f2a936'
 function bloom(g,x,y,z,r=.221,dye='#d82231'){
@@ -62,7 +62,7 @@ function poor(s){
     startle(o,beat(4,.458,.961))
     s.after(()=>{
       const p=wrist(o,1)
-      if(i)halo(s,'gem',p,over(3,.417,.879),6,ivory,.397)
+      if(i)halo(s,'gem',p,over(3,.417,.879),ivory,6,.397)
       else ring(s,p,show)
     })
     hug(o,beat(5))
@@ -134,7 +134,7 @@ function storm(s){
   const lit=beat(5,.162,.817)
   lookUp(dad,lit+beat(6))
   point(dad,1,lit,.344)
-  halo(s,'palace',s.sight(.61,.284,-1.071),over(5,.125,.789),8,gold,.847)
+  halo(s,'palace',s.sight(.61,.284,-1.071),over(5,.125,.789),gold,8,.847)
   const enter=over(7,.012,.842)
   const gate=s.use('snow garden doors',g=>{
     for(const d of sides){
@@ -427,7 +427,7 @@ function mirror(s){
     const p=wrist(beast,-1).lerp(wrist(belle),give)
     p.y+=.108+.178*arc(give);p.z+=.194
     ring(s,p,show*(.68+.301*beat(11)))
-    halo(s,'ring',p,over(11,.052,.94),9,gold,.612)
+    halo(s,'ring',p,over(11,.052,.94),gold,9,.612)
   })
   point(beast,1,beat(10))
   nod(belle,s,12);belle.joy=beat(12)
