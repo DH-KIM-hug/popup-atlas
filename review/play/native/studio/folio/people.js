@@ -1,0 +1,128 @@
+import {paperBody} from '../../cast/paper-body.js?v=folio4'
+import {outfit,bellSkirt} from '../../cast/paper-outfit.js?v=fern2'
+import {group,cut,oval,rect,soft,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim} from './paper.js'
+
+export function expression(head,z,w,y,kind){
+  const eyes=[],brows=[],tears=[]
+  for(const s of sides){
+    const x=s*w
+    disk(head,x*1.42,y-.091,z-.012,.071,.044,'#f29373',(o)=>{for(const a of sides)o('#ffce9e',a*.016,0,.006,.019,-.33)})
+    const cup=has(kind,'frog crab')
+    const eye=group(head,cup?s*.289:x,cup?.288:y,cup?.283:z+.015)
+    disk(eye,0,0,0,.038,.051,ink,(o)=>{o(ivory,-.01,.017,.01);o('#a9633e',.007,-.026,.012,.006)})
+    eyes.push(eye)
+    brows.push(disk(head,x,y+.092,z+.012,.061,.011,'#653629'));brows.at(-1).visible=!cup
+    tears.push(patch(head,x*1.22,y-.093,z+.027,soft([[0,.056],[-.037,-.017],[0,-.061],[.04,-.016]]),sky))
+  }
+  const smile=patch(head,0,y-.170,z+.052,soft([[-.073,.023],[0,-.016],[.073,.023],[.047,-.026],[0,-.043],[-.047,-.026]]),ink)
+  const talk=disk(head,0,y-.174,z+.059,.061,.055,'#722137',o=>o(rose,0,-.032,.046,.024))
+  return (t,o)=>{
+    const shut=Math.max(o.sleep||0,1-Math.abs((t+o.phase)%3.89-.18)/.126)
+    eyes.forEach((e,i)=>{
+      const s=sides[i]
+      e.scale.y=1-.904*shut;e.position.x=(has(kind,'frog crab')?.289:w)*s+.029*o.look
+      brows[i].rotation.z=-s*(.08+.42*o.sad-.37*o.angry)
+      brows[i].position.y=y+.094+.033*o.surprise-.025*shut
+      tears[i].visible=o.cry>.3
+      tears[i].position.y=y-.093-.254*((t+i*.23)%1)**2
+    })
+    talk.visible=o.open||o.surprise>.74
+    smile.visible=!talk.visible;smile.rotation.z=o.sad>.38?pi:0
+    talk.scale.y=.51+.65*Math.max(o.level,o.surprise)
+  }
+}
+function hairdo(h,k,c,hair){
+  const long=has(k,'apron girl dress mer royal braid lady fairy hanbok witch')
+  if(long){
+    for(const s of sides){
+      const lock=group(h,s*.317,-.096,-.09)
+      disk(lock,0,0,0,.152,k==='mer'?.67:.368,hair)
+      if(k==='apron'||k==='girl'){
+        disk(lock,.072*s,-.148,.071,.132,.152,hair)
+        disk(lock,.098*s,-.026,.108,.081,.042,c).rotation.z=s*.63
+      }
+    }
+  }
+  disk(h,0,.083,-.14,.436,.436,hair)
+  const part=has(k,'boy kid scholar hanbok soldier')?[[.22,.069],[.187,.159],[.118,.067],[.061,.066],[.03,.17],[-.013,.066],[-.206,.081],[-.275,.149]]:[[.234,.127],[.151,.207],[.067,.296],[-.055,.145],[-.205,.072],[-.135,.161],[-.31,.083]]
+  patch(h,0,0,.198,soft([[-.438,-.092],[-.46,.206],[-.328,.411],[-.081,.512],[.184,.484],[.367,.379],[.465,.181],[.401,-.056],[.306,.105],...part,[-.327,.156]],1),hair,(o,a,r,l)=>{
+    for(let i=0;i<3;i++)l('#fff3d239',.014,[-.368+.085*i,.21],[-.245+.086*i,.331],[-.135+i*.074,.394])
+  },0,235)
+  if(k==='braid'){const plait=group(h);plait.name='plait';for(let j=0;j<9;j++)disk(plait,.384+.025*sin(j*2.6),-.16-j*.137,.015,.096,.127,hair).rotation.z=(j%2?1:-1)*.53}
+  if(has(k,'king royal prince lady')){
+    patch(h,0,.388,.116,[[-.167,0],[-.23,.236],[-.083,.114],[0,.283],[.093,.101],[.233,.245],[.159,0]],gold,(o,a,r)=>{r('#b96725',-.17,.024,.34,.018);o(red,0,.098,.036,.047)})
+  }else if(has(k,'witch fairy elf dwarf santa girl cap bandit')){
+    const tall=has(k,'witch fairy'),hat=k==='santa'?red:c
+    if(k!=='girl'){
+      patch(h,0,.312,.128,soft([[-.41,0],[-.233,.319],[tall?.125:-.016,tall?.717:.34],[.354,tall?.555:.235],[.39,0]],1),hat,(o,a,r)=>r(k==='santa'?ivory:gold,-.38,.059,.78,.06))
+      disk(h,0,.306,.161,tall?.57:.42,.068,k==='santa'?ivory:shade(hat))
+      if(!tall)disk(h,.302,.55,.137,.087,.086,ivory)
+    }else disk(h,.19,.453,0,.224,.203,hair)
+  }else if(has(k,'noble scholar hanbok')){
+    disk(h,0,.458,-.021,.16,.168,hair)
+    if(k==='noble'){trim(h,0,.498,.096,.49,.364,ink);disk(h,0,.329,.161,.625,.048,ink)}
+    else trim(h,0,.34,.159,.74,.061,k==='scholar'?ivory:red)
+  }else if(k==='soldier'){
+    trim(h,0,.553,.1,.704,.535,navy);trim(h,0,.342,.14,.744,.066,gold);disk(h,0,.53,.141,.08,.088,gold)
+  }
+}
+export function person(H,{name,kind:k,color,size,hair}){
+  const c=inks[color],skin='#ffc994',locks=inks[hair]||(has(k,'santa elder king dwarf')?inks.ash:has(k,'kid hanbok noble scholar')?ink:shade(wood))
+  const skirt=has(k,'apron lady fairy witch girl dress royal hanbok braid')
+  const rig=paperBody(H.scene,name,size,skirt?{step:.279,swing:.104,footRoll:.33}:{}),{body,neck,root,limbs}=rig
+  const trimColor=has(k,'prince soldier king noble royal')?gold:ivory
+  const wrap=outfit(H,rig,{sleeve:c,cuff:trimColor,skin,hose:skirt?ivory:navy,leather:has(k,'girl royal apron')?red:shade(wood),sole:ink,trim:trimColor,boots:!skirt})
+  const dress=skirt&&bellSkirt(H,rig,{hem:.253,dress:name==='snow'?inks.yellow:c,apron:k==='apron'?ivory:null,trim:trimColor})
+  const jacket=name==='snow'?navy:k==='hanbok'&&color!=='yellow'?ivory:c
+  wrap(body,'coat',jacket,[[.569,.235,.157,.079],[.826,.22,.15,.067],[1.089,.264,.149,.071],[1.18,.097,.08,.032]])
+  wrap(body,'neck',skin,[[1.106,.089,.071,.032],[1.354,.099,.072,.029]])
+  for(const s of sides)trim(body,s*.098,1.084,.154,.183,.096,trimColor,s*.55)
+  if(has(k,'hanbok noble scholar kid')){
+    trim(body,0,.991,.17,.074,.38,ivory,-.66)
+    trim(body,.055,.887,.194,.211,.049,red)
+    trim(body,.068,.762,.193,.053,.247,red,.19)
+  }else{
+    trim(body,0,.801,.164,.458,.064,has(k,'santa soldier')?ink:shade(c))
+    for(let j=0;j<3;j++)disk(body,0,.86+.073*j,.179,.02,.02,trimColor)
+  }
+  const head=group(neck,0,.392,0)
+  wrap(head,'face',skin,[[-.339,.113,.092,.057],[-.283,.294,.155,.084],[-.109,.394,.182,.094],[.21,.38,.173,.078],[.354,.183,.101,.042]])
+  wrap(head,'hair',locks,[[.209,.39,.18,.078],[.368,.323,.173,.069],[.462,.181,.143,.044],[.49,.081,.072,.027]])
+  for(const s of sides)disk(head,s*.388,-.067,.033,.082,.096,skin,o=>o('#f0966b',0,0,.034,.048))
+  hairdo(head,k,c,locks)
+  const face=expression(head,.194,.144,-.047,k)
+  disk(head,0,-.107,.214,.023,.013,'#c9744d')
+  if(has(k,'santa king elder dwarf cobbler')){
+    patch(head,0,-.157,.202,soft([[-.351,.065],[-.182,-.055],[0,-.113],[.195,-.05],[.332,.075],[.268,-.159],[.123,-.254],[-.097,-.269],[-.274,-.17]]),locks)
+    for(const s of sides)disk(head,s*.081,-.141,.225,.097,.031,locks).rotation.z=-s*.23
+  }
+  const tail=k==='mer'?group(body):null
+  if(tail){
+    wrap(tail,'tail',c,[[.046,.071,.064,.041],[.421,.251,.17,.071],[.735,.219,.15,.082]])
+    for(const s of sides)disk(tail,s*.125,.081,.018,.208,.087,c).rotation.z=s*.53
+  }
+  const extra=group(body)
+  if(has(k,'coat prince king')){
+    patch(extra,0,0,-.171,soft([[-.281,1.121],[.267,1.12],[.413,.391],[0,.312],[-.394,.38]]),k==='coat'?wood:shade(c))
+    for(const s of sides)trim(extra,s*.147,.855,.19,.171,.52,k==='coat'?wood:c,s*.071)
+  }
+  function pose(t,o){
+    const {x,y,z,yaw,walk,reach,pull,lean,down,look,sleep}=o
+    const side=look>0?1:0,weights=[pull,pull]
+    weights[side]=Math.max(reach,pull)
+    const hands=sides.map(s=>[s*(pull?.137:.357),pull?.991:.99+.204*o.surprise+.071*sin(3*t),pull?.493:.392])
+    root.rotation.z=o.roll
+    const {turn,sway}=rig.pose({x,y,z,yaw,dist:walk.d/size,distance:walk.total/size,heading:walk.dir,
+      hands,weights,lean,down,roll:.021*sin(t*2+o.phase),twist:pull?-.16:0})
+    if(dress)dress.fit()
+    extra.visible=!o.uncoat
+    if(k==='braid')head.getObjectByName('plait').visible=!o.short
+    head.rotation.set(.018*cos(t*2)+.093*o.level+o.nod,-.46*sin(turn)+.188*look,.039*sway+.029*sin(2*t+o.phase)+.21*sleep,'YXZ')
+    face(t,o)
+    for(const l of limbs){
+      l.leg.base.visible=!tail&&!o.hideFeet
+      l.gesture.show(pull>.34||o.hold&&l.i===side?'hold':weights[l.i]>.54?'open':'rest',0,weights[l.i]*l.s*1.68)
+    }
+  }
+  return {root,pose,rig,head,height:2.09*size}
+}

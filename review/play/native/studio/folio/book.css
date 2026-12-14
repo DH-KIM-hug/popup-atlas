@@ -1,0 +1,4 @@
+#start{padding:0;align-items:center;justify-content:flex-start;background:linear-gradient(#29131e4a,transparent 36%)}
+#title{font-size:clamp(22px,6.4vmin,68px);font-weight:900;color:#fff6ce;text-shadow:0 .08em #7c3523,0 .11em .22em #59221595;-webkit-text-stroke:.115em #7f3826;paint-order:stroke fill;margin-top:10vh;letter-spacing:-.048em;word-break:keep-all}
+#start .go{bottom:10%;right:50%}
+@media(max-aspect-ratio:1/1){#title{margin-top:18vh}#start .go{bottom:17%}}

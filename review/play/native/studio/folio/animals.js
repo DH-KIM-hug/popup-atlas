@@ -1,0 +1,162 @@
+import {paperKit} from '../../cast/paper.js'
+import {gaitAt} from '../../cast/rig.js'
+import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js'
+import {expression,person} from './people.js'
+
+export function makeActor(H,spec){
+  const {name,kind:k,color,size,hair}=spec
+  if(has(k,'apron elder prince dress bandit cap scholar fairy lady royal elf cobbler king witch noble hanbok girl boy mer santa soldier braid dwarf coat kid'))return person(H,spec)
+  const c=inks[color],accent=inks[hair]||shade(c),pale=k==='wolf'?inks.oat:ivory
+  const root=group(H.scene),torso=group(root),K=paperKit(H,{T:.022,ppu:144})
+  root.name=name;root.scale.setScalar(size)
+  function strip(p,label,color,y,w,d,h){
+    return K.tube(label,[[-h,w*.54,d*.52],[0,w,d],[h*.63,w*.92,d*.86],[h,w*.64,d*.65]].map(([a,b,l])=>[a+y,b,l,Math.min(b,l)*.63]),{parent:p,tint:color,capBottom:true,capTop:true})
+  }
+  const bird=has(k,'rooster gull crane bird duck swallow magpie owl chick hen goose swan')
+  const airy=has(k,'sun wind cloud spirit')
+  const obj=has(k,'chestnut mound mortar frame mat pin cookie')
+  const long=has(k,'horse donkey unicorn deer ox')
+  const cat=has(k,'wolf fox dog cat squirrel tiger')
+  const quad=long||cat||has(k,'lion boar turtle goat sheep pig bear')
+  const low=has(k,'frog turtle mouse ant crab')
+  const legs=[],wings=[]
+  const y0=long?.68:low?.276:quad?.464:.389
+  const z0=quad?.428:0,deep=quad?.69:.311
+  const hy=y0+(long?.924:k==='crane'||k==='swan'||k==='goose'?1.103:low?.682:quad?.737:.916)
+  const h=group(torso,0,hy,z0+(quad?.085:.151))
+  if(!airy&&!obj){
+    strip(torso,'belly',c,y0+.276,.36,deep,low?.265:.377)
+    if(!quad)disk(torso,0,y0+.199,deep+.01,.211,.187,has(k,'ant hopper')?accent:ivory)
+    if(k==='frog'){
+      const belly=disk(torso,0,.417,.343,.32,.242,inks.lime)
+      torso.userData.belly=belly
+    }
+    if(k==='turtle'){
+      strip(torso,'shell',inks.olive,.713,.434,.719,.354)
+      for(const s of sides)for(let i=0;i<3;i++)disk(torso,s*.414,.763,.31*(i-1),.123,.134,fern).rotation.y=s*pi/2
+    }
+    if(hy>y0+.868)strip(torso,'neck',c,y0+.71,.162,.16,.427).position.z=z0
+    if(quad){
+      const tail=group(torso,0,y0+.32,-.585)
+      const bushy=has(k,'fox squirrel wolf')
+      patch(tail,0,0,0,leaf(bushy?.54:.175,bushy?.82:.5),accent,(o,a,r)=>{if(bushy)r(ivory,-.23,.56,.46,.3)},pi/2)
+      tail.rotation.x=-.86
+      if(has(k,'dog pig goat')||hair){
+        strip(torso,'collar',inks[hair]||inks.blue,hy-.32,.342,.289,.069).position.z=z0
+        disk(torso,0,hy-.362,z0+.297,.069,.071,gold)
+      }
+    }
+  }
+  const bodyOnly=airy||obj||has(k,'octopus snake')
+  if(!bodyOnly||k==='cookie')for(const j of quad?[-1,1]:[0])for(const s of sides){
+    const pivot=group(root,s*(quad?.212:.162),y0,j*.38)
+    const foot=group(pivot,0,-y0+.069,0)
+    const footInk=bird?inks.rust:long||k==='wolf'?ink:c
+    const w=bird?.046:low?.071:.09
+    strip(pivot,'leg',bird?gold:c,-y0*.396,w,w*1.09,y0*.56)
+    disk(foot,0,.004,.057,w+.029,.079,footInk).rotation.y=pi/2
+    strip(foot,'paw',footInk,.007,w+.019,.139,.073).position.z=.044
+    legs.push({pivot,foot,j,s})
+  }
+  if(!quad&&!airy&&!has(k,'snake'))for(const s of sides){
+    const wing=group(torso,s*.308,y0+.573,.073)
+    const len=k==='crane'||k==='swan'?.74:.48
+    patch(wing,0,0,0,soft([[0,.096],[.237,-.09],[.202,-.326],[.13,-len],[.027,-len+.057],[-.112,-.144]]),bird?accent:c,(o,a,r,l)=>{
+      if(bird)for(let i=0;i<3;i++)l('#fff3db70',.022,[.03+i*.055,-.131],[.063+i*.047,-.287])
+    },0)
+    wing.scale.x=s;wings.push(wing)
+  }
+  if(airy){
+    patch(h,0,0,0,k==='sun'?petal(13,0,0,.867,.867,.206):petal(7,0,0,.951,.591,.095),k==='sun'?inks.rust:c)
+    disk(h,0,0,.041,.556,.504,k==='wind'?ivory:c)
+    disk(h,0,0,.077,.446,.405,k==='wind'?ivory:c)
+  }else if(obj){
+    const w=k==='pin'?.22:.525
+    patch(h,0,-.16,0,k==='cookie'?oval(0,0,.474,.521):soft([[-w,-.62],[-w,.127],[0,.626],[w,.127],[w,-.62]]),c)
+    if(k==='cookie'){
+      disk(torso,0,.762,0,.371,.463,c)
+      for(let i=0;i<3;i++)disk(torso,0,.543+.17*i,.035,.062,.066,[red,fern,red][i])
+    }
+    if(k==='frame'||k==='mat')for(let j=0;j<5;j++)trim(h,0,-.566+.071*j,.032,.928,.021,wood)
+  }else{
+    if(has(k,'lion beast sheep'))patch(h,0,0,-.147,petal(12,0,0,.684,.649,.071),k==='lion'?inks.rust:k==='sheep'?ivory:wood)
+    strip(h,'mask',c,0,.427,.227,.389)
+    if(k==='snake')for(let j=0;j<5;j++)disk(torso,.12*sin(j),.192+.249*j,0,.343-j*.028,.176,j%2?c:accent)
+    if(k==='octopus')for(let j=-3;j<=3;j++)disk(torso,j*.149,.324-.052*cos(j),.09,.096,.314,c).rotation.z=j*.37
+    if(has(k,'frog turtle'))disk(h,0,-.19,.209,.375,.182,inks.lime)
+    if(k==='unicorn')patch(h,0,.208,.018,[[-.105,0],[0,.59],[.112,0]],gold,(o,a,r,l)=>{for(let i=0;i<4;i++)l(ivory,.028,[-.1,.08+i*.107],[.1,.17+i*.107])})
+    if(has(k,'unicorn horse donkey'))for(let i=0;i<4;i++)disk(h,-.211+i*.102,.322,.184,.084,.162,k==='unicorn'?[red,gold,fern,inks.blue][i]:wood).rotation.z=-.61
+    for(const s of sides){
+      const ear=group(h,s*.295,.236,has(k,'frog crab')?.139:-.036)
+      if(has(k,'frog crab')){
+        disk(ear,0,.047,.084,.161,.159,c);disk(ear,0,.052,.119,.121,.114,ivory)
+      }else if(has(k,'hopper ant')){
+        trim(ear,0,.154,0,.031,.382,ink);disk(ear,0,.362,0,.046,.056,ink)
+      }else if(has(k,'hen rooster chick')){
+        disk(h,s*.083,.394,.036,.102,.134,red)
+      }else if(!bird&&k!=='snake'&&k!=='octopus'){
+        const tall=k==='rabbit'||k==='donkey',round=has(k,'bear mouse lion tiger')
+        const w=k==='mouse'?.263:.157,H=tall?.411:.156
+        const path=round||tall?oval(0,H*.53,w,H):soft([[-w,-.11],[.028,.375],[w+.034,-.097]],1)
+        patch(ear,0,0,0,path,c)
+        patch(ear,0,0,.036,path,k==='wolf'||k==='fox'?ink:rose).scale.set(.58,.68,1)
+        if(k==='deer'||k==='goat'||k==='ox')trim(ear,-s*.083,.178,0,.081,k==='deer'?.547:.319,wood,-s*.18)
+      }
+      ear.rotation.z=-s*(k==='dog'?1.84:.38)
+      if(k==='tiger')for(let j=0;j<3;j++)trim(h,s*(.293-j*.028),.206-j*.077,.226,.173,.031,ink,s*.394)
+    }
+    if(bird){
+      const len=k==='crane'?.693:k==='duck'||k==='goose'?.361:.189
+      const bill=strip(h,'bill',inks.rust,0,.115,len/2,.054)
+      bill.rotation.x=.06;bill.position.set(0,-.106,.209+len/2)
+    }else if(!has(k,'frog crab turtle ant hopper')){
+      const snout=k==='pig'?rose:pale
+      disk(h,0,-.112,.228,k==='pig'?.168:.141,.096,snout)
+      if(k==='pig')for(const s of sides)disk(h,s*.076,-.109,.264,.028,.041,wood)
+      else disk(h,0,-.087,.266,.061,.045,k==='mouse'?rose:ink)
+    }
+  }
+  const face=expression(h,airy||obj?.105:.254,k==='frog'||k==='crab'?.19:.174,k==='frog'||k==='crab'?-.041:.015,k)
+  if(k==='tiger'||k==='cat'||k==='fox'||k==='wolf'){
+    for(const side of sides){
+      for(let j=0;j<3;j++)trim(h,side*.258,-.101-j*.047,.267,.122,.012,k==='wolf'?ivory:ink,(j-1)*.25*side)
+      if(k==='tiger')for(let j=0;j<3;j++)trim(torso,side*.364,y0+.437,.193*j-.189,.062,.277,ink,.16).rotation.y=pi/2
+    }
+  }
+  if(k==='dragon'||k==='beast'||k==='goblin'){
+    for(const side of sides)patch(h,side*.316,.208,.015,soft([[-.097,0],[.086,0],[.165*side,.414],[.002,.252]],1),gold)
+    patch(torso,0,y0+.16,.357,soft([[-.268,.48],[.265,.48],[.356,-.132],[0,-.058],[-.356,-.132]]),navy,(o,a,r)=>{for(let j=0;j<3;j++)o(gold,0,.027+.126*j,.025)})
+  }
+  if(k==='rabbit'&&name==='rabbit'){trim(torso,0,.979,.364,.605,.088,red);trim(torso,.239,.876,.374,.118,.294,red,.435)}
+  if(k==='ant'||k==='hopper'){
+    for(const s of sides)for(const j of [0,1])trim(torso,.331*s,.494+j*.214,.026,.09,.385,shade(c),s*(.78+j*.5))
+    if(k==='hopper')for(const s of sides)disk(torso,.354*s,.617,-.213,.239,.534,inks.lime).rotation.z=.316*s
+  }
+  if(k==='goat'||k==='pig'||k==='sheep'){
+    const tie=inks[hair]||[navy,rose,red,fern,gold,inks.teal,inks.lilac][name.length%7]
+    for(const s of sides)patch(h,0,-.374,.081,[[0,0],[s*.123,.082],[s*.136,-.069]],tie)
+  }
+  const sizeY=hy+(airy?.8:.433)
+  function pose(t,o){
+    const {walk,sleep,phase}=o
+    const dist=walk.d/size,total=walk.total/size
+    const g=gaitAt(dist,total||.32,{L:y0,step:y0*.86,lift:.21})
+    root.visible=true;root.position.set(o.x,o.y+sleep*.115*size,o.z)
+    root.rotation.set(0,o.yaw,o.roll,'ZXY')
+    torso.position.y=(g.hip-y0)*.7+.012*sin(t*2+phase)-sleep*(y0+.109)
+    torso.rotation.x=o.lean*.29+sleep*.173
+    torso.scale.set(1+o.puff*.28,.99+.16*o.puff,1+.19*o.puff)
+    if(torso.userData.belly)torso.userData.belly.scale.set(1+o.puff,1+.71*o.puff,1)
+    for(const {pivot,foot,j,s} of legs){
+      const f=g.feet[(j||1)*s>0?1:0]
+      pivot.rotation.x=-Math.atan2(f.z,Math.max(.04,y0-f.y))
+      pivot.position.y=y0*cos(pivot.rotation.x)+f.y
+      foot.rotation.x=-pivot.rotation.x
+      pivot.visible=!o.hideFeet&&sleep<.58
+    }
+    for(const [i,w] of wings.entries())w.rotation.z=sides[i]*(.16+.09*sin(t*2.3+phase)+o.reach*.93+o.fly*(1.35+.573*sin(t*8)))
+    h.rotation.set(.069*sin(2.3*t+phase)+o.nod+.1*o.level,-.69*sin(o.yaw)+.21*o.look,.06*g.q+.177*sleep,'YXZ')
+    face(t,o)
+  }
+  return {root,pose,head:h,height:sizeY*size,quad,bird,airy}
+}

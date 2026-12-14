@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5e9cc">
+<title>종이 그림동화 · 작은 종이 극장</title>
+<link rel="stylesheet" href="shelf.css">
+</head>
+<body>
+<header>
+ <svg width="75" height="62" viewBox="0 0 75 62" aria-hidden="true">
+  <path fill="#ab4525" d="M6 31 38 42 69 31 72 50 38 61 3 50Z"/>
+  <path fill="#fff5dc" stroke="#663a26" stroke-width="2" d="M6 24 38 35 69 24 69 47 38 57 6 47Z"/>
+  <path fill="#41796a" d="M17 36 22 20 26 27 24 38 17 41ZM46 42 59 11 69 41Z"/>
+  <path fill="#d69037" d="M24 26 39 13 53 26V45L38 51 24 45Z"/>
+  <path fill="#e35836" d="M17 26 39 7 59 26 51 26 39 16 25 28Z"/>
+  <path stroke="#803022" stroke-width="2" fill="#fff1c6" d="M34 47V33Q38 28 42 33V47Z"/>
+  <circle cx="13" cy="13" r="7" fill="#efb637"/>
+ </svg>
+ <div><p>작은 종이 극장</p><h1>종이 그림동화</h1></div>
+</header>
+<main>
+ <form role="search"><label for="q">책장에서 찾기</label><input id="q" type="search" placeholder="동화 제목 검색" autocomplete="off"><output id="count" for="q" aria-live="polite"></output></form>
+ <div id="shelf"></div>
+</main>
+<script type="module">
+import {catalog} from './catalog.js'
+const shelf=document.querySelector('#shelf'),q=document.querySelector('#q')
+const cards=catalog.map(([id,title,ink,n])=>{
+ const link=document.createElement('a'),photo=document.createElement('img'),name=document.createElement('strong'),detail=document.createElement('span')
+ link.href='play.html?book='+id
+ link.style.setProperty('--ink',ink)
+ photo.src='covers/'+id+'.jpg'
+ photo.alt=''
+ photo.loading='lazy'
+ name.textContent=title
+ detail.textContent=n+'장'
+ link.append(photo,name,detail)
+ shelf.append(link)
+ return link
+})
+function filter(){
+ const query=q.value.replaceAll(/\s/g,'')
+ let count=0
+ cards.forEach((link,i)=>{
+   link.hidden=!catalog[i][1].replaceAll(/\s/g,'').includes(query)
+   if(!link.hidden)count++
+ })
+ document.querySelector('output').textContent=count+'편'
+}
+q.value=sessionStorage.getItem('folioQuery')||''
+q.addEventListener('input',()=>{sessionStorage.setItem('folioQuery',q.value);filter()})
+filter()
+</script>
+</body>
+</html>
