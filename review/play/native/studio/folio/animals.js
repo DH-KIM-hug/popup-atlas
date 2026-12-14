@@ -1,9 +1,9 @@
-import {playerAnimal,upright} from './roles.js?v=act1'
-import {pigment,markings} from './markings.js?v=act1'
+import {playerAnimal,upright} from './roles.js?v=ghost2'
+import {pigment,markings} from './markings.js?v=ghost2'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
-import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=act1'
-import {expression,person} from './people.js?v=act1'
+import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=ghost2'
+import {expression,person} from './people.js?v=ghost2'
 
 export function makeActor(H,spec){
   const {id,name,kind:k,color,size,hair}=spec
