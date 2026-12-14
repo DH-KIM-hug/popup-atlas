@@ -1,11 +1,11 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales14'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales14'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales14'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales14'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales14'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales14'
-import {folds} from '../tide.js?v=tales14'
-import {foreground} from '../stage.js?v=tales14'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales15'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales15'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales15'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales15'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales15'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales15'
+import {folds} from '../tide.js?v=tales15'
+import {foreground} from '../stage.js?v=tales15'
 
 
 const milk='#fff2d4',spruce='#235132',ruby='#c62c24',blue='#366eba',amber='#ffad14'
@@ -726,7 +726,7 @@ function farewell(s){
   for(let i=0;i<5;i++){
     const glow=.311*sin(t*4.591+i)+.613
     const p=s.sight(.211+i*.161,.157+.093*cos(i*4.11),-2.769)
-    const star=s.use('sky star '+i,g=>patch(g,0,0,0,petal(4,0,0,.073,.089,.761),'#ffe683'))
+    const star=s.use('sky star '+i,g=>patch(g,0,0,0,petal(4,0,0,.073,.089,.351),'#ffe683'))
     inFrame(star,...p.toArray(),glow)
   }
 }

@@ -1,6 +1,6 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales14'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales14'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales14'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales15'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales15'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales15'
 
 
 const green='#527329',chartreuse='#77a838'
@@ -10,7 +10,7 @@ export function strawberry(g,c='#e63524'){
     o('#ffda51',0,-.157,.012,.022)
     l('#ffffff80',.013,[-.117,.057],[-.071,.089])
   },0,265)
-  patch(g,0,.156,.026,petal(5,0,0,.189,.106,.531),'#285d36')
+  patch(g,0,.156,.026,petal(5,0,0,.189,.106,.193),'#285d36')
 }
 export function strawberryBed(s,key,p,k,rise,ripe){
   const bed=s.use('berry bed '+key,g=>{

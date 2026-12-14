@@ -2,8 +2,8 @@
 // a shared load. The long folded hind knees and veined wings belong to Hop.
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {paperKit} from '../../cast/paper.js'
-import {V,pi,sin,cos,group,soft,patch,trim,disk,ivory,rose,red,fern,gold,ink,shade,sides} from './paper.js?v=tales14'
-import {expression} from './people.js?v=tales14'
+import {V,pi,sin,cos,group,soft,patch,trim,disk,ivory,rose,red,fern,gold,ink,shade,sides} from './paper.js?v=tales15'
+import {expression} from './people.js?v=tales15'
 export function insect(H,spec){
   const {name,size,kind}=spec,hop=kind==='hopper'
   const redAnt=name==='baby'?'#e6432a':'#c83825',shell=hop?'#a8c943':redAnt

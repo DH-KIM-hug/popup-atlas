@@ -1,13 +1,13 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales14'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales14'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales14'
-import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales14'
-import {foreground} from '../stage.js?v=tales14'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales14'
-import {folds} from '../tide.js?v=tales14'
-import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales14'
-import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales14'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales14'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales15'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales15'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales15'
+import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales15'
+import {foreground} from '../stage.js?v=tales15'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales15'
+import {folds} from '../tide.js?v=tales15'
+import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales15'
+import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales15'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales15'
 
 
 const milk='#fffaf0',water='#74b9ee',cuff='#2667a4',rim='#8d9495',stone='#ccd2d1',sun='#ffcf34'
@@ -1160,7 +1160,7 @@ function shine(s,j,v){
   for(let i=0;i<5;i++){
     const k=ease(v,.044*i,.803+.047*i)
     const p=point(.019+.961*k)
-    const m=s.use('rainbow glint '+j+' '+i,g=>patch(g,0,0,0,petal(4,0,0,.158,.239,.696),i?milk:sun))
+    const m=s.use('rainbow glint '+j+' '+i,g=>patch(g,0,0,0,petal(4,0,0,.158,.239,.338),i?milk:sun))
     inFrame(m,p.x,p.y+.03*sin(4.239*i),p.z+.059+.051*i,arc(k),k*pi*.7)
   }
 }

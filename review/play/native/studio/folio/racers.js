@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales14'
-import {folds} from './tide.js?v=tales14'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales15'
+import {folds} from './tide.js?v=tales15'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales14'
+import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales15'
 
 const milk='#fff6e2',straw='#ffe7ca',vermilion='#d82238',rind='#ffbf26',jet='#452329',leafy='#82b451'
 const VERT=pi/2
@@ -52,8 +52,11 @@ function bow(tie,d,length,shade){
 }
 export function hare(H,spec){
   const {name,size}=spec,fold=folds(H,.936)
+  const golden=spec.id==='snow_white'
+  const milk=golden?'#d09259':'#fff6e2'
   const root=group(H.scene),body=group(root),h=group(root)
   root.name=name
+  if(golden)disk(body,0,.226,.314,.245,.306,'#fff1d1')
   fold(body,0,0,0,milk,[[-.242,.135,.17],[-.114,.284,.311],[.134,.314,.338],[.379,.281,.238],[.614,.228,.216],[.736,.187,.168]])
   if(spec.id==='rabbit')fold(body,0,.627,0,vermilion,[[-.092,.248,.224],[-.034,.3,.271],[.073,.303,.271],[.094,.225,.23]])
   const tuft=group(body,0,-.028,-.372)
@@ -75,7 +78,7 @@ export function hare(H,spec){
     }
   }
   const blink=sidePrints(h,{x:.217,y:.044,z:.332,yaw:.705,w:.052,height:.059,iris:jet,cheek:0})
-  fold(h,0,-.081,.318,milk,[[-.112,.039,.04],[-.061,.151,.097],[.025,.137,.102],[.063,.078,.078]])
+  fold(h,0,-.081,.318,golden?ivory:milk,[[-.112,.039,.04],[-.061,.151,.097],[.025,.137,.102],[.063,.078,.078]])
   const speak=smile(h,-.103,.424,.726)
   const limbs=[]
   for(const d of sides){

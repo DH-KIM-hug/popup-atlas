@@ -1,13 +1,13 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales14'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales14'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales14'
-import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales14'
-import {foreground} from '../stage.js?v=tales14'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales14'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales14'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales14'
-import {folds} from '../tide.js?v=tales14'
-import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales14'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales15'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales15'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales15'
+import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales15'
+import {foreground} from '../stage.js?v=tales15'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales15'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales15'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales15'
+import {folds} from '../tide.js?v=tales15'
+import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales15'
 
 
 const marigold='#f6b624',apricot='#f1891d',creme='#feedd5',scarlet='#b83332'
@@ -19,7 +19,7 @@ function ball(s,p,k=1,glow=0,spin=0){
     const glint=patch(g,0,0,.178,soft([[-.172,.019],[-.147,.126],[-.046,.183],[.037,.189],[-.052,.127],[-.104,.026],[-.147,-.028]],2),'#fff4b5')
     glint.rotation.y=-.414
     glint.rotation.x=-.416
-    const mark=patch(g,.131,.076,.218,petal(4,0,0,.094,.112,.576),ivory)
+    const mark=patch(g,.131,.076,.218,petal(4,0,0,.094,.112,.271),ivory)
     return {mark}
   })
   inFrame(b,...p.toArray(),k,spin)
@@ -550,7 +550,7 @@ function bedroom(s){
   c.joy=beat(9)
   c.tilt+=.13*beat(9)
   const burst=s.use('light behind prince',g=>{
-    patch(g,0,0,0,petal(14,0,0,1.379,1.374,.617),'#fff3ad')
+    patch(g,0,0,0,petal(14,0,0,1.379,1.374,.227),'#fff3ad')
     patch(g,0,0,.036,petal(11,0,0,1.189,1.213,.436),'#fffce9')
   })
   inFrame(burst,pivot.x,pivot.y+.232,pivot.z+1.078,1.334*glint,.747*glow)

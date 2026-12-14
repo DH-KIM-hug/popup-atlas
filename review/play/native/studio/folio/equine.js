@@ -1,14 +1,15 @@
 // The small brown riding horse, the Bremen donkey, the reindeer, and the
 // rainbow pony have different silhouettes but their weight falls on four hooves.
-import {T,V,pi,sin,cos,mix,group,soft,patch,trim,disk,petal,ink,wood,rose,ivory,red,navy,sky,gold,shade,sides} from './paper.js?v=tales14'
+import {T,V,pi,sin,cos,mix,group,soft,patch,trim,disk,petal,ink,wood,rose,ivory,red,navy,sky,gold,shade,sides} from './paper.js?v=tales15'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
 const spectrum=['#d95859','#f18c35','#ffd45a','#59af68','#5976c7','#784490']
 export function equine(H,spec){
   const {kind:k,name,id,size}=spec
-  const donkey=k==='donkey',deer=k==='deer',white=k==='unicorn',sleigh=id==='night_before'
+  const fawn=k==='fawn'
+  const donkey=k==='donkey',deer=k==='deer'||fawn,white=k==='unicorn',sleigh=id==='night_before'
   const pearl=id==='cinderella',ride=id==='beauty_beast',saddle=ride||id==='rapunzel'
-  const c=white?'#fff8eb':donkey?'#999396':pearl?'#fff2da':sleigh?'#e9b96c':deer?'#995736':'#af6439'
+  const c=white?'#fff8eb':donkey?'#999396':pearl?'#fff2da':sleigh?'#e9b96c':fawn?'#cb813d':deer?'#995736':'#af6439'
   const locks=white?spectrum[5]:pearl?'#f6cc79':donkey?'#352735':'#543124'
   const tip=white?gold:pearl?'#a67d48':donkey?'#443645':'#512d25'
   const K=paperKit(H,{T:.019,ppu:162})
@@ -23,9 +24,20 @@ export function equine(H,spec){
   const ly=hip+.119
   fold(torso,0,ly,0,[[-.392,.131,.369],[-.289,.257,.681],[-.128,.329,.831],[.093,.344,.851],[.262,.282,.789],[.348,.161,.596]])
   const neck=group(torso,0,ly+.05,.56)
+  if(fawn)neck.scale.set(.818,.909,.82)
   fold(neck,0,0,0,[[-.302,.223,.304],[.034,.318,.331],[.382,.229,.235],[.763,.203,.233],[.936,.149,.115]])
   if(ride||donkey||deer)fold(neck,0,.038,.231,[[-.214,.121,.048],[.148,.142,.121],[.615,.067,.047]],'#ffe7b8')
   if(donkey||deer)disk(torso,0,ly-.329,0,.246,.701,ivory).rotation.x=-pi*.5
+  if(fawn)for(const d of sides){
+    // Rosettes lie on both sides of the folded back, above the flank.
+    const spots=[[.094,-.446,.076],[.198,-.592,.073],[.215,-.286,.084],[.078,-.161,.061],[.251,-.034,.059],[.135,.129,.075]]
+    for(const [y,z,r] of spots){
+      const x=.358-.341*Math.max(0,y-.083)-.151*Math.max(0,-z-.338)
+      const a=disk(torso,d*x,ly+y,z,r*1.178,r,ivory)
+      a.rotation.set(-.356,d*(pi/2+Math.max(0,-z-.337)*.727),-.179)
+    }
+    disk(torso,d*.268,ly-.157,.096,.516,.104,'#ffe9bd').rotation.y=d*1.5708
+  }
   if(saddle){
     const c=ride?'#663b28':'#ad2726'
     fold(torso,0,ly+.313,-.037,[[-.075,.326,.397],[.083,.279,.371],[.137,.206,.298]],c)
@@ -63,6 +75,12 @@ export function equine(H,spec){
   const tail=group(torso,0,ly+.144,-.766)
   if(deer){
     disk(tail,0,.091,-.096,.115,.246,ivory).rotation.x=-.813
+    if(fawn)for(const d of sides){
+      const side=group(tail,d*.025,0,0)
+      side.rotation.y=d*1.571
+      disk(side,.112*d,.104,0,.086,.203,c).rotation.z=-d*.488
+      disk(side,.161*d,.077,.018,.064,.176,ivory).rotation.z=-d*.678
+    }
   }else if(donkey){
     trim(tail,0,-.282,-.17,.061,.703,c,.075).rotation.x=.481
     disk(tail,.017,-.62,-.37,.121,.18,locks)
@@ -84,6 +102,10 @@ export function equine(H,spec){
   fold(muzzle,0,0,0,[[-.22,.118,.134],[-.162,.218,.201],[-.008,.247,.237],[.142,.202,.183],[.186,.183,.086]],donkey||ride||deer?'#f8debb':white?'#fff4df':c)
   const smile=patch(muzzle,0,-.066,.231,soft([[-.092,.008],[-.019,-.028],[.078,.014],[.051,-.041],[0,-.067],[-.071,-.053]],1),ink)
   const open=disk(muzzle,0,-.074,.236,.091,.081,'#682031',o=>o(rose,.0,-.037,.064,.025))
+  if(fawn){
+    muzzle.scale.set(.787,.761,.777)
+    disk(muzzle,0,.068,.236,.099,.063,'#422622')
+  }
   const ears=[],eyes=[]
   for(const d of sides){
     const side=group(h,.219*d,-.001,.215)
@@ -96,7 +118,7 @@ export function equine(H,spec){
     disk(side,.017*d,-.09,.056,.07,.054,rose)
     eyes.push([eye,lid,brow,d])
     const ear=group(h,.178*d,.226,-.098)
-    const eh=donkey?.736:deer?.407:.337
+    const eh=donkey?.736:fawn?.507:deer?.407:.337
     const shape=soft([[-.038,0],[-.119,.43*eh],[-.081,.791*eh],[0,eh*1.126],[.093,.78*eh],[.126,.44*eh],[.029,-.019]],2)
     patch(ear,0,0,0,shape,c)
     patch(ear,0,.026,.021,shape,deer?'#ffe5bc':'#efaaa5').scale.set(.59,.783,1)
@@ -108,7 +130,7 @@ export function equine(H,spec){
       trim(stripe,d*.016,-.136,.049,.05,.628,tip,d*.414)
       disk(stripe,0,-.336,.087,.052,.053,gold)
     }
-    if(deer){
+    if(deer&&!fawn){
       const horn=group(h,d*.096,.21,-.074)
       horn.scale.x=d
       if(sleigh){
@@ -149,6 +171,7 @@ export function equine(H,spec){
   const clamp=v=>Math.max(0,Math.min(1,v))
   function pose(t,o){
     const {walk}=o,unit=size*Math.max(.06,o.scale??1)
+    const grazing=fawn?o.graze||0:0
     const gait=gaitAt(walk.d/unit,walk.total/unit||.426,{L:hip,step:.462,lift:.254})
     root.position.set(o.x,o.y,o.z)
     root.rotation.set(0,o.yaw,o.roll,'ZXY')
@@ -157,8 +180,8 @@ export function equine(H,spec){
     spine.position.y=gait.hip-hip-.516*sit-.113*o.down
     torso.rotation.x=.156*o.lean-.206*leap+.044*gait.q
     torso.rotation.z=o.tilt
-    neck.rotation.x=.302+o.lean*.34+sit*.483+.052*sin(t*2.789)+.048*gait.q
-    h.rotation.set(-.159+o.nod+.353*o.sad-.344*leap+.056*o.level,-.392*sin(o.yaw)+.142*o.look+o.focus,.087*o.sad+.043*gait.q,'YXZ')
+    neck.rotation.x=(fawn?.431:.302)+1.597*grazing+o.lean*.34+sit*.483+.052*sin(t*2.789)+.048*gait.q
+    h.rotation.set(-.159-.997*grazing+o.nod+.353*o.sad-.344*leap+.056*o.level,-.392*sin(o.yaw)+.142*o.look+o.focus,.087*o.sad+.043*gait.q,'YXZ')
     tail.rotation.y=.282*sin(3.472*t)+.284*gait.q
     tail.rotation.x=.098*cos(t*2.592)-.43*sit+.553*leap
     ears.forEach((m,i)=>m.rotation.z=-sides[i]*((deer?.828:.239)+o.sad*.438+.047*sin(t*6.174+i)+(o.perk||0)*.332))
@@ -187,5 +210,5 @@ export function equine(H,spec){
       hoof.rotation.z=-joint.rotation.z
     }
   }
-  return {root,pose,head:h,bell,quad:true,back:torso,legs,height:2.44*size,muzzle:.487}
+  return {root,pose,head:h,bell,muzzleRoot:muzzle,quad:true,back:torso,legs,height:2.44*size,muzzle:.487}
 }

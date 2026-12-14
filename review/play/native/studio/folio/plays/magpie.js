@@ -1,12 +1,12 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales14'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales14'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales14'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales14'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales14'
-import {folds} from '../tide.js?v=tales14'
-import {hanok,onggi,blossom,riceBowl,grainSack,spoon,mat} from './village.js?v=tales14'
-import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales14'
-import {diamondTail} from '../serpent.js?v=tales14'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales15'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales15'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales15'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales15'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales15'
+import {folds} from '../tide.js?v=tales15'
+import {hanok,onggi,blossom,riceBowl,grainSack,spoon,mat} from './village.js?v=tales15'
+import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales15'
+import {diamondTail} from '../serpent.js?v=tales15'
 
 
 const sprig='#315639',twig='#784527',wheat='#e4b968',bronze='#41615c'
@@ -479,7 +479,7 @@ function moon(s){
   }
   for(let i=0;i<13;i++){
     const p=sight(.212+.773*((i*.3997)%1),.028+.374*((i*.3961+.71)%1),-2.586)
-    const q=s.use('night star '+i,g=>patch(g,0,0,0,petal(4,0,0,.079,.111,.742),'#ffecb4'))
+    const q=s.use('night star '+i,g=>patch(g,0,0,0,petal(4,0,0,.079,.111,.323),'#ffecb4'))
     inFrame(q,...p.toArray(),.471+.36*sin(t*4.22+2.476*i)+.119*lift)
   }
 }

@@ -1,9 +1,9 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales14'
-import {folds} from './tide.js?v=tales14'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales15'
+import {folds} from './tide.js?v=tales15'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales14'
+import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales15'
 
-import {bentStrip} from './marionette.js?v=tales14'
+import {bentStrip} from './marionette.js?v=tales15'
 
 const cream='#fff7e2',toast='#f4af51',honey='#e59436',truffle='#38221d',blue='#1969b6'
 function harness(body,fold){
@@ -22,14 +22,15 @@ function harness(body,fold){
   trim(body,0,.498,-.293,.133,.542,blue)
   trim(body,0,.523,.287,.108,.563,blue)
 }
-function puppyFace(h,fold){
+function puppyFace(h,fold,brown=false){
+  const toast=brown?'#8a4b2c':'#f4af51',honey=brown?'#71381e':'#e59436'
   fold(h,0,0,0,cream,[[-.283,.162,.169],[-.136,.354,.298],[.112,.359,.301],[.247,.288,.236],[.336,.141,.123]])
   const ears=[]
   for(const d of sides){
     const side=group(h,.243*d,.078,.167)
     side.rotation.y=d*.756
     const mask=group(side);mask.scale.x=d
-    patch(mask,0,0,.05,soft([[-.157,.177],[-.109,.247],[.109,.206],[.187,.084],[.176,-.091],[.012,-.187],[-.144,-.111]],1),d>0?toast:'#f8c16c')
+    patch(mask,0,0,.05,soft([[-.157,.177],[-.109,.247],[.109,.206],[.187,.084],[.176,-.091],[.012,-.187],[-.144,-.111]],1),d>0?toast:brown?cream:'#f8c16c')
     const ear=group(h,.275*d,.212,-.041)
     const tip=group(ear)
     tip.scale.x=d
@@ -58,23 +59,28 @@ function puppyFace(h,fold){
 }
 export function puppy(H,spec){
   const {size,name}=spec
+  const court=spec.id==='sleeping_beauty'
+  const spot=court?'#7d4022':toast
   const root=group(H.scene);root.name=name
   const fold=folds(H),body=group(root)
   fold(body,0,0,0,cream,[[-.211,.134,.137],[-.079,.25,.243],[.101,.29,.286],[.388,.246,.246],[.712,.277,.282],[.864,.237,.222],[.924,.133,.167]])
   for(const d of sides){
     const m=group(body,.269*d,.064,0)
     m.rotation.y=d*1.571
-    disk(m,0,.02,.017,.105,.109,toast)
-    disk(m,.123,-.079,-.024,.044,.047,toast)
+    disk(m,0,.02,.017,court?.167:.105,court?.153:.109,spot)
+    disk(m,.123,-.079,-.024,.044,.047,spot)
     disk(m,-.153,.092,-.026,.048,.051,honey)
   }
-  if(spec.id!=='magic_jar')harness(body,fold)
+  if(court){
+    fold(body,0,.717,0,red,[[-.054,.287,.293],[.043,.292,.288]])
+    disk(body,0,.711,.296,.066,.069,gold)
+  }else if(spec.id!=='magic_jar')harness(body,fold)
   const tail=group(root)
   const wag=bentStrip(fold,tail,cream,10,u=>.055+.103*sin(u*3.1)-.035*u)
   const ruff=group(root)
   fold(ruff,0,0,0,cream,[[-.241,.161,.145],[.026,.261,.214],[.298,.174,.171]])
   const h=group(root)
-  const {nose,blink,ears,jaw,tongue,tip,curl}=puppyFace(h,fold)
+  const {nose,blink,ears,jaw,tongue,tip,curl}=puppyFace(h,fold,court)
   h.scale.setScalar(1.147)
   const limbs=[],links=[]
   for(const fore of [false,true])for(const [i,d] of sides.entries()){

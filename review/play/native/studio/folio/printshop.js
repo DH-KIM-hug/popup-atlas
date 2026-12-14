@@ -1,12 +1,12 @@
 import {paperMaterial} from 'papercraft/lib/paperkit-3d.js'
-import {T,group,pi,sin,cos,rise} from './paper.js?v=tales14'
-import {lightCue} from './lighting.js?v=tales14'
-import {candyStage} from './halloween.js?v=tales14'
-import {plates} from './plates.js?v=tales14'
+import {T,group,pi,sin,cos,rise} from './paper.js?v=tales15'
+import {lightCue} from './lighting.js?v=tales15'
+import {candyStage} from './halloween.js?v=tales15'
+import {plates} from './plates.js?v=tales15'
 
 export async function dies(id){
   if(id==='witch_candy')return null
-  const r=await fetch(new URL('dies/'+id+'.bin?v=tales14',import.meta.url))
+  const r=await fetch(new URL('dies/'+id+'.bin?v=tales15',import.meta.url))
   if(!r.ok)throw Error(id+' die '+r.status)
   const bytes=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   const view=new DataView(bytes),sheets={}
@@ -132,6 +132,7 @@ function print(bytes,stock,cue){
     if(!j){g.fillStyle=inkFill;g.fillRect(0,0,W,H)}
     g.fillStyle=inkFill;g.strokeStyle=inkFill
     g.lineWidth=1.72;g.stroke(path);g.fill(path,'evenodd')
+    if(key==='sb_bg_stairs'&&(left/W<.105||right/W>.307||low/H>.367))continue
     if(button||area<165||area>62000||loops.length>32||low/H>foot*.01+.04||!loops.length)continue
     if(top===0&&right-left>W*.46)continue
     if(loops.reduce((sum,l)=>sum+l.length,0)>540)continue
@@ -139,6 +140,86 @@ function print(bytes,stock,cue){
     card(layers[layer],loops,.082+layer*.138,W,H)
   }
   if(at!==bytes.length)throw Error('incomplete path')
+  if(key==='sw_bg_forest_v2'){
+    // Keep the source shaft of light but bring the forest into twilight.
+    // Tint only the set so the two figures can remain in the pool of light.
+    g.save()
+    const night=g.createRadialGradient(.549*W,.715*H,.016*H,.535*W,.63*H,.721*H)
+    night.addColorStop(0,'#5d7290')
+    night.addColorStop(.45,'#334a76')
+    night.addColorStop(1,'#23305a')
+    g.globalCompositeOperation='multiply';g.fillStyle=night
+    g.fillRect(0,0,W,H)
+    g.restore()
+  }
+  if(key==='sb_bg_stairs'){
+    // Carry the curved stone courses through the part normally hidden by
+    // the printed flight. On stage that flight is made of load bearing steps.
+    g.save()
+    g.scale(W/928,H/522)
+    const p=new Path2D('M-3 -3H931V450Q467 383 0 465Z M108 38L126 39 127 2 256 6 258 24 276 24 277 152 279 185 108 187Z')
+    g.clip(p,'evenodd')
+    g.fillStyle='#796452'
+    g.fillRect(0,0,928,466)
+    const courses=[
+      [-77,24,-88,68,128,251,354,486,643,766,961],
+      [24,78,-22,86,244,423,508,663,813,967],
+      [78,132,-27,91,262,425,568,694,843,991],
+      [132,205,-88,94,313,501,635,759,988],
+      [205,293,-13,126,292,437,534,653,781,993],
+      [293,364,-71,37,119,266,372,554,714,856,1003],
+      [364,435,-49,78,208,429,611,756,848,1014],
+      [435,496,-18,108,245,370,541,647,814,999]
+    ]
+    for(const [i,[top,end,...cuts]] of courses.entries()){
+      for(let j=1;j<cuts.length;j++){
+        const x=cuts[j-1],z=cuts[j],d=i%2?-4:6
+        const curve=x=>41*((x-471)/471)**2+4*sin(x*.022)
+        const col=g.createLinearGradient(x,top,z,end)
+        col.addColorStop(0,['#b4a08b','#b69f8a','#b89f87'][(i+j)%3])
+        col.addColorStop(1,['#a79380','#b19c86','#af9b87'][(i+2*j)%3])
+        g.beginPath()
+        g.moveTo(x+6,top+curve(x))
+        g.lineTo(z-7,top+curve(z))
+        g.quadraticCurveTo(z-1,top+curve(z),z-1,top+curve(z)+8)
+        g.lineTo(z+d-1,end+curve(z)-8)
+        g.quadraticCurveTo(z+d-1,end+curve(z),z+d-8,end+curve(z))
+        g.lineTo(x+d+5,end+curve(x))
+        g.quadraticCurveTo(x+d,end+curve(x),x+d,end+curve(x)-7)
+        g.lineTo(x,top+curve(x)+7)
+        g.quadraticCurveTo(x,top+curve(x),x+6,top+curve(x))
+        g.fillStyle=col
+        g.fill()
+        g.strokeStyle='#7c5941'
+        g.lineWidth=1.79
+        g.stroke()
+        g.beginPath()
+        g.moveTo(x+3,top+curve(x)+10)
+        g.quadraticCurveTo(x+3,top+curve(x)+2,x+9,top+curve(x)+2)
+        g.lineTo(z-8,top+curve(z)+2)
+        g.strokeStyle='#e1cbb0'
+        g.lineWidth=1.37
+        g.stroke()
+      }
+    }
+    const shadow=g.createLinearGradient(368,254,397,310)
+    shadow.addColorStop(0,'#57332100')
+    shadow.addColorStop(.28,'#51332670')
+    shadow.addColorStop(.46,'#4724144f')
+    shadow.addColorStop(1,'#51372900')
+    g.fillStyle=shadow
+    g.fillRect(41,0,832,468)
+    g.restore()
+    g.save()
+    g.scale(W/928,H/522)
+    g.fillStyle='#d9c1a4'
+    g.beginPath()
+    g.moveTo(0,465)
+    g.quadraticCurveTo(467,383,928,450)
+    g.lineTo(928,522);g.lineTo(0,522)
+    g.fill()
+    g.restore()
+  }
   if(key==='cf4_bg_07_button_v2'){
     // This control is hinged to the movable press in workshop.js.
     g.fillStyle='#d6cbbc';g.fillRect(101,307,164,137)

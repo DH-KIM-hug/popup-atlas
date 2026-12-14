@@ -1,32 +1,39 @@
-import {barnyard} from './barnyard.js?v=tales14'
-import {spectator} from './bandstand.js?v=tales14'
-import {hare,tortoise} from './racers.js?v=tales14'
-import {serpent} from './serpent.js?v=tales14'
-import {stripedTiger,solstice} from './persimmon.js?v=tales14'
-import {carver} from './waltz.js?v=tales14'
-import {winter} from './winter.js?v=tales14'
-import {lion,fieldMouse} from './savanna.js?v=tales14'
-import {puppy,raincloud} from './puppy.js?v=tales14'
-import {songbird} from './songbird.js?v=tales14'
-import {ginger} from './gingersnap.js?v=tales14'
-import {livestock} from './farm.js?v=tales14'
-import {frog,bull} from './pondlife.js?v=tales14'
-import {fableFox} from './fablefox.js?v=tales14'
-import {waterbird} from './waterbirds.js?v=tales14'
-import {court,turtle} from './tide.js?v=tales14'
-import {equine} from './equine.js?v=tales14'
-import {insect} from './insects.js?v=tales14'
-import {wolf} from './wolf.js?v=tales14'
-import {playerAnimal,upright} from './roles.js?v=tales14'
-import {pigment,markings} from './markings.js?v=tales14'
+import {barnyard} from './barnyard.js?v=tales15'
+import {spectator} from './bandstand.js?v=tales15'
+import {hare,tortoise} from './racers.js?v=tales15'
+import {serpent} from './serpent.js?v=tales15'
+import {stripedTiger,solstice} from './persimmon.js?v=tales15'
+import {carver} from './waltz.js?v=tales15'
+import {winter} from './winter.js?v=tales15'
+import {lion,fieldMouse} from './savanna.js?v=tales15'
+import {puppy,raincloud} from './puppy.js?v=tales15'
+import {songbird} from './songbird.js?v=tales15'
+import {ginger} from './gingersnap.js?v=tales15'
+import {livestock} from './farm.js?v=tales15'
+import {frog,bull} from './pondlife.js?v=tales15'
+import {fableFox} from './fablefox.js?v=tales15'
+import {waterbird} from './waterbirds.js?v=tales15'
+import {court,turtle} from './tide.js?v=tales15'
+import {equine} from './equine.js?v=tales15'
+import {insect} from './insects.js?v=tales15'
+import {wolf} from './wolf.js?v=tales15'
+import {playerAnimal,upright} from './roles.js?v=tales15'
+import {pigment,markings} from './markings.js?v=tales15'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
-import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales14'
-import {lagoon} from './lagoon.js?v=tales14'
-import {expression,person} from './people.js?v=tales14'
+import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales15'
+import {lagoon} from './lagoon.js?v=tales15'
+import {expression,person} from './people.js?v=tales15'
 
 export function makeActor(H,spec){
   const {id,name,kind:k,color,size,hair}=spec
+  if(id==='snow_white'){
+    if(has(k,'redbreast bluebird owl'))return songbird(H,spec)
+    if(k==='rabbit')return hare(H,spec)
+    if(k==='fawn')return equine(H,spec)
+    return person(H,spec)
+  }
+  if(id==='sleeping_beauty')return k==='bird'?songbird(H,spec):k==='puppy'?puppy(H,spec):person(H,spec)
   if(id==='red_hen')return barnyard(H,spec)
   if(id==='rapunzel'&&k==='rabbit')return hare(H,spec)
   if(id==='rapunzel'&&k==='bird')return songbird(H,spec)

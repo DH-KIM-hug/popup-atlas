@@ -1,7 +1,36 @@
 // Colour separations and costume pieces taken from the character studies
 // in tools/native/cutbook/figures.txt. A costume belongs to a story and role.
-import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,fern,sky,inks,shade,has,sin,cos,pi,petal} from './paper.js?v=tales14'
+import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,fern,sky,inks,shade,has,sin,cos,pi,petal} from './paper.js?v=tales15'
+import {briarCostume} from './briar.js?v=tales15'
+import {appleCostume} from './ebony.js?v=tales15'
 const swatch={
+  'snow_white.dwarfa':['#f7be25','#fff3d8','#b08042','#da921a'],
+  'snow_white.dwarfb':['#258549','#fff7d9','#2c6242','#226335'],
+  'snow_white.dwarfc':['#c72625','#fff7df','#981d14','#9f2418'],
+  'snow_white.dwarfd':['#f67616','#fff9dd','#b9401e','#e56414'],
+  'snow_white.dwarfe':['#4392c7','#fff8dc','#296498','#28678f'],
+  'snow_white.dwarff':['#244681','#fff6dc','#19285c','#1f376a'],
+  'snow_white.dwarfg':['#874222','#fff2d9','#6e3619','#67331c'],
+  'snow_white.queen':['#501957','#311f23','#e5ab37'],
+  'snow_white.reflection':['#501957','#311f23','#e5ab37'],
+  'snow_white.granny':['#656068','#e2dacf','#44404b'],
+  'snow_white.prince':['#2c5583','#57341e','#e6b74d','#fff3dc'],
+  'snow_white.mirror':['#fff7e8','#262328','#81bbdf'],
+  'sleeping_beauty.princess':['#ec7f97','#f3bc31','#fff5ce'],
+  'sleeping_beauty.grandpa':['#fcf0d1','#fff5e4','#734126','#f9e9c1'],
+  'sleeping_beauty.granny':['#e6a637','#97877f','#fff1cf'],
+  'sleeping_beauty.fred':['#bd2926','#783f1f','#ffecb4'],
+  'sleeping_beauty.forange':['#ed711f','#91512b','#ffdf9e'],
+  'sleeping_beauty.fyellow':['#f2ba36','#5f3325','#fff2cb'],
+  'sleeping_beauty.fgreen':['#285d43','#30211d','#ffecbd'],
+  'sleeping_beauty.fblue':['#2078ba','#b46426','#fff7c9'],
+  'sleeping_beauty.fpurple':['#813b95','#d36a21','#e7c5ec'],
+  'sleeping_beauty.young':['#78c3f0','#ffbf29','#fff4ca'],
+  'sleeping_beauty.cook':['#d96b2d','#854226','#fff8df','#915d34'],
+  'sleeping_beauty.kid':['#346450','#462618','#fff1d4','#f7eac9'],
+  'sleeping_beauty.maid':['#273e70','#7a461d','#fff7df'],
+  'sleeping_beauty.guarda':['#be342b','#643317','#eab742','#ffedd0'],
+  'sleeping_beauty.guardb':['#be342b','#976133','#eab742','#ffedd0'],
   'cinderella.step':['#50253b','#553227','#dfc6ac'],
   'cinderella.fairy':['#a98dc9','#f9e4ce','#faf0d4'],
   'cinderella.cind':['#87786c','#75452c','#eddece','#ffcf9c'],
@@ -28,8 +57,8 @@ const swatch={
   'princess_pea.king':['#754226','#eee6d4','#f9e8c8'],
   'princess_pea.queen':['#ae2929','#e5dacc','#faeaca'],
   'unicorn.kid':['#ed8092','#563328','#ffcf64'],
-  'snow_white.snow':['#fff0ce','#2e2631','#87bad0'],
-  'snow_white.hunter':['#315733','#754328','#b78b4b'],
+  'snow_white.snow':['#fff7e8','#262328','#81bbdf'],
+  'snow_white.hunter':['#365832','#6a3819','#9a702b','#603b21'],
   'sunmoon.girl':['#eca3b0','#41252c','#bb4861'],
   'sunmoon.boy':['#396698','#302639','#f3ddbf','#ffe5bb'],
   'sunmoon.mom':['#584246','#3f2a23','#bd4656'],
@@ -105,7 +134,7 @@ const swatch={
   'rapunzel.gothel':['#224839','#aba69e','#5f361d'],
   'sleeping_beauty.king':['#f2e3bf','#6a3623','#ce9929'],
   'sleeping_beauty.queen':['#1e3672','#663920','#e0ba4c'],
-  'sleeping_beauty.prince':['#246044','#563122','#e9bf50'],
+  'sleeping_beauty.prince':['#246044','#563122','#e9bf50','#ffedd3'],
   'sleeping_beauty.old':['#bcb39e','#ebe6dd','#f8ebca'],
   'sun_wind.man':['#b73620','#33251d','#8d9b54','#573323']
 }
@@ -139,6 +168,7 @@ export function finishDoll({head:h,body,wrap,limbs},spec,v,locks){
     disk(a,0,-.009,.029,flat?.48:.563,.389,felt).rotation.x=-1.501
     if(!flat)wrap(a,'band',who==='magic_jar.farmer'?wood:straw?red:shade(felt),[[.016,.428,.284,.098],[.089,.409,.28,.098]])
   }
+  if(id==='snow_white')return appleCostume({h,body,wrap,limbs},spec,v,locks)
   if(id==='magpie'){
     if(name==='sch'){
       const hat=group(h,0,.364,-.017)
@@ -629,6 +659,7 @@ export function finishDoll({head:h,body,wrap,limbs},spec,v,locks){
     for(const s of sides)disk(h,.392*s,.101,-.054,.113,.337,scarf).rotation.z=s*.248
     bow(h,-.301,-.179,-.208,scarf)
   }
+  if(id==='sleeping_beauty')return briarCostume({head:h,body,wrap,limbs},spec,v,locks)
   if(plait&&id!=='kongjwi'){
     const a=group(h,who==='frog_prince.prin'?-.368:.361,-.092,.04)
     if(who==='frog_prince.prin'){a.rotation.z=-.097;a.position.z=.114;a.scale.y=1.352}
