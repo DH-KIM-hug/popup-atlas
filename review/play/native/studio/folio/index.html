@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5e9cc">
 <title>종이 그림동화 · 작은 종이 극장</title>
-<link rel="stylesheet" href="shelf.css?v=tales5">
+<link rel="stylesheet" href="shelf.css?v=tales6">
 </head>
 <body>
 <header>
@@ -19,20 +19,20 @@
   <circle cx="13" cy="13" r="7" fill="#efb637"/>
  </svg>
  <div><p>작은 종이 극장</p><h1>종이 그림동화</h1></div>
- <nav><a class="compare preview" href="./motion.html?v=tales5">움직이는 장면 ▷</a><a class="compare" href="./compare/?v=tales5">변경 전후 ›</a></nav>
+ <nav><a class="compare preview" href="./motion.html?v=tales6">움직이는 장면 ▷</a><a class="compare" href="./compare/?v=tales6">변경 전후 ›</a></nav>
 </header>
 <main>
  <form role="search"><label for="q">책장에서 찾기</label><input id="q" type="search" placeholder="동화 제목 검색" autocomplete="off"><output id="count" for="q" aria-live="polite"></output></form>
  <div id="shelf"></div>
 </main>
 <script type="module">
-import {catalog} from './catalog.js?v=tales5'
+import {catalog} from './catalog.js?v=tales6'
 const shelf=document.querySelector('#shelf'),q=document.querySelector('#q')
 const cards=catalog.map(([id,title,ink,n])=>{
  const link=document.createElement('a'),photo=document.createElement('img'),name=document.createElement('strong'),detail=document.createElement('span')
- link.href='play.html?v=tales5&book='+id
+ link.href='play.html?v=tales6&book='+id
  link.style.setProperty('--ink',ink)
- photo.src='covers/'+id+'.jpg?v=tales5'
+ photo.src='covers/'+id+'.jpg?v=tales6'
  photo.alt=''
  photo.loading='lazy'
  name.textContent=title

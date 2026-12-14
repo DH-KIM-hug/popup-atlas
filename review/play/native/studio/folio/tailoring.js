@@ -1,6 +1,6 @@
 // Colour separations and costume pieces taken from the character studies
 // in tools/native/cutbook/figures.txt. A costume belongs to a story and role.
-import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,inks,shade,has,sin,cos,pi,petal} from './paper.js?v=tales5'
+import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,inks,shade,has,sin,cos,pi,petal} from './paper.js?v=tales6'
 const swatch={
   'cinderella.step':['#50253b','#553227','#dfc6ac'],
   'cinderella.fairy':['#a98dc9','#f9e4ce','#faf0d4'],
@@ -21,6 +21,7 @@ const swatch={
   'turnip.grandma':['#d96821','#bcb5a9','#fff0ce','#f6dfc4'],
   'turnip.girl':['#cf3034','#583323','#dc392e','#ffedda'],
   'frog_prince.prin':['#f7cb33','#edb928','#fff3c9'],
+  'frog_prince.prince':['#203c75','#85522a','#f9c451','#fff1c9'],
   'frog_prince.king':['#b62925','#d7d0bc','#eab648'],
   'princess_pea.king':['#754226','#eee6d4','#f9e8c8'],
   'princess_pea.queen':['#ae2929','#e5dacc','#faeaca'],
@@ -192,6 +193,23 @@ export function finishDoll({head:h,body,wrap,limbs},spec,v,locks){
     for(let j=0;j<3;j++)disk(body,0,.746+j*.103,.221,.023,.024,wood)
     patch(h,0,-.223,.078,petal(9,0,0,.296,.183,.068),locks)
   }
+  if(who==='frog_prince.prince'||who==='frog_prince.king'){
+    const male=who==='frog_prince.prince'
+    const color=male?'#256245':'#b13723'
+    wrap(body,'court mantle',color,[[.261,.459,.161,.049,0,-.331],[.313,.455,.163,.093,0,-.309],[.835,.311,.137,.056,0,-.204],[1.154,.279,.104,.062,0,-.073]])
+    for(const d of sides){
+      disk(body,.189*d,1.146,.106,.17,.101,male?color:ivory).rotation.z=-.231*d
+      disk(body,.138*d,1.116,.228,.051,.052,gold)
+      trim(body,.22*d,.853,.186,.033,.51,gold,-d*.141)
+    }
+    trim(body,0,.791,.231,.461,.067,ivory)
+    if(male)trim(body,0,.893,.211,.069,.468,ivory)
+    for(const y of [.792,.994])disk(body,0,y,.251,.06,.064,gold)
+  }
+  if(who==='frog_prince.prin'){
+    for(const d of sides)disk(body,.131*d,1.119,.133,.121,.078,ivory).rotation.z=.271*d
+    disk(body,0,.86,.206,.218,.044,'#eab232')
+  }
   if(who==='beauty_beast.prince'){
     patch(h,0,.409,.023,[[-.212,0],[-.244,.207],[-.114,.101],[0,.249],[.131,.106],[.218,.241],[.194,.001]],gold)
     for(const d of sides)disk(body,.221*d,1.087,.151,.059,.044,gold)
@@ -203,7 +221,8 @@ export function finishDoll({head:h,body,wrap,limbs},spec,v,locks){
     bow(h,-.301,-.179,-.208,scarf)
   }
   if(plait){
-    const a=group(h,.361,-.092,.04)
+    const a=group(h,who==='frog_prince.prin'?-.368:.361,-.092,.04)
+    if(who==='frog_prince.prin'){a.rotation.z=-.097;a.position.z=.114;a.scale.y=1.352}
     for(let j=0;j<6;j++)disk(a,.021*(j%2),-.075*j,.012*j,.092-j*.004,.085,locks).rotation.z=j%2?.49:-.49
     bow(a,.012,-.405,.107,red,.69)
   }

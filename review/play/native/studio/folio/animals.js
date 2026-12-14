@@ -1,18 +1,25 @@
-import {fableFox} from './fablefox.js?v=tales5'
-import {waterbird} from './waterbirds.js?v=tales5'
-import {court,turtle} from './tide.js?v=tales5'
-import {equine} from './equine.js?v=tales5'
-import {insect} from './insects.js?v=tales5'
-import {wolf} from './wolf.js?v=tales5'
-import {playerAnimal,upright} from './roles.js?v=tales5'
-import {pigment,markings} from './markings.js?v=tales5'
+import {frog,bull} from './pondlife.js?v=tales6'
+import {fableFox} from './fablefox.js?v=tales6'
+import {waterbird} from './waterbirds.js?v=tales6'
+import {court,turtle} from './tide.js?v=tales6'
+import {equine} from './equine.js?v=tales6'
+import {insect} from './insects.js?v=tales6'
+import {wolf} from './wolf.js?v=tales6'
+import {playerAnimal,upright} from './roles.js?v=tales6'
+import {pigment,markings} from './markings.js?v=tales6'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
-import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales5'
-import {expression,person} from './people.js?v=tales5'
+import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales6'
+import {expression,person} from './people.js?v=tales6'
 
 export function makeActor(H,spec){
   const {id,name,kind:k,color,size,hair}=spec
+  if(id==='frog_prince'&&k==='frog')return frog(H,spec)
+  if(id==='frog'){
+    if(k==='frog')return frog(H,spec)
+    if(k==='ox')return bull(H,spec)
+    if(k==='duck')return waterbird(H,spec)
+  }
   if(k==='fox'&&id==='fox_crane')return fableFox(H,spec)
   if(id==='fox_crane'&&has(k,'crane swan goose duck'))return waterbird(H,spec)
   if(id==='byeoljubu'&&court[name])return court[name](H,spec)

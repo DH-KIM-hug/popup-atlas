@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales5'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales5'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales5'
-import {weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales5'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales6'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales6'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales6'
+import {weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales6'
 
 export function lettering(s,label,p,w,h,c=ivory,tone=wood,key=label){
   const g=s.use('label '+key,g=>{
@@ -154,3 +154,14 @@ export function book(s,o,w=1,turn=0){
     g.userData.parts.hinge.rotation.y=pi*turn
   })
 }
+
+// Settle onto the ground. A pleated hem can spread round folded knees
+// without tipping up like a dress on a high chair.
+export function sitDown(o,w){
+  o.resting=w
+  o.down+=.456*w
+  o.lean+=.161*w
+  o.nod+=.121*w
+  o.hideFeet=w>.527
+}
+

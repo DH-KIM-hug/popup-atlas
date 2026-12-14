@@ -28,9 +28,9 @@ book('elves_shoemaker','teal red honey','custa.cap.blue custb.apron.rose custc.c
 shop/fg/leather/work shop/fg/shoes/show shop/fa/shoes/give shop/fbc/coins/show workshop/fg/lantern/peek workshop/fdeg/shoes/work shop/fg/thread/work shop/fg/gift/work workshop/fg/gift/peek workshop/de/gift/show workshop/fdeg/shoes/dance shop/fg/shoes/feast`)
 book('fox_crane','rust teal moss','crane.crane.ivory.117 fox.fox.rust.93 duck.duck.ivory.87',`
 glade/ba/letter/give kitchen/ba/plate/feast kitchen/ba/plate/lap pond/ab/lily/enter salon/ab/bottle/lap pond/ba/bottle/bow garden/ba/meal/feast lantern/ab/meal/dance`)
-book('frog','jade yellow sky','baby.frog.lime.57 babyb.frog.fern.55 babyc.frog.lime.50 mom.frog.olive.94 ox.ox.cocoa.132',`
-pond/dabc/lily/hop grass/abc/leaf/hop grass/abce/fence/join pond/ad/lily/hop pond/bdc/lily/puff pond/abdc/bubbles/burst grass/abce/flag/hop moon/dabc/lily/sleepAll`)
-book('frog_prince','leaf gold coral','frog.frog.fern.50 king.king.red.117 prin.royal.yellow.92.gold prince.prince.navy.99',`
+book('frog','jade yellow sky','baby.frog.lime.67 babyb.frog.fern.64 babyc.frog.lime.63 mom.frog.olive.99 ox.ox.cocoa.144 uncle.frog.pine.89 duck.duck.ivory.71',`
+pond/dabc/lily/hop grass/abc/leaf/hop grass/abce/fence/join pond/ad/lily/hop pond/abdc/lily/puff pond/abdcg/bubbles/burst grass/abdce/flag/hop moon/dabcf/lily/sleepAll`)
+book('frog_prince','leaf gold coral','frog.frog.fern.56 king.king.red.117 prin.royal.yellow.95.gold prince.prince.navy.99',`
 castle/c/ball/bounce spring/c/ball/bounce spring/c/ball/sink spring/ca/spring/plead spring/ca/ball/recover gate/ca/door/knock hall/cab/throne/bow hall/ca/meal/feast bedroom/cad/pillow/change roses/cd/ball/bounce`)
 book('gingerbread','teal cranberry honey','cow.ox.oat.118 fox.fox.rust grandpa.elder.teal granny.apron.plum.96.ash man.cookie.honey.67 mowa.cap.pine mowb.cap.ochre pig.pig.rose thresha.cap.rust threshb.cap.blue',`
 kitchen/dc/dough/work kitchen/dc/cookie/work bakery/dce/oven/escape snow/dce/footprints/chase barn/ije/wheat/chase grass/fge/hay/chase pasture/ae/fence/chase lane/he/fence/chase stream/eb/bush/join stream/eb/crumbs/catch hearth/cd/cookie/show`)

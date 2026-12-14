@@ -1,8 +1,8 @@
-import {dies} from './printshop.js?v=tales5'
-import {readings,routeVoices} from './voices.js?v=tales5'
-import {boot} from './paper.js?v=tales5'
+import {dies} from './printshop.js?v=tales6'
+import {readings,routeVoices} from './voices.js?v=tales6'
+import {boot} from './paper.js?v=tales6'
 import {createDirector} from '../../lib/director.js?v=fold3'
-import {makeFilm} from './film.js?v=tales5'
+import {makeFilm} from './film.js?v=tales6'
 const el=id=>document.getElementById(id)
 function report(error){
   el('load').textContent='이야기를 불러오지 못했어요. 다시 열어 주세요.'
@@ -12,7 +12,7 @@ function report(error){
 addEventListener('unhandledrejection',event=>report(event.reason))
 addEventListener('error',event=>report(event.message))
 const id=new URLSearchParams(location.search).get('book')
-if(!Object.hasOwn((await import('./books.js?v=tales5')).books,id))throw Error('동화를 찾을 수 없어요')
+if(!Object.hasOwn((await import('./books.js?v=tales6')).books,id))throw Error('동화를 찾을 수 없어요')
 const sheets=dies(id)
 const base=new URL('../../tales/'+id+'/script.json',import.meta.url)
 const source=await (await fetch(new URL('script.json',base))).json()
@@ -30,8 +30,8 @@ for(const scene of source.scenes){
   }
 }
 el('title').textContent=source.title;document.title=source.title+' · 종이 극장'
-const scripts=['witch_candy','goldilocks','three_pigs','wolf_goats','sunmoon','ant_grasshopper','beauty_beast','bremen','byeoljubu','cinderella','elves_shoemaker','fox_crane']
-const play=scripts.includes(id)?(await import('./plays/'+id+'.js?v=tales5')).default:null
+const scripts=['witch_candy','goldilocks','three_pigs','wolf_goats','sunmoon','ant_grasshopper','beauty_beast','bremen','byeoljubu','cinderella','elves_shoemaker','fox_crane','frog','frog_prince']
+const play=scripts.includes(id)?(await import('./plays/'+id+'.js?v=tales6')).default:null
 play?.prepare?.(staging,source)
 const director=createDirector({base,staging,script:source})
 const H=boot()

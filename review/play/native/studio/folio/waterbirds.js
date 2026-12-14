@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales5'
-import {folds} from './tide.js?v=tales5'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales6'
+import {folds} from './tide.js?v=tales6'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,bentStrip,hinge,eyes,gait,align,finger} from './marionette.js?v=tales5'
+import {tube,bentStrip,hinge,eyes,gait,align,finger} from './marionette.js?v=tales6'
 
 const coal='#302832',white='#fff5d9',yellow='#fab51c',toes='#ea7422'
 function plumage(wing,d,tail,c,large){
