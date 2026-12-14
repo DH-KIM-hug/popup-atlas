@@ -2,8 +2,8 @@
 // The fire, lid, liquid and swirl turn on separate hinges. The spoon's axis
 // is calculated between an actual wrist and a moving point inside the rim.
 import {paperKit} from '../../../cast/paper.js'
-import {T,V,group,patch,disk,trim,soft,oval,petal,cut,sides,ink,ivory,wood,red,gold,sky,fern,rose,inks,pi,sin,cos,mix,ease} from '../paper.js?v=act1'
-import {inFrame,axis,arc,wrist} from '../stage.js?v=act1'
+import {T,V,group,patch,disk,trim,soft,oval,petal,cut,sides,ink,ivory,wood,red,gold,sky,fern,rose,inks,pi,sin,cos,mix,ease} from '../paper.js?v=ghost2'
+import {inFrame,axis,arc,wrist} from '../stage.js?v=ghost2'
 const orange='#f79520',peel='#e6620d',aubergine='#38263d',honey='#ffd54a'
 const stars=(n,r)=>Array.from({length:n*2},(_,j)=>[sin(j*pi/n)*r*(j%2?.416:1),cos(j*pi/n)*r*(j%2?.416:1)])
 const colors=[red,'#ffcd11','#349ee0',orange,'#9e57bd','#302039']
@@ -62,7 +62,17 @@ export function component(g,k){
 }
 export function sweet(g,k){
   const c=colors[k]
-  if(k===4){
+  if(k===5){
+    for(const s of sides){
+      patch(g,s*.118,0,0,soft([[0,0],[s*.149,.149],[s*.202,.078],[s*.174,.035],[s*.216,-.01],[s*.18,-.116],[s*.144,-.164]],1),ivory,(o,a,r,l)=>{
+        for(const j of sides)l('#c3a58e',.011,[0,0],[s*.139,.059*j])
+      })
+    }
+    disk(g,0,0,.028,.159,.153,'#221d2a',(o,a,r,l)=>{
+      l('#877f86',.033,[-.17,-.013],[-.051,-.045],[.048,-.057],[.178,-.039])
+      o(ivory,-.064,.072,.055,.029,.86)
+    })
+  }else if(k===4){
     patch(g,0,0,0,[[-.303,.013],[-.227,.134],[-.082,.069],[-.062,.145],[0,.113],[.071,.15],[.092,.066],[.222,.136],[.301,.007],[.206,.013],[.167,-.051],[.098,-.04],[.041,-.118],[-.049,-.118],[-.089,-.047],[-.179,-.072],[-.201,-.006]],c)
     trim(g,0,-.214,-.016,.041,.246,'#edb96e')
   }else{

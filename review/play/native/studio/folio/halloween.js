@@ -3,9 +3,9 @@
 // One drawing unit = 100 units on the 928 × 522 elevation.
 import {printCard} from 'papercraft/lib/paperkit-2d.js'
 import {paperMaterial} from 'papercraft/lib/paperkit-3d.js'
-import {T,paint,group,block,disk,trim,rect,soft,petal,cut,seed,pi,sin,cos,sides,ease} from './paper.js?v=act1'
-import {lightCue} from './lighting.js?v=act1'
-import {plates} from './plates.js?v=act1'
+import {T,paint,group,block,disk,trim,rect,soft,petal,cut,seed,pi,sin,cos,sides,ease} from './paper.js?v=ghost2'
+import {lightCue} from './lighting.js?v=ghost2'
+import {plates} from './plates.js?v=ghost2'
 // Use a finer sheet on wide dark cards. Otherwise a single fibre on the
 // 22-unit floor prints at the size of a thumb rather than a thread.
 function board(p,x,y,z,w,h,c,draw){
@@ -161,7 +161,7 @@ function street(g){
     const m=i%5
     patch(g,.288+.339*i,.582-.043*m*(4-m),-.061,[[-.142,0],[0,-.202],[.137,0]],['#ed8733','#2e9991','#f19696'][i%3])
   }
-  for(const x of [.29,7.57]){
+  for(const x of [.996,7.57]){
     trim(g,x,.57,0,.054,1.163,ink)
     patch(g,x,.894,.046,[[-.132,0],[-.171,.323],[0,.49],[.17,.323],[.13,0]],ink)
     glow(board(g,x,.93,.082,.177,.253,'#ffcd68'),1.42)
@@ -416,6 +416,7 @@ export function candyStage(H,root){
     else flame.color.set('#ffae48')
     flame.position.set(stove?.21:build===street?3.177:0,stove?.861:1.177,stove?.893:set.position.z+.47)
     flame.intensity=build===shop?2.049:stove?fire*(1.742+.216*sin(t*8.1)):build===street?3.722*lit:0
+    if(build===street)root.userData.street=set
     root.userData.sill=set.localToWorld(new T.Vector3(4.64,.094,.391))
     return key
   }

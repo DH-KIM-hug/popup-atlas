@@ -1,9 +1,9 @@
 // A play is evaluated from the audio clock, including during a reverse seek.
 // A director blocks the actors first. Only then can the props follow the actual
 // pins in the hands or the mouth. All positions below are in the book's units.
-import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=act1'
-import {makeActor} from './animals.js?v=act1'
-import {prop} from './props.js?v=act1'
+import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=ghost2'
+import {makeActor} from './animals.js?v=ghost2'
+import {prop} from './props.js?v=ghost2'
 export const floor=.078
 export const clamp=u=>Math.max(0,Math.min(1,u))
 export const pulse=(t,a,b,r=.32)=>ease(t,a-r,a)*(1-ease(t,b,b+r))
@@ -66,7 +66,7 @@ export function head(o,x=0,y=0,z=0){
   return o.obj.head.localToWorld(V(x,y,z))
 }
 export function mouth(o){
-  return head(o,0,o.obj.human?-.206:-.153,o.obj.human?.283:.386)
+  return head(o,0,o.obj.human?-.206:-.153,o.obj.muzzle??(o.obj.human?.283:.386))
 }
 export function wrist(o,s=1){
   const hand=o.obj.rig?.limbs[s<0?0:1].hand
@@ -125,7 +125,7 @@ export function stage(H,b,actors,props){
     const over=(n,a=0,b=1)=>ease(t,span(n,a),span(n,b))
     const beat=(n,a=0,b=1,r=.29)=>pulse(t,span(n,a),span(n,b),r)
     const progress=(n,d=1,offset=0)=>clamp((t-at(n)-offset)/d)
-    const s={...ctx,H,b,now,actor,cast,after,use,item,span,over,beat,progress,page:idx+1}
+    const s={...ctx,H,b,props,now,actor,cast,after,use,item,span,over,beat,progress,page:idx+1}
     play(s)
     const bodies=Object.values(cast)
     for(const o of bodies){

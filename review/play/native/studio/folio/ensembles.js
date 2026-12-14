@@ -1,9 +1,9 @@
-import {dressStage} from "./bindings.js?v=act1"
-import {workshop} from './workshop.js?v=act1'
+import {dressStage} from "./bindings.js?v=ghost2"
+import {workshop} from './workshop.js?v=ghost2'
 // Additional performers and connected mechanisms. A copy of a folded figure
 // shares its printed geometry. Its position and its timing belong to this set.
-import {group,patch,trim,board,disk,soft,petal,rect,block,pi,sin,cos,ivory,wood,ink,red,gold,sky,fern,inks,sides} from './paper.js?v=act1'
-import {prop} from './props.js?v=act1'
+import {group,patch,trim,board,disk,soft,petal,rect,block,pi,sin,cos,ivory,wood,ink,red,gold,sky,fern,inks,sides} from './paper.js?v=ghost2'
+import {prop} from './props.js?v=ghost2'
 export function ensemble(H,id){
   const stock=new Map()
   return function stage({idx,actors,step,fit,during,t,at,sc,props,bodies,poster,plate,light,turn,collapse}){

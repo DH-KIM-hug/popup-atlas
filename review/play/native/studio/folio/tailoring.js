@@ -1,6 +1,6 @@
 // Colour separations and costume pieces taken from the character studies
 // in tools/native/cutbook/figures.txt. A costume belongs to a story and role.
-import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,inks,shade,has,pi,petal} from './paper.js?v=act1'
+import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,inks,shade,has,pi,petal} from './paper.js?v=ghost2'
 const swatch={
   'witch_candy.kid':['#59307a','#4b2820','#f3af35','#fff1ca'],
   'witch_candy.witch':['#562870','#43baa3','#eda738','#ffe6ab'],
@@ -112,8 +112,19 @@ export function finishDoll({head:h,body,wrap,limbs},spec,v,locks){
       wrap(leg.joint,'candy stripes','#ee8833',[[y,.069,.071,.032],[y+.041,.069,.071,.032]])
     }
     // A separate brim encircles the crown, at a jaunty angle.
-    const brim=disk(h,0,.327,.031,.621,.426,c)
-    brim.rotation.set(-1.458,.038,0)
+    const crown=group(h,0,.334,.015)
+    crown.rotation.z=name==='kid'?.146:-.159
+    const brim=disk(crown,0,0,0,.658,.462,c)
+    brim.rotation.x=-1.482
+    wrap(crown,'purple felt',c,[[-.024,.423,.327,.237],[.084,.373,.296,.214],[.274,.299,.229,.172],[.449,.182,.151,.111],[.524,.097,.089,.066]])
+    wrap(crown,'satin band',name==='kid'?'#342149':gold,[[.084,.383,.302,.211],[.137,.366,.286,.205]])
+    const bend=group(crown,-.017,.444,.014)
+    bend.rotation.z=name==='kid'?1.181:1.279
+    wrap(bend,'folded hat tip',c,[[-.057,.118,.114,.069],[.057,.158,.121,.081],[.207,.093,.073,.059],[.298,.036,.043,.031]])
+    if(name==='kid')patch(crown,0,.228,.286,Array.from({length:10},(_,i)=>{
+      const a=i*pi/5,r=i%2?.068:.128
+      return [Math.sin(a)*r,Math.cos(a)*r]
+    }),gold)
     if(name==='kid'){
       for(const s of sides)patch(body,0,1.14,-.108,soft([[0,.022],[s*.258,-.028],[s*.517,-.432],[s*.293,-.509],[0,-.361]]),c)
       bow(body,0,1.027,.213,'#f18a23',1.21)
@@ -171,9 +182,9 @@ export function finishDoll({head:h,body,wrap,limbs},spec,v,locks){
     for(const l of limbs)wrap(l.leg.base,'pajamas',kid?navy:v.hose,[[-.284,.097,.098,.045],[.016,.106,.105,.046]])
     if(kid)for(const s of sides)disk(h,s*.351,-.083,-.115,.185,.338,locks).rotation.z=.353*s
   }
-  if(has(who,'unicorn.kid witch_candy.kid')){
-    patch(h,0,who==='unicorn.kid'?.47:.549,.341,petal(5,0,0,.099,.095,.41),gold)
-    if(who==='unicorn.kid')bow(body,0,.919,.224,red,.76)
+  if(who==='unicorn.kid'){
+    patch(h,0,.47,.341,petal(5,0,0,.099,.095,.41),gold)
+    bow(body,0,.919,.224,red,.76)
   }
   if(has(k,'royal fairy prince king')&&edge)disk(body,0,1.022,.204,.048,.061,gold,o=>o('#8dcac5',0,0,.029,.04))
 }

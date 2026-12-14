@@ -1,9 +1,9 @@
 // Each role is cast from its own v3w sheet. Two foxes can have different skeletons.
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {paperKit} from '../../cast/paper.js'
-import {group,disk,patch,trim,oval,soft,petal,inks,ink,wood,rose,red,ivory,gold,shade,sides,sin,cos,has} from './paper.js?v=act1'
-import {expression} from './people.js?v=act1'
-import {pigment} from './markings.js?v=act1'
+import {group,disk,patch,trim,oval,soft,petal,inks,ink,wood,rose,red,ivory,gold,shade,sides,sin,cos,has} from './paper.js?v=ghost2'
+import {expression} from './people.js?v=ghost2'
+import {pigment} from './markings.js?v=ghost2'
 export const upright=new Set([
   'goldilocks.dad','goldilocks.mom','goldilocks.baby',
   'witch_candy.bear','witch_candy.fox','witch_candy.rabbit','witch_candy.cat',
@@ -127,7 +127,7 @@ export function playerAnimal(H,spec){
     const {sway,turn}=rig.pose({x:o.x,y:o.y,z:o.z,yaw:o.yaw,lean:o.lean+1.742*crawl,down:o.down+.234*crouch,roll:o.tilt||0,dist:walk.d/size,distance:walk.total/size,heading:walk.dir,
       hands:o.hands||hands,weights:o.weights||weights,worldHands:o.worldHands,twist:o.twist||0})
     for(const l of limbs)l.leg.base.visible=!o.hideFeet
-    h.rotation.set(-.078+o.nod-1.139*crawl+.06*o.level,-.41*sin(turn)+.189*o.look,.061*sway+.031*sin(t*2+o.phase)+.095*o.sad,'YXZ')
+    h.rotation.set(-.078+o.nod-1.139*crawl+.06*o.level,-.41*sin(turn)+.189*o.look+(o.focus||0),.061*sway+.031*sin(t*2+o.phase)+.095*o.sad,'YXZ')
     tail.rotation.z=.159*sin(3*t+o.phase)+.143*sway+.237*crouch
     ears.forEach((e,i)=>e.rotation.z=sides[i]*((goat?-2.136:bunny?-.219:-.357)-.134*o.sad+.072*sin(t*3.2+o.phase+i)+.137*sway))
     face(t,o)

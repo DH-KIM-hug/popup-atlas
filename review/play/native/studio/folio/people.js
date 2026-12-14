@@ -1,7 +1,7 @@
-import {wardrobe,finishDoll} from './tailoring.js?v=act1'
+import {wardrobe,finishDoll} from './tailoring.js?v=ghost2'
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {outfit,bellSkirt} from '../../cast/paper-outfit.js?v=fern2'
-import {V,group,cut,oval,rect,soft,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim} from './paper.js?v=act1'
+import {V,group,cut,oval,rect,soft,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim} from './paper.js?v=ghost2'
 
 export function expression(head,z,w,y,kind){
   const eyes=[],brows=[],tears=[],joy=[]
@@ -19,6 +19,7 @@ export function expression(head,z,w,y,kind){
   const smile=patch(head,0,y-.170,z+.052,soft([[-.073,.023],[0,-.016],[.073,.023],[.047,-.026],[0,-.043],[-.047,-.026]]),ink)
   const laugh=patch(head,0,y-.174,z+.062,soft([[-.094,.046],[0,.021],[.094,.046],[.055,-.063],[0,-.081],[-.055,-.063]],1),'#722137',o=>o('#ff9181',0,-.069,.06,.037))
   const talk=disk(head,0,y-.165,z+.059,.061,.055,'#722137',o=>o(rose,0,-.032,.046,.024))
+  let lips
   return (t,o)=>{
     const shut=Math.max(o.shut||0,o.sleep||0,1-Math.abs((t+o.phase)%3.89-.18)/.126)
     eyes.forEach((e,i)=>{
@@ -34,6 +35,20 @@ export function expression(head,z,w,y,kind){
     laugh.scale.y=.71+.433*(o.open?o.level:.22)
     talk.visible=!laugh.visible&&(o.open||o.surprise>.74)
     smile.visible=!talk.visible&&!laugh.visible;smile.rotation.z=o.sad>.38?pi:0
+    if(o.shade>.025){
+      if(!lips){
+        lips=group(head,0,y-.174,z+.064)
+        const dye='#211929'
+        disk(lips,0,0,0,.064,.077,dye)
+        patch(lips,0,-.002,.004,soft([[-.106,.05],[0,.017],[.112,.05],[.079,-.057],[0,-.089],[-.079,-.057]],1),dye,v=>v('#db7467',0,-.067,.052,.021))
+      }
+      smile.visible=laugh.visible=talk.visible=false
+      lips.visible=true;lips.scale.setScalar(o.shade)
+      const [round,grin]=lips.children
+      round.visible=o.joy<=.5||!o.joy;grin.visible=!round.visible
+      round.scale.y=.826+.291*o.surprise+.215*(o.open?o.level:.143*sin(t*6.2+o.phase))
+      grin.scale.y=.937+.139*cos(t*8.631)
+    }else if(lips)lips.visible=false
     talk.scale.y=.51+.65*Math.max(o.level,o.surprise,o.joy||0)
   }
 }
@@ -55,14 +70,13 @@ function hairdo(h,k,c,hair,v){
     for(let i=0;i<3;i++)l('#fff3d239',.014,[-.368+.085*i,.21],[-.245+.086*i,.331],[-.135+i*.074,.394])
   },0,235)
   if(k==='braid'){const plait=group(h);plait.name='plait';for(let j=0;j<9;j++)disk(plait,.384+.025*sin(j*2.6),-.16-j*.137,.015,.096,.127,hair).rotation.z=(j%2?1:-1)*.53}
-  if(v.kerchief||v.hat)return
+  if(v.kerchief||v.hat||v.who.startsWith('witch_candy.'))return
   if(v.crown){
     patch(h,0,.388,.116,[[-.167,0],[-.23,.236],[-.083,.114],[0,.283],[.093,.101],[.233,.245],[.159,0]],gold,(o,a,r)=>{r('#b96725',-.17,.024,.34,.018);o(red,0,.098,.036,.047)})
   }else if(has(k,'witch fairy elf dwarf santa girl cap bandit')){
     const tall=has(k,'witch fairy dwarf'),hat=k==='santa'?red:c
     if(k!=='girl'){
       const cone=patch(h,0,.312,.128,soft([[-.41,0],[-.233,.319],[tall?.125:-.016,tall?.717:.34],[.354,tall?.555:.235],[.39,0]],1),hat,(o,a,r)=>r(k==='santa'?ivory:gold,-.38,.059,.78,.06))
-      if(v.who.startsWith('witch_candy.')){cone.position.z=.281;cone.rotation.z=.19}
       disk(h,0,.306,.161,tall?.57:.42,.068,k==='santa'?ivory:shade(hat))
       if(!tall)disk(h,.302,.55,.137,.087,.086,ivory)
     }else if(v.who!=='turnip.girl')disk(h,.19,.453,0,.224,.203,hair)
@@ -142,7 +156,7 @@ export function person(H,spec){
     }
     extra.visible=!o.uncoat
     if(k==='braid')head.getObjectByName('plait').visible=!o.short
-    head.rotation.set(-.104+.017*cos(t*2)+.072*o.level+o.nod,-.53*sin(turn)+.157*look,.039*sway+.029*sin(2*t+o.phase)+.21*sleep,'YXZ')
+    head.rotation.set(-.104+.017*cos(t*2)+.072*o.level+o.nod,-.53*sin(turn)+.157*look+(o.focus||0),.039*sway+.029*sin(2*t+o.phase)+.21*sleep,'YXZ')
     face(t,o)
     for(const l of limbs){
       l.leg.base.visible=!tail&&!o.hideFeet

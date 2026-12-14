@@ -1,8 +1,8 @@
 // The kitchen and the living room share physical objects across entrances.
 // The little chair is taken apart along the four joints in gl_chair_small_*.
 import {paperKit} from '../../../cast/paper.js'
-import {V,group,patch,disk,trim,board,block,soft,oval,petal,sides,inks,ink,wood,ivory,red,gold,sky,rose,fern,pi,sin,cos,mix,ease} from '../paper.js?v=act1'
-import {go,floor,arc,clamp,inFrame,wrist,mouth,axis} from '../stage.js?v=act1'
+import {V,group,patch,disk,trim,board,block,soft,oval,petal,sides,inks,ink,wood,ivory,red,gold,sky,rose,fern,pi,sin,cos,mix,ease} from '../paper.js?v=ghost2'
+import {go,floor,arc,clamp,inFrame,wrist,mouth,axis} from '../stage.js?v=ghost2'
 const caramel='#c88748',walnut='#74412a',oak='#e49f48'
 export function table(s,width=5.41){
   const g=s.use('breakfast '+width,g=>{

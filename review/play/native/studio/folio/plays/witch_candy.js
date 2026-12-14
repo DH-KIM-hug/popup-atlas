@@ -1,8 +1,9 @@
 // 사탕 마녀의 핼러윈. The cat sits, covers its nose, stretches forward
 // and eventually gets up to join the parade.
-import {T,V,group,disk,patch,trim,block,soft,petal,inks,ink,ivory,red,gold,wood,sky,sides,mix,sin,cos,ease,pi} from '../paper.js?v=act1'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,wave,jump,peek,hug,startle,head,mouth,wrist,inFrame} from '../stage.js?v=act1'
-import {sweet,cauldron,gourd,component,light,batWings,disguise,burst,stir} from './sweets.js?v=act1'
+import {prepare,score,march,sample} from './ghost.js?v=ghost2'
+import {T,V,group,disk,patch,trim,block,soft,petal,inks,ink,ivory,red,gold,wood,sky,sides,mix,sin,cos,ease,pi} from '../paper.js?v=ghost2'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,wave,jump,peek,hug,startle,head,mouth,wrist,inFrame} from '../stage.js?v=ghost2'
+import {sweet,cauldron,gourd,component,light,batWings,disguise,burst,stir} from './sweets.js?v=ghost2'
 
 function invitation(s){
   const {actor,at,until,plate,step,over,beat,t,now,use,after,world}=s
@@ -101,7 +102,7 @@ function kitchen(s){
     }
   }
   let fire=1,boil=.711,spin=0,flash=0
-  const water=new T.Color('#76b5d9')
+  const water=new T.Color(page===9?'#362543':'#76b5d9')
   if(page===2){
     const give=over(2,.077,.699)
     const spark=over(2,.536,.909)
@@ -211,7 +212,7 @@ function kitchen(s){
     respond(pop,startPop-at(pop))
     burst(s,'sugar stars',V(0,1.367,.812),u,1.386)
     const reach=step(pop,.687,startPop-at(pop)+.783)
-    const bite=over(end,.033,.469)
+    const bite=final?over(end,.74,1.272):over(end,.033,.469)
     arm(kid,1,mix(.477,.145,bite),mix(1.213,1.416,bite),.333,reach,'hold')
     kid.nod-=sin(pi*u)*.307;kid.nod+=.146*bite
     kid.joy=beat(end,.54,.912)
@@ -220,6 +221,20 @@ function kitchen(s){
       witch.joy=beat(end,.098,.911)
     }
     after(()=>{
+      if(final){
+        const up=clamp((t-startPop)/1.116),take=over(5,.404,.813)
+        const pos=V(0,1.202+1.323*up+.092*sin(t*3.96),1.02)
+        const dish=use('milk white plate',g=>{
+          disk(g,0,0,-.085,.619,.133,ivory)
+          disk(g,0,.045,-.039,.554,.092,'#dbbda3')
+        })
+        inFrame(dish,...pos.toArray(),up*(1-take))
+        const c=use('black lozenge',g=>sweet(g,5))
+        pos.y+=.231
+        pos.lerp(wrist(kid),take).lerp(mouth(kid),bite)
+        inFrame(c,...pos.toArray(),up*(1-bite)*(1.551-.62*take),.116*sin(t*4))
+        return
+      }
       for(let j=0;j<3;j++){
         const up=clamp((t-startPop-.153*j)/1.55)
         if(!up||j&&up>=1||!j&&bite===1)continue
@@ -245,7 +260,9 @@ export default function candy(s){
     default:return kitchen(s)
   }
 }
-candy.width=page=>page===1||page===10||page===5?10.061:page===7?9.782:8.793
+candy.prepare=prepare
+candy.score=score
+candy.width=page=>page===9?9.985:page===1||page===10||page===5?10.061:page===7?9.782:8.793
 
 function lantern(s){
   const {actor,now:t,beat,page,over,step,progress,use,after}=s
@@ -316,53 +333,8 @@ function rooftop(s){
   })
 }
 function parade(s){
-  const {use,actor,plate,t,now,after,step,beat,over,at}=s
-  let cast
-  if(plate==='wc_bg_kitchen'){
-    cast=kitchen(s)
-    for(const [i,o] of cast.entries()){
-      const n=Math.min(3,i+1)
-      const u=step(n,.46,.176+.277*Math.max(0,i-2))
-      const mask=beat(n,.277,.75)
-      both(o,.171,1.349,.284,mask)
-      o.surprise=mask;o.shade=u
-      if(i===2)o.haunch=1-u
-      jump(o,s.progress(n,.981,.131+.296*Math.max(0,i-2)),.207)
-      if(i===1||i===2)after(()=>{
-        const snack=use('midnight candy'+i,g=>sweet(g,5))
-        const pos=wrist(o,-1).lerp(mouth(o),u)
-        inFrame(snack,...pos.toArray(),1-u)
-        snack.visible=u<.983
-      })
-    }
-  }else{
-    const u=ease(t,at(4)-.341,s.sc.tOut-.199)
-    cast=[...'fbeacd'].map((ch,i)=>{
-      const x=-3.481+1.237*i
-      const o=actor(ch,x-1.717,.464*cos(i*2),1.276)
-      go(o,x+2.174,o.z,u,1.147)
-      const lift=sin(5*t+i)
-      o.tilt=.105*lift;o.shade=1
-      both(o,.543,1.293+.146*lift,.241,.941,'open')
-      o.y+=.093*Math.max(0,sin(o.walk.d*13+i))
-      o.nod-=.11
-      return o
-    })
-    const spirit=use('peekaboo',g=>{
-      patch(g,0,0,0,soft([[-.38,-.391],[-.309,.028],[-.426,.227],[-.251,.171],[-.246,.423],[.023,.526],[.246,.399],[.234,.151],[.494,.25],[.353,.072],[.287,-.344],[.106,-.239],[-.051,-.389],[-.188,-.259]],1),ivory)
-      for(const d of sides)disk(g,d*.103,.213,.04,.029,.039,ink)
-      disk(g,0,.136,.04,.046,.063,ink)
-    })
-    inFrame(spirit,-3.646+u*1.783,.431+2.68*sin(pi*u),-.241,.866*sin(pi*u),.27*sin(now*4.638))
-  }
-  after(()=>{
-    for(const o of cast){
-      const m=use('licorice '+o.ch,g=>disk(g,0,0,0,.081,.095,'#29172d'))
-      const point=mouth(o)
-      inFrame(m,...point.toArray(),o.size*o.shade*(1+.151*sin(5*t+o.phase)))
-      m.visible=o.shade>.02
-    }
-  })
+  if(s.plate==='wc_bg_kitchen')return sample(s,kitchen(s))
+  march(s)
 }
 function finale(s){
   const {actor,t,step,at,over,progress,beat,use,after}=s
@@ -387,6 +359,7 @@ function finale(s){
       arm(o,1,.471,1.228,.327,reach,'hold')
       jump(o,progress(3,.896,.137),.316)
     }
+    o.shade=1-step(4,.486,1+i*.814)
     o.nod-=.31*sin(pi*n);o.joy=beat(3,.035,.64)
     after(()=>{
       const candy=(j,side,u)=>{
