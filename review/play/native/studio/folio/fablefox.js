@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales6'
-import {folds} from './tide.js?v=tales6'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales7'
+import {folds} from './tide.js?v=tales7'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales6'
+import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales7'
 
 const russet='#ef6922',bib='#fff0cb',black='#3e201e',blush='#ff8a8d'
 function tail(root,fold){
@@ -77,19 +77,21 @@ export function fableFox(H,spec){
     links.push({fore,d,i,paw,limb})
   }
   function pose(t,o){
-    const {yaw,walk,tilt,lean,stand=0,haunch=0,sad,fly,level,lick=0,touch=0}=o
+    const {yaw,walk,tilt,lean,prone=0,stretch=0,stand=0,haunch=0,sad,fly,level,lick=0,touch=0}=o
     root.position.set(o.x,o.y,o.z)
     root.rotation.set(0,yaw,o.roll,'ZXY')
     const g=gait(o,.557,.569)
     const dir=walk.dir-yaw
-    const pitch=1.467-stand*1.426-.634*haunch+.423*lean
-    const hip=V(0,g.hip+.117-.394*haunch-o.down,-.417*(1-stand))
+    const pitch=1.467-stand*1.426-.634*haunch+.423*lean+.107*prone+.623*stretch
+    const hip=V(0,g.hip+.117-.394*haunch-o.down-.381*prone+.074*stretch,-.417*(1-stand))
     const shoulders=hip.clone().add(V(.031*g.q,.763*cos(pitch)+.022*sin(t*3.43),.763*sin(pitch)))
     body.position.copy(hip)
     body.rotation.set(pitch,0,-.037*g.q)
     brush.position.copy(hip).add(V(0,.02,-.189))
-    brush.rotation.set(-.361-.812*(o.pinned||0)-.678*sad+.157*sin(t*2.637)+.128*g.q+.079*stand,.09*sin(t*3.157),.319*sin(t*(o.wag?9.19:2.636))*(.671+(o.wag||0)))
+    brush.rotation.set(-.361-1.189*prone+.314*stretch-.812*(o.pinned||0)-.678*sad+.157*sin(t*2.637)+.128*g.q+.079*stand,.09*sin(t*3.157),.319*sin(t*(o.wag?9.19:2.636))*(.671+(o.wag||0)))
     const neck=V(0,.427+.032*g.q+.074*stand-.168*lean,.234-.131*stand)
+    neck.y-=.275*prone+.163*stretch
+    neck.z+=.229*prone+.227*stretch
     h.position.copy(shoulders).add(neck)
     const headTurn=-.348*sin(yaw)+.085*o.look+o.focus
     h.rotation.set(mix(-.057+.158*sad+.161*lean+o.nod,o.sniff??.472,touch),headTurn*(1-touch),tilt+.039*g.q,'YXZ')
@@ -112,6 +114,7 @@ export function fableFox(H,spec){
         q.lerp(V(d*.238,p.y-.532,.318),stand)
         finger(o,root,i,q)
       }
+      q.z+=fore?.421*prone+.651*stretch:.123*prone-.168*stretch
       if(fly>0)q.lerp(p.clone().add(V(.073*d,-.216+.196*d*sin(10*t),fore?.497:-.447)),fly)
       if(legSwing)q.lerp(p.clone().add(V(.133*d,-.435+.141*cos(14*t+i),fore?.103+.106*d*sin(10*t):.207*d*sin(15*t))),legSwing)
       limb.pose(p,q);paw.position.copy(q)

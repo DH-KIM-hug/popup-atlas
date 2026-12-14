@@ -1,7 +1,7 @@
-import {wardrobe,finishDoll} from './tailoring.js?v=tales6'
+import {wardrobe,finishDoll} from './tailoring.js?v=tales7'
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {outfit,bellSkirt} from '../../cast/paper-outfit.js?v=fern2'
-import {V,group,cut,oval,rect,soft,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim} from './paper.js?v=tales6'
+import {V,group,cut,oval,rect,soft,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim} from './paper.js?v=tales7'
 
 export function expression(head,z,w,y,kind){
   const eyes=[],brows=[],tears=[],joy=[]
@@ -53,7 +53,7 @@ export function expression(head,z,w,y,kind){
   }
 }
 function hairdo(h,k,c,hair,v){
-  const long=!v.who.startsWith('cinderella.')&&!v.kerchief&&!v.plait&&!has(v.who,'turnip.girl patjuk.halmi')&&has(k,'apron girl dress mer royal braid lady fairy witch')
+  const long=!v.who.startsWith('hansel.')&&!v.who.startsWith('gingerbread.')&&!v.who.startsWith('cinderella.')&&!v.kerchief&&!v.plait&&!has(v.who,'turnip.girl patjuk.halmi')&&has(k,'apron girl dress mer royal braid lady fairy witch')
   if(long){
     for(const s of sides){
       const lock=group(h,s*.317,-.096,-.09)
@@ -73,6 +73,7 @@ function hairdo(h,k,c,hair,v){
   if(v.who==='sunmoon.mom'){
     for(const d of sides)disk(h,d*.289,-.059,-.09,.189,.442,hair).rotation.z=d*.143
   }
+  if(v.who.startsWith('gingerbread.')||v.who.startsWith('hansel.'))return
   if(v.who.startsWith('elves_shoemaker.')&&k==='elf')return
   if(v.who==='cinderella.fairy'||v.who==='bremen.miller'||v.who==='sunmoon.mom'||v.who==='sunmoon.girl'||v.kerchief||v.hat||v.who.startsWith('witch_candy.'))return
   if(v.crown){
@@ -98,8 +99,8 @@ export function person(H,spec){
   const skirt=!v.shorts&&has(k,'apron lady fairy witch girl dress royal hanbok braid')
   const rig=paperBody(H.scene,name,size,skirt?{step:.279,swing:.104,footRoll:.33}:{}),{body,neck,root,limbs}=rig
   const trimColor=v.edge||(has(k,'prince soldier king noble royal')?gold:ivory)
-  const wrap=outfit(H,rig,{sleeve:v.who==='frog_prince.prin'?ivory:v.who==='elves_shoemaker.shoe'?'#ffe1ae':v.who==='sunmoon.mom'?'#fa9c9b':v.who==='turnip.grandma'?ivory:c,cuff:trimColor,skin,hose:v.hose||(skirt?ivory:navy),shortSleeve:id==='witch_candy'||v.who==='turnip.girl'||k==='elf'||v.who==='elves_shoemaker.shoe'||v.who==='hansel.hans',leather:v.who==='frog_prince.prin'?ivory:v.who==='cinderella.gown'?'#bbeeff':v.who==='cinderella.cind'?wood:v.who==='goldilocks.goldi'?wood:v.who==='witch_candy.kid'||has(k,'girl royal apron')?red:shade(wood),sole:v.who==='cinderella.gown'?'#619dd6':ink,trim:trimColor,boots:!skirt})
-  const dress=skirt&&bellSkirt(H,rig,{hem:.253,dress:v.who==='witch_candy.kid'?'#ffdc98':v.who==='kongjwi.kong'?'#f3dfb3':c,apron:k==='apron'?ivory:null,trim:trimColor})
+  const wrap=outfit(H,rig,{sleeve:id==='hansel'&&name!=='witch'||v.who==='gingerbread.grandpa'||v.who==='frog_prince.prin'?ivory:v.who==='elves_shoemaker.shoe'?'#ffe1ae':v.who==='sunmoon.mom'?'#fa9c9b':v.who==='turnip.grandma'?ivory:c,cuff:trimColor,skin,hose:v.hose||(skirt?ivory:navy),shortSleeve:id==='witch_candy'||v.who==='turnip.girl'||k==='elf'||v.who==='elves_shoemaker.shoe'||v.who==='hansel.hans',leather:id==='hansel'?name==='witch'?'#442134':'#59361f':v.who==='frog_prince.prin'?ivory:v.who==='cinderella.gown'?'#bbeeff':v.who==='cinderella.cind'?wood:v.who==='goldilocks.goldi'?wood:v.who==='witch_candy.kid'||has(k,'girl royal apron')?red:shade(wood),sole:v.who==='cinderella.gown'?'#619dd6':ink,trim:trimColor,boots:!skirt&&v.who!=='hansel.hans'})
+  const dress=skirt&&bellSkirt(H,rig,{hem:.253,dress:v.who==='hansel.step'?'#627080':v.who==='gingerbread.threshb'?'#e4a130':v.who==='witch_candy.kid'?'#ffdc98':v.who==='kongjwi.kong'?'#f3dfb3':c,apron:k==='apron'||v.who==='hansel.step'?ivory:null,trim:trimColor})
   if(v.who==='witch_candy.witch')dress.cloth.scale.x=1.194
   const jacket=id==='sunmoon'&&name==='mom'?'#fa9c9b':v.who==='sunmoon.girl'?'#ffb1b3':id==='heungbu'&&name==='nwife'?inks.wine:k==='hanbok'&&color!=='yellow'?ivory:c
   wrap(body,'coat',jacket,[[.569,.235,.157,.079],[.826,.22,.15,.067],[1.089,.264,.149,.071],[1.18,.097,.08,.032]])
@@ -143,13 +144,20 @@ export function person(H,spec){
     patch(extra,0,0,-.171,soft([[-.281,1.121],[.267,1.12],[.413,.391],[0,.312],[-.394,.38]]),k==='coat'?wood:shade(c))
     for(const s of sides)trim(extra,s*.147,.855,.19,.171,.52,k==='coat'?wood:c,s*.071)
   }
+  const normalStep=rig.measure.step,normalSwing=rig.measure.swing
   function pose(t,o){
     const {x,y,z,yaw,walk,reach,pull,lean,down,look,sleep}=o
     const side=look>0?1:0,weights=[pull,pull]
     weights[side]=Math.max(reach,pull)
     const hands=sides.map(s=>[s*(pull?.137:.357),pull?.991:.99+.204*o.surprise+.071*sin(3*t),pull?.545:.364])
-    root.rotation.z=o.roll
-    const {turn,sway}=rig.pose({x,y,z,yaw,dist:walk.d/size,distance:walk.total/size,heading:walk.dir,
+    // Rotation order belongs to this pose. A child tucked into bed cannot
+    // leave a different set of axes behind when seeking back to the river.
+    root.rotation.set(0,yaw,o.roll,o.rotationOrder||'XYZ')
+    const stride=o.run||0
+    const units=size*(o.groundScale||1)
+    rig.measure.step=mix(normalStep,skirt?.354:.547,stride)
+    rig.measure.swing=mix(normalSwing,skirt?.146:.321,stride)
+    const {turn,sway}=rig.pose({x,y,z,yaw,dist:walk.d/units,distance:walk.total/units,heading:walk.dir,
       hands:o.hands||hands,weights:o.weights||weights,worldHands:o.worldHands,lean,down,roll:(o.tilt||0)+.021*sin(t*2+o.phase),twist:o.twist||(pull?-.16:0)})
     if(head.userData.hat)head.userData.hat.visible=!o.noHat
     if(dress){

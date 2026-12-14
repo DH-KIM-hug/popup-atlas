@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales6'
-import {folds} from './tide.js?v=tales6'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales7'
+import {folds} from './tide.js?v=tales7'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,bentStrip,hinge,eyes,gait,align,finger} from './marionette.js?v=tales6'
+import {tube,bentStrip,hinge,eyes,gait,align,finger} from './marionette.js?v=tales7'
 
 const coal='#302832',white='#fff5d9',yellow='#fab51c',toes='#ea7422'
 function plumage(wing,d,tail,c,large){
@@ -58,6 +58,14 @@ export function waterbird(H,spec){
     }
     const wing=group(body,.271*d,.169,.186)
     plumage(wing,d,crane,c,tall)
+    if(spec.id==='hansel'){
+      const outer=group(wing,.117*d,-.164,-.13)
+      outer.rotation.y=d*pi/2
+      for(let j=0;j<3;j++){
+        const vane=disk(outer,d*(.122+j*.031),.082*j,.017*j,.262,.098,j%2?'#ddd4b9':'#e6e0cc')
+        vane.rotation.z=d*(j-.9)*.164
+      }
+    }
     const hand=group(root)
     const reach=tube(fold,root,c,.137,.064)
     const fan=[]

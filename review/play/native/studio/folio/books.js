@@ -32,11 +32,11 @@ book('frog','jade yellow sky','baby.frog.lime.67 babyb.frog.fern.64 babyc.frog.l
 pond/dabc/lily/hop grass/abc/leaf/hop grass/abce/fence/join pond/ad/lily/hop pond/abdc/lily/puff pond/abdcg/bubbles/burst grass/abdce/flag/hop moon/dabcf/lily/sleepAll`)
 book('frog_prince','leaf gold coral','frog.frog.fern.56 king.king.red.117 prin.royal.yellow.95.gold prince.prince.navy.99',`
 castle/c/ball/bounce spring/c/ball/bounce spring/c/ball/sink spring/ca/spring/plead spring/ca/ball/recover gate/ca/door/knock hall/cab/throne/bow hall/ca/meal/feast bedroom/cad/pillow/change roses/cd/ball/bounce`)
-book('gingerbread','teal cranberry honey','cow.ox.oat.118 fox.fox.rust grandpa.elder.teal granny.apron.plum.96.ash man.cookie.honey.67 mowa.cap.pine mowb.cap.ochre pig.pig.rose thresha.cap.rust threshb.cap.blue',`
+book('gingerbread','teal cranberry honey','cow.ox.oat.104 fox.fox.rust.95 grandpa.elder.fern granny.apron.plum.96.ash man.cookie.honey.72 mowa.apron.red.93.gold mowb.cap.teal pig.pig.rose.98 thresha.boy.blue.97 threshb.dress.blue.95.wood',`
 kitchen/dc/dough/work kitchen/dc/cookie/work bakery/dce/oven/escape snow/dce/footprints/chase barn/ije/wheat/chase grass/fge/hay/chase pasture/ae/fence/chase lane/he/fence/chase stream/eb/bush/join stream/eb/crumbs/catch hearth/cd/cookie/show`)
 book('goldilocks','red honey moss','baby.bear.honey.63 dad.bear.cocoa.118 goldi.apron.red.81.gold mom.bear.wood',`
 kitchen/bda/bowls/feast kitchen/bda/bowls/leave pine/c/bush/walk house/c/door/knock kitchen/c/bowls/taste salon/c/chairs/break bedroom/c/beds/sleepAll kitchen/bda/bowls/enter bedroom/bdac/beds/sleep salon/cbda/chairs/bow kitchen/bdca/bowls/feast`)
-book('hansel','pine coral cream','bird.bird.blue.48 duck.duck.ivory.75 father.cap.rust gret.apron.red.75.wood hans.cap.teal.80 step.lady.wine witch.witch.plum',`
+book('hansel','pine coral cream','bird.bird.blue.48 duck.duck.ivory.75 father.cap.rust gret.apron.red.75.wood hans.boy.teal.80 step.lady.wine witch.witch.plum owl.owl.wood.63',`
 nightRoom/edcf/lantern/peek nightHouse/ed/stones/pick pine/edc/stones/walk lane/ecd/crumbs/drop glade/ed/bush/sad pine/ade/crumbs/lap candy/ed/candies/enter bakery/edg/cage/trap bakery/edg/oven/scare stream/edb/waves/ride house/edc/box/give`)
 book('heungbu','jade rose gold','dok.goblin.rust.114 heung.scholar.oat nol.noble.wine nwife.hanbok.rose.94 bird.swallow.navy.49',`
 village/bc/rice/show hanok/bcd/rice/bow hut/be/nest/heal amber/be/nest/fly blossom/be/seed/drop hut/b/gourd/grow hanok/ced/nest/pick hanok/ca/gourd/burst hanok/bc/coins/bow village/bcd/meal/feast`)

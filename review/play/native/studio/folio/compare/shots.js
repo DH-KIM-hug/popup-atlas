@@ -76,8 +76,8 @@ export const shots={
  ],
  "gingerbread": [
   "진저브레드맨",
-  4,
-  "할머니 할아버지 쫓아요"
+  10,
+  "여우가 가장 빨랐어요"
  ],
  "goldilocks": [
   "골디락스와 곰 세 마리",
@@ -86,8 +86,8 @@ export const shots={
  ],
  "hansel": [
   "헨젤과 그레텔",
-  7,
-  "과자 집"
+  8,
+  "마녀"
  ],
  "heungbu": [
   "흥부와 놀부",
