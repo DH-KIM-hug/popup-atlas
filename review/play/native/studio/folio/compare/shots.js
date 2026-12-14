@@ -166,8 +166,8 @@ export const shots={
  ],
  "three_pigs": [
   "아기 돼지 삼형제",
-  4,
-  "둘째 나무 집"
+  11,
+  "벽돌 마을"
  ],
  "ugly_duckling": [
   "미운 아기 오리",

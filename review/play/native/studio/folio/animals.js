@@ -1,13 +1,15 @@
-import {playerAnimal,upright} from './roles.js?v=ghost3'
-import {pigment,markings} from './markings.js?v=ghost3'
+import {wolf} from './wolf.js?v=tales1'
+import {playerAnimal,upright} from './roles.js?v=tales1'
+import {pigment,markings} from './markings.js?v=tales1'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
-import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=ghost3'
-import {expression,person} from './people.js?v=ghost3'
+import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales1'
+import {expression,person} from './people.js?v=tales1'
 
 export function makeActor(H,spec){
   const {id,name,kind:k,color,size,hair}=spec
   if(has(k,'apron elder prince dress bandit cap scholar fairy lady royal elf cobbler king witch noble hanbok girl boy mer santa soldier braid dwarf coat kid'))return person(H,spec)
+  if(k==='wolf')return wolf(H,spec)
   if(upright.has(id+'.'+name))return playerAnimal(H,spec)
   const c=pigment(spec),accent=inks[hair]||shade(c),pale=k==='wolf'?inks.oat:ivory
   const root=group(H.scene),torso=group(root),K=paperKit(H,{T:.022,ppu:144})
@@ -55,7 +57,7 @@ export function makeActor(H,spec){
   if(!bodyOnly||k==='cookie')for(const j of quad?[-1,1]:[0])for(const s of sides){
     const pivot=group(root,s*(quad?.212:.162),y0,j*.38)
     const foot=group(pivot,0,-y0+.069,0)
-    const footInk=bird?inks.rust:long||k==='wolf'?ink:c
+    const footInk=k==='goat'?'#9f744b':bird?inks.rust:long||k==='wolf'?ink:c
     const w=bird?.046:low?.071:.09
     strip(pivot,'leg',bird?gold:c,-y0*.396,w,w*1.09,y0*.56)
     disk(foot,0,.004,.057,w+.029,.079,footInk).rotation.y=pi/2
@@ -99,6 +101,17 @@ export function makeActor(H,spec){
       }else if(has(k,'hen rooster chick')){
         disk(h,s*.083,.394,.036,.102,.134,red)
       }else if(!bird&&k!=='snake'&&k!=='octopus'){
+        if(k==='goat'){
+          const shape=soft([[-.146,.087],[0,.143],[.155,.011],[.441,-.168],[.397,-.269],[.236,-.33],[.107,-.244]],2)
+          ear.scale.x=s;ear.position.set(.292*s,.163,.048)
+          patch(ear,0,0,0,shape,'#fff0d4')
+          patch(ear,.046,-.044,.024,shape,'#f6978b').scale.set(.781,.714,1)
+          ears.push([ear,s,-s*.063])
+          const horn=group(h,s*.188,.286,-.037)
+          trim(horn,0,.15,.014,.113,.308,'#be8651',-.294*s)
+          for(let j=0;j<3;j++)trim(horn,s*.029*j,.105+j*.079,.04,.119,.017,wood,-.219*s)
+          continue
+        }
         const tall=k==='rabbit'||k==='donkey',round=has(k,'bear mouse lion tiger')
         const w=k==='mouse'?.263:.157,H=tall?.411:.156
         const path=round||tall?oval(0,H*.53,w,H):soft([[-w,-.11],[.028,.375],[w+.034,-.097]],1)
@@ -121,7 +134,7 @@ export function makeActor(H,spec){
       const snout=k==='pig'?'#df6f72':pale
       disk(h,0,-.112,.228,k==='pig'?.168:.141,.096,snout)
       if(k==='pig')for(const s of sides)disk(h,s*.076,-.109,.264,.028,.041,wood)
-      else disk(h,0,-.087,.266,.061,.045,k==='mouse'?rose:ink)
+      else disk(h,0,-.087,.266,.061,.045,k==='mouse'||k==='goat'?rose:ink)
     }
   }
   const face=expression(h,airy||obj?.105:.254,k==='frog'||k==='crab'?.19:.177,k==='frog'||k==='crab'?-.041:.015,k)
@@ -148,25 +161,47 @@ export function makeActor(H,spec){
   const sizeY=hy+(airy?.8:.433)
   function pose(t,o){
     const {walk,sleep,phase}=o
-    const dist=walk.d/size,total=walk.total/size
+    const unit=size*Math.max(.06,o.scale??1),dist=walk.d/unit,total=walk.total/unit
     const g=gaitAt(dist,total||.32,{L:y0,step:y0*.86,lift:.21})
     root.visible=true;root.position.set(o.x,o.y+sleep*.115*size,o.z)
     root.rotation.set(0,o.yaw,o.roll,'ZXY')
-    torso.position.y=(g.hip-y0)*.7+.012*sin(t*2+phase)-sleep*(y0+.109)
-    torso.rotation.x=o.lean*.29+sleep*.173
+    const lowPose=Math.max(sleep,o.haunch||0)
+    torso.position.y=(g.hip-y0)*.7+.012*sin(t*2+phase)-lowPose*(y0-.044)-o.down
+    torso.rotation.x=o.lean*.47+sleep*.173-(o.haunch||0)*.352
+    torso.rotation.z=.687*o.tilt
+    if(k==='goat'){
+      const rear=o.rear||0
+      torso.rotation.x-=.637*rear
+      torso.position.z=.467*rear
+      torso.position.y+=.331*rear
+    }
     torso.scale.set(1+o.puff*.28,.99+.16*o.puff,1+.19*o.puff)
     if(torso.userData.belly)torso.userData.belly.scale.set(1+o.puff,1+.71*o.puff,1)
     for(const {pivot,foot,j,s} of legs){
       const f=g.feet[(j||1)*s>0?1:0]
-      pivot.rotation.x=-Math.atan2(f.z,Math.max(.04,y0-f.y))+(k==='deer'&&o.fly?-.581*j:0)
-      pivot.position.y=y0*cos(pivot.rotation.x)+f.y
+      const heading=walk.dir-o.yaw
+      const leap=o.fly*(k==='deer'?.613:k==='goat'?.856:.252)
+      const z=f.z*cos(heading)+leap*j*y0+.24*lowPose
+      const x=f.z*sin(heading)+s*(o.splay||0)*y0
+      const height=Math.max(.058,y0-f.y-o.down-.275*lowPose)
+      pivot.rotation.set(-Math.atan2(z,height),0,Math.atan2(x,Math.hypot(height,z)),'XZY')
+      pivot.position.y=(y0-.069)*cos(pivot.rotation.x)*cos(pivot.rotation.z)+.069+f.y+lowPose*.018+leap*.098
+      pivot.position.z=j*.38
+      if(j===1&&k==='goat'&&o.rear){
+        pivot.rotation.z+=s*o.rear*1.41
+        pivot.rotation.x-=.144*o.rear
+        pivot.position.y+=.621*o.rear
+        pivot.position.z=.369-.111*o.rear
+      }
       foot.rotation.x=-pivot.rotation.x
+      foot.rotation.z=-pivot.rotation.z
       pivot.visible=!o.hideFeet&&sleep<.58
     }
     for(const [i,w] of wings.entries())w.rotation.z=sides[i]*(.16+.09*sin(t*2.3+phase)+o.reach*.93+o.fly*(1.35+.573*sin(t*8)))
-    h.rotation.set(-.104+.069*sin(2.3*t+phase)+o.nod+.1*o.level,-.69*sin(o.yaw)+.21*o.look,.06*g.q+.177*sleep,'YXZ')
+    h.rotation.set(-.104+.069*sin(2.3*t+phase)+o.nod+.1*o.level,-.69*sin(o.yaw)+.21*o.look+(o.focus||0),.06*g.q+.177*sleep,'YXZ')
+    if(k==='goat')h.rotation.x+=.716*(o.rear||0)
     if(tail)tail.rotation.y=.25*sin(t*3+phase)+.36*g.q+.4*o.surprise
-    for(const [ear,s,z] of ears)ear.rotation.z=z+s*(.065*sin(t*3+phase)+.132*g.q-.31*o.sad+.211*o.surprise)
+    for(const [ear,s,z] of ears)ear.rotation.z=z+s*((o.perk||0)*.49+.065*sin(t*3+phase)+.132*g.q-.31*o.sad+.211*o.surprise)
     face(t,o)
   }
   return {root,pose,head:h,height:sizeY*size,quad,bird,airy}

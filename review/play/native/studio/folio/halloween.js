@@ -3,9 +3,9 @@
 // One drawing unit = 100 units on the 928 × 522 elevation.
 import {printCard} from 'papercraft/lib/paperkit-2d.js'
 import {paperMaterial} from 'papercraft/lib/paperkit-3d.js'
-import {T,paint,group,block,disk,trim,rect,soft,petal,cut,seed,pi,sin,cos,sides,ease} from './paper.js?v=ghost3'
-import {lightCue} from './lighting.js?v=ghost3'
-import {plates} from './plates.js?v=ghost3'
+import {T,paint,group,block,disk,trim,rect,soft,petal,cut,seed,pi,sin,cos,sides,ease} from './paper.js?v=tales1'
+import {lightCue} from './lighting.js?v=tales1'
+import {plates} from './plates.js?v=tales1'
 // Use a finer sheet on wide dark cards. Otherwise a single fibre on the
 // 22-unit floor prints at the size of a thumb rather than a thread.
 function board(p,x,y,z,w,h,c,draw){

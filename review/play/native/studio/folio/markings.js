@@ -1,6 +1,6 @@
 // Signatures from the animal sheets. Keep the prints on the articulated
 // part that carries them, including tails, bibs and headwear.
-import {group,patch,trim,disk,soft,petal,pi,sin,cos,sides,inks,ink,ivory,red,gold,sky,rose,navy,wood,fern,shade,has} from './paper.js?v=ghost3'
+import {group,patch,trim,disk,soft,petal,pi,sin,cos,sides,inks,ink,ivory,red,gold,sky,rose,navy,wood,fern,shade,has} from './paper.js?v=tales1'
 const furs={
   'frog_prince.frog':'#42774b','turnip.cat':'#efb134','bremen.cat':'#e9a333','ugly_duckling.cat':'#f3be40',
   'red_hen.cat':'#a68f83','witch_candy.cat':'#e87e23','kongjwi.ox':'#3e3130','gingerbread.cow':'#fbedd6',
@@ -40,12 +40,12 @@ export function markings({id,kind:k,name},h,torso,c,y,strip){
   }
   if(k==='goat'){
     const color=({kid:red,two:inks.rust,three:gold,four:rose,five:sky,six:inks.plum,seven:ivory})[name]||red
-    for(const s of sides){
-      disk(h,s*.43,.087,0,.218,.104,ivory).rotation.z=-.562*s
-      disk(h,s*.477,.045,.034,.132,.066,'#f3a597').rotation.z=-.56*s
-    }
-    patch(h,0,.245,.149,petal(5,0,0,.192,.129,.134),ivory)
-    disk(h,0,-.407,.166,.108,.101,color,(o,a,r)=>r(ink,-.01,-.075,.02,.091))
+    const collar=['five','six'].includes(name)?color:color===rose?'#cd7641':red
+    strip(torso,'ribbon',collar,.852,.332,.274,.065).position.z=.565
+    patch(h,-.018,.338,.186,soft([[-.221,.017],[-.131,.117],[.055,.149],[.192,.023],[.116,-.103],[.017,-.057],[-.122,-.149]],1),ivory)
+    patch(h,0,-.339,.154,soft([[-.117,.015],[.122,.04],[.042,-.144],[0,-.198],[-.094,-.076]],1),ivory)
+    disk(torso,0,.692,.875,.152,.15,color,(o,a,r)=>{o(ink,0,-.007,.028);r(ink,-.01,-.15,.02,.141);o('#fff5',-.04,.066,.04)})
+    for(const s of sides)for(let j=0;j<3;j++)disk(torso,s*.294,.701,.212-j*.213,.132,.148,ivory).rotation.y=s*pi/2
     if(name==='mom')bib(red,ivory)
   }
   if(k==='pig'){

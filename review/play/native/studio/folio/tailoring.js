@@ -1,6 +1,6 @@
 // Colour separations and costume pieces taken from the character studies
 // in tools/native/cutbook/figures.txt. A costume belongs to a story and role.
-import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,inks,shade,has,pi,petal} from './paper.js?v=ghost3'
+import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,inks,shade,has,pi,petal} from './paper.js?v=tales1'
 const swatch={
   'witch_candy.kid':['#59307a','#4b2820','#f3af35','#fff1ca'],
   'witch_candy.witch':['#562870','#43baa3','#eda738','#ffe6ab'],

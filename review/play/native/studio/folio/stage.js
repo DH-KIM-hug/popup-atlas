@@ -1,9 +1,9 @@
 // A play is evaluated from the audio clock, including during a reverse seek.
 // A director blocks the actors first. Only then can the props follow the actual
 // pins in the hands or the mouth. All positions below are in the book's units.
-import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=ghost3'
-import {makeActor} from './animals.js?v=ghost3'
-import {prop} from './props.js?v=ghost3'
+import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=tales1'
+import {makeActor} from './animals.js?v=tales1'
+import {prop} from './props.js?v=tales1'
 export const floor=.078
 export const clamp=u=>Math.max(0,Math.min(1,u))
 export const pulse=(t,a,b,r=.32)=>ease(t,a-r,a)*(1-ease(t,b,b+r))
@@ -116,7 +116,7 @@ export function stage(H,b,actors,props){
       const phase=(ch.charCodeAt(0)-97)*1.693+.231
       const voice=voices.find(v=>v.who===name||v.who===aliases[name])
       const o={ch,obj,name,size,x,y,z,yaw,phase,level:voice?.level||0,open:!!voice?.open,speaking:!!voice,
-        lean:.021*sin(now*1.73+phase),nod:.025*cos(now*2.04+phase),look:Math.sign(yaw),tilt:0,roll:0,reach:0,down:0,
+        lean:.021*sin(now*1.73+phase),nod:.025*cos(now*2.04+phase),look:Math.sign(yaw),tilt:0,roll:0,reach:0,down:0,focus:0,rear:0,
         sleep:0,shut:0,sad:0,cry:0,angry:0,surprise:0,fly:0,pull:0,puff:0,walk:{d:0,total:0,dir:0}}
       cast[ch]=o
       return o
@@ -125,11 +125,25 @@ export function stage(H,b,actors,props){
     const over=(n,a=0,b=1)=>ease(t,span(n,a),span(n,b))
     const beat=(n,a=0,b=1,r=.29)=>pulse(t,span(n,a),span(n,b),r)
     const progress=(n,d=1,offset=0)=>clamp((t-at(n)-offset)/d)
-    const s={...ctx,H,b,props,now,actor,cast,after,use,item,span,over,beat,progress,page:idx+1}
+    // A landmark on the original elevation projected onto a prop's playing
+    // plane. Specify the visible fractions of the finished page and depth.
+    const sight=(x,y,z=0)=>{
+      const {camera}=H,pos=camera.position
+      const pitch=-camera.rotation.x,focus=Math.tan(camera.fov*pi/360)
+      const v=(1-2*y)*focus,d=(pos.z-z)/(cos(pitch)+v*sin(pitch))
+      return V((x*2-1)*focus*camera.aspect*d,pos.y+d*(v*cos(pitch)-sin(pitch)),z)
+    }
+    const s={...ctx,H,b,props,sight,now,actor,cast,after,use,item,span,over,beat,progress,page:idx+1}
     play(s)
     const bodies=Object.values(cast)
     for(const o of bodies){
       const {obj}=o
+      // Folding a cast member into a tiny pocket ends its walk. A zero
+      // stride length would ask the footfall solver for infinitely many steps.
+      if((o.scale??1)<.06){
+        o.walk={d:0,total:0,dir:o.yaw}
+        if(o.scale<.003)o.absent=true
+      }
       obj.root.scale.setScalar(o.size*(o.scale??1))
       if(o.speaking&&!o.sleep){
         o.nod+=.056*o.level
@@ -141,4 +155,32 @@ export function stage(H,b,actors,props){
     for(const callback of queue)callback()
     return bodies
   }
+}
+
+// A nearer cut from a printed set. The vertices lie on the same rays as
+// the original contour, so a wall can hide an actor without a second rim.
+// Coordinates below are fractions of the printed sheet, measured from the top.
+export function foreground(s,name,outline,z){
+  const g=s.use('near '+name+' on '+s.plate,g=>{
+    const a=outline.map(([x,y])=>new T.Vector2(x,y))
+    const indices=T.ShapeUtils.triangulateShape(a,[]).flat()
+    const n=a.length
+    const uv=[],xyz=[],colors=[]
+    for(const back of [0,1])for(const {x,y} of a){
+      uv.push(x,1-y)
+      const v=s.sight(x,y,z)
+      xyz.push(v.x,v.y,v.z-back*.063)
+      colors.push(1,1,1)
+    }
+    for(let i=0;i<n;i++){
+      const j=(i+1)%n
+      indices.push(i,j,n+i,n+i,j,n+j)
+    }
+    const geometry=new T.BufferGeometry()
+    for(const [label,buf,d] of [['position',xyz,3],['uv',uv,2],['color',colors,3]])geometry.setAttribute(label,new T.Float32BufferAttribute(buf,d))
+    geometry.setIndex(indices);geometry.computeVertexNormals()
+    const m=new T.Mesh(geometry,s.world.stock.material)
+    m.receiveShadow=true;g.add(m)
+  })
+  return g
 }
