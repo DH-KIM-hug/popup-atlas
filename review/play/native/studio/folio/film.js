@@ -1,10 +1,10 @@
-import {ensemble} from './ensembles.js?v=leaf1'
-import {playPart} from './cues.js?v=leaf1'
-import {books} from './books.js?v=leaf1'
-import {makeActor} from './animals.js?v=leaf1'
-import {press} from './printshop.js?v=leaf1'
-import {prop} from './props.js?v=leaf1'
-import {T,group,pi,sin,cos,mix,ease,rise,has} from './paper.js?v=leaf1'
+import {ensemble} from './ensembles.js?v=pop2'
+import {playPart} from './cues.js?v=pop2'
+import {books} from './books.js?v=pop2'
+import {makeActor} from './animals.js?v=pop2'
+import {press} from './printshop.js?v=pop2'
+import {prop} from './props.js?v=pop2'
+import {T,group,pi,sin,cos,mix,ease,rise,has} from './paper.js?v=pop2'
 const clamp=u=>Math.max(0,Math.min(1,u))
 const ground=.078
 const moving='run race chase walk join enter leave pass win escape'
@@ -61,18 +61,18 @@ export function makeFilm(H,tl,id,sheets){
     if(place==='tower')width=11.58
     const airborne=id==='witch_candy'&&idx===6||id==='unicorn'&&idx===10||id==='night_before'&&k==='sleigh'||id==='sunmoon'&&idx===9
     if(id==='sun_wind'||airborne)width=Math.max(9.576,width)
-    const aspect=Math.min(2,Math.max(1.25,H.frame.aspect))
+    const aspect=16/9
     camera.aspect=aspect
     width=Math.max(width,upper?11.12:outdoors?10.22:9.25)
-    const middle=upper?2.09:airborne?1.82:width*.142
+    const middle=upper?2.09:airborne?1.82:width*.168
     const pitch=upper?.174:.276
     camera.fov=28;camera.near=.124;camera.far=110
     const dist=width/(2*Math.tan(14*pi/180)*Math.min(1.778,aspect))
     camera.position.set(0,middle+dist*sin(pitch),dist*cos(pitch))
     camera.lookAt(0,middle,0);camera.updateProjectionMatrix()
-    lens.target.set(0,middle,0);lens.setFocus(0,middle,0);lens.fitShadow(lens.lights,lens.target)
-    Object.assign(lens.post.o,{focusBand:.656,hazeAmount:.034,exposure:.96,maxBlur:6,saturation:1.02})
-    const plate=world.show({idx,t,at,age,poster,camera,lights:lens.lights})
+    lens.target.set(0,middle,0);lens.setFocus(0,middle,0)
+    const plate=world.show({idx,t,at,age,poster,camera})
+    lens.fitShadow(lens.lights,lens.target)
     const pull=a==='pull'||a==='uproot',pop=a==='uproot'?step(4,.539):0
     const effort=pull&&!poster?Math.max(0,...sc.lines.map((l,j)=>/영차|당기|당겼|잡아|잡았/.test(l.text)?during(j+1)*(.73+.23*sin(6*t)):0)):0
     const pullingX=-2.864+.054*effort-.186*pop
@@ -108,6 +108,7 @@ export function makeFilm(H,tl,id,sheets){
       g.visible=a!=='recover'||up>.101
     }
     if(has(a,'give carry sweep work pick drop show play heal fit poison')&&has(k,handled))mobile=0
+    if(id==='witch_candy'&&idx===0)mobile=1
     if(k==='fiddle')mobile=cast.indexOf('d')
     if(a==='drop'&&mobile<0)g.position.y+=1.28*(1-result)
     if(a==='multiply')pieces.forEach((m,i)=>m.visible=i<=fit(1,sc.lines.length)*pieces.length)
@@ -290,9 +291,9 @@ export function makeFilm(H,tl,id,sheets){
       if(id==='rapunzel'&&place==='tower'&&i===1&&a!=='peek'){
         o.x=1.586;o.y=2.361;o.z=-1.813;o.hideFeet=true
       }
-      if(id==='unicorn'&&idx===11&&name==='kid'){o.x=-2.153;o.y=.018;o.z=-.521;o.sleep=1;o.roll=.114;o.yaw=.064;o.hideFeet=true}
+      if(poster&&id==="witch_candy"&&name==="witch")o.absent=true
       if(poster){o.open=false;o.sleep=0;o.roll=.021*sin(t*1.46+phase);o.yaw=Math.sign(-o.x)*.532}
-      obj.pose(poster?idle:t,o);obj.root.visible=visible&&!o.absent
+      obj.pose(poster?idle:t,o);obj.root.visible=visible&&!o.absent&&!world.root.userData.portraits
       bodies.push(o)
     }
     if(mobile>=0){
@@ -341,17 +342,26 @@ export function makeFilm(H,tl,id,sheets){
     if(id==='three_pigs'&&a==='chimney')g.position.x=-.661
     if(id==='sun_wind'&&k==='coat')g.visible=false
     if(id==='kkultteok'&&idx===11)g.visible=false
-    if(id==='witch_candy'&&a==='change'){
-      const witch=bodies[0]
-      g.position.set(witch.x,witch.y+(k==='bat'?.37:.446),k==='bat'?-.292:.259)
-      g.visible=idx===8||t<at(sc.lines.length)
+    if(id==='witch_candy'){
+      if(idx===0){
+        const v=1-step(2,.782,-.633)
+        g.position.lerp(new T.Vector3(-5,2.31,-.332),v)
+        g.position.y+=.37*sin(4*pi*v);g.rotation.z=.48*sin(4*pi*v);g.visible=t<at(4)-.18
+      }
+      if(idx===1||idx===2){g.position.x=.075;g.position.z=.392;g.scale.setScalar(.84)}
+      if(idx===4){
+        g.position.set(bodies[0].x,.534,.35)
+        g.scale.setScalar(.681*(step(1,.433,-.19)-step(5,.427)))
+      }
+      if(idx===6||idx===8)g.visible=false
     }
+    if(id==='beauty_beast'&&idx===2&&plate==='bb_bg_dining_v2')g.visible=false
     if(id==='frog_prince'&&has(k,'spring door'))g.visible=false
     if(id==='kkultteok'&&has(k,'kite chimney door belt cloud tank rainbow button'))g.visible=false
-    if(id==='unicorn'&&idx===11){g.visible=false;actors.e.root.visible=false}
+    if(id==='unicorn'&&idx===11)g.visible=false
     if(poster&&k==='net')g.visible=false
-    extras({idx,actors,step,fit,during,t,at,sc,props,bodies,poster,plate,turn,collapse})
+    extras({idx,actors,step,fit,during,t,at,sc,props,bodies,poster,plate,light:world.root.userData.light,turn,collapse})
     return bodies
   }
-  return {render,actors,props}
+  return {render,actors,props,stage:world.root}
 }

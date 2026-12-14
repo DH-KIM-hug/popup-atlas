@@ -1,12 +1,12 @@
-import {dressStage} from "./bindings.js?v=leaf1"
-import {workshop} from './workshop.js?v=leaf1'
+import {dressStage} from "./bindings.js?v=pop2"
+import {workshop} from './workshop.js?v=pop2'
 // Additional performers and connected mechanisms. A copy of a folded figure
 // shares its printed geometry. Its position and its timing belong to this set.
-import {group,patch,trim,board,disk,soft,petal,rect,block,pi,sin,cos,ivory,wood,ink,red,gold,sky,fern,inks,sides} from './paper.js?v=leaf1'
-import {prop} from './props.js?v=leaf1'
+import {group,patch,trim,board,disk,soft,petal,rect,block,pi,sin,cos,ivory,wood,ink,red,gold,sky,fern,inks,sides} from './paper.js?v=pop2'
+import {prop} from './props.js?v=pop2'
 export function ensemble(H,id){
   const stock=new Map()
-  return function stage({idx,actors,step,fit,during,t,at,sc,props,bodies,poster,plate,turn,collapse}){
+  return function stage({idx,actors,step,fit,during,t,at,sc,props,bodies,poster,plate,light,turn,collapse}){
     const page=idx+1
     for(const part of stock.values())part.visible=false
     const need=(key,build)=>{
@@ -15,7 +15,7 @@ export function ensemble(H,id){
       part.visible=true
       return part
     }
-    dressStage({id,idx,plate,H,stock,need,bodies,t,step,fit,poster,turn,collapse,props})
+    dressStage({id,idx,plate,light,H,stock,need,bodies,t,step,fit,poster,turn,collapse,props})
     function add(k,x,y,z,scale=1){
       const obj=need(k,()=>prop(H,k).g)
       obj.position.set(x,y,z);obj.scale.setScalar(scale)
@@ -30,6 +30,29 @@ export function ensemble(H,id){
       })
       obj.position.set(x,y,z);obj.scale.setScalar(scale);obj.rotation.set(0,yaw,0)
       return obj
+    }
+    if(id==='beauty_beast'&&page===3&&plate==='bb_bg_dining_v2')add('meal',0,.078,.633,1)
+    if(id==='ant_grasshopper'&&page===4){
+      const shower=need('shower',()=>{
+        const g=group(H.scene,-1.538,3.03,-1.413)
+        for(let j=0;j<7;j++)disk(g,(j-3)*.823,.221*cos(j*2.61),-.049*j,.906,.537,j%2?'#7082a1':'#8295b2')
+        for(let j=0;j<38;j++)trim(g,0,0,.1,.017,.164,'#cee9f2',-.229)
+        return g
+      })
+      shower.position.x=-2.131+2.016*fit(1,3)
+      shower.children.slice(7).forEach((m,i)=>{
+        const d=(t*1.221+i*.377)%1
+        m.position.x=i*2.871%6-3+.51*d;m.position.y=-.312-2.57*d;m.visible=t>=at(2)
+      })
+    }
+    if(id==='magpie'){
+      if(page===4)props.nest.g.visible=false
+      if(page===8){
+        const bell=props.bell.g
+        bell.position.set(-.163,1.297,-1.173)
+        bell.rotation.z=.061*sin(3*t)+.251*(during(6)+during(7)+during(8))*sin(7*t)
+      }
+      if(page===9)props.bell.g.visible=false
     }
     if(id==='magic_jar'){
       if([3,4,7].includes(page))add('jar',.086,.083,-1.208,.925)
@@ -60,16 +83,18 @@ export function ensemble(H,id){
     }else if(id==='night_before'&&actors.a)actors.a.root.scale.setScalar(1.08)
     if(id==='sunmoon'){
       if(page===8){
-        const tree=need('tree',()=>{
-          const tree=group(H.scene,1.222,.059,-.477)
-          patch(tree,0,0,0,soft([[-.434,0],[-.224,1.23],[-1.36,2.333],[-.772,2.156],[-.059,1.763],[.028,3.584],[.269,3.402],[.234,1.804],[1.295,2.279],[.353,1.372],[.432,0]]),wood)
-          for(let j=0;j<3;j++)patch(tree,(j-1)*1.196,3.513+.647*(j%2),-.3,petal(7,0,0,1.491,1.261,.084),j%2?fern:inks.pine)
-          block(tree,0,1.641,.239,2.073,.121,.649,wood)
-          return tree
-        })
-        tree.rotation.y=-.185
         props.rope.g.visible=false
-        add('well',-.921,.066,.784,.694)
+        // One tree and one well. On the close view only the reflection
+        // and the tiger remain. The children sit on the overhanging bough.
+        if(plate==='sm_lb_tree_moon'){
+          const branch=need('bough',()=>{
+            const g=group(H.scene)
+            patch(g,0,0,0,soft([[-2.57,-.64],[-1.94,-.19],[-1.322,-.093],[1.058,.013],[1.4,.29],[1.221,-.124],[-.659,-.292],[-1.536,-.395],[-2.544,-.888]]),'#322a49')
+            for(let i=0;i<5;i++)disk(g,1.244+.21*sin(2*i),.105+.208*cos(i),.061,.153,.116,i%2?'#69598f':'#383568')
+            return g
+          })
+          branch.position.set(.862,1.861,-.29)
+        }
       }
       if(page===10){
         const rope=add('rope',-.341,.372+3.48*(1-step(3)),.162)
@@ -116,6 +141,41 @@ export function ensemble(H,id){
       }
     }
     if(id==='witch_candy'){
+      if(page===7){
+        const wings=need('batWings',()=>{
+          const pair=group(H.scene)
+          for(const s of sides){
+            const wing=group(pair)
+            const path=[[0,0],[.16,.51],[.426,.716],[.98,.756],[.819,.535],[.751,.21],[.594,.272],[.443,.19],[.333,.041],[.171,.116]]
+            patch(wing,0,0,0,path.map(([x,y])=>[x*s,y]),'#403164',(o,a,r,l)=>{
+              for(const [x,y] of [[.751,.21],[.333,.041],[.955,.732]])l('#876194',.022,[0,.101],[s*.32,.482],[x*s,y])
+            })
+          }
+          return pair
+        })
+        const v=step(1,.482,-.169)-step(3,.462)
+        wings.visible=v>.01
+        wings.scale.setScalar(v)
+        wings.position.set(bodies[0].x,bodies[0].y+.562,bodies[0].z-.14)
+        wings.children.forEach((wing,i)=>{
+          wing.rotation.y=sides[i]*.749*sin(11*t)
+          wing.rotation.z=sides[i]*.221*cos(11*t)
+        })
+      }
+      if(page===9&&plate==='wc_bg_street'){
+        bodies.forEach((body,i)=>{
+          const veil=need('veil'+i,()=>{
+            const g=group(H.scene)
+            patch(g,0,0,0,[[-.361,.009],[-.205,.442],[0,.384],[.21,.416],[.333,.021],[.206,.12],[.102,.034],[-.01,.094],[-.133,.029],[-.201,.104]],'#fff1d9',(o,a,r,l)=>{
+              for(const s of sides)l('#dfc3cb',.023,[s*.242,.074],[s*.17,.322])
+            })
+            return g
+          })
+          const size=[.86,.64,.77,.84,.64,1.131][i]
+          veil.position.set(body.x,body.y+.346*size,body.z+.318)
+          veil.scale.setScalar(size);veil.rotation.z=.107*sin(6*t+i)
+        })
+      }
       if([4,6,8].includes(page))add('pot',0,.085,.367,.763)
       if(page===10){
         const v=step(4,.414)*(1-step(5,.406))

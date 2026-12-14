@@ -1,4 +1,4 @@
-import {group,cut,soft,petal,board,block,oval,rect,disk,sides,seed,slotted,put,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,pine,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=leaf1'
+import {group,cut,soft,petal,board,block,oval,rect,disk,sides,seed,slotted,put,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,pine,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=pop2'
 import {paperKit} from '../../cast/paper.js'
 export function prop(H,k){
   const g=group(H.scene),pieces=[]
@@ -133,11 +133,20 @@ export function prop(H,k){
     dot(0,.791,.646,.708,navy);dot(0,.791,.575,.643,gold,.026);dot(0,.791,.537,.606,'#a8c9df',.054)
     for(const s of sides)dot(.592*s,.791,.056,.054,gold,.063)
     panel(petal(6,0,0,.138,.129,.212),gold,0,1.476,.073)
-  }else if(has(k,'wheel thread ring medal drum bell')){
+  }else if(k==='bell'){
+    bar(0,1.167,.062,.523,wood,0,-.043)
+    dot(0,.981,.149,.201,inks.ochre)
+    dot(0,.081,.088,.116,wood)
+    panel(soft([[-.521,.104],[-.403,.364],[-.317,.823],[0,1.035],[.317,.823],[.402,.364],[.521,.104]]),inks.ochre,0,0,.052,(o,a,r,l)=>{
+      for(const y of [.21,.251,.721])l('#e3ac54',.023,[-.512,y],[.526,y])
+      for(let j=-1;j<=1;j++)o('#925328',j*.207,.471,.067,.084)
+      r('#ffd78289',-.241,.113,.065,.751)
+    })
+    bar(0,.147,1.053,.067,gold,0,.085)
+  }else if(has(k,'wheel thread ring medal drum')){
     dot(0,.52,.519,.523,gold)
     dot(0,.52,.387,.392,k==='mirror'?sky:k==='ring'?ivory:inks.ochre,.032)
     if(k==='wheel')for(let j=0;j<6;j++)bar(0,.52,.933,.048,wood,j*pi/6,.06)
-    if(k==='bell')panel(soft([[-.597,0],[-.312,.66],[0,.889],[.309,.66],[.582,0]]),gold,0,.184,.102)
   }else if(has(k,'sack basket nest pouch')){
     basket()
   }else if(has(k,'broom tools hoe')){

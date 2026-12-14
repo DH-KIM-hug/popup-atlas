@@ -1,8 +1,8 @@
-import {dies} from './printshop.js?v=leaf1'
-import {readings,routeVoices} from './voices.js?v=leaf1'
-import {boot} from './paper.js?v=leaf1'
+import {dies} from './printshop.js?v=pop2'
+import {readings,routeVoices} from './voices.js?v=pop2'
+import {boot} from './paper.js?v=pop2'
 import {createDirector} from '../../lib/director.js?v=fold3'
-import {makeFilm} from './film.js?v=leaf1'
+import {makeFilm} from './film.js?v=pop2'
 const el=id=>document.getElementById(id)
 function report(error){
   el('load').textContent='이야기를 불러오지 못했어요. 다시 열어 주세요.'
@@ -12,7 +12,7 @@ function report(error){
 addEventListener('unhandledrejection',event=>report(event.reason))
 addEventListener('error',event=>report(event.message))
 const id=new URLSearchParams(location.search).get('book')
-if(!Object.hasOwn((await import('./books.js?v=leaf1')).books,id))throw Error('동화를 찾을 수 없어요')
+if(!Object.hasOwn((await import('./books.js?v=pop2')).books,id))throw Error('동화를 찾을 수 없어요')
 const sheets=dies(id)
 const base=new URL('../../tales/'+id+'/script.json',import.meta.url)
 const source=await (await fetch(new URL('script.json',base))).json()

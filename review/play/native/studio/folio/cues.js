@@ -1,6 +1,6 @@
 // Blocking that depends on a particular line in the recorded Korean text.
 // Dates and seconds never travel from one book to another.
-import {mix,sin,cos,pi,has} from './paper.js?v=leaf1'
+import {mix,sin,cos,pi,has} from './paper.js?v=pop2'
 export function playPart(c){
   const {id,page,i,n,name,o,step,during,fit,move,t,at,until,scene,g,actor}=c
   const first=i===0,last=i===n-1
@@ -20,6 +20,10 @@ export function playPart(c){
       if(page===9&&name!=='hop'){o.y+=hop(4);o.roll=.144*sin(4*t)}
       break
     case 'beauty_beast':
+      if(page===3){
+        move(-2.843,-.613,fit(1,7))
+        if(t>=at(8)-.18){o.x=0;o.z=-.46;o.yaw=.068;o.lean=.164*during(10)}
+      }
       if(page===4&&last)enter(5,3.891,1.156)
       if(page===10&&first)o.lean+=.31*step(3)
       if(page===11&&name==='beast')o.absent=true
@@ -39,6 +43,13 @@ export function playPart(c){
       }
       break
     case 'byeoljubu':
+      if(page===4){
+        if(name==='squirrel')o.absent=t>=at(4)-.18
+        if(name==='boar')o.absent=t<at(4)-.18||t>=at(7)
+        if(name==='rabbit')o.absent=t<at(8)-.115
+        if(name==='jara')move(-2.713,-.916,fit(1,3))
+        else{o.x=1.739;o.look=-1;o.yaw=-.81}
+      }
       if(page===6||page===7){
         const jump=page===6?step(3,1.32):1
         const x=page===6?-1.733+3.009*fit(4,6):.216
@@ -124,9 +135,6 @@ export function playPart(c){
       if([2,7].includes(page)){o.x=[-3.3,-2.13,-.982,.014][i];o.yaw=.64;o.look=1}
       if(page===6&&name==='agi'){move(-1.62,-2.46,step(4,1.689));o.look=-1;o.reach=.944*during(5);o.lean+=.235*during(5);o.yaw=-.94}
       if(page===3&&name==='dog')move(.38,1.79,step(4,1.53))
-      if(page===12){
-        o.roll=[.072,-.038,.112][i];o.yaw=.012;o.sleep=1;o.hideFeet=true;o.x=(i-1)*1.76;o.y=name==='agi'?.038:name==='oppa'?-.18:-.23;o.z=-1.15;o.nod=.156
-      }
       if(page===8&&name==='dark'){o.cry=step(5)*(1-step(9));o.sad=1-step(10);o.y=.125+.186*step(10)}
       if(page===10&&name!=='dark')o.y+=hop(7)+hop(8)
       break
@@ -165,8 +173,8 @@ export function playPart(c){
       if(name==='chick')o.y+=.506
       break
     case 'night_before':
-      if(page===8&&first){o.absent=t<at(2);o.y+=3.125*(1-step(3,.827,-.461));o.x=-.649;o.z=.155}
-      if(page===11&&first){o.y+=3.316*fit(scene.lines.length-1,scene.lines.length);o.x=-.483}
+      if(page===8&&first){o.absent=t<at(2);o.y+=3.125*(1-step(3,.827,-.461));o.x=2.33-2.99*step(4,1.31);o.z=.155}
+      if(page===11&&first){o.y+=3.316*fit(scene.lines.length-1,scene.lines.length);o.x=-.483+2.81*step(scene.lines.length-2,1.44)}
       break
     case 'nutcracker':
       if(page===7&&name==='king')move(1.457,5.142,fit(4,scene.lines.length))
@@ -221,6 +229,7 @@ export function playPart(c){
       break
     case 'sunmoon':
       if(page===8){
+        if(!last){o.x=first?.192:1.157;o.absent=t>=at(6)-.18&&t<at(9)-.18}
         if(last){o.absent=t<at(5);move(-3.366,-1.862,step(5,2.097));o.lean=.287*during(6);o.nod=.329*during(6)-.516*step(9)}
         else{o.y=.074+1.808*fit(3,4);o.yaw=first?.58:-.61;o.pull=fit(2,3)*(1-step(4));o.reach=.231;o.z=-.026}
       }
@@ -252,7 +261,33 @@ export function playPart(c){
       if(page===10){o.x=(first?-1:1)*(1.47-.971*step(8));o.reach=step(8);o.z=first?.324:-.221}
       break
     case 'witch_candy':
-      if(page===7){o.y+=.906*(step(1)-step(3));o.roll=.25*sin(t*3.315)}
+      if(page===1){
+        if(name==='witch')o.absent=t<at(4)-.18
+        else if(!first)o.x-=.16
+      }
+      if(page===2||page===3){
+        o.x=[-2.92,-1.124,1.473][i]
+        o.look=last?-1:1;o.yaw=last?-.7:.77
+        if(page===2&&name==='kid'){o.lean=.422*during(3);o.reach=.92*during(3)}
+      }
+      if(page===7){
+        const fly=step(1,.64,-.08)-step(3,.54)
+        if(first){
+          o.x=-2.246+1.083*fit(1,3)
+          o.y+=.057+fly*(1.341+.143*sin(5*t));o.roll=.094*sin(t*3.315);o.fly=fly
+        }else{o.x=3.466;o.z=-.149;o.look=-1;o.yaw=-.63;o.nod=-.17}
+      }
+      if(page===9){
+        if(t<at(4)-.18){
+          o.absent=name!=='kid'&&name!=='witch'
+          o.x=name==='kid'?-1.22:1.26;o.look=name==='kid'?1:-1;o.yaw=.659*o.look
+        }else{
+          const order=[3,4,2,0,1,5][i]
+          const x=2.992-order*1.211
+          move(x-1.66,x+1.289,fit(4,4));o.z=.151*(i%2)
+          o.reach=.681;o.roll=.049*sin(6*t+i);o.yaw=.76
+        }
+      }
       break
     case 'wolf_goats':
       if(name==='wolf'&&page===5)enter(4,5.431,1.226)

@@ -1,5 +1,5 @@
 // Physical set pieces where the cast touches or enters the scenery.
-import {group,block,trim,disk,patch,petal,oval,rect,soft,seed,leaf,pi,sin,cos,wood,ink,ivory,rose,red,navy,gold,fern,pine,inks,shade,has,sides} from './paper.js?v=leaf1'
+import {group,block,trim,disk,patch,petal,oval,rect,soft,seed,leaf,pi,sin,cos,wood,ink,ivory,rose,red,navy,gold,fern,pine,inks,shade,has,sides} from './paper.js?v=pop2'
 function tower(p){
   const g=group(p)
   const stone=(o,a,r)=>{
@@ -67,25 +67,6 @@ function cottage(p,k){
   for(const s of [0,1])trim(g,x,1.054,.12,.076,.73,ivory,s*pi/2)
   return g
 }
-function bed(p,wide){
-  const g=group(p)
-  const w=wide?6.29:3.683
-  block(g,0,.03,.519,w,.706,.466,ivory)
-  if(!wide){
-    patch(g,0,1.017,-.764,soft([[-1.51,-.542],[-1.481,.671],[-.433,.795],[1.418,.704],[1.47,-.491]]),ivory)
-  }
-  patch(g,0,.014,.782,rect(w,.942),ivory,(o,a,r)=>{
-    const colors=['#c74e4d','#355797','#ebb44d','#81ad90']
-    for(let i=0;i<14;i++)for(let j=0;j<3;j++){
-      const x=-w/2+i*w/14,y=j*.269
-      r(colors[(i+j*3)%4],x,y,w/14+.004,.314)
-      if((i+j)%3===0)o(ivory,x+w/28,y+.15,.063)
-    }
-    r('#f6dec9',-w/2,.87,w,.019)
-  })
-  
-  return g
-}
 function rack(p){
   const g=group(p)
   block(g,0,0,-.361,2.47,2.324,.173,'#824530')
@@ -101,11 +82,11 @@ function rack(p){
   return g
 }
 const garden=/garden|village|yard|spring|meadow|cottage_front|feast_day|finish|grass|giwa|eaves|glade|pond|field|shade|path|trail|hill|dawn|bg_forest|_road|house_front|_rainbow|_mill/
-function sprigs(p,art){
+function sprigs(p,art,light){
   const rand=seed([...art].reduce((h,c)=>Math.imul(31,h)+c.charCodeAt(0),197))
   const g=group(p),autumn=/mj_|kj_|hb_|mg2_|trail|autumn|_dusk|scene_a/.test(art)
   const water=/pond|stream|reeds|reflect|lake|_sea|beach/.test(art)
-  const night=/night|dusk|_moon/.test(art)
+  const night=['glow','moon','dark'].includes(light)
   const stems=night?['#273252','#28384a']:water?['#456650','#618552']:autumn?['#a84427','#ba772d']:['#4a703c','#718e40']
   const shades=night?['#817da7','#8896b2']:water?['#cc91a0',ivory]:autumn?[gold,inks.rust]:[ivory,rose]
   for(const s of sides)for(let i=0;i<3;i++){
@@ -122,7 +103,7 @@ function sprigs(p,art){
   }
   return g
 }
-export function dressStage({id,idx,plate,H,stock,need,bodies,t,step,fit,poster,turn,collapse,props}){
+export function dressStage({id,idx,plate,light,H,stock,need,bodies,t,step,fit,poster,turn,collapse,props}){
   const scene=H.scene,page=idx+1
   // props in the original plates that already occupy the actors' stage
   const hide=k=>{if(props[k])props[k].g.visible=false}
@@ -157,11 +138,7 @@ export function dressStage({id,idx,plate,H,stock,need,bodies,t,step,fit,poster,t
       if(m?.visible){m.position.set(0,.73,.374);m.scale.setScalar(.72)}
     }
   }
-  if(id==='kkultteok'&&page===12){
-    hide('pillow')
-    const quilt=need('quilt',()=>bed(scene,true))
-    quilt.position.set(0,.101,-.554)
-  }
+  if(id==='kkultteok'&&page===12)hide('pillow')
   if(id==='frog_prince'&&page===9)hide('pillow')
   if(id==='frog_prince'&&page===4){
     const pad=need('pad',()=>{
@@ -188,17 +165,12 @@ export function dressStage({id,idx,plate,H,stock,need,bodies,t,step,fit,poster,t
   if(id==='beauty_beast'&&page===6)hide('door')
   if(id==='frog_prince'&&page===7)hide('throne')
   if(id==='unicorn'&&page===12){
-    const bedding=need('bedding',()=>bed(scene,false))
-    bedding.position.set(-2.153,.046,.031)
-    const star=need('sleepingStars',()=>{
-      const g=group(scene)
-      for(let i=0;i<5;i++)patch(g,.82+.56*i,1.5+.44*sin(1.61*i),-.65,petal(5,0,0,.112,.119,.394),gold)
-      return g
-    })
-    star.children.forEach((m,i)=>m.rotation.y=.52+.48*sin(t*1.411+i))
+    const star=need('horn',()=>patch(scene,2.502,2.367,-.473,petal(4,0,0,.086,.113,.395),ivory))
+    star.scale.setScalar(.53+.489*sin(t*3.273));star.rotation.z=.531*t
   }
-  if(garden.test(plate)||/stream|reeds|reflect|lake|_sea|beach/.test(plate)){
-    const flowers=need('flowers'+plate,()=>sprigs(scene,plate))
+  if(!['snow','storm','rain','sea'].includes(light)&&id!=='patjuk'&&
+      (garden.test(plate)||/stream|reeds|reflect|lake|_sea|beach/.test(plate))){
+    const flowers=need('flowers'+plate,()=>sprigs(scene,plate,light))
     flowers.rotation.x=(turn-1)*.91
     flowers.children.forEach((a,i)=>a.rotation.z=.048*sin(t*1.643+i))
   }

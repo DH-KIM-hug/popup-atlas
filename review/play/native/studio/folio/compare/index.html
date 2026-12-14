@@ -13,29 +13,43 @@ section{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:1.2em 0}figur
 img{width:100%;border-radius:9px;display:block;aspect-ratio:16/9;box-shadow:0 5px 16px #542b1217}
 footer a{color:#fffaf0;background:#22655a;border:0}footer a:hover{background:#175348}
 @media(max-width:740px){section{grid-template-columns:1fr;gap:10px}main{padding:15px}body{font-size:14px}button{padding:.42em .8em}h1{margin-top:.5em}p{margin-bottom:1em}footer{align-items:flex-start}footer span{max-width:60%}}
-</style></head>
+#scenes{margin:16px 0 0}#scenes a{display:inline-block;font-size:.88em;padding:.23em .81em;margin:3px .38em 0 0}#scenes [aria-current=true]{background:#5d3454;border-color:#5d3454;color:#fff6eb}</style></head>
 <body><main>
-<header><a href="../?v=leaf1">‹ 종이 그림동화 책장</a><span id="count"></span></header>
+<header><a href="../?v=pop2">‹ 종이 그림동화 책장</a><span id="count"></span></header>
 <h1>같은 장면, 달라진 종이 무대</h1>
-<p>36편에서 한 장면씩 골라 같은 시점의 이전판과 새 미리보기를 담았어요.</p>
+<p>동화를 고르면 같은 대목의 이전 무대와 새 종이 무대를 나란히 볼 수 있어요.</p>
 <nav><select aria-label="동화 고르기"></select><div><button id="prev">‹ 이전</button> <button id="next">다음 ›</button></div></nav>
-<section><figure><figcaption>이전판</figcaption><img id="before"></figure><figure><figcaption>새 미리보기</figcaption><img id="after"></figure></section>
+<div id="scenes" aria-label="사탕 마녀 장면 고르기" hidden></div>
+<section><figure><figcaption>이전 무대</figcaption><img id="before"></figure><figure><figcaption>새 종이 무대</figcaption><img id="after"></figure></section>
 <footer><span id="chapter"></span><a id="play">동화 보기 ›</a></footer>
 </main>
 <script type="module">
-import {shots} from './shots.js?v=leaf1'
+import {shots} from './shots.js?v=pop2'
 const keys=Object.keys(shots),el=id=>document.getElementById(id),menu=document.querySelector('select')
 for(const key of keys)menu.add(new Option(shots[key][0],key))
 function render(){
- const id=keys.includes(location.hash.slice(1))?location.hash.slice(1):keys[0]
- const [title,n,card]=shots[id]
+ const [book,chapter]=location.hash.slice(1).split('/')
+ const id=keys.includes(book)?book:keys[0]
+ const candy=id==='witch_candy'
+ const samples={1:'초대장',3:'마녀의 부엌',5:'사탕 가게',7:'지붕 위의 달',10:'해피 핼러윈'}
+ const extra=candy&&Object.hasOwn(samples,chapter)&&chapter!=='7'
+ const [title,defaultScene,caption]=shots[id]
+ const n=extra?Number(chapter):defaultScene,card=candy?samples[n]:caption
+ const tabs=el('scenes')
+ tabs.hidden=!candy
+ if(candy)tabs.replaceChildren(...Object.entries(samples).map(([value,label])=>{
+   const tab=document.createElement('a')
+   tab.textContent=label;tab.href='#witch_candy/'+value
+   tab.setAttribute('aria-current',String(Number(value)===n))
+   return tab
+ }))
  menu.value=id
  el('count').textContent=(menu.selectedIndex+1)+' / '+keys.length
  el('chapter').textContent=title+' · '+n+'장 '+card
- el('play').href='../play.html?v=leaf1&book='+id
+ el('play').href='../play.html?v=pop2&book='+id
  for(const side of ['before','after']){
    const img=el(side)
-   img.src=(side==='before'?'before/':'../covers/')+id+'.jpg?v=leaf1'
+   img.src=extra?'examples/'+n+'-'+side+'.jpg?v=pop2':(side==='before'?'before/':'../covers/')+id+'.jpg?v=pop2'
    img.alt=title+' '+card+' '+img.previousElementSibling.textContent
  }
 }

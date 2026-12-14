@@ -1,6 +1,6 @@
 // Colour separations and costume pieces taken from the character studies
 // in tools/native/cutbook/figures.txt. A costume belongs to a story and role.
-import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,inks,shade,has,pi,petal} from './paper.js?v=leaf1'
+import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,inks,shade,has,pi,petal} from './paper.js?v=pop2'
 const swatch={
   'kkultteok.nuna':['#2f835c','#392527','#fff1cf','#28538f'],
   'kkultteok.oppa':['#51b4df','#322329','#ffd74c','#51b4df'],

@@ -1,11 +1,12 @@
-// Four registered die-cut sheets. Pigment and paths come from the individual
-// story. The floor recedes in perspective and receives the puppets' shadows.
 import {paperMaterial} from 'papercraft/lib/paperkit-3d.js'
-import {T,group,pi,sin,cos,rise} from './paper.js?v=leaf1'
-import {plates} from './plates.js?v=leaf1'
+import {T,group,pi,sin,cos,rise} from './paper.js?v=pop2'
+import {lightCue} from './lighting.js?v=pop2'
+import {candyStage} from './halloween.js?v=pop2'
+import {plates} from './plates.js?v=pop2'
 
 export async function dies(id){
-  const r=await fetch(new URL('dies/'+id+'.bin?v=leaf1',import.meta.url))
+  if(id==='witch_candy')return null
+  const r=await fetch(new URL('dies/'+id+'.bin?v=pop2',import.meta.url))
   if(!r.ok)throw Error(id+' die '+r.status)
   const bytes=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   const view=new DataView(bytes),sheets={}
@@ -19,159 +20,251 @@ export async function dies(id){
   return sheets
 }
 const dx=[1,0,-1,0],dy=[0,1,0,-1]
-function draw(bytes,stock,key){
+
+// Keep the directions of the folds, discard the staircase on diagonal cuts.
+function contour(points){
+  const keep=[points[0]]
+  const split=(a,b)=>{
+    const p=points[a],q=points[b],x=q.x-p.x,y=q.y-p.y
+    let err=.88*.88,at=-1
+    for(let j=a+1;j<b;j++){
+      const u=points[j].x-p.x,v=points[j].y-p.y
+      const k=Math.max(0,Math.min(1,(u*x+v*y)/(x*x+y*y||1)))
+      const e=(u-x*k)**2+(v-y*k)**2
+      if(e>err){err=e;at=j}
+    }
+    if(at<0)return
+    split(a,at);keep.push(points[at]);split(at,b)
+  }
+  points.push(points[0])
+  split(0,points.length-1)
+  return keep
+}
+// Extrude closed cuts with their holes intact. Batch all the faces and
+// exposed edges of a hinge into one indexed mesh, including its returns.
+function card(bin,loops,height,W,H){
+  const [outer,...holes]=loops
+  const tris=T.ShapeUtils.triangulateShape(outer,holes)
+  const {uv,levels,indices,tone}=bin
+  const start=levels.length
+  for(const loop of loops)for(const p of loop){
+    uv.push(p.x/W,1-p.y/H)
+    levels.push(height)
+    tone.push(1,1,1)
+  }
+  for(const [a,b,c] of tris)indices.push(start+c,start+b,start+a)
+  for(const loop of loops){
+    const edge=levels.length
+    for(let j=0;j<loop.length;j++){
+      const p=loop[j],i=edge+2*j,k=edge+2*((j+1)%loop.length)
+      uv.push(p.x/W,1-p.y/H,p.x/W,1-p.y/H)
+      levels.push(height,height-.051)
+      tone.push(.84,.76,.68,.46,.36,.31)
+      indices.push(i,i+1,k,k,i+1,k+1)
+    }
+  }
+}
+// In the two goodnight spreads, the faces, blanket and sleeping puppy
+// have their own cut edges. These measurements are in the original elevation.
+const sleeping={
+  cf4_bed_wide:[
+    [[81,323],[96,241],[122,176],[166,144],[223,153],[269,212],[280,294],[258,327],[103,361]],
+    [[246,211],[262,151],[303,116],[366,112],[408,150],[423,231],[450,299],[268,311]],
+    [[405,242],[426,173],[476,139],[538,141],[572,191],[610,296],[425,314]],
+    [[1,517],[58,417],[87,357],[164,314],[270,292],[386,278],[516,288],[651,276],[707,310],[822,522],[1,522]],
+    [[429,458],[452,391],[544,353],[657,355],[701,394],[669,478],[504,498]]
+  ],
+  uc_bed_wide:[
+    [[86,329],[109,233],[163,186],[215,177],[278,200],[324,257],[356,317],[188,376]],
+    [[10,522],[57,391],[113,359],[255,318],[388,286],[471,319],[637,418],[663,522]],
+    [[746,230],[750,194],[777,181],[844,213],[838,250],[765,251]]
+  ]
+}
+function print(bytes,stock,cue){
+  const [,key,light,foot,xLamp,yLamp]=cue
   let at=0
-  const byte=()=>bytes[at++],word=()=>byte()+256*byte(),count=word()
-  const W=1280,H=720
-  const contexts=Array.from({length:4},()=>{
-    const c=document.createElement('canvas');c.width=W;c.height=H
-    const g=c.getContext('2d')
-    g.lineJoin='round';g.scale(2,2)
-    return g
-  })
+  const byte=()=>bytes[at++],word=()=>byte()+256*byte()
+  const W=word(),H=word(),count=word(),scale=1.5
+  const canvas=document.createElement('canvas')
+  canvas.width=W*scale;canvas.height=H*scale
+  const g=canvas.getContext('2d')
+  g.scale(scale,scale);g.lineJoin='round'
+  const layers=Array.from({length:3},()=>({uv:[],levels:[],tone:[],indices:[]}))
   for(let j=0;j<count;j++){
-    const ink='rgb('+byte()+','+byte()+','+byte()+')',size=byte(),bottom=word()
-    const depth=size===0?0:Math.max(1,Math.min(3,Math.round(bottom/142+size*.47)))
-    const path=new Path2D()
+    const red=byte(),green=byte(),blue=byte(),area=word()
+    const cx=area>240?word():0,cy=area>240?word():0
+    const sx=area>240?(byte()-128)/1024:0,sy=area>240?(byte()-128)/1024:0
+    const ink=d=>'rgb('+(red+d)+','+(green+d)+','+(blue+d)+')'
+    const path=new Path2D(),loops=[]
+    let top=H,low=0,left=W,right=0
     for(let x=word();x!==65535;x=word()){
       let y=word()
       const pts=[]
-      for(let u=byte();u;u=byte()){
-        const n=u&63,i=u>>6
-        pts.push([x,y]);x+=dx[i]*n;y+=dy[i]*n
+      for(let code=byte();code;code=byte()){
+        const n=code&63,i=code>>6
+        top=Math.min(top,y);low=Math.max(low,y);left=Math.min(left,x);right=Math.max(right,x)
+        pts.push(new T.Vector2(x,y))
+        x+=dx[i]*n;y+=dy[i]*n
       }
-      // Limit corner rounding to a single fibre. On long straight
-      // edges a midpoint spline would cut the corners off entire rooms.
-      const lip=v=>Math.min(.9,Math.max(-.9,v*.5))
-      for(let i=0;i<pts.length;i++){
-        const [X,Y]=pts[i],[a,b]=pts[(i+1)%pts.length],[l,r]=pts[(i+pts.length-1)%pts.length]
-        const u=X+lip(l-X),v=Y+lip(r-Y)
-        if(i)path.lineTo(u,v)
-        else path.moveTo(u,v)
-        path.quadraticCurveTo(X,Y,X+lip(a-X),Y+lip(b-Y))
+      const loop=contour(pts)
+      if(loop.length<3)continue
+      loops.push(loop)
+      for(let i=0;i<loop.length;i++){
+        const v=loop[i],a=loop[(i+loop.length-1)%loop.length],b=loop[(i+1)%loop.length]
+        const t=Math.min(.41,1.35/a.distanceTo(v)),u=Math.min(.41,1.35/b.distanceTo(v))
+        const x=v.x+t*(a.x-v.x),y=v.y+t*(a.y-v.y)
+        if(i)path.lineTo(x,y)
+        else path.moveTo(x,y)
+        path.quadraticCurveTo(v.x,v.y,v.x+u*(b.x-v.x),v.y+u*(b.y-v.y))
       }
       path.closePath()
     }
-    // Print a continuous undercolour across the fold. Lay the smaller
-    // ornaments on raised sheets, with a thin lit lip offset to the left.
-    for(const g of depth?[contexts[0],contexts[depth]]:[contexts[0]]){
-      if(g===contexts[0]){
-        g.lineWidth=1.6;g.strokeStyle=ink;g.stroke(path)
-      }else{
-        g.translate(.5,.68);g.strokeStyle='rgba(53,24,27,.22)';g.lineWidth=1.18;g.stroke(path)
-        g.translate(-.8,-1.03);g.strokeStyle='rgba(255,241,190,.14)';g.lineWidth=.76;g.stroke(path)
-        g.translate(.3,.35)
-      }
-      g.fillStyle=ink;g.fill(path)
+    const button=key==='cf4_bg_07_button_v2'&&left>=92&&right<265&&low<439&&top>295
+    let inkFill=ink(0)
+    const slope=Math.hypot(sx,sy)
+    if(slope>.002){
+      const reach=Math.min(Math.hypot(right-left,low-top)*.67,28/slope)
+      const x=reach*sx/slope,y=reach*sy/slope
+      inkFill=g.createLinearGradient(cx-x,cy-y,cx+x,cy+y)
+      inkFill.addColorStop(0,ink(-reach*slope));inkFill.addColorStop(1,ink(reach*slope))
     }
+    // The broadest wash is continuous under the cutwork, including at folds.
+    if(!j){g.fillStyle=inkFill;g.fillRect(0,0,W,H)}
+    g.fillStyle=inkFill;g.strokeStyle=inkFill
+    g.lineWidth=1.72;g.stroke(path);g.fill(path,'evenodd')
+    if(button||area<165||area>62000||loops.length>32||low/H>foot*.01+.04||!loops.length)continue
+    if(top===0&&right-left>W*.46)continue
+    if(loops.reduce((sum,l)=>sum+l.length,0)>540)continue
+    const layer=Math.min(2,Math.floor(2.3*low/H+(area<950?.66:0)))
+    card(layers[layer],loops,.082+layer*.138,W,H)
   }
   if(at!==bytes.length)throw Error('incomplete path')
   if(key==='cf4_bg_07_button_v2'){
-    // The button has moved to a working press on the floor. Fill the
-    // recessed mounting with the same service panel as the left meter.
-    for(const [i,g] of contexts.entries()){
-      g.clearRect(68,210,105,48)
-      if(i)continue
-      g.fillStyle='#cec2b1';g.fillRect(67,209,107,50)
-      g.fillStyle='#aaa29a';g.fillRect(69,213,103,3)
-      for(let j=0;j<5;j++)g.fillRect(83+j*17,221,7,28)
-    }
+    // This control is hinged to the movable press in workshop.js.
+    g.fillStyle='#d6cbbc';g.fillRect(101,307,164,137)
+    g.fillStyle='#b9afa1';g.fillRect(101,321,164,5)
+    for(let j=0;j<5;j++)g.fillRect(128+j*26,340,9,35)
   }
-  return contexts.map((g,i)=>{
-    g.resetTransform()
-    g.globalAlpha=.67
-    g.globalCompositeOperation='multiply'
-    if(i){
-      // Keep the silhouette cut through; multiply on a temporary opaque print.
-      const mask=document.createElement('canvas')
-      mask.width=W;mask.height=H
-      mask.getContext('2d').drawImage(g.canvas,0,0)
-      g.fillStyle=g.createPattern(stock,'repeat');g.fillRect(0,0,W,H)
-      g.globalAlpha=1;g.globalCompositeOperation='destination-in';g.drawImage(mask,0,0)
-    }else{
-      g.fillStyle=g.createPattern(stock,'repeat');g.fillRect(0,0,W,H)
-    }
-    const tex=new T.CanvasTexture(g.canvas)
-    tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4
-    return tex
-  })
+  if(xLamp!==undefined&&['glow','moon','fire','amber','dawn','dark','gala'].includes(light)){
+    const x=xLamp*W/100,y=yLamp*H/100
+    const glow=g.createRadialGradient(x,y,0,x,y,H*(light==='fire'?.48:.26))
+    glow.addColorStop(0,light==='moon'||light==='dark'?'#cee5ff6a':'#ffcf6c71')
+    glow.addColorStop(1,'#ffdea000')
+    g.globalCompositeOperation='screen';g.fillStyle=glow;g.fillRect(0,0,W,H)
+  }
+  g.resetTransform();g.globalAlpha=.77;g.globalCompositeOperation='multiply'
+  g.fillStyle=g.createPattern(stock,'repeat');g.fillRect(0,0,canvas.width,canvas.height)
+  const map=new T.CanvasTexture(canvas)
+  map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
+  for(const [j,pts] of (sleeping[key]||[]).entries()){
+    const panel={uv:[],levels:[],tone:[],indices:[]}
+    card(panel,[pts.map(([x,y])=>new T.Vector2(x,y))],.54+.078*j,928,522)
+    layers.push(panel)
+  }
+  return {map,layers}
 }
+function relief({uv,tone,indices,levels}){
+  const geo=new T.BufferGeometry()
+  geo.setAttribute('position',new T.BufferAttribute(new Float32Array(levels.length*3),3))
+  geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+  geo.setAttribute('color',new T.Float32BufferAttribute(tone,3))
+  geo.setIndex(indices)
+  geo.userData.levels=levels
+  return geo
+}
+
 export function press(H,id,sheets){
-  // The custom continuous floor replaces the stock print in this book.
   for(const m of H.scene.children){
     if(m.geometry?.type==='PlaneGeometry'&&m.geometry.parameters.width>=58)m.visible=false
   }
   const cache=new Map(),root=group(H.scene)
+  if(id==='witch_candy')return candyStage(H,root)
   const normal=H.paper.normalMap.clone()
   normal.repeat.set(6.15,3.47);normal.needsUpdate=true
-  let current='',registration=''
-  const make=(n,base=false)=>{
-    const geo=new T.PlaneGeometry(1,1,64,base?48:22)
-    const mat=paperMaterial({normalMap:normal,normalScale:.66,alphaTest:n?.43:0,side:T.DoubleSide})
+  const make=(geo,raised)=>{
+    const mat=paperMaterial({normalMap:normal,normalScale:.72,side:T.DoubleSide,vertexColors:raised,emissive:'#ffffff'})
     const obj=new T.Mesh(geo,mat)
-    obj.frustumCulled=false;obj.receiveShadow=true
+    obj.frustumCulled=false;obj.receiveShadow=true;obj.castShadow=raised
     root.add(obj)
     return obj
   }
-  const wall=[0,1,2,3].map(n=>make(n)),ground=make(0,true)
-  function layout(camera,aspect){
+  const stock=make(new T.PlaneGeometry(1,1,32,96),false)
+  const cuts=[]
+  const empty=new T.BufferGeometry()
+  let current,registration=''
+  function layout(camera,cue){
     const p=camera.position,pitch=-camera.rotation.x
     const focus=Math.tan(camera.fov*pi/360)
-    const scale=Math.max(1,aspect/(16/9))
-    // Back edge of the physical stage, behind the deepest supporting prop.
-    const depth=-3.68
-    const tilt=sin(pitch),fwd=cos(pitch),low=p.y-.063
-    const q=(fwd*low-tilt*(p.z-depth+1.47))/(tilt*low+fwd*(p.z-depth+1.47))
-    const seam=.5+q/(2*focus*scale)
-    // A wall or the feet of a machine should end BEHIND the standing line.
-    // Extend its last stretch of floor towards the lens, preserving the sky.
-    const machine=/cf4_bg_0[3-9]|cf4_bg_10/.test(current)
-    const room=/shop_|kitchen|cellar|_hall|parlor|cage|_room|door|hearth|cottage$|dining|_living|bed_side|_oven|house_bed|house_table|nc_bg|_parents|_kids|_bedroom|_guest|_ballroom|_office|_loom|_messy|_deck|_party|_den|_stairs|_nolyard|_gate|_house_lb|_morning_v2/.test(current)
-    const factor=machine?.739:room?.837:1
-    function register(mesh,n,floor){
-      const {position,uv}=mesh.geometry.attributes
+    const tilt=sin(pitch),fwd=cos(pitch)
+    const foot=sleeping[cue[1]]?1:cue[3]/100,base=-4.39
+    // Keep the top of each building and the source horizon in the frame.
+    // The extra walking space comes out of the floor, not the whole room.
+    const apron=foot>.9?foot:Math.min(foot,.709),pivot=Math.min(.39,apron*.7)
+    const height=y=>foot===apron||y<pivot?y:y<foot?pivot+(y-pivot)*(apron-pivot)/(foot-pivot):apron+(y-foot)*(1-apron)/(1-foot)
+    for(const m of [stock,...cuts]){
+      if(m.geometry===empty)continue
+      const {position,uv}=m.geometry.attributes
+      const levels=m.geometry.userData.levels
       for(let i=0;i<position.count;i++){
-        const u=(i%65)/64,v=Math.floor(i/65)/(position.count/65-1)
-        const y=floor?seam+v*(1-seam):seam*v
-        const h=focus*scale*(1-2*y),rayY=h*fwd-tilt,rayZ=-fwd-h*tilt
-        const z=depth-(3-n)*.49
-        const d=floor?-low/rayY:(z-p.z)/rayZ
-        const x=(2*u-1)*focus*scale*16/9*d
-        position.setXYZ(i,x,floor?.063:p.y+d*rayY,p.z+d*rayZ-z)
-        const corner=.867*factor
-        const vPrint=y<corner?y/factor:.867+(y-corner)*.133/(1-corner)
-        uv.setXY(i,u,1-vPrint)
-        mesh.position.z=z
+        const u=uv.getX(i),y=height(1-uv.getY(i)),h=focus*(1-2*y)
+        const rayY=h*fwd-tilt,rayZ=-fwd-h*tilt
+        const wall=(base-p.z)/rayZ
+        const floor=foot<.9&&rayY<0?(.063-p.y)/rayY:Infinity
+        const d=Math.min(wall,floor)-(levels?.[i]||0)
+        position.setXYZ(i,(2*u-1)*focus*16/9*d,p.y+d*rayY-.063,p.z+d*rayZ-base)
       }
-      position.needsUpdate=true;uv.needsUpdate=true;mesh.geometry.computeVertexNormals()
+      m.position.set(0,.063,base)
+      position.needsUpdate=true;m.geometry.computeVertexNormals()
+      m.visible=position.count>0
     }
-    register(ground,0,true)
-    wall.forEach((m,n)=>register(m,n,false))
   }
-  function show({idx,t,at,age,poster,camera,lights}){
-    const [line,key]=plates[id][idx].findLast(([n])=>!n||t>=at(n)-.18)
-    if(current!==key){
-      let inks=cache.get(key)
-      if(!inks)inks=draw(sheets[key],H.paper.sheet,key)
-      cache.delete(key);cache.set(key,inks)
-      if(cache.size>2){
-        const first=cache.keys().next().value
-        cache.get(first).forEach(x=>x.dispose());cache.delete(first)
+  const cues=plates[id]
+  function show({idx,t,at,age,poster,camera}){
+    const cue=cues[idx].findLast(([n])=>!n||t>=at(n)-.18)
+    const [line,key,mode]=cue
+    if(current!==cue||t===0&&!poster){
+      H.mixMood(lightCue(cue))
+      root.name=key;root.userData.light=mode
+      if(current?.[1]!==key||current[2]!==mode){
+        const label=key+'@'+mode
+        let set=cache.get(label)
+        if(!set){
+          const {map,layers}=print(sheets[key],H.paper.sheet,cue)
+          set={map,geometry:layers.map(relief)}
+        }
+        cache.delete(label);cache.set(label,set)
+        if(cache.size>2){
+          const first=cache.keys().next().value,previous=cache.get(first)
+          previous.map.dispose()
+          previous.geometry.forEach(geo=>geo.dispose())
+          cache.delete(first)
+        }
+        while(cuts.length<set.geometry.length)cuts.push(make(empty,true))
+        for(const [i,m] of cuts.entries()){
+          if(set.geometry[i])m.geometry=set.geometry[i]
+          else{m.visible=false;m.geometry=empty}
+        }
+        root.userData.portraits=set.geometry.length-3
+        const night=['glow','dark','moon','storm'].includes(mode)
+        for(const m of [stock,...cuts]){
+          const mat=m.material
+          mat.map=mat.emissiveMap=set.map
+          mat.emissiveIntensity=night?.446:.273
+          mat.color.setScalar(night?.62:.68)
+          mat.needsUpdate=true
+        }
+        registration=''
       }
-      const night=/night|dusk|_moon|_dark|_lamp|dazzle|storm|walk_moon|_glow|_sky_lb|_forest_night|_tree_moon|_window_glow/.test(key)
-      lights.key.color.set(night?'#e1e7ff':'#fff2da')
-      lights.key.intensity=night?2.25:3.11
-      lights.fill.color.set(night?'#c7d8ff':'#fff5ed')
-      lights.fill.intensity=night?1.12:1.01
-      for(const [i,m] of [...wall,ground].entries()){
-        m.material.map=inks[i%4];m.material.needsUpdate=true
-      }
-      current=key;root.name=key
+      current=cue
     }
-    const reg=[key,camera.aspect,camera.position.y,camera.position.z].join('/')
-    if(registration!==reg){layout(camera,camera.aspect);registration=reg}
+    const reg=camera.position.y+camera.position.z*1000
+    if(registration!==reg){layout(camera,cue);registration=reg}
     const elapsed=line?t-at(line)+.18:age
-    for(let i=1;i<4;i++)wall[i].rotation.x=poster?0:.235*(rise(elapsed-(3-i)*.065)-1)
+    cuts.forEach((m,i)=>{
+      if(!m.visible)return
+      m.rotation.x=poster||i>=3?0:.052*(rise(elapsed-(2-i)*.065)-1)
+      if(i>=3)m.position.y=.063+.014*sin(1.972*t+i*.75)
+    })
     return key
   }
   return {show,root}
