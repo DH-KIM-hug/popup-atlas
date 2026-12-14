@@ -1,10 +1,10 @@
-import {ensemble} from './ensembles.js?v=pop2'
-import {playPart} from './cues.js?v=pop2'
-import {books} from './books.js?v=pop2'
-import {makeActor} from './animals.js?v=pop2'
-import {press} from './printshop.js?v=pop2'
-import {prop} from './props.js?v=pop2'
-import {T,group,pi,sin,cos,mix,ease,rise,has} from './paper.js?v=pop2'
+import {ensemble} from './ensembles.js?v=pop3'
+import {playPart} from './cues.js?v=pop3'
+import {books} from './books.js?v=pop3'
+import {makeActor} from './animals.js?v=pop3'
+import {press} from './printshop.js?v=pop3'
+import {prop} from './props.js?v=pop3'
+import {T,group,pi,sin,cos,mix,ease,rise,has} from './paper.js?v=pop3'
 const clamp=u=>Math.max(0,Math.min(1,u))
 const ground=.078
 const moving='run race chase walk join enter leave pass win escape'
@@ -286,7 +286,14 @@ export function makeFilm(H,tl,id,sheets){
       if(a==='fade'){o.y+=.846*end;o.fly=end}
       if(a==='catch'&&id==='gingerbread'&&i===0)visible=!end
       if(a==='roll')o.roll=result*1.283
-      if(mobile===i){o.look=1;o.hold=true;o.reach=.807}
+      if(mobile===i){
+        o.look=1;o.hold=true;o.reach=.807
+        if(id==='witch_candy'&&idx===0){
+          const catchUp=ease(t,at(2)-1.621,at(2)-.27)
+          o.hold=catchUp>.87;o.reach*=catchUp
+          o.yaw=mix(-.64,.36,catchUp);o.look=mix(-1,1,catchUp);o.nod-=.149*(1-catchUp)
+        }
+      }
       if(!poster)playPart({id,page:idx+1,i,n,name,o,step,during,fit,move,t,at,until,scene:sc,g,actor:obj})
       if(id==='rapunzel'&&place==='tower'&&i===1&&a!=='peek'){
         o.x=1.586;o.y=2.361;o.z=-1.813;o.hideFeet=true
@@ -344,9 +351,16 @@ export function makeFilm(H,tl,id,sheets){
     if(id==='kkultteok'&&idx===11)g.visible=false
     if(id==='witch_candy'){
       if(idx===0){
-        const v=1-step(2,.782,-.633)
-        g.position.lerp(new T.Vector3(-5,2.31,-.332),v)
-        g.position.y+=.37*sin(4*pi*v);g.rotation.z=.48*sin(4*pi*v);g.visible=t<at(4)-.18
+        // Start fully inside the cover, sail on the first sentence, land
+        // at the right wrist before Dahyeon reads the invitation.
+        const u=ease(t,Math.max(0,at(1)-.091),at(2)-.268)
+        const wind=poster?idle:t,free=1-u
+        g.position.lerp(new T.Vector3(-4.062,2.152,-.332),free)
+        g.position.x+=.162*free*sin(wind*2.268)
+        g.position.y+=.827*sin(pi*u)+free*.159*sin(wind*3.184)
+        g.rotation.z=free*(.182+.373*sin(wind*3.036))
+        g.rotation.y=free*.46*cos(wind*3.036)
+        g.visible=t<at(4)-.18
       }
       if(idx===1||idx===2){g.position.x=.075;g.position.z=.392;g.scale.setScalar(.84)}
       if(idx===4){

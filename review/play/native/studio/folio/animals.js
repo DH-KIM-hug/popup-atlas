@@ -1,8 +1,8 @@
-import {pigment,markings} from './markings.js?v=pop2'
+import {pigment,markings} from './markings.js?v=pop3'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
-import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=pop2'
-import {expression,person} from './people.js?v=pop2'
+import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=pop3'
+import {expression,person} from './people.js?v=pop3'
 
 export function makeActor(H,spec){
   const {id,name,kind:k,color,size,hair}=spec
