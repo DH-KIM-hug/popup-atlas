@@ -16,8 +16,8 @@ export const shots={
  ],
  "night_before": [
   "크리스마스 전날 밤",
-  5,
-  "작은 썰매와 순록 여덟"
+  6,
+  "이름 부르기"
  ],
  "byeoljubu": [
   "별주부전",

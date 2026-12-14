@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales10'
-import {folds} from './tide.js?v=tales10'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales11'
+import {folds} from './tide.js?v=tales11'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales10'
+import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales11'
 
 // The first fold opens from the breast. The outer vanes hinge a moment
 // later and trail on the upstroke. Feet tuck beneath the belly in flight.
@@ -18,6 +18,11 @@ function wing(parent,d,color,stripe,chest,magpie){
   const g=group(parent,.277*d,.104,.101)
   const rest=group(g)
   const elbow=group(rest,.026,-.193,-.427)
+  const wrap=magpie?group(g):null
+  if(wrap){
+    patch(wrap,0,0,0,soft([[0,0],[.197,.143],[.534,.083],[.726,-.317],[.597,-.694],[.461,-.716],[.358,-.322],[.032,-.143]],1).map(([x,y])=>[d*x,y]),color)
+    for(let i=0;i<5;i++)disk(wrap,d*(.14+.091*i),-.146-.032*i,.026,.076,.158,i<3?chest:stripe).rotation.z=-.682*d
+  }
   const fan=[]
   function plume(h,x,y,z,l,w,c,a){
     const m=disk(h,x,y,z,w,l,c)
@@ -28,10 +33,21 @@ function wing(parent,d,color,stripe,chest,magpie){
   for(let j=0;j<5;j++)plume(rest,.092*d,.063-.079*j,-.266-.007*j,.269,.082,stripe,.881+.106*j)
   if(magpie)for(let j=0;j<5;j++)plume(rest,.119*d,.046-.052*j,-.139,.213,.061,chest,.792+.141*j)
   else plume(rest,.132*d,.028,-.111,.198,.157,color,1.141)
-  return (t,f,phase,relax=0)=>{
+  return (t,f,phase,relax=0,shelter=0)=>{
     const lift=.49+.519*sin(phase)
     const bend=.523+.44*sin(phase-1.163)
     g.rotation.set(-.381*f+.066*relax,-d*f*(.674+.381*lift),d*(.098+f*(1.741*lift-.446)),'YZX')
+    if(wrap){
+      wrap.visible=shelter>.01
+      wrap.position.z=.156
+      wrap.scale.setScalar(shelter)
+      wrap.rotation.set(.257,1.473*d,-.094*d)
+    }
+    if(shelter){
+      g.rotation.x+=.069*shelter
+      g.rotation.y-=d*2.693*shelter
+      g.rotation.z-=d*.241*shelter
+    }
     rest.rotation.y=d*.062*cos(3.256*t+d)
     elbow.rotation.set((.471-.711*bend)*f,-.474*d*f,d*f*(.419+.824*bend))
     for(const [i,m] of fan.entries())m.rotation.x=.83+.111*i-.139*f*(2-i)*lift
@@ -56,7 +72,7 @@ export function songbird(H,spec){
   const species=k==='chick'||has(name,'chick nestling')?'fledgling':k==='bird'?id==='hansel'?'bluebird':'sparrow':k
   const swallow=species==='swallow',owl=species==='owl',magpie=species==='magpie',baby=species==='fledgling',sparrow=species==='sparrow'
   const [c,edge,bill,chest]=kinds[species]
-  const fold=folds(H),root=group(H.scene),body=group(root),h=group(root)
+  const fold=folds(H,id==='magpie'?.638:.868),root=group(H.scene),body=group(root),h=group(root)
   root.name=name
   fold(body,0,0,0,c,[[-.293,.206,.271],[-.142,.319,.461],[.036,.35,.483],[.221,.302,.426],[.281,.169,.248]])
   fold(body,0,-.067,.073,chest,[[-.267,.132,.192],[-.176,.281,.387],[.043,.344,.447],[.119,.258,.392]])
@@ -102,12 +118,19 @@ export function songbird(H,spec){
     if(owl)disk(h,.275*d,.235,.119,.065,.227,c).rotation.z=-.744*d
   }
   if(owl&&id==='rabbit')satchel(body,h)
+  if(baby&&id==='magpie')for(const d of sides){
+    const cheek=group(h,.236*d,.034,.347)
+    cheek.rotation.y=.492*d
+    disk(cheek,0,0,0,.082,.089,ivory)
+    for(let j=0;j<3;j++)patch(body,d*(.042+.079*j),.041,.479-.039*j,leaf(.108,.16-.017*j),'#f7ebd6').rotation.z=Math.PI-.427*d
+  }
   if(magpie&&name==='mom'){
     for(const d of sides)disk(h,.044+.066*d,.321,.169,.081,.062,'#ff8e95').rotation.z=-.328*d
     disk(h,.044,.321,.185,.041,.043,'#e57788')
   }
   if(baby||!black&&!owl)for(let i=0;i<3;i++)patch(h,i*.047,.266,.009,leaf(.089,.215),c).rotation.z=.451+i*.17
-  const blink=eyes(h,{x:owl?.166:baby?.296:magpie?.278:.253,y:eyeY,z:owl?.448:baby?.357:magpie?.261:.255,w:baby?.061:.049,height:.055,yaw:owl?.423:.797,cheek:.067,iris:'#331c20'})
+  const softEye=baby&&id==='magpie'
+  const blink=eyes(h,{x:softEye?.232:owl?.166:baby?.296:magpie?.278:.253,y:softEye?.033:eyeY,z:softEye?.371:owl?.448:baby?.357:magpie?.261:.255,w:baby?.061:.049,height:.055,yaw:softEye?.492:owl?.423:.797,cheek:.067,iris:'#331c20'})
   const jaw=group(h,0,-.047,.261)
   for(const lower of [false,true]){
     const part=lower?jaw:group(h,0,-.037,.264)
@@ -130,18 +153,28 @@ export function songbird(H,spec){
     h.rotation.set(nod+.063*g.q+1.126*dip+.133*o.sad,-.239*sin(yaw)+o.focus,tilt-.047*g.q,'YXZ')
     if(o.feed)align(o,h,tip.position,o.feed,dip)
     jaw.rotation.x=.131*o.surprise+.405*o.level+(o.open?.358:0)+(o.gape||0)
+    const rest=o.roost||0
+    if(rest){
+      body.position.y-=.02*rest
+      body.rotation.x+=.429*rest
+      h.position.y-=.328*rest
+      h.position.z+=.277*rest
+      h.rotation.x+=.475*rest
+      fan.rotation.x-=.179*rest
+    }
     for(const [i,{foot,d,thigh,wrap}] of legs.entries()){
       const step=g.feet[i]
       const p=V(.111*d,y-.173,.065)
       const q=V(.119*d,.024+step.y,.093+step.z)
       q.y+=.172*fly
-      q.z-=.29*fly
+      q.z-=.29*fly+.289*rest
+      q.y+=.151*rest
       q.x+=step.z*sin(walk.dir-yaw)
       thigh.place(p,q)
       wrap.visible=band>.012&&d>0
       wrap.scale.y=band
       foot.position.copy(q);foot.rotation.x=fly*2.11
-      wings[i](t,flap,phase+.211*i,o.sad)
+      wings[i](t,flap,phase+.211*i,o.sad,o.shelter)
     }
     blink(t,o)
   }

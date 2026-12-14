@@ -1,5 +1,5 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales10'
-import {folds} from './tide.js?v=tales10'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales11'
+import {folds} from './tide.js?v=tales11'
 import {gaitAt} from '../../cast/rig.js'
 
 // A section of folded tubing with two socket ends. Its local +Y runs
@@ -71,8 +71,7 @@ export function gait(o,length,step,lift=.242){
 export function align(o,h,local,world,w){
   if(!world||!w)return
   const p=o.obj.root.worldToLocal(world.clone())
-  local.applyQuaternion(h.quaternion)
-  h.position.lerp(p.sub(local),w)
+  h.position.lerp(p.sub(local.clone().applyQuaternion(h.quaternion)),w)
 }
 export function finger(o,root,i,p){
   const w=o.weights?.[i]||0
@@ -97,8 +96,14 @@ export function bentStrip(fold,root,c,n,radius){
   const centers=ring.map(()=>V()),shapes=ring.map(()=>mesh.quaternion.clone())
   const tangent=V(),delta=V()
   const keys=Uint16Array.from({length:rest.count},(_,i)=>Math.round(n*Math.min(1,Math.max(0,rest.getY(i)))))
-  return (a,b,c,d)=>{
-    for(let j=0;j<=n;j++){
+  return (a,b,c,d,path=null)=>{
+    if(path){
+      for(let j=0;j<=n;j++)path(j/n,centers[j])
+      for(let j=0;j<=n;j++){
+        tangent.subVectors(centers[Math.min(n,j+1)],centers[Math.max(j-1,0)])
+        shapes[j].setFromUnitVectors(up,tangent.normalize())
+      }
+    }else for(let j=0;j<=n;j++){
       const u=j/n,v=1-u
       centers[j].copy(a).multiplyScalar(v*v*v).addScaledVector(b,3*v*v*u).addScaledVector(c,3*v*u*u).addScaledVector(d,u*u*u)
       tangent.subVectors(b,a).multiplyScalar(v*v).addScaledVector(delta.subVectors(c,b),2*u*v).addScaledVector(delta.subVectors(d,c),u*u)

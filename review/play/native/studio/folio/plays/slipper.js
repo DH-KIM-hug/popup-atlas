@@ -1,11 +1,11 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales10'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales10'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales10'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales10'
-import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales10'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales10'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales11'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales11'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales11'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales11'
+import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales11'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales11'
 
-import {folds} from '../tide.js?v=tales10'
+import {folds} from '../tide.js?v=tales11'
 const satin='#dbeafa'
 function sew(s,o){
   if(o.obj.sewn)return
@@ -112,14 +112,14 @@ export function dressUp(s){
         for(const l of rig.limbs){
           const q=V(l.s*.158,.107,l.s>0?-.302:.308)
           l.legError=l.leg.aim(l.support.clone().lerp(q,w),0)
-          l.leg.end.rotation.x=(l.s>0?-1.067:-.151)*w
+          l.leg.end.rotateX((l.s>0?-1.067:-.151)*w)
         }
       }
       if(o.offer){
         const l=rig.limbs[1]
         const q=V(.147,.348,.399)
         l.legError=l.leg.aim(V(.136,.285,.228).lerp(q,o.offer),0)
-        l.leg.end.rotation.x=-.192*o.offer
+        l.leg.end.rotateX(-.192*o.offer)
       }
       if(o.ch==='g'&&!o.portrait)for(const l of rig.limbs){
         if(o.lost===l.s)continue

@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales10'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales10'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales10'
-import {bundle,entry,house} from './houses.js?v=tales10'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales11'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales11'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales11'
+import {bundle,entry,house} from './houses.js?v=tales11'
 const band=['flute','fiddle','drum'],pink='bcd'
 function storybook(s,o,w,read){
   if(!w)return
@@ -78,7 +78,7 @@ function shop(s){
     const enter=s.step(1,3.88,-.582-.251*i),lift=s.over(2,.057+.267*i,.273+.267*i)
     go(o,x,.374,enter,.102)
     if(enter<1){
-      const g=s.use('piles'+i,p=>bundle(p,i))
+      const g=s.use('piles'+i,g=>bundle(g,i))
       inFrame(g,x,floor+(i?.259:.447),1,.896)
     }else materials(s,o,i,0,lift)
     o.nod+=.206*(1-lift)*enter

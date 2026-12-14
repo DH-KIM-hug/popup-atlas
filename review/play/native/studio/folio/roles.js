@@ -1,9 +1,9 @@
 // Each role is cast from its own v3w sheet. Two foxes can have different skeletons.
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {paperKit} from '../../cast/paper.js'
-import {V,group,disk,patch,trim,oval,soft,petal,inks,ink,wood,fern,rose,red,ivory,gold,shade,sides,sin,cos,has} from './paper.js?v=tales10'
-import {expression} from './people.js?v=tales10'
-import {pigment} from './markings.js?v=tales10'
+import {V,group,disk,patch,trim,oval,soft,petal,inks,ink,wood,fern,rose,red,ivory,gold,shade,sides,sin,cos,has} from './paper.js?v=tales11'
+import {expression} from './people.js?v=tales11'
+import {pigment} from './markings.js?v=tales11'
 export const upright=new Set([
   'beauty_beast.beast','goldilocks.dad','goldilocks.mom','goldilocks.baby',
   'witch_candy.bear','witch_candy.fox','witch_candy.rabbit','witch_candy.cat',
@@ -281,12 +281,12 @@ export function playerAnimal(H,spec){
       if(l.sleeve)l.sleeve.visible=!!o.disguise
       if(o.ride){
         l.legError=l.leg.aim(l.support.clone().lerp(V(l.s*.369,.141,.089),o.ride),0)
-        l.leg.end.rotation.x=-.214*o.ride
+        l.leg.end.rotateX(-.214*o.ride)
       }else if(o.seat||o.climb){
         const lift=o.climb?.5+.5*l.s*sin(o.climb):.4
         const dest=V(l.s*(o.seat?.331:.154),.115+.244*lift,.221+.064*lift)
         l.legError=l.leg.aim(l.support.clone().lerp(dest,o.seat||o.tuck||1),0)
-        l.leg.end.rotation.x=-(o.seat||.19)*.761
+        l.leg.end.rotateX(-(o.seat||.19)*.761)
       }
     }
     if(disguise){
@@ -303,7 +303,7 @@ export function playerAnimal(H,spec){
       if(o.lie)for(const l of limbs){
         const p=V(l.s*.178,.165,.209)
         l.legError=l.leg.aim(l.support.clone().lerp(p,o.lie),0)
-        l.leg.end.rotation.x=-.45*o.lie
+        l.leg.end.rotateX(-.45*o.lie)
       }
       h.rotation.z-=(o.lie||0)*1.046
       h.rotation.y-=(o.lie||0)*.128

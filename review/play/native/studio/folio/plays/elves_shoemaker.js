@@ -1,14 +1,14 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales10'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales10'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales10'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales10'
-import {sack,loaf,coin,berry,shrub} from './market.js?v=tales10'
-import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales10'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales10'
-import {boot,hues,cutouts,shears,sew,hammer,gift,sock} from './cobble.js?v=tales10'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales11'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales11'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales11'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales11'
+import {sack,loaf,coin,berry,shrub} from './market.js?v=tales11'
+import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales11'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales11'
+import {boot,hues,cutouts,shears,sew,hammer,gift,sock} from './cobble.js?v=tales11'
 
-import {dressShop} from './workclothes.js?v=tales10'
-import {room,candle,coatTrees,door,slot,top,tx,cz} from './shoeshop.js?v=tales10'
+import {dressShop} from './workclothes.js?v=tales11'
+import {room,candle,coatTrees,door,slot,top,tx,cz} from './shoeshop.js?v=tales11'
 
 function clap(o,u,n=3){
   const w=ease(u,0,.116)-ease(u,.876,1)
@@ -328,7 +328,7 @@ function foldedLegs(s,o,sit){
     for(const l of o.obj.rig.limbs){
       const goal=V(-.142*l.s,.396,.354+.084*l.s)
       l.legError=l.leg.aim(l.support.clone().lerp(goal,sit),0)
-      l.leg.end.rotation.set(.159*sit,-.981*l.s*sit,.342*l.s*sit)
+      l.leg.end.rotateY(-.981*l.s*sit).rotateX(.159*sit).rotateZ(.342*l.s*sit)
     }
   })
 }
@@ -490,7 +490,7 @@ function danceStep(s,o,i,n,count,delay,travel=.11){
       if(!kick)continue
       const q=V(l.s*.412,.323,.257)
       l.legError=l.leg.aim(l.support.clone().lerp(q,kick),0)
-      l.leg.end.rotation.x=-.421*kick
+      l.leg.end.rotateX(-.421*kick)
     }
   })
 }

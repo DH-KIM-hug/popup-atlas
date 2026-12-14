@@ -1,14 +1,14 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales10'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales10'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales10'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales10'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales10'
-import {sack,loaf,coin,berry,shrub} from './market.js?v=tales10'
-import {folds} from '../tide.js?v=tales10'
-import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales10'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales10'
-import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales10'
-import {foreground} from '../stage.js?v=tales10'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales11'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales11'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales11'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales11'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales11'
+import {sack,loaf,coin,berry,shrub} from './market.js?v=tales11'
+import {folds} from '../tide.js?v=tales11'
+import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales11'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales11'
+import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales11'
+import {foreground} from '../stage.js?v=tales11'
 
 
 const flint='#edeee8',iron='#4d3a36',black='#302530',brass='#f8c74a',icing='#fff6d0',sugar='#eb6c7b',cake='#b85820'
@@ -184,7 +184,7 @@ function trail(s,bread){
     s.after(()=>inFrame(s.use('trail loaf',g=>loaf(g)),...wrist(e,-1).toArray(),.673-.331*build,.196))
   }
   for(let i=0;i<5;i++){
-    const key='trail item '+i
+    const key=(bread?'bread trail ':'stone trail ')+i
     const u=over(n+1,.199*i-.039,.2*i+.182)
     if(u<.002)continue
     const p=V(-4.138+1.181*i,.129,1.223+.161*sin(4.337*i))

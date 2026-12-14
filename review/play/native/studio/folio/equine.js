@@ -1,6 +1,6 @@
 // The small brown riding horse, the Bremen donkey, the reindeer, and the
 // rainbow pony have different silhouettes but their weight falls on four hooves.
-import {T,V,pi,sin,cos,mix,group,soft,patch,trim,disk,petal,ink,wood,rose,ivory,red,navy,sky,gold,shade,sides} from './paper.js?v=tales10'
+import {T,V,pi,sin,cos,mix,group,soft,patch,trim,disk,petal,ink,wood,rose,ivory,red,navy,sky,gold,shade,sides} from './paper.js?v=tales11'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
 const spectrum=['#d95859','#f18c35','#ffd45a','#59af68','#5976c7','#784490']
@@ -46,6 +46,19 @@ export function equine(H,spec){
     const dye=ride?'#472923':'#4285b9'
     fold(neck,0,.101,0,[[.051,.289,.321],[.131,.294,.312]],dye)
     if(!ride)for(const d of sides)disk(neck,d*.113,.207,.337,.142,.073,dye).rotation.z=.249*d
+  }
+  let bell=null
+  if(sleigh){
+    const c=['#cb2f22','#326437','#316fb6','#f39618','#7c4392','#e76721','#36afb5','#ef8eab'][['deer','dancer','prancer','vixen','comet','cupid','donner','blitzen'].indexOf(name)]
+    fold(neck,0,.13,.013,[[.003,.331,.336],[.139,.307,.316]],c)
+    bell=group(neck,0,.201,.343)
+    fold(bell,0,0,0,[[-.196,.111,.11],[-.135,.103,.098],[-.052,.071,.071],[0,.018,.022]],gold)
+    disk(bell,0,-.185,.021,.062,.061,'#7e4d2a')
+    for(const d of sides){
+      disk(neck,d*.284,.179,.116,.081,.076,gold).rotation.y=d*1.231
+      disk(hornTip(d),0,0,0,.081,.126,c).rotation.y=d*1.432
+    }
+    function hornTip(d){return group(neck,d*.246,.21,-.17)}
   }
   const tail=group(torso,0,ly+.144,-.766)
   if(deer){
@@ -98,6 +111,10 @@ export function equine(H,spec){
     if(deer){
       const horn=group(h,d*.096,.21,-.074)
       horn.scale.x=d
+      if(sleigh){
+        horn.rotation.y=1.047
+        horn.rotation.z=.253*d
+      }
       patch(horn,0,0,-.085,soft([[0,0],[.073,.336],[-.027,.459],[.029,.494],[.128,.436],[.152,.663],[.222,.679],[.217,.453],[.363,.586],[.418,.53],[.362,.391],[.201,.302],[.09,-.031]],1),locks)
     }
   }
@@ -136,6 +153,7 @@ export function equine(H,spec){
     root.position.set(o.x,o.y,o.z)
     root.rotation.set(0,o.yaw,o.roll,'ZXY')
     const sit=Math.max(o.haunch||0,o.sleep),leap=o.fly||0
+    if(bell)bell.rotation.x=.217+.351*sin(t*17.136+o.phase)*((o.perk||0)+leap)
     spine.position.y=gait.hip-hip-.516*sit-.113*o.down
     torso.rotation.x=.156*o.lean-.206*leap+.044*gait.q
     torso.rotation.z=o.tilt
@@ -157,8 +175,9 @@ export function equine(H,spec){
     for(const {d,fore,joint,knee,hoof,length} of legs){
       const f=gait.feet[d*fore>0?1:0]
       const kick=fore<0?o.kick||0:0
-      const z=f.z*cos(walk.dir-o.yaw)+fore*.759*leap+.093*leap*d+.259*sit-.741*kick
-      const y=Math.max(.072,hip+spine.position.y-.116-f.y-.154*leap-.69*kick)
+      const bound=sleigh&&leap?sin(t*8.134+o.phase*.517+d*1.87):0
+      const z=f.z*cos(walk.dir-o.yaw)+fore*(.759+.311*bound)*leap+.093*leap*d+.259*sit-.741*kick
+      const y=Math.max(.072,hip+spine.position.y-.116-f.y-(.154+.121*bound)*leap-.69*kick)
       const a=Math.acos(Math.min(.9999,.5*Math.hypot(y,z)/length))
       const fold=fore>0?1:-1
       const beta=Math.atan2(-z,y)-fold*a
@@ -168,5 +187,5 @@ export function equine(H,spec){
       hoof.rotation.z=-joint.rotation.z
     }
   }
-  return {root,pose,head:h,quad:true,back:torso,legs,height:2.44*size,muzzle:.487}
+  return {root,pose,head:h,bell,quad:true,back:torso,legs,height:2.44*size,muzzle:.487}
 }

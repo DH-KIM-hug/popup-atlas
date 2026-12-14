@@ -1,6 +1,6 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales10'
-import {folds} from './tide.js?v=tales10'
-import {wardrobe} from './tailoring.js?v=tales10'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales11'
+import {folds} from './tide.js?v=tales11'
+import {wardrobe} from './tailoring.js?v=tales11'
 
 // The upper edge of each scale stays inside the one above, even on
 // the return stroke. The fins have one small, independent trailing fold.
@@ -159,7 +159,7 @@ export function lagoon(H,spec,person){
     if(o.castaway)for(const l of limbs){
       const support=V(l.s*.129,.12,.563)
       l.legError=l.leg.aim(l.support.clone().lerp(support,o.castaway),0)
-      l.leg.end.rotation.set(-.649*o.castaway,.058*l.s,0)
+      l.leg.end.rotateY(.058*l.s).rotateX(-.649*o.castaway)
     }
     h.rotation.z+=o.balance??0
   }}

@@ -1,25 +1,37 @@
-import {lion,fieldMouse} from './savanna.js?v=tales10'
-import {puppy,raincloud} from './puppy.js?v=tales10'
-import {songbird} from './songbird.js?v=tales10'
-import {ginger} from './gingersnap.js?v=tales10'
-import {livestock} from './farm.js?v=tales10'
-import {frog,bull} from './pondlife.js?v=tales10'
-import {fableFox} from './fablefox.js?v=tales10'
-import {waterbird} from './waterbirds.js?v=tales10'
-import {court,turtle} from './tide.js?v=tales10'
-import {equine} from './equine.js?v=tales10'
-import {insect} from './insects.js?v=tales10'
-import {wolf} from './wolf.js?v=tales10'
-import {playerAnimal,upright} from './roles.js?v=tales10'
-import {pigment,markings} from './markings.js?v=tales10'
+import {serpent} from './serpent.js?v=tales11'
+import {winter} from './winter.js?v=tales11'
+import {lion,fieldMouse} from './savanna.js?v=tales11'
+import {puppy,raincloud} from './puppy.js?v=tales11'
+import {songbird} from './songbird.js?v=tales11'
+import {ginger} from './gingersnap.js?v=tales11'
+import {livestock} from './farm.js?v=tales11'
+import {frog,bull} from './pondlife.js?v=tales11'
+import {fableFox} from './fablefox.js?v=tales11'
+import {waterbird} from './waterbirds.js?v=tales11'
+import {court,turtle} from './tide.js?v=tales11'
+import {equine} from './equine.js?v=tales11'
+import {insect} from './insects.js?v=tales11'
+import {wolf} from './wolf.js?v=tales11'
+import {playerAnimal,upright} from './roles.js?v=tales11'
+import {pigment,markings} from './markings.js?v=tales11'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
-import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales10'
-import {lagoon} from './lagoon.js?v=tales10'
-import {expression,person} from './people.js?v=tales10'
+import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales11'
+import {lagoon} from './lagoon.js?v=tales11'
+import {expression,person} from './people.js?v=tales11'
 
 export function makeActor(H,spec){
   const {id,name,kind:k,color,size,hair}=spec
+  if(id==='night_before'){
+    if(k==='mouse')return fieldMouse(H,spec)
+    if(k==='deer')return equine(H,spec)
+    return winter(H,spec,person)
+  }
+  if(id==='magpie'){
+    if(k==='magpie')return songbird(H,spec)
+    if(k==='snake')return serpent(H,spec)
+    return person(H,spec)
+  }
   if(id==='magic_jar'){
     if(k==='dog')return puppy(H,spec)
     if(k==='bird')return songbird(H,spec)

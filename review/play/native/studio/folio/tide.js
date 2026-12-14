@@ -1,14 +1,14 @@
-import {T,V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from './paper.js?v=tales10'
+import {T,V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from './paper.js?v=tales11'
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {gaitAt} from '../../cast/rig.js'
 import {paperKit} from '../../cast/paper.js'
-import {expression} from './people.js?v=tales10'
+import {expression} from './people.js?v=tales11'
 const sea='#2a9698',deep='#165869',silk='#234673',cream='#ffefca',jet='#302b34',mandarin='#eb6330',orange='#f69827'
 
-export function folds(H){
+export function folds(H,corner=.868){
   const K=paperKit(H,{T:.019,ppu:154})
   return (p,x,y,z,c,rows)=>{
-    const m=K.tube('pleat',rows.map(([y,w,d=w])=>[y,w,d,Math.min(w,d)*.868]),{tint:c,parent:p,capBottom:true,capTop:true})
+    const m=K.tube('pleat',rows.map(([y,w,d=w])=>[y,w,d,Math.min(w,d)*corner]),{tint:c,parent:p,capBottom:true,capTop:true})
     m.position.set(x,y,z)
     return m
   }
