@@ -1,9 +1,9 @@
 // A play is evaluated from the audio clock, including during a reverse seek.
 // A director blocks the actors first. Only then can the props follow the actual
 // pins in the hands or the mouth. All positions below are in the book's units.
-import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=tales4'
-import {makeActor} from './animals.js?v=tales4'
-import {prop} from './props.js?v=tales4'
+import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=tales5'
+import {makeActor} from './animals.js?v=tales5'
+import {prop} from './props.js?v=tales5'
 export const floor=.078
 export const clamp=u=>Math.max(0,Math.min(1,u))
 export const pulse=(t,a,b,r=.32)=>ease(t,a-r,a)*(1-ease(t,b,b+r))
@@ -26,6 +26,9 @@ export function arm(o,s,x,y,z,w=1,style){
   if(w<=0)return
   const i=s<0?0:1
   o.hands??=[null,null];o.weights??=[0,0];o.signs??=[]
+  // A hand has one active target. In particular, once a stitch is done
+  // the arm must be able to lift away from its former point on the table.
+  if(o.worldHands)o.worldHands[i]=null
   o.hands[i]=[s*x,y,z];o.weights[i]=w;o.signs[i]=style
   o.reach=Math.max(o.reach,w)
 }
@@ -117,7 +120,7 @@ export function stage(H,b,actors,props){
       const voice=voices.find(v=>v.who===name||v.who===aliases[name])
       const o={ch,obj,name,size,x,y,z,yaw,phase,level:voice?.level||0,open:!!voice?.open,speaking:!!voice,
         lean:.021*sin(now*1.73+phase),nod:.025*cos(now*2.04+phase),look:Math.sign(yaw),tilt:0,roll:0,reach:0,down:0,focus:0,rear:0,
-        sleep:0,shut:0,sad:0,cry:0,angry:0,surprise:0,fly:0,pull:0,puff:0,walk:{d:0,total:0,dir:0}}
+        sleep:0,shut:0,joy:0,sad:0,cry:0,angry:0,surprise:0,fly:0,pull:0,puff:0,walk:{d:0,total:0,dir:0}}
       cast[ch]=o
       return o
     }

@@ -1,6 +1,6 @@
 // Colour separations and costume pieces taken from the character studies
 // in tools/native/cutbook/figures.txt. A costume belongs to a story and role.
-import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,inks,shade,has,sin,cos,pi,petal} from './paper.js?v=tales4'
+import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,inks,shade,has,sin,cos,pi,petal} from './paper.js?v=tales5'
 const swatch={
   'cinderella.step':['#50253b','#553227','#dfc6ac'],
   'cinderella.fairy':['#a98dc9','#f9e4ce','#faf0d4'],
@@ -48,7 +48,12 @@ const swatch={
   'night_before.father':['#7392b3','#48251d','#faecd6','#809dba'],
   'nutcracker.clara':['#995576','#71321c','#edab83'],
   'nutcracker.prince':['#ae3723','#553623','#f3c252'],
-  'elves_shoemaker.shoe':['#9d5324','#8c6d52','#f8dcac','#5f402c'],
+  'elves_shoemaker.shoe':['#366436','#98613e','#f8dcac','#705641'],
+  'elves_shoemaker.elfa':['#c5b39b','#f8bc32','#c5b39b','#ffcea1'],
+  'elves_shoemaker.elfb':['#c5b39b','#944319','#c5b39b','#ffcea1'],
+  'elves_shoemaker.custa':['#285ab0','#85502f','#e6ce94','#5b4636'],
+  'elves_shoemaker.custb':['#dc8e73','#82401b','#f7e1b9'],
+  'elves_shoemaker.custc':['#25462d','#fff0d6','#e3c07b','#684e38'],
   'elves_shoemaker.wife':['#247975','#863d21','#fce5bf'],
   'hansel.hans':['#4784a7','#c9853e','#fbe4b8','#82512a'],
   'rapunzel.rap':['#abba4c','#efbd32','#fff2c9'],
@@ -80,7 +85,7 @@ function bow(h,x,y,z,c,r=1){
 export function finishDoll({head:h,body,wrap,limbs},spec,v,locks){
   const {name,id,kind:k}=spec,{c,edge,who,plait,hat,kerchief}=v
   if(hat){
-    const flat=who==='turnip.grandpa'
+    const flat=who==='turnip.grandpa'||who==='elves_shoemaker.custc'
     const a=group(h,0,.374,.007),straw=has(who,'magic_jar.farmer ugly_duckling.farmer sun_wind.man sleeping_beauty.grandpa')
     const felt=flat?'#683624':straw?'#dfa552':who==='snow_white.hunter'?c:'#69412b'
     h.userData.hat=a
@@ -202,7 +207,7 @@ export function finishDoll({head:h,body,wrap,limbs},spec,v,locks){
     for(let j=0;j<6;j++)disk(a,.021*(j%2),-.075*j,.012*j,.092-j*.004,.085,locks).rotation.z=j%2?.49:-.49
     bow(a,.012,-.405,.107,red,.69)
   }
-  if(has(who,'goldilocks.goldi sunmoon.girl')||k==='elf'&&name==='elfb'){
+  if(has(who,'goldilocks.goldi sunmoon.girl')||k==='elf'&&name==='elfb'&&id!=='elves_shoemaker'){
     for(const s of sides){
       disk(h,.435*s,.15,-.045,.181,.206,locks)
       if(who!=='goldilocks.goldi')bow(h,.392*s,.274,.109,rose,.7)

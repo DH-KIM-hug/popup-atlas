@@ -26,7 +26,7 @@ book('cinderella','blue lilac gold','cind.apron.slate.94.wood fairy.fairy.lilac 
 hearth/afde/broom/sweep salon/adef/letter/show nightRoom/ab/broom/sad moon/ab/pumpkin/grow moon/ahb/coach/show moon/abg/stars/change ball/gce/clock/dance ball/gc/clock/dance steps/gc/shoe/drop salon/acde/shoe/fit hall/gdec/rose/bow`)
 book('elves_shoemaker','teal red honey','custa.cap.blue custb.apron.rose custc.cap.pine elfa.elf.red.58 elfb.elf.fern.58 shoe.cobbler.wood wife.apron.teal.95.rust',`
 shop/fg/leather/work shop/fg/shoes/show shop/fa/shoes/give shop/fbc/coins/show workshop/fg/lantern/peek workshop/fdeg/shoes/work shop/fg/thread/work shop/fg/gift/work workshop/fg/gift/peek workshop/de/gift/show workshop/fdeg/shoes/dance shop/fg/shoes/feast`)
-book('fox_crane','rust teal moss','crane.crane.ivory.117 fox.fox.rust.93',`
+book('fox_crane','rust teal moss','crane.crane.ivory.117 fox.fox.rust.93 duck.duck.ivory.87',`
 glade/ba/letter/give kitchen/ba/plate/feast kitchen/ba/plate/lap pond/ab/lily/enter salon/ab/bottle/lap pond/ba/bottle/bow garden/ba/meal/feast lantern/ab/meal/dance`)
 book('frog','jade yellow sky','baby.frog.lime.57 babyb.frog.fern.55 babyc.frog.lime.50 mom.frog.olive.94 ox.ox.cocoa.132',`
 pond/dabc/lily/hop grass/abc/leaf/hop grass/abce/fence/join pond/ad/lily/hop pond/bdc/lily/puff pond/abdc/bubbles/burst grass/abce/flag/hop moon/dabc/lily/sleepAll`)
