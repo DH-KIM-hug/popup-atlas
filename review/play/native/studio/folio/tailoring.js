@@ -1,6 +1,6 @@
 // Colour separations and costume pieces taken from the character studies
 // in tools/native/cutbook/figures.txt. A costume belongs to a story and role.
-import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,fern,sky,inks,shade,has,sin,cos,pi,petal} from './paper.js?v=tales9'
+import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,fern,sky,inks,shade,has,sin,cos,pi,petal} from './paper.js?v=tales10'
 const swatch={
   'cinderella.step':['#50253b','#553227','#dfc6ac'],
   'cinderella.fairy':['#a98dc9','#f9e4ce','#faf0d4'],
@@ -43,7 +43,10 @@ const swatch={
   'heungbu.daughter':['#b63344','#352431','#ebad3f'],
   'heungbu.nwife':['#283f7a','#242033','#ad2c59'],
   'heungbu.heung':['#ebd7b1','#362727','#fff0cb','#b88f61'],
-  'magic_jar.wife':['#557bad','#2f241f','#ddb186'],
+  'magic_jar.farmer':['#ffe3ac','#322b2c','#edc184','#ffcea1'],
+  'magic_jar.father':['#a09da5','#fcf5df','#ffe5ba','#fff2da'],
+  'magic_jar.rich':['#ad2025','#221c1e','#ffdf98','#fff2d3'],
+  'magic_jar.wife':['#426aa4','#2f241f','#ddb186'],
   'magpie.wife':['#253458','#251f22','#fbebc9'],
   'magpie.sch':['#6d9ed1','#241d21','#ffebcf','#537eb6'],
   'patjuk.halmi':['#2a4e9b','#bab2a4','#e4a939'],
@@ -55,8 +58,19 @@ const swatch={
   'gingerbread.mowb':['#13778b','#6b361f','#ffe3b7','#623c2a'],
   'beauty_beast.belle':['#276041','#6c3f28','#fff1d5'],
   'beauty_beast.father':['#704329','#b5a69b','#f5dfbb','#62412e'],
+  'little_mermaid.mer':['#fff3df','#f5ab36','#fff3d4'],
+  'little_mermaid.girl':['#fff3df','#f5ab36','#f1c187','#ffcea1'],
+  'little_mermaid.sisa':['#fff3df','#6b3525'],
+  'little_mermaid.sisb':['#fff3df','#352932'],
+  'little_mermaid.sisc':['#fff3df','#8c4325'],
+  'little_mermaid.sisd':['#fff3df','#ffe098'],
+  'little_mermaid.sise':['#fff3df','#c54629'],
+  'little_mermaid.granny':['#ffdf9e','#f0ebd9'],
+  'little_mermaid.king':['#fee9c0','#fff1de'],
+  'little_mermaid.prince':['#2457ab','#282633','#ffca47','#213661'],
+  'little_mermaid.visitor':['#fff1e4','#985033','#ffd6af'],
   'little_mermaid.lady':['#e38183','#985033','#ffefdc'],
-  'little_mermaid.witch':['#34314f','#d7e5d7','#4d7e6d'],
+  'little_mermaid.witch':['#252648','#fbf0d7','#4d7e6d'],
   'night_before.father':['#7392b3','#48251d','#faecd6','#809dba'],
   'nutcracker.clara':['#995576','#71321c','#edab83'],
   'nutcracker.prince':['#ae3723','#553623','#f3c252'],
@@ -108,7 +122,75 @@ export function finishDoll({head:h,body,wrap,limbs},spec,v,locks){
     a.rotation.z=flat?-.139:-.057
     wrap(a,'hat',felt,[[-.035,.427,.277,.092],[flat?.129:.224,.367,.248,.102],[flat?.207:.245,.239,.191,.089]])
     disk(a,0,-.009,.029,flat?.48:.563,.389,felt).rotation.x=-1.501
-    if(!flat)wrap(a,'band',straw?red:shade(felt),[[.016,.428,.284,.098],[.089,.409,.28,.098]])
+    if(!flat)wrap(a,'band',who==='magic_jar.farmer'?wood:straw?red:shade(felt),[[.016,.428,.284,.098],[.089,.409,.28,.098]])
+  }
+  if(id==='magic_jar'){
+    const pale='#fff0cd',honey='#f1b344'
+    if(name==='farmer'){
+      const cap=h.userData.hat
+      cap.scale.set(1.192,1.116,1.216)
+      for(let j=-5;j<=5;j++){
+        const x=.068*j
+        trim(cap,x,.144,.272-.261*x*x,.011,.077,'#b46c2d',.184)
+        trim(cap,x*1.407,-.012,.371-.344*x*x,.016,.047,'#8b5128',-.177)
+      }
+      patch(h,0,-.168,.208,soft([[-.339,.078],[-.17,-.075],[0,-.113],[.174,-.075],[.329,.086],[.232,-.211],[.154,-.228],[.111,-.311],[.041,-.275],[-.057,-.339],[-.132,-.266],[-.247,-.243]],1),'#413934')
+      wrap(body,'hemp coat',c,[[.566,.316,.214,.101],[.777,.259,.179,.091],[1.087,.273,.175,.087]])
+      trim(body,0,.921,.203,.062,.421,pale,-.577)
+      wrap(body,'straw rope',wood,[[.708,.283,.198,.094],[.756,.278,.191,.094]])
+      for(const d of sides)trim(body,.181+d*.037,.637,.229,.054,.184,wood,d*.284)
+      for(const {leg,arm,foot} of limbs){
+        wrap(leg.base,'rolled trouser','#6e5749',[[-.295,.103,.112,.047],[-.18,.129,.121,.059],[.04,.144,.149,.061]])
+        wrap(leg.joint,'rolled cuff','#a17d5e',[[-.11,.102,.092,.044],[-.018,.123,.124,.047]])
+        const m=group(arm.base,0,-.095,.091)
+        trim(m,0,0,0,.134,.114,'#958372',.209)
+        for(const d of sides)trim(m,d*.053,.016,.017,.014,.062,ivory,.231)
+        const instep=foot.getObjectByName('instep')
+        if(instep)instep.visible=false
+        for(let i=-1;i<=1;i++)trim(foot,i*.041,.056,.201,.008,.037,'#c67652')
+      }
+    }else if(name==='father'){
+      disk(h,0,.475,-.151,.156,.17,locks)
+      trim(h,0,.503,.012,.242,.041,wood)
+      for(const s of sides){
+        const p=[]
+        for(const d of sides)for(let j=0;j<=28;j++){
+          const a=(d>0?j:28-j)*2*pi/28
+          p.push([(.121+d*.011)*sin(a),(.11+d*.011)*cos(a)])
+        }
+        patch(h,s*.159,-.052,.282,p,'#492a24')
+        disk(h,s*.151,.089,.256,.113,.031,locks).rotation.z=s*.276
+        disk(h,s*.069,-.394,.188,.093,.201,locks).rotation.z=-s*.263
+        trim(body,.129*s,1.052,.222,.281,.053,pale,-s*.588)
+      }
+      trim(h,0,-.047,.278,.091,.021,ink)
+      wrap(body,'ramie',c,[[.328,.337,.234,.118],[.879,.306,.209,.133],[1.12,.267,.188,.092]])
+      wrap(body,'white tie',pale,[[.684,.322,.218,.125],[.774,.317,.216,.117]])
+      trim(body,.186,.542,.247,.067,.383,pale,-.138)
+    }else if(name==='rich'){
+      const crown=group(h,0,.431,-.021)
+      crown.rotation.z=-.094
+      h.userData.hat=crown
+      wrap(crown,'horsehair','#231f25',[[0,.309,.251,.171],[.333,.232,.192,.132],[.371,.211,.173,.127]])
+      disk(crown,0,0,0,.687,.513,'#211e21').rotation.x=-1.542
+      disk(h,0,-.352,.114,.069,.074,locks)
+      wrap(body,'red silk',c,[[.342,.409,.238,.157],[.823,.333,.224,.149],[1.12,.315,.198,.091]])
+      wrap(body,'scarlet sash','#d03728',[[.733,.357,.24,.123],[.837,.345,.235,.123]])
+      for(const d of sides){
+        trim(body,.122*d,1.035,.226,.344,.069,pale,d*.594)
+        for(let i=0;i<3;i++){
+          const m=patch(body,d*(i===1?.257:.132),[.482,.625,.932][i],i===2?.223:.261,petal(5,0,0,.083,.073,.435),honey)
+          disk(m,0,0,.014,.022,.022,c)
+        }
+        patch(limbs[d<0?0:1].arm.base,0,-.107,.086,petal(5,0,0,.065,.066,.422),honey)
+      }
+    }else if(k==='hanbok'){
+      disk(h,-.123,.416,-.162,.192,.178,locks)
+      trim(h,-.157,.428,.033,.552,.033,wood,.171)
+      wrap(body,'ivory jacket',pale,[[.801,.255,.192,.089],[1.062,.269,.198,.088],[1.144,.18,.16,.072]])
+      for(const s of sides)trim(body,s*.121,1.044,.207,.246,.044,'#dfb889',s*.529)
+      bow(body,.116,.884,.241,'#745148',.747)
+    }
   }
   if(id==='kongjwi'){
     if(k==='hanbok'||k==='fairy'){
@@ -512,7 +594,7 @@ export function finishDoll({head:h,body,wrap,limbs},spec,v,locks){
     disk(h,0,.306,-.304,.236,.239,locks)
     trim(h,0,.322,-.239,.322,.076,edge||red)
   }
-  if(has(who,'princess_pea.queen magic_jar.father')){
+  if(who==='princess_pea.queen'){
     for(const s of sides)disk(h,s*.159,-.052,.237,.112,.102,ink,o=>o('#fcd3a4',0,0,.094,.087))
     trim(h,0,-.048,.242,.102,.021,ink)
   }

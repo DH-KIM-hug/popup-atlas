@@ -1,8 +1,8 @@
-import {T,V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from './paper.js?v=tales9'
+import {T,V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from './paper.js?v=tales10'
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {gaitAt} from '../../cast/rig.js'
 import {paperKit} from '../../cast/paper.js'
-import {expression} from './people.js?v=tales9'
+import {expression} from './people.js?v=tales10'
 const sea='#2a9698',deep='#165869',silk='#234673',cream='#ffefca',jet='#302b34',mandarin='#eb6330',orange='#f69827'
 
 export function folds(H){

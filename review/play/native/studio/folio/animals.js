@@ -1,24 +1,31 @@
-import {lion,fieldMouse} from './savanna.js?v=tales9'
-import {puppy,raincloud} from './puppy.js?v=tales9'
-import {songbird} from './songbird.js?v=tales9'
-import {ginger} from './gingersnap.js?v=tales9'
-import {livestock} from './farm.js?v=tales9'
-import {frog,bull} from './pondlife.js?v=tales9'
-import {fableFox} from './fablefox.js?v=tales9'
-import {waterbird} from './waterbirds.js?v=tales9'
-import {court,turtle} from './tide.js?v=tales9'
-import {equine} from './equine.js?v=tales9'
-import {insect} from './insects.js?v=tales9'
-import {wolf} from './wolf.js?v=tales9'
-import {playerAnimal,upright} from './roles.js?v=tales9'
-import {pigment,markings} from './markings.js?v=tales9'
+import {lion,fieldMouse} from './savanna.js?v=tales10'
+import {puppy,raincloud} from './puppy.js?v=tales10'
+import {songbird} from './songbird.js?v=tales10'
+import {ginger} from './gingersnap.js?v=tales10'
+import {livestock} from './farm.js?v=tales10'
+import {frog,bull} from './pondlife.js?v=tales10'
+import {fableFox} from './fablefox.js?v=tales10'
+import {waterbird} from './waterbirds.js?v=tales10'
+import {court,turtle} from './tide.js?v=tales10'
+import {equine} from './equine.js?v=tales10'
+import {insect} from './insects.js?v=tales10'
+import {wolf} from './wolf.js?v=tales10'
+import {playerAnimal,upright} from './roles.js?v=tales10'
+import {pigment,markings} from './markings.js?v=tales10'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
-import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales9'
-import {expression,person} from './people.js?v=tales9'
+import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales10'
+import {lagoon} from './lagoon.js?v=tales10'
+import {expression,person} from './people.js?v=tales10'
 
 export function makeActor(H,spec){
   const {id,name,kind:k,color,size,hair}=spec
+  if(id==='magic_jar'){
+    if(k==='dog')return puppy(H,spec)
+    if(k==='bird')return songbird(H,spec)
+    return person(H,spec)
+  }
+  if(id==='little_mermaid')return lagoon(H,spec,person)
   if(id==='lion_mouse')return k==='lion'?lion(H,spec):fieldMouse(H,spec)
   if(id==='kongjwi'){
     if(k==='bird')return songbird(H,spec)

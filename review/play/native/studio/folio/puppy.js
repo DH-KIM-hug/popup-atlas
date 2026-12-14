@@ -1,9 +1,9 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales9'
-import {folds} from './tide.js?v=tales9'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales10'
+import {folds} from './tide.js?v=tales10'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales9'
+import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales10'
 
-import {bentStrip} from './marionette.js?v=tales9'
+import {bentStrip} from './marionette.js?v=tales10'
 
 const cream='#fff7e2',toast='#f4af51',honey='#e59436',truffle='#38221d',blue='#1969b6'
 function harness(body,fold){
@@ -68,7 +68,7 @@ export function puppy(H,spec){
     disk(m,.123,-.079,-.024,.044,.047,toast)
     disk(m,-.153,.092,-.026,.048,.051,honey)
   }
-  harness(body,fold)
+  if(spec.id!=='magic_jar')harness(body,fold)
   const tail=group(root)
   const wag=bentStrip(fold,tail,cream,10,u=>.055+.103*sin(u*3.1)-.035*u)
   const ruff=group(root)

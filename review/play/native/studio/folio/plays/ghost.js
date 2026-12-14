@@ -1,9 +1,9 @@
 // wc_ghost and the v6 parade in game/stories/witch_candy/fx.gd.
 // The reader sees the seventh marcher a few beats before the six friends do.
 import {paperKit} from '../../../cast/paper.js'
-import {T,V,group,disk,patch,soft,ivory,rose,gold,sides,mix,sin,cos,ease,pi} from '../paper.js?v=tales9'
-import {clamp,arc,pulse,go,arm,both,wave,jump,peek,startle,head,mouth,wrist,inFrame} from '../stage.js?v=tales9'
-import {sweet,light,burst} from './sweets.js?v=tales9'
+import {T,V,group,disk,patch,soft,ivory,rose,gold,sides,mix,sin,cos,ease,pi} from '../paper.js?v=tales10'
+import {clamp,arc,pulse,go,arm,both,wave,jump,peek,startle,head,mouth,wrist,inFrame} from '../stage.js?v=tales10'
+import {sweet,light,burst} from './sweets.js?v=tales10'
 const line='R08_ghost:4',flyAt=8.56,flyTime=7.46,vanish=flyAt+flyTime+.466
 export function prepare(staging){
   // Allow the wordless punchline and flight to finish before the next voice.
