@@ -1,8 +1,8 @@
-import {dies} from './printshop.js?v=ghost2'
-import {readings,routeVoices} from './voices.js?v=ghost2'
-import {boot} from './paper.js?v=ghost2'
+import {dies} from './printshop.js?v=ghost3'
+import {readings,routeVoices} from './voices.js?v=ghost3'
+import {boot} from './paper.js?v=ghost3'
 import {createDirector} from '../../lib/director.js?v=fold3'
-import {makeFilm} from './film.js?v=ghost2'
+import {makeFilm} from './film.js?v=ghost3'
 const el=id=>document.getElementById(id)
 function report(error){
   el('load').textContent='이야기를 불러오지 못했어요. 다시 열어 주세요.'
@@ -12,7 +12,7 @@ function report(error){
 addEventListener('unhandledrejection',event=>report(event.reason))
 addEventListener('error',event=>report(event.message))
 const id=new URLSearchParams(location.search).get('book')
-if(!Object.hasOwn((await import('./books.js?v=ghost2')).books,id))throw Error('동화를 찾을 수 없어요')
+if(!Object.hasOwn((await import('./books.js?v=ghost3')).books,id))throw Error('동화를 찾을 수 없어요')
 const sheets=dies(id)
 const base=new URL('../../tales/'+id+'/script.json',import.meta.url)
 const source=await (await fetch(new URL('script.json',base))).json()
@@ -31,7 +31,7 @@ for(const scene of source.scenes){
 }
 el('title').textContent=source.title;document.title=source.title+' · 종이 극장'
 const scripts=['witch_candy','goldilocks']
-const play=scripts.includes(id)?(await import('./plays/'+id+'.js?v=ghost2')).default:null
+const play=scripts.includes(id)?(await import('./plays/'+id+'.js?v=ghost3')).default:null
 play?.prepare?.(staging,source)
 const director=createDirector({base,staging,script:source})
 const H=boot()
@@ -44,7 +44,20 @@ for(const {id,v,delta} of cues){
   D.plan.push({url:new URL(v.clip,base).href,key:v.clip,t:D.timeline.byId[id].t0+delta,dur:v.dur,gain:.8,bus:'SFX'})
 }
 play?.score?.(D)
-if(packed&&!D.capture)await routeVoices(id,D.plan)
+if(!D.capture){
+  // The review director redirects ordinary sound URLs to the production
+  // shelf. Keep these edition-specific effects with their own performance.
+  const effects=new Map()
+  for(const cue of D.plan){
+    if(!cue.url.startsWith(new URL('effects/',import.meta.url).href))continue
+    if(!effects.has(cue.url))effects.set(cue.url,fetch(cue.url).then(r=>{
+      if(!r.ok)throw Error(cue.key+' '+r.status)
+      return r.blob()
+    }).then(blob=>URL.createObjectURL(blob)))
+  }
+  await Promise.all([packed?routeVoices(id,D.plan):null,...effects.values()])
+  for(const cue of D.plan)if(effects.has(cue.url))cue.url=await effects.get(cue.url)
+}
 const film=makeFilm(H,D.timeline,id,await sheets,play)
 if(D.capture)window.folio={H,film,D}
 let time=0,paused=false,seeking=false,poster=true,coverAt=0

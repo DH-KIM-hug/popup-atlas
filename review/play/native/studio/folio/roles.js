@@ -1,9 +1,9 @@
 // Each role is cast from its own v3w sheet. Two foxes can have different skeletons.
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {paperKit} from '../../cast/paper.js'
-import {group,disk,patch,trim,oval,soft,petal,inks,ink,wood,rose,red,ivory,gold,shade,sides,sin,cos,has} from './paper.js?v=ghost2'
-import {expression} from './people.js?v=ghost2'
-import {pigment} from './markings.js?v=ghost2'
+import {group,disk,patch,trim,oval,soft,petal,inks,ink,wood,rose,red,ivory,gold,shade,sides,sin,cos,has} from './paper.js?v=ghost3'
+import {expression} from './people.js?v=ghost3'
+import {pigment} from './markings.js?v=ghost3'
 export const upright=new Set([
   'goldilocks.dad','goldilocks.mom','goldilocks.baby',
   'witch_candy.bear','witch_candy.fox','witch_candy.rabbit','witch_candy.cat',
