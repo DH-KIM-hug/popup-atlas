@@ -1,6 +1,6 @@
 // Colour separations and costume pieces taken from the character studies
 // in tools/native/cutbook/figures.txt. A costume belongs to a story and role.
-import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,fern,sky,inks,shade,has,sin,cos,pi,petal} from './paper.js?v=tales12b'
+import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,fern,sky,inks,shade,has,sin,cos,pi,petal} from './paper.js?v=tales13'
 const swatch={
   'cinderella.step':['#50253b','#553227','#dfc6ac'],
   'cinderella.fairy':['#a98dc9','#f9e4ce','#faf0d4'],
@@ -23,6 +23,8 @@ const swatch={
   'frog_prince.prin':['#f7cb33','#edb928','#fff3c9'],
   'frog_prince.prince':['#203c75','#85522a','#f9c451','#fff1c9'],
   'frog_prince.king':['#b62925','#d7d0bc','#eab648'],
+  'princess_pea.prince':['#263c7a','#73472f','#fff2cb','#563529'],
+  'princess_pea.pea':['#fcf1ce','#ac6c36','#356346','#ffcea1'],
   'princess_pea.king':['#754226','#eee6d4','#f9e8c8'],
   'princess_pea.queen':['#ae2929','#e5dacc','#faeaca'],
   'unicorn.kid':['#ed8092','#563328','#ffcf64'],
@@ -647,9 +649,81 @@ export function finishDoll({head:h,body,wrap,limbs},spec,v,locks){
     disk(h,0,.306,-.304,.236,.239,locks)
     trim(h,0,.322,-.239,.322,.076,edge||red)
   }
-  if(who==='princess_pea.queen'){
-    for(const s of sides)disk(h,s*.159,-.052,.237,.112,.102,ink,o=>o('#fcd3a4',0,0,.094,.087))
-    trim(h,0,-.048,.242,.102,.021,ink)
+  if(id==='princess_pea'){
+    if(name==='pea'){
+      const sash='#30604a'
+      const hair=group(h,-.273,-.221,-.155),loose=group(h),tendrils=[]
+      wrap(hair,'low knot',locks,[[-.217,.109,.088,.036],[-.109,.202,.146,.083],[.106,.178,.153,.084],[.191,.109,.123,.043]])
+      patch(loose,0,0,-.277,soft([[-.414,.101],[-.274,.381],[.012,.476],[.293,.321],[.443,.061],[.381,-.282],[.462,-.62],[.396,-.588],[.422,-.793],[.288,-.61],[.218,-.703],[.154,-.633],[.055,-.836],[-.054,-.631],[-.194,-.721],[-.23,-.494],[-.331,-.814],[-.433,-.593],[-.389,-.258]],1),locks,(o,a,r,l)=>{
+        for(let i=-2;i<=2;i++)l('#63362294',.019,[.047*i,.355],[.133*i,.048],[.151*i-.067,-.289],[.156*i,-.567])
+      })
+      bow(hair,-.036,.067,.078,sash,1.148)
+      for(const d of sides)trim(hair,-.109+.041*d,-.027,.122,.071,.312,sash,d*.477-.411)
+      for(const d of sides){
+        const m=group(loose,d*.327,.188,-.087)
+        tendrils.push(m)
+        wrap(m,'wet lock',shade(locks,.832),[[-.853,.031,.034,.014,d*.042],[-.676,.094,.065,.034,d*.093],[-.41,.128,.092,.054,d*.041],[-.17,.123,.111,.055],[.064,.098,.095,.049]])
+        patch(m,0,-.194,.236,soft([[0,.123],[d*.105,-.184],[d*.063,-.411],[d*.163,-.647],[d*.006,-.478],[-.049*d,-.183]],1),locks)
+      }
+      h.userData.style=(t,o)=>{
+        loose.visible=!!o.wet;hair.visible=!o.wet
+        tendrils.forEach((m,j)=>m.rotation.z=.096*sin(t*4.807+j*2.797)+.211*o.lean)
+      }
+      wrap(body,'green sash',sash,[[.851,.267,.199,.096],[.935,.254,.187,.076]])
+      for(const d of sides){
+        disk(body,.109*d,1.071,.176,.121,.059,ivory).rotation.z=.352*d
+        const puff=limbs[d>0?1:0].arm.base
+        wrap(puff,'organdy',c,[[-.191,.094,.091,.027],[-.116,.134,.121,.046],[-.021,.126,.093,.044],[.049,.057,.053,.031]])
+      }
+      return
+    }
+    if(name==='queen'){
+      const frames='#603228'
+      const bun=group(h,.133,.416,-.161)
+      wrap(bun,'silver bun',locks,[[-.095,.204,.135,.045],[.091,.169,.162,.055],[.163,.109,.092,.021]])
+      for(const d of sides){
+        const lens=group(h,d*.158,-.046,.271)
+        for(let j=0;j<19;j++){
+          const a=j*2*pi/19
+          trim(lens,.125*sin(a),.124*cos(a),0,.051,.016,frames,-a)
+        }
+        trim(h,d*.325,-.011,.197,.146,.021,frames,d*.322).rotation.y=.527*d
+        trim(lens,-.061,.07,.016,.037,.013,ivory,.622)
+        const lace=group(body,.137*d,1.106,.213)
+        patch(lace,0,0,0,soft([[-.124,.087],[.159,.063],[.183,-.206],[.106,-.319],[.107,-.515],[-.043,-.351],[-.101,-.181]],1),ivory,(o,a,r,l)=>{
+          for(let j=0;j<9;j++)o('#ac602d',.043+.07*sin(j*2.74),-.049-.036*j,.013,.013)
+        })
+        lace.scale.x=d
+        for(let j=0;j<6;j++)disk(lace,.116-.012*j,-.07*j,.013,.051,.058,ivory,o=>o('#bb7458',.006,.008,.01,.012))
+      }
+      trim(h,0,-.046,.271,.068,.021,frames)
+      disk(body,0,1.057,.249,.057,.066,gold,o=>o('#af2234',0,.002,.038,.048))
+      return
+    }
+    const prince=name==='prince'
+    const rim=group(h,prince?.121:0,.411,.084)
+    rim.rotation.z=prince?-.256:.057
+    wrap(rim,'crown',gold,[[.018,.172,.135,.048],[.102,.197,.147,.057]])
+    patch(rim,0,.075,.149,[[-.208,.143],[-.083,.067],[0,.193],[.079,.081],[.224,.163],[.178,-.006],[-.188,-.006]],gold)
+    if(prince){
+      for(const d of sides){
+        patch(body,0,1.134,.194,[[0,.053],[d*.163,.059],[d*.209,-.075],[d*.056,-.178]],ivory)
+        const ankle=limbs[d>0?1:0].leg.joint
+        wrap(ankle,'boot cuff','#8c5638',[[-.139,.098,.102,.038],[-.027,.113,.108,.046]])
+      }
+      wrap(body,'belt','#5b3227',[[.739,.245,.178,.081],[.823,.243,.181,.079]])
+      trim(body,0,.782,.198,.137,.092,gold)
+      trim(body,0,.782,.216,.082,.059,wood)
+    }else{
+      for(const d of sides){
+        trim(body,d*.169,.798,.185,.067,.584,ivory,d*-.091)
+        for(let j=0;j<6;j++)disk(body,d*(.053+j*.047),1.005+.02*j,.197,.076,.098,ivory)
+      }
+      wrap(body,'brown velvet',c,[[.382,.308,.154,.081],[.697,.251,.167,.086],[.988,.233,.159,.078]])
+      wrap(body,'ermine hem',ivory,[[.371,.311,.162,.083],[.446,.307,.169,.089]])
+      disk(body,0,.99,.208,.072,.082,gold)
+    }
+    return
   }
   if(has(k,'bandit')||has(who,'magic_jar.rich kongjwi.won beauty_beast.father')){
     for(const s of sides)disk(h,.093*s,-.149,.247,.121,.048,k==='bandit'?ink:locks).rotation.z=-.34*s

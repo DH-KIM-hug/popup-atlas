@@ -1,5 +1,5 @@
 // Physical set pieces where the cast touches or enters the scenery.
-import {group,block,trim,disk,patch,petal,oval,rect,soft,seed,leaf,pi,sin,cos,wood,ink,ivory,rose,red,navy,gold,fern,pine,inks,shade,has,sides} from './paper.js?v=tales12b'
+import {group,block,trim,disk,patch,petal,oval,rect,soft,seed,leaf,pi,sin,cos,wood,ink,ivory,rose,red,navy,gold,fern,pine,inks,shade,has,sides} from './paper.js?v=tales13'
 function tower(p){
   const g=group(p)
   const stone=(o,a,r)=>{

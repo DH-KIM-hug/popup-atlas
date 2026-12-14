@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales12b'
-import {folds} from './tide.js?v=tales12b'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales13'
+import {folds} from './tide.js?v=tales13'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales12b'
+import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales13'
 
 // The first fold opens from the breast. The outer vanes hinge a moment
 // later and trail on the upstroke. Feet tuck beneath the belly in flight.
@@ -53,14 +53,16 @@ function wing(parent,d,color,stripe,chest,magpie){
     for(const [i,m] of fan.entries())m.rotation.x=.83+.111*i-.139*f*(2-i)*lift
   }
 }
-function satchel(body,h){
+function satchel(body,h,fold){
   const blue='#28519a'
-  disk(h,.023,.358,.011,.365,.13,blue)
-  trim(h,0,.303,.16,.618,.073,'#14315a',-.098)
-  disk(h,.078,.293,.233,.347,.045,blue).rotation.z=-.102
-  disk(h,.067,.354,.189,.061,.062,gold)
+  const cap=group(h,.016,.321,.022)
+  cap.rotation.z=-.176
+  fold(cap,0,0,0,blue,[[.003,.345,.321],[.134,.39,.335],[.233,.241,.226],[.248,.158,.141]])
+  fold(cap,0,.023,0,'#14315a',[[-.051,.341,.315],[.038,.353,.32]])
+  disk(cap,.015,0,.286,.348,.202,blue).rotation.x=-1.347
+  disk(cap,.023,.119,.357,.066,.066,gold)
   trim(body,0,.111,.382,.086,.691,wood,-.876)
-  const bag=group(body,-.38,-.122,.251)
+  const bag=group(body,-.38,-.122,.471)
   bag.rotation.z=.223
   trim(bag,0,0,0,.428,.391,'#914d2c')
   trim(bag,.071,.134,.019,.302,.19,ivory,-.146)
@@ -115,9 +117,13 @@ export function songbird(H,spec){
       if(sparrow)disk(cheek,d*.122,.014,.069,.054,.068,'#582e1c')
     }
     if(magpie)disk(cheek,.006*d,.099,.087,.095,.091,chest)
+    if(owl&&id==='rabbit'){
+      cheek.position.set(.196*d,-.023,.36)
+      cheek.rotation.y=.425*d
+    }
     if(owl)disk(h,.275*d,.235,.119,.065,.227,c).rotation.z=-.744*d
   }
-  if(owl&&id==='rabbit')satchel(body,h)
+  if(owl&&id==='rabbit')satchel(body,h,fold)
   if(baby&&id==='magpie')for(const d of sides){
     const cheek=group(h,.236*d,.034,.347)
     cheek.rotation.y=.492*d
@@ -130,7 +136,7 @@ export function songbird(H,spec){
   }
   if(baby||!black&&!owl)for(let i=0;i<3;i++)patch(h,i*.047,.266,.009,leaf(.089,.215),c).rotation.z=.451+i*.17
   const softEye=baby&&id==='magpie'
-  const blink=eyes(h,{x:softEye?.232:owl?.166:baby?.296:magpie?.278:.253,y:softEye?.033:eyeY,z:softEye?.371:owl?.448:baby?.357:magpie?.261:.255,w:baby?.061:.049,height:.055,yaw:softEye?.492:owl?.423:.797,cheek:.067,iris:'#331c20'})
+  const blink=eyes(h,{x:softEye?.232:owl?.166:baby?.296:magpie?.278:.253,y:softEye?.033:eyeY,z:softEye?.371:owl?(id==='rabbit'?.483:.448):baby?.357:magpie?.261:.255,w:baby?.061:.049,height:.055,yaw:softEye?.492:owl?.423:.797,cheek:.067,iris:'#331c20'})
   const jaw=group(h,0,-.047,.261)
   for(const lower of [false,true]){
     const part=lower?jaw:group(h,0,-.037,.264)

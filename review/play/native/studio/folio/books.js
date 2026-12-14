@@ -60,7 +60,7 @@ book('patjuk','rust pine gold','bam.chestnut.wood.57 ddong.mound.cocoa.62 halmi.
 field/c/beans/work field/ci/beans/scare hearth/c/pot/sad hearth/acd/porridge/feast hearth/bche/porridge/feast yard/cfg/porridge/feast nightHouse/ci/door/knock hearth/aidhe/pot/scare nightHouse/bigf/mat/roll yard/cadbhfge/porridge/feast`)
 book('princess_pea','blue rose gold','king.king.wine.109 pea.dress.ivory.90.wood prince.prince.blue queen.lady.wine.99.ash',`
 castle/c/map/walk storm/b/door/shiver gate/abd/door/knock bedroom/d/pea/drop bedroom/d/mattresses/grow bedroom/db/ladder/show bedroom/b/mattresses/restless bedroom/bd/pea/sad hall/bcd/ring/dance`)
-book('rabbit','leaf red gold','rabbit.rabbit.ivory.93 turtle.turtle.olive.86 owl.owl.wood.75 cat.cat.rust.72',`
+book('rabbit','leaf red gold','rabbit.rabbit.ivory.91 turtle.turtle.olive.95 owl.owl.wood.84 cat.cat.rust.77 duck.duck.ivory.76 cow.cow.ivory.82 pig.pig.rose.77 rooster.rooster.ivory.78 sheep.sheep.ivory.78 dog.dog.ivory.80 judge.raccoon.ash.95 robin.bird.sky.74 wren.bird.gold.74 printA.rabbit.ivory.91 printB.turtle.olive.95',`
 meadow/ab/flag/join lane/ab/flag/bow meadow/cdab/drum/play track/ba/flag/race grass/a/footprints/run glade/a/stump/sleepAll cloud/a/medal/dream track/b/flag/run glade/ab/stump/pass finish/ab/ribbon/win meadow/abd/medal/dance`)
 book('rapunzel','moss plum gold','father.cap.cocoa gothel.lady.pine.103.ash mother.apron.rose prince.prince.red rap.braid.lime.93.gold',`
 wall/ac/herb/show moon/ab/herb/pick tower/be/braid/show tower/be/braid/climb loft/e/notes/play tower/bd/notes/peek tower/de/braid/climb loft/eb/braid/snip tower/db/braid/climb meadow/de/rose/join`)

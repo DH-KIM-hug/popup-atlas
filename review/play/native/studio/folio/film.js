@@ -1,11 +1,11 @@
-import {stage} from './stage.js?v=tales12b'
-import {ensemble} from './ensembles.js?v=tales12b'
-import {playPart} from './cues.js?v=tales12b'
-import {books} from './books.js?v=tales12b'
-import {makeActor} from './animals.js?v=tales12b'
-import {press} from './printshop.js?v=tales12b'
-import {prop} from './props.js?v=tales12b'
-import {T,group,pi,sin,cos,mix,ease,rise,has} from './paper.js?v=tales12b'
+import {stage} from './stage.js?v=tales13'
+import {ensemble} from './ensembles.js?v=tales13'
+import {playPart} from './cues.js?v=tales13'
+import {books} from './books.js?v=tales13'
+import {makeActor} from './animals.js?v=tales13'
+import {press} from './printshop.js?v=tales13'
+import {prop} from './props.js?v=tales13'
+import {T,group,pi,sin,cos,mix,ease,rise,has} from './paper.js?v=tales13'
 const clamp=u=>Math.max(0,Math.min(1,u))
 const ground=.078
 const moving='run race chase walk join enter leave pass win escape'
@@ -57,7 +57,7 @@ export function makeFilm(H,tl,id,sheets,play){
     if(has(a,'tower climb treetop lift restless')||k==='mattresses'||k==='ladder')width=10.627
     if(has(a,'pull uproot'))width=9.17
     if(has(a,moving))width=Math.max(width,8.996)
-    const upper=has(a,'tower treetop lift climb restless')||has(k,'ladder mattresses')||place==='tower'
+    const upper=play?.high?.(idx+1)||has(a,'tower treetop lift climb restless')||has(k,'ladder mattresses')||place==='tower'
     const outdoors=mirror||has(place,'house castle mill barn farm gate tower temple hut factory village nightHouse straw timber brick candy thorns hanok')
     if(outdoors)width=Math.max(width,9.61)
     if(place==='tower')width=11.58

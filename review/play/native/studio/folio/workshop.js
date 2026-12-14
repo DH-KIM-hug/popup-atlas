@@ -1,5 +1,5 @@
 // Separate dies for the three cloud animals and the paper crank.
-import {block,red,wood,group,disk,patch,soft,trim,ivory,gold,inks,sky,pi,sin,cos,sides} from './paper.js?v=tales12b'
+import {block,red,wood,group,disk,patch,soft,trim,ivory,gold,inks,sky,pi,sin,cos,sides} from './paper.js?v=tales13'
 function cloud(scene,i){
   const g=group(scene)
   const dot=(x,y,w,h,z=.012)=>disk(g,x,y,z,w,h,'#fff7e5')

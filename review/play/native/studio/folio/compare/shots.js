@@ -131,8 +131,8 @@ export const shots={
  ],
  "princess_pea": [
   "완두콩 공주",
-  7,
-  "잠 못 든 밤"
+  8,
+  "아침 인사"
  ],
  "rabbit": [
   "토끼와 거북이",

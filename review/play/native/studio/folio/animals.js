@@ -1,29 +1,37 @@
-import {serpent} from './serpent.js?v=tales12b'
-import {stripedTiger,solstice} from './persimmon.js?v=tales12b'
-import {carver} from './waltz.js?v=tales12b'
-import {winter} from './winter.js?v=tales12b'
-import {lion,fieldMouse} from './savanna.js?v=tales12b'
-import {puppy,raincloud} from './puppy.js?v=tales12b'
-import {songbird} from './songbird.js?v=tales12b'
-import {ginger} from './gingersnap.js?v=tales12b'
-import {livestock} from './farm.js?v=tales12b'
-import {frog,bull} from './pondlife.js?v=tales12b'
-import {fableFox} from './fablefox.js?v=tales12b'
-import {waterbird} from './waterbirds.js?v=tales12b'
-import {court,turtle} from './tide.js?v=tales12b'
-import {equine} from './equine.js?v=tales12b'
-import {insect} from './insects.js?v=tales12b'
-import {wolf} from './wolf.js?v=tales12b'
-import {playerAnimal,upright} from './roles.js?v=tales12b'
-import {pigment,markings} from './markings.js?v=tales12b'
+import {spectator} from './bandstand.js?v=tales13'
+import {hare,tortoise} from './racers.js?v=tales13'
+import {serpent} from './serpent.js?v=tales13'
+import {stripedTiger,solstice} from './persimmon.js?v=tales13'
+import {carver} from './waltz.js?v=tales13'
+import {winter} from './winter.js?v=tales13'
+import {lion,fieldMouse} from './savanna.js?v=tales13'
+import {puppy,raincloud} from './puppy.js?v=tales13'
+import {songbird} from './songbird.js?v=tales13'
+import {ginger} from './gingersnap.js?v=tales13'
+import {livestock} from './farm.js?v=tales13'
+import {frog,bull} from './pondlife.js?v=tales13'
+import {fableFox} from './fablefox.js?v=tales13'
+import {waterbird} from './waterbirds.js?v=tales13'
+import {court,turtle} from './tide.js?v=tales13'
+import {equine} from './equine.js?v=tales13'
+import {insect} from './insects.js?v=tales13'
+import {wolf} from './wolf.js?v=tales13'
+import {playerAnimal,upright} from './roles.js?v=tales13'
+import {pigment,markings} from './markings.js?v=tales13'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
-import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales12b'
-import {lagoon} from './lagoon.js?v=tales12b'
-import {expression,person} from './people.js?v=tales12b'
+import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales13'
+import {lagoon} from './lagoon.js?v=tales13'
+import {expression,person} from './people.js?v=tales13'
 
 export function makeActor(H,spec){
   const {id,name,kind:k,color,size,hair}=spec
+  if(id==='rabbit'){
+    if(k==='rabbit')return hare(H,spec)
+    if(k==='turtle')return tortoise(H,spec)
+    if(k==='owl'||k==='bird')return songbird(H,spec)
+    return spectator(H,spec)
+  }
   if(id==='patjuk'){
     if(k==='tiger')return stripedTiger(H,spec)
     if(k==='turtle')return turtle(H,spec)
