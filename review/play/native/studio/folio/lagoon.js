@@ -1,6 +1,6 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales12'
-import {folds} from './tide.js?v=tales12'
-import {wardrobe} from './tailoring.js?v=tales12'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales12b'
+import {folds} from './tide.js?v=tales12b'
+import {wardrobe} from './tailoring.js?v=tales12b'
 
 // The upper edge of each scale stays inside the one above, even on
 // the return stroke. The fins have one small, independent trailing fold.

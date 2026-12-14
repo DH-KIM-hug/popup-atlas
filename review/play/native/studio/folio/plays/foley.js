@@ -9,6 +9,7 @@ export function foley(D){
     const family=key.startsWith('tiger')?'animals':'sfx'
     const file='sound/tt/'+family+'/'+key+'.mp3'
     if(!Number.isFinite(length[key]))throw Error('unmeasured sound '+key)
-    D.plan.push({url:new URL('../../../'+file,import.meta.url).href,key:file,t,dur:length[key]/rate,rate,gain,bus:'SFX'})
+    const route=key==='tap'||key==='pop_out'?'../effects/'+key+'.mp3':'../../../'+file
+    D.plan.push({url:new URL(route,import.meta.url).href,key:file,t,dur:length[key]/rate,rate,gain,bus:'SFX'})
   }
 }

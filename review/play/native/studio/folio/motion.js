@@ -1,6 +1,6 @@
 // The silent reel is the same WebGL performance as the narrated book.
 // A clip is measured from the start of its first line to the end of its last.
-import {catalog} from './catalog.js?v=tales12'
+import {catalog} from './catalog.js?v=tales12b'
 export const clips={
   witch_candy:[['솥에서 퐁퐁',4,4,6],['초대장',1,1,3],['가게 문 앞',1,4,5],['불씨를 톡',2,2,4],['달밤 비행',7,1,3],['몰래 따라온 유령',9,4,4],['여섯 변신',10,3,5],['손잡고 폴짝',10,7,9],['까만 사탕',8,4,5],['어? 내 입이!',9,1,3],['들켰다!',9,4,4,4.12,8.86],['달을 돌아 뿅!',9,4,4,8.51]],
   goldilocks:[['후후, 뜨거워!',2,2,4],['숲의 나비',3,2,4],['똑똑똑',4,3,6],['세 그릇',5,3,8],['의자 세 개',6,3,9],['이불 속',9,3,6],['함께 수리해요',10,5,8]],
@@ -73,7 +73,7 @@ async function open(){
   status.textContent='종이 무대를 펼치고 있어요'
   status.hidden=false
   clock=null;$('#spoken').textContent=''
-  const url='play.html?v=tales12&book='+id
+  const url='play.html?v=tales12b&book='+id
   $('#play').href=url
   if(book!==id){
     book=id
