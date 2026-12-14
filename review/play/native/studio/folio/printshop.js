@@ -1,12 +1,12 @@
 import {paperMaterial} from 'papercraft/lib/paperkit-3d.js'
-import {T,group,pi,sin,cos,rise} from './paper.js?v=tales7'
-import {lightCue} from './lighting.js?v=tales7'
-import {candyStage} from './halloween.js?v=tales7'
-import {plates} from './plates.js?v=tales7'
+import {T,group,pi,sin,cos,rise} from './paper.js?v=tales8'
+import {lightCue} from './lighting.js?v=tales8'
+import {candyStage} from './halloween.js?v=tales8'
+import {plates} from './plates.js?v=tales8'
 
 export async function dies(id){
   if(id==='witch_candy')return null
-  const r=await fetch(new URL('dies/'+id+'.bin?v=tales7',import.meta.url))
+  const r=await fetch(new URL('dies/'+id+'.bin?v=tales8',import.meta.url))
   if(!r.ok)throw Error(id+' die '+r.status)
   const bytes=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   const view=new DataView(bytes),sheets={}
@@ -267,5 +267,20 @@ export function press(H,id,sheets){
     })
     return key
   }
-  return {show,root,stock}
+  // A page may keep a cut moving for a moment after the scene behind it
+  // has changed (for instance falling roof tiles). Give the cut its own
+  // print so it works on a direct seek into that moment, too.
+  const remnants=new Map()
+  function cutMaterial(key){
+    if(!remnants.has(key)){
+      const cue=cues.flat().find(a=>a[1]===key)
+      const {map}=print(sheets[key],H.paper.sheet,cue)
+      const mat=stock.material.clone()
+      mat.map=mat.emissiveMap=map
+      mat.needsUpdate=true
+      remnants.set(key,mat)
+    }
+    return remnants.get(key)
+  }
+  return {show,root,stock,cutMaterial}
 }

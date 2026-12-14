@@ -1,6 +1,6 @@
 // Colour separations and costume pieces taken from the character studies
 // in tools/native/cutbook/figures.txt. A costume belongs to a story and role.
-import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,inks,shade,has,sin,cos,pi,petal} from './paper.js?v=tales7'
+import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,fern,inks,shade,has,sin,cos,pi,petal} from './paper.js?v=tales8'
 const swatch={
   'cinderella.step':['#50253b','#553227','#dfc6ac'],
   'cinderella.fairy':['#a98dc9','#f9e4ce','#faf0d4'],
@@ -16,7 +16,7 @@ const swatch={
   'goldilocks.goldi':['#cf2830','#ffbf39','#fff1ce','#fff1d6'],
   'kkultteok.nuna':['#2f835c','#392527','#fff1cf','#28538f'],
   'kkultteok.oppa':['#51b4df','#322329','#ffd74c','#51b4df'],
-  'kkultteok.agi':['#fff2da','#392727','#f4c744','#ecbd53'],
+  'kkultteok.agi':['#fff2da','#392727','#f4c744','#ffcea1'],
   'turnip.grandpa':['#235639','#f6ecda','#dd9a31','#673b2b'],
   'turnip.grandma':['#d96821','#bcb5a9','#fff0ce','#f6dfc4'],
   'turnip.girl':['#cf3034','#583323','#dc392e','#ffedda'],
@@ -33,6 +33,10 @@ const swatch={
   'sunmoon.mom':['#584246','#3f2a23','#bd4656'],
   'kongjwi.kong':['#fbca59','#302329','#fff0ca'],
   'kongjwi.step':['#6e2048','#272132','#cf9251'],
+  'heungbu.nol':['#bc365e','#251c22','#ffdc98','#ffefd0'],
+  'heungbu.hwife':['#5779a4','#292435','#967058'],
+  'heungbu.son':['#79b1b2','#392830','#fff3ce','#745444'],
+  'heungbu.daughter':['#b63344','#352431','#ebad3f'],
   'heungbu.nwife':['#283f7a','#242033','#ad2c59'],
   'heungbu.heung':['#ebd7b1','#362727','#fff0cb','#b88f61'],
   'magic_jar.wife':['#557bad','#2f241f','#ddb186'],
@@ -74,7 +78,7 @@ const swatch={
 }
 export function wardrobe(spec){
   const {id,name,kind:k}=spec,who=id+'.'+name
-  const [color,hair,edge,hose]=swatch[who]||[]
+  const [color,hair,edge,hose]=k==='goblin'?['#88a7c4','#482927','#c78521','#85a1c1']:swatch[who]||[]
   const crown=has(k,'king royal prince lady')&&name!=='gown'&&name!=='old'&&name!=='gothel'&&name!=='step'
   const hat=has(who,'turnip.grandpa beauty_beast.father sun_wind.man ugly_duckling.farmer magic_jar.farmer hansel.father snow_white.hunter sleeping_beauty.grandpa elves_shoemaker.custa elves_shoemaker.custc')
   const kerchief=has(who,'bremen.brown turnip.grandma elves_shoemaker.wife bremen.boss bremen.robber sleeping_beauty.granny')
@@ -101,6 +105,75 @@ export function finishDoll({head:h,body,wrap,limbs},spec,v,locks){
     wrap(a,'hat',felt,[[-.035,.427,.277,.092],[flat?.129:.224,.367,.248,.102],[flat?.207:.245,.239,.191,.089]])
     disk(a,0,-.009,.029,flat?.48:.563,.389,felt).rotation.x=-1.501
     if(!flat)wrap(a,'band',straw?red:shade(felt),[[.016,.428,.284,.098],[.089,.409,.28,.098]])
+  }
+  if(id==='heungbu'){
+    const patchwork=(parent,x,y,z,col,w=.109)=>{
+      const g=group(parent,x,y,z)
+      trim(g,0,0,0,2*w,1.613*w,col,-.135)
+      for(let j=-1;j<=1;j++)for(const d of sides)trim(g,d*w,j*w*.612,.019,.012,.053,wood,1.45)
+    }
+    if(name==='heung'){
+      disk(h,0,.499,-.087,.147,.158,locks)
+      wrap(h,'headband','#efd8a9',[[.157,.457,.31,.159],[.246,.453,.318,.161]])
+      for(const d of sides)trim(h,.51,.207+.059*d,-.093,.239,.072,'#f4ddb5',.413*d)
+      wrap(body,'patched hem',c,[[.456,.314,.201,.118],[.784,.281,.183,.113]])
+      trim(body,0,.66,.223,.604,.056,'#aa805a')
+      patchwork(body,.213,.568,.214,'#a6764f',.077)
+      patchwork(limbs[0].arm.base,-.012,-.134,.083,'#798299',.069)
+      patchwork(limbs[1].leg.base,.018,-.133,.093,'#885b49',.073)
+      for(const {leg,foot} of limbs){
+        wrap(leg.joint,'trouser',v.hose,[[-.178,.103,.092,.04],[-.032,.127,.116,.058],[.089,.096,.101,.041]])
+        for(let i=-1;i<=1;i++)trim(foot,i*.048,.076,.192,.014,.059,wood,.033*i)
+      }
+    }else if(name==='nol'){
+      const crown=group(h,0,.419,.01)
+      h.userData.hat=crown
+      wrap(crown,'gat',ink,[[0,.273,.244,.172],[.417,.197,.167,.131]])
+      disk(crown,0,0,0,.697,.446,ink).rotation.x=-1.609
+      disk(crown,0,.077,.225,.041,.041,gold)
+      for(const d of sides){
+        const whisker=group(h,.078*d,-.157,.278)
+        whisker.scale.x=d
+        patch(whisker,0,0,0,soft([[-.086,.038],[.013,.093],[.148,-.011],[.213,.071],[.187,-.043],[.093,-.048],[-.018,.036],[-.094,.009]],1),ink)
+        trim(h,.375*d,-.021,.149,.018,.665,ink,-.313*d)
+      }
+      wrap(body,'brocade',c,[[.338,.414,.241,.155],[.726,.389,.229,.129],[1.123,.304,.184,.121]])
+      wrap(body,'sash','#682332',[[.653,.405,.247,.129],[.735,.401,.252,.135]])
+      for(const d of sides){
+        trim(body,d*.106,1.031,.212,.271,.074,ivory,-.553*d)
+        for(let i=0;i<2;i++){
+          const m=patch(body,d*(i?.19:.243),i?.884:.486,i?.233:.259,petal(5,0,0,.107,.092,.424),'#eda256')
+          disk(m,0,0,.012,.033,.033,c)
+        }
+      }
+      disk(body,0,.69,.278,.066,.063,gold)
+      trim(body,.173,.521,.26,.054,.342,'#672031',.151)
+    }else if(k==='hanbok'){
+      const pin=group(h,0,.383,-.013)
+      for(const d of sides)disk(pin,d*.106,.042,0,.173,.172,locks)
+      trim(pin,0,.057,.033,.638,.025,wood,-.11)
+      disk(pin,.321,.017,.051,.058,.061,gold)
+      if(name==='hwife')patchwork(limbs[1].arm.base,.016,-.127,.073,'#8ca1be',.068)
+      for(const d of sides)trim(body,d*.108,1.033,.179,.307,.068,ivory,-d*.691)
+      bow(body,.14,.901,.218,name==='nwife'?navy:'#725241',.629)
+    }else if(k==='goblin'){
+      for(let j=0;j<9;j++){
+        const a=pi*(j-4)/8
+        disk(h,.36*sin(a),.124+.341*cos(a),.115,.139,.127,locks)
+      }
+      wrap(h,'horn','#ffe0a1',[[.358,.125,.092,.069,0,.188],[.54,.082,.073,.044,0,.207],[.749,.012,.022,.009,0,.173]])
+      for(const d of sides)disk(h,d*.28,-.095,.206,.084,.094,'#f77d74')
+      wrap(body,'tiger skirt','#ee8c2b',[[.341,.398,.224,.168],[.656,.304,.199,.096]])
+      for(let j=-2;j<3;j++)patch(body,.129*j,.389,.23,[[0,0],[-.063,.219],[.043,.166]],ink)
+      bow(body,0,.611,.26,ivory,.673)
+    }else{
+      disk(h,0,.487,-.034,.146,.158,locks)
+      if(k==='kid'){
+        disk(h,0,.404,.131,.204,.214,c)
+        disk(h,0,.603,.087,.123,.136,c)
+        patch(h,0,.721,.063,[[0,0],[.043,.131],[.197,.107],[.154,.041]],fern)
+      }
+    }
   }
   if(id==='hansel'){
     if(name==='father'||name==='hans'){
@@ -416,24 +489,78 @@ export function finishDoll({head:h,body,wrap,limbs},spec,v,locks){
     trim(body,0,.819,.182,.578,.129,'#db7620')
   }
   if(id==='kkultteok'){
-    const kid=who==='kkultteok.nuna'
-    const stamps=(o,a,r,l)=>{
-      for(let j=0;j<4;j++){
-        if(kid)r([ivory,gold,navy,c][j],-.24,j*.125,.48,.128)
-        for(let i=-1;i<2;i++){
-          const x=i*.15,y=j*.124+.056
-          if(name==='oppa'){
-            o(gold,x,y,.047,.031);r(ink,x-.012,y-.025,.019,.049);o(ivory,x+.021,y+.032,.019,.021)
-          }else{
-            o(kid?shade(c):navy,x,y,.033,.03)
-            for(const s of sides)o(kid?ivory:gold,x+s*.025,y+.031,.015,.018)
-          }
+    const oldest=name==='nuna',young=name==='agi',sole=young?'#ffcea1':oldest?ivory:'#1756a5'
+    const stripes=['#9abdeb','#fee150','#4e335e','#729dda','#2f825b']
+    function print(o,r,x,y,j,i){
+      if(name==='oppa'){
+        if((i+j)%3===1){
+          o('#cd3227',x,y,.046,.042)
+          r(ivory,x-.023,y-.005,.046,.011)
+          o('#79c942',x+.012,y+.04,.018,.011)
+        }else{
+          o(ivory,x+.009,y+.028,.021,.025,-.43)
+          o(ivory,x-.017,y+.029,.016,.028,.69)
+          o('#ffd616',x,y,.06,.032)
+          for(const k of sides)r(ink,x+k*.012,y-.028,.011,.056)
+          o(ink,x-.034,y+.003,.006)
         }
+      }else if(oldest){
+        if(j%4===2){
+          o(ivory,x,y-.009,.034,.027)
+          for(const d of sides)o(ivory,x+d*.017,y+.022,.011,.033,d*.141)
+        }else if(j%4===1){
+          o('#ee6029',x,y-.009,.022,.041,.392)
+          o('#488934',x-.014,y+.025,.028,.016)
+        }else{
+          for(const d of sides)o('#323363',x+d*.018,y-.013,.018,.018)
+          o('#2a6153',x+.009,y+.018,.016,.013)
+        }
+      }else{
+        for(const d of sides)o('#635275',x+d*.019,y,.01,.039,-d*.425)
+        o('#cd9117',x,y,.012)
+        o(gold,x+.058,y+.035,.01)
       }
     }
-    patch(body,0,.596,.169,soft([[-.224,0],[.224,0],[.218,.443],[0,.539],[-.224,.443]],1),c,stamps,0,324)
-    for(const l of limbs)wrap(l.leg.base,'pajamas',kid?navy:v.hose,[[-.284,.097,.098,.045],[.016,.106,.105,.046]])
-    if(kid)for(const s of sides)disk(h,s*.351,-.083,-.115,.185,.338,locks).rotation.z=.353*s
+    const stamps=(o,a,r)=>{
+      for(let j=0;j<5;j++){
+        if(oldest)r(stripes[j],-.29,j*.121,.59,.126)
+        for(let i=0;i<3;i++)print(o,r,(i-1)*.163,.067+j*.121,j,i)
+      }
+    }
+    patch(body,0,.532,.199,soft([[-.28,0],[.278,0],[.242,.53],[0,.609],[-.259,.53]],1),c,stamps,0,397)
+    patch(body,0,.544,-.183,soft([[-.259,0],[.267,0],[.233,.518],[0,.558],[-.244,.518]],1),c,stamps,pi,305)
+    for(const d of sides){
+      if(young){
+        disk(body,.115*d,1.068,.227,.131,.119,'#fbca31').rotation.z=d*.39
+        disk(h,.382*d,-.047,-.076,.136,.265,locks).rotation.z=d*.211
+      }
+      if(oldest){
+        patch(h,.283*d,.046,-.083,soft([[-.163,-.153],[.127,-.473],[.206,-.483],[.173,-.386],[.233,-.452],[.274,-.359],[.138,.019],[.088,.207],[-.163,.166]],1),locks).scale.x=d
+      }
+    }
+    h.scale.setScalar(young?1.204:1.107)
+    for(const l of limbs){
+      const h=group(l.foot)
+      l.rubber=h
+      wrap(h,'rubber boot','#ffc32e',[[.001,.111,.166,.052,0,.035],[.093,.114,.16,.066,0,.041],[.163,.093,.104,.059],[.298,.112,.106,.057]])
+      wrap(h,'boot trim','#f08813',[[.279,.115,.113,.047],[.311,.117,.114,.039]])
+      wrap(h,'tread','#ca771d',[[0,.121,.166,.062,0,.043],[.036,.123,.176,.052,0,.051]])
+      if(young){
+        for(let j=-1;j<2;j++)disk(l.foot,j*.049,.057,.204,.026,.032,sole)
+        wrap(l.leg.base,'shorts','#ffe193',[[-.186,.112,.114,.071],[.017,.124,.119,.056]])
+      }
+      for(const [j,part] of [l.leg.base,l.leg.joint,l.arm.base,l.arm.joint].entries()){
+        if(young&&j<2)continue
+        const w=j<2?.099:.077
+        const base=oldest?stripes[j]:c
+        if(j<2)wrap(part,'trousers',base,[[-.284,.082,.088,.046],[-.029,.101,.106,.044],[.014,.109,.111,.052]])
+        patch(part,0,-.146,j<2?.115:.078,soft([[-w,-.119],[w,-.116],[w,.156],[-w,.158]],1),base,(o,m,r)=>{
+          if(oldest)r(stripes[3-j],-w,-.141,w*2,.118)
+          print(o,r,0,.038,j,l.i)
+          print(o,r,0,-.064,j+1,l.i)
+        },0,339)
+      }
+    }
   }
   if(who==='unicorn.kid'){
     patch(h,0,.47,.341,petal(5,0,0,.099,.095,.41),gold)

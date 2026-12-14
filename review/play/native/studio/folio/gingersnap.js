@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales7'
-import {folds} from './tide.js?v=tales7'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales8'
+import {folds} from './tide.js?v=tales8'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales7'
+import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales8'
 
 const biscuit='#d77a2c',crust='#a7461b',berry='#b72524',raisin='#623222',sugar='#fffae8',candy=['#d52c32','#5b9a3e','#e02825']
 function zig(parent,x,y,z,w,angle=0){

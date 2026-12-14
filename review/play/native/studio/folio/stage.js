@@ -1,9 +1,9 @@
 // A play is evaluated from the audio clock, including during a reverse seek.
 // A director blocks the actors first. Only then can the props follow the actual
 // pins in the hands or the mouth. All positions below are in the book's units.
-import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=tales7'
-import {makeActor} from './animals.js?v=tales7'
-import {prop} from './props.js?v=tales7'
+import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=tales8'
+import {makeActor} from './animals.js?v=tales8'
+import {prop} from './props.js?v=tales8'
 export const floor=.078
 export const clamp=u=>Math.max(0,Math.min(1,u))
 export const pulse=(t,a,b,r=.32)=>ease(t,a-r,a)*(1-ease(t,b,b+r))
@@ -169,7 +169,7 @@ export function stage(H,b,actors,props){
 // A nearer cut from a printed set. The vertices lie on the same rays as
 // the original contour, so a wall can hide an actor without a second rim.
 // Coordinates below are fractions of the printed sheet, measured from the top.
-export function foreground(s,name,outline,z){
+export function foreground(s,name,outline,z,original=null){
   const g=s.use('near '+name+' on '+s.plate,g=>{
     const a=outline.map(([x,y])=>new T.Vector2(x,y))
     const indices=T.ShapeUtils.triangulateShape(a,[]).flat()
@@ -188,7 +188,7 @@ export function foreground(s,name,outline,z){
     const geometry=new T.BufferGeometry()
     for(const [label,buf,d] of [['position',xyz,3],['uv',uv,2],['color',colors,3]])geometry.setAttribute(label,new T.Float32BufferAttribute(buf,d))
     geometry.setIndex(indices);geometry.computeVertexNormals()
-    const m=new T.Mesh(geometry,s.world.stock.material)
+    const m=new T.Mesh(geometry,original?s.world.cutMaterial(original):s.world.stock.material)
     m.receiveShadow=true;g.add(m)
   })
   return g

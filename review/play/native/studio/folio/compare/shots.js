@@ -26,8 +26,8 @@ export const shots={
  ],
  "kkultteok": [
   "구름 공장",
-  5,
-  "모양 틀"
+  8,
+  "아기 먹구름"
  ],
  "unicorn": [
   "유니콘을 찾아서",

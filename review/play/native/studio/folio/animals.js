@@ -1,22 +1,31 @@
-import {songbird} from './songbird.js?v=tales7'
-import {ginger} from './gingersnap.js?v=tales7'
-import {livestock} from './farm.js?v=tales7'
-import {frog,bull} from './pondlife.js?v=tales7'
-import {fableFox} from './fablefox.js?v=tales7'
-import {waterbird} from './waterbirds.js?v=tales7'
-import {court,turtle} from './tide.js?v=tales7'
-import {equine} from './equine.js?v=tales7'
-import {insect} from './insects.js?v=tales7'
-import {wolf} from './wolf.js?v=tales7'
-import {playerAnimal,upright} from './roles.js?v=tales7'
-import {pigment,markings} from './markings.js?v=tales7'
+import {puppy,raincloud} from './puppy.js?v=tales8'
+import {songbird} from './songbird.js?v=tales8'
+import {ginger} from './gingersnap.js?v=tales8'
+import {livestock} from './farm.js?v=tales8'
+import {frog,bull} from './pondlife.js?v=tales8'
+import {fableFox} from './fablefox.js?v=tales8'
+import {waterbird} from './waterbirds.js?v=tales8'
+import {court,turtle} from './tide.js?v=tales8'
+import {equine} from './equine.js?v=tales8'
+import {insect} from './insects.js?v=tales8'
+import {wolf} from './wolf.js?v=tales8'
+import {playerAnimal,upright} from './roles.js?v=tales8'
+import {pigment,markings} from './markings.js?v=tales8'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
-import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales7'
-import {expression,person} from './people.js?v=tales7'
+import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales8'
+import {expression,person} from './people.js?v=tales8'
 
 export function makeActor(H,spec){
   const {id,name,kind:k,color,size,hair}=spec
+  if(id==='kkultteok'){
+    if(k==='dog')return puppy(H,spec)
+    if(k==='cloud')return raincloud(H,spec)
+  }
+  if(id==='heungbu'){
+    if(has(k,'swallow chick'))return songbird(H,spec)
+    return person(H,spec)
+  }
   if(id==='hansel'){
     if(k==='bird'||k==='owl')return songbird(H,spec)
     if(k==='duck')return waterbird(H,spec)
