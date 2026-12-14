@@ -1,7 +1,7 @@
-import {routeVoices} from './voices.js?v=fold2'
-import {boot} from './paper.js?v=fold2'
-import {createDirector} from '../../lib/director.js'
-import {makeFilm} from './film.js?v=fold2'
+import {readings,routeVoices} from './voices.js?v=fold3'
+import {boot} from './paper.js?v=fold3'
+import {createDirector} from '../../lib/director.js?v=fold3'
+import {makeFilm} from './film.js?v=fold3'
 const el=id=>document.getElementById(id)
 function report(error){
   el('load').textContent='이야기를 불러오지 못했어요. 다시 열어 주세요.'
@@ -11,9 +11,10 @@ function report(error){
 addEventListener('unhandledrejection',event=>report(event.reason))
 addEventListener('error',event=>report(event.message))
 const id=new URLSearchParams(location.search).get('book')
-if(!Object.hasOwn((await import('./books.js?v=fold2')).books,id))throw Error('동화를 찾을 수 없어요')
+if(!Object.hasOwn((await import('./books.js?v=fold3')).books,id))throw Error('동화를 찾을 수 없어요')
 const base=new URL('../../tales/'+id+'/script.json',import.meta.url)
 const source=await (await fetch(new URL('script.json',base))).json()
+const packed=await readings(source)
 const cues=[]
 const staging={opening:1.4,tail:3,leads:{},pads:{}}
 for(const scene of source.scenes){
@@ -27,7 +28,7 @@ for(const scene of source.scenes){
   }
 }
 el('title').textContent=source.title;document.title=source.title+' · 종이 극장'
-const director=createDirector({base,staging,speakers:{}})
+const director=createDirector({base,staging,script:source})
 const H=boot()
 document.querySelector('canvas').replaceWith(H.renderer.domElement)
 H.renderer.domElement.setAttribute('aria-label',source.title+' 종이 그림동화')
@@ -37,7 +38,7 @@ for(const {id,v,delta} of cues){
   if(!D.timeline.byId[id])continue
   D.plan.push({url:new URL(v.clip,base).href,key:v.clip,t:D.timeline.byId[id].t0+delta,dur:v.dur,gain:.8,bus:'SFX'})
 }
-if(!D.capture)await routeVoices(id,D.plan)
+if(packed&&!D.capture)await routeVoices(id,D.plan)
 const film=makeFilm(H,D.timeline,id)
 if(D.capture)window.folio={H,film,D}
 let time=0,paused=false,seeking=false,poster=true,coverAt=0

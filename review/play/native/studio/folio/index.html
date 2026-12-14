@@ -25,13 +25,13 @@
  <div id="shelf"></div>
 </main>
 <script type="module">
-import {catalog} from './catalog.js?v=fold2'
+import {catalog} from './catalog.js?v=fold3'
 const shelf=document.querySelector('#shelf'),q=document.querySelector('#q')
 const cards=catalog.map(([id,title,ink,n])=>{
  const link=document.createElement('a'),photo=document.createElement('img'),name=document.createElement('strong'),detail=document.createElement('span')
- link.href='play.html?v=fold2&book='+id
+ link.href='play.html?v=fold3&book='+id
  link.style.setProperty('--ink',ink)
- photo.src='covers/'+id+'.jpg?v=fold2'
+ photo.src='covers/'+id+'.jpg?v=fold3'
  photo.alt=''
  photo.loading='lazy'
  name.textContent=title

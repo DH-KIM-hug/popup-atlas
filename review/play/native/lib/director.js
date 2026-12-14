@@ -61,14 +61,14 @@ function mouthOf(env = '') {
   return out;
 }
 
-export async function createDirector({ base, staging = {}, speakers = {} }) {
+export async function createDirector({ base, staging = {}, speakers = {}, script: suppliedScript }) {
   const CAPTURE = Q.has('capture'), MUTE = CAPTURE || Q.has('mute');
   // &embed: opened from the player's shelf in an iframe; the shelf tap resumed the player's AudioContext (iOS needs a
   // gesture), which this page then plays on, so the film starts with no second tap.
   const EMBED = Q.has('embed') && window.parent !== window;
   const url = (p) => new URL(p, base).href;
   const lib = new URL('../../', base);                   // the native folder (sound/, lib/)
-  const script = await (await fetch(url('script.json'))).json();
+  const script = suppliedScript ?? await (await fetch(url('script.json'))).json();
   const manifest = await (await fetch(new URL('sound/manifest.json', lib))).json();
   // 톡톡's own music and effects (tools/native/tt_sound.py writes tales/<tale>/sound.json and lists the tale in
   // sound/tt/tales.json): they replace the tale's D.sound / D.loop calls. ?ownsound plays the tale's own instead.
