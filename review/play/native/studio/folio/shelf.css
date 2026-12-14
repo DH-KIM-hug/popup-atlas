@@ -18,3 +18,5 @@ span{font-size:14px;margin-right:6px;color:#ffefce}
 a:focus-visible,input:focus-visible{outline:3px solid #255f8c;outline-offset:4px}
 @media(hover:hover){a:hover{transform:translateY(-5px)}}
 @media(max-width:610px){#shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:21px 14px}label,span{display:none}a{grid-template-columns:auto;padding:5px 4px 4px 9px;border-radius:3px 9px 9px 3px}strong{font-size:15px;padding:10px 1px}input{width:79%}header{gap:9px}form{margin-bottom:22px}}
+header .compare{margin-left:auto;background:#35635c;box-shadow:none;display:block;padding:.52em 1em;border-radius:2em;white-space:nowrap;font-size:clamp(13px,1.3vw,17px)}
+@media(max-width:460px){header svg{width:42px}header p{font-size:11px}header h1{font-size:25px}header .compare{padding:.42em .8em}}

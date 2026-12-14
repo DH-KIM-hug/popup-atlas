@@ -1,10 +1,10 @@
-import {ensemble} from './ensembles.js?v=fold2'
-import {playPart} from './cues.js?v=fold2'
-import {books} from './books.js?v=fold2'
-import {makeActor} from './animals.js?v=fold2'
-import {scenery} from './scenery.js?v=fold2'
-import {prop} from './props.js?v=fold2'
-import {T,group,pi,sin,cos,mix,ease,rise,has} from './paper.js?v=fold2'
+import {ensemble} from './ensembles.js?v=leaf1'
+import {playPart} from './cues.js?v=leaf1'
+import {books} from './books.js?v=leaf1'
+import {makeActor} from './animals.js?v=leaf1'
+import {press} from './printshop.js?v=leaf1'
+import {prop} from './props.js?v=leaf1'
+import {T,group,pi,sin,cos,mix,ease,rise,has} from './paper.js?v=leaf1'
 const clamp=u=>Math.max(0,Math.min(1,u))
 const ground=.078
 const moving='run race chase walk join enter leave pass win escape'
@@ -12,8 +12,8 @@ const high='stars notes rainbow cloud bolt moon kite sun'
 const tables='meal bowls plate plates dough sandwich bread cookie porridge'
 const handled='rose letter scroll map shoe nut apple herb pearl lantern seed broom hoe ball fiddle scarf cakes pouch gift basket bag'
 const aliases={gown:'cind',girl:'mer',white:'hero',wife:'snake'}
-export function makeFilm(H,tl,id){
-  const b=books[id],world=scenery(H,b),actors={},props={}
+export function makeFilm(H,tl,id,sheets){
+  const b=books[id],world=press(H,id,sheets),actors={},props={}
   if(b.pages.length!==tl.scenes.length)throw Error(id+' page count')
   const {camera}=H
   const extras=ensemble(H,id)
@@ -37,17 +37,17 @@ export function makeFilm(H,tl,id){
     const lineIndex=sc.lines.findIndex(l=>t>=l.t0-.27&&t<l.t1+.17)
     const spoken=sc.lines[lineIndex],words=poster?'':spoken?.text||''
     const cue=(pattern,fallback)=>{const j=sc.lines.findIndex(l=>pattern.test(l.text));return j<0?fallback:j+1}
-    
+
     if(current!==stageId){
       for(const x of Object.values(actors))x.root.visible=false
       for(const x of Object.values(props))x.g.visible=false
-      world.open(p,idx,lens.lights)
+
       for(const ch of p.players)actors[ch]??=makeActor(H,b.cast[ch])
       props[k]??=prop(H,k);current=stageId
     }
     const turn=poster?1:rise(age)
     const collapse=a==='huff'?step(5,.71):0
-    world.update(t,a==='build'?fit(1,3):turn,collapse)
+
     const {g,pieces}=props[k]
     const cast=[...p.players],n=cast.length
     let width=Math.max(7.08,3.13+n*1.22)
@@ -61,21 +61,21 @@ export function makeFilm(H,tl,id){
     if(place==='tower')width=11.58
     const airborne=id==='witch_candy'&&idx===6||id==='unicorn'&&idx===10||id==='night_before'&&k==='sleigh'||id==='sunmoon'&&idx===9
     if(id==='sun_wind'||airborne)width=Math.max(9.576,width)
-    if(camera.aspect<.92&&!outdoors&&!upper&&!has(a,moving)&&n<4&&!has(a,'pull uproot'))width*=.819
-    const middle=upper?2.156:outdoors?1.67:id==='sun_wind'||airborne?1.562:1.207
-    const pitch=upper?.142:outdoors?.176:.239
-    const angle=has(a,'pull uproot tower')?.032:.096*(idx%2===0?1:-1)
+    const aspect=Math.min(2,Math.max(1.25,H.frame.aspect))
+    camera.aspect=aspect
+    width=Math.max(width,upper?11.12:outdoors?10.22:9.25)
+    const middle=upper?2.09:airborne?1.82:width*.142
+    const pitch=upper?.174:.276
     camera.fov=28;camera.near=.124;camera.far=110
-    const dist=width/(2*Math.tan(14*pi/180)*Math.min(1.71,camera.aspect))
-    camera.position.set(dist*sin(angle)*cos(pitch),middle+dist*sin(pitch),dist*cos(angle)*cos(pitch))
+    const dist=width/(2*Math.tan(14*pi/180)*Math.min(1.778,aspect))
+    camera.position.set(0,middle+dist*sin(pitch),dist*cos(pitch))
     camera.lookAt(0,middle,0);camera.updateProjectionMatrix()
-    camera.projectionMatrix.elements[9]-=poster?0:Math.min(.137,.088*camera.aspect)
-    camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
     lens.target.set(0,middle,0);lens.setFocus(0,middle,0);lens.fitShadow(lens.lights,lens.target)
-    lens.post.o.focusBand=.596
+    Object.assign(lens.post.o,{focusBand:.656,hazeAmount:.034,exposure:.96,maxBlur:6,saturation:1.02})
+    const plate=world.show({idx,t,at,age,poster,camera,lights:lens.lights})
     const pull=a==='pull'||a==='uproot',pop=a==='uproot'?step(4,.539):0
     const effort=pull&&!poster?Math.max(0,...sc.lines.map((l,j)=>/영차|당기|당겼|잡아|잡았/.test(l.text)?during(j+1)*(.73+.23*sin(6*t)):0)):0
-    const pullingX=-2.864+.054*effort-.484*pop
+    const pullingX=-2.864+.054*effort-.186*pop
     const end=step(sc.lines.length,.914)
     const result=step(Math.ceil(sc.lines.length*.62))
     const change=step(({frog_prince:7,nutcracker:1,beauty_beast:1,cinderella:3,ugly_duckling:3})[id]||cue(/변했|왕자가|백조였|빛이 번|사라졌/,Math.ceil(sc.lines.length*.66)),.84,-.37)
@@ -88,7 +88,7 @@ export function makeFilm(H,tl,id){
     if(has(k,'door clock oven fence flag ribbon gate window cage pillow beds glass chairs stool throne fireplace chimney'))g.position.set(0,ground,-1.435)
     if(has(k,'ladder mattresses'))g.position.set(-.35,ground,-.831)
     if(k==='mattresses'&&a==='grow')pieces.forEach((m,i)=>m.visible=i<1+19*fit(2,6))
-    if(pull){g.position.set(pullingX,ground+.094*Math.max(0,idx-2)+pop*.451+sin(pi*pop)*.683,0);g.rotation.z=-.119*effort+.614*pop}
+    if(pull){g.position.set(pullingX,ground+.019*Math.max(0,idx-2)+pop*.712+sin(pi*pop)*.683,0);g.rotation.z=-.119*effort+.614*pop}
     else if(a==='grow'&&k!=='mattresses'){g.scale.setScalar(.161+.932*fit(1,sc.lines.length))}
     if(a==='plant')mobile=0
     if(a==='climb'||a==='treetop'||a==='lift'){g.position.set(1.25,ground,-.478);g.scale.y=.089+.911*step(2,1.84);g.position.y+=3.44*(1-g.scale.y)}
@@ -225,7 +225,7 @@ export function makeFilm(H,tl,id){
       }
       if(a==='climb'){
         const v=step(idx===3?5:idx===6?3:5,3.713)
-        o.x=i?1.594:.757;o.y=i?2.967:ground+v*2.526;o.z=i?-1.743:0
+        o.x=i?1.594:.757;o.y=i?2.373:ground+v*2.526;o.z=i?-1.713:0
         if(i){o.hideFeet=true;o.yaw=-.315}
         else{o.reach=.91;o.nod=-.41;o.yaw=.9;o.pull=.976}
       }
@@ -234,18 +234,18 @@ export function makeFilm(H,tl,id){
         else{o.x=-1.29;o.nod=-.436}
       }
       if(pull){
-        const homes=[-1.979,-1.229,-.614,.08,.864,1.579],run=idx>=3&&idx<8&&i===n-1
+        const homes=[-1.979,-1.229,-.614,.176,.991,1.583],run=idx>=3&&idx<8&&i===n-1
         const along=run?step(idx===7?4:2,2.036,-.121):1
         const stop=homes[i]+.115*effort+.898*pop
         move(run?3.729:stop,stop,along)
-        o.yaw=-1.47;o.look=-1;o.pull=along*(idx===2?step(3):1);o.lean=.276-.164*effort
+        o.yaw=-1.35;o.look=-1;o.pull=along*(idx===2?step(3):1);o.lean=.276-.164*effort
         o.roll=-pop*(obj.rig?.823:.531);o.down=.131*pop;o.z=.041*i
         if(idx===2){const fall=during(6);o.down+=.173*fall;o.roll-=.518*fall}
       }
       if(a==='restless'){o.x=.827;o.y=2.989;o.z=-.548;o.nod+=.173*sin(t*3);o.roll=1.426+.055*sin(t*1.62);o.hideFeet=true}
       if(k==='mattresses'&&a==='grow')o.x=-2.663
       if(k==='ladder'&&i===0)o.x=-2.491
-      if(place==='tower'&&a==='show'&&i===1){o.x=1.523;o.y=2.945;o.z=-1.794;o.hideFeet=true}
+      if(place==='tower'&&a==='show'&&i===1){o.x=1.523;o.y=2.373;o.z=-1.794;o.hideFeet=true}
       if(a==='ride'&&k==='stars'){o.x=-1.849+3.729*u-(i?0:.344);o.y=(i?.374:1.085)+.124*sin(t*2);o.z=i?0:-.204;o.yaw=.972;o.hideFeet=!i}
       if(k==='pot'&&a==='chimney'&&i>0){o.x=1.231*(i-2)+.839;o.z=-.678}
       if(a==='huff'&&!i)o.x=-2.479
@@ -269,7 +269,7 @@ export function makeFilm(H,tl,id){
         const hide=step(i?2:4,1.342);move(x,i?-4.771:-3.04,hide)
         visible=hide<.959;o.z=-.336
       }
-      
+
       if(a==='chimney'&&name==='wolf')o.hideFeet=false
       if(a==='rescue'&&i===1){o.sleep=1-fit(2,sc.lines.length);o.roll=.963*o.sleep}
       if(a==='change'&&has(id,'frog_prince beauty_beast cinderella ugly_duckling nutcracker')){
@@ -287,6 +287,10 @@ export function makeFilm(H,tl,id){
       if(a==='roll')o.roll=result*1.283
       if(mobile===i){o.look=1;o.hold=true;o.reach=.807}
       if(!poster)playPart({id,page:idx+1,i,n,name,o,step,during,fit,move,t,at,until,scene:sc,g,actor:obj})
+      if(id==='rapunzel'&&place==='tower'&&i===1&&a!=='peek'){
+        o.x=1.586;o.y=2.361;o.z=-1.813;o.hideFeet=true
+      }
+      if(id==='unicorn'&&idx===11&&name==='kid'){o.x=-2.153;o.y=.018;o.z=-.521;o.sleep=1;o.roll=.114;o.yaw=.064;o.hideFeet=true}
       if(poster){o.open=false;o.sleep=0;o.roll=.021*sin(t*1.46+phase);o.yaw=Math.sign(-o.x)*.532}
       obj.pose(poster?idle:t,o);obj.root.visible=visible&&!o.absent
       bodies.push(o)
@@ -336,14 +340,17 @@ export function makeFilm(H,tl,id){
     }
     if(id==='three_pigs'&&a==='chimney')g.position.x=-.661
     if(id==='sun_wind'&&k==='coat')g.visible=false
-    if(id==='kkultteok'&&k==='button')g.position.set(.393,.842-.159*during(5),.33)
+    if(id==='kkultteok'&&idx===11)g.visible=false
     if(id==='witch_candy'&&a==='change'){
       const witch=bodies[0]
       g.position.set(witch.x,witch.y+(k==='bat'?.37:.446),k==='bat'?-.292:.259)
       g.visible=idx===8||t<at(sc.lines.length)
     }
+    if(id==='frog_prince'&&has(k,'spring door'))g.visible=false
+    if(id==='kkultteok'&&has(k,'kite chimney door belt cloud tank rainbow button'))g.visible=false
+    if(id==='unicorn'&&idx===11){g.visible=false;actors.e.root.visible=false}
     if(poster&&k==='net')g.visible=false
-    extras({idx,actors,step,fit,during,t,at,sc,props,bodies,poster})
+    extras({idx,actors,step,fit,during,t,at,sc,props,bodies,poster,plate,turn,collapse})
     return bodies
   }
   return {render,actors,props}

@@ -1,6 +1,6 @@
 // Blocking that depends on a particular line in the recorded Korean text.
 // Dates and seconds never travel from one book to another.
-import {mix,sin,cos,pi,has} from './paper.js?v=fold2'
+import {mix,sin,cos,pi,has} from './paper.js?v=leaf1'
 export function playPart(c){
   const {id,page,i,n,name,o,step,during,fit,move,t,at,until,scene,g,actor}=c
   const first=i===0,last=i===n-1
@@ -74,6 +74,7 @@ export function playPart(c){
       if(page===5&&name==='mom'){o.puff=.648*fit(1,scene.lines.length);o.surprise=o.puff}
       break
     case 'frog_prince':
+      if(page===4&&name==='frog'){const up=step(1,.912);o.x=.86;o.y=.107-.483*(1-up);o.z=.248;o.nod=-.2}
       if(page===5){
         if(first){move(-1.165,-4.882,fit(4,5));o.yaw=mix(.832,-1.186,step(4,.587));o.look=t<at(4)?1:-1;o.reach=during(3)+.786*during(4)}
         else{const v=step(1,1.863);o.x=1.362-.976*v;o.y=.076-.874*arc(v);o.z=-.814*(1-v);o.nod=-.202*step(3)}
@@ -111,7 +112,21 @@ export function playPart(c){
       if(page===8&&last){o.absent=t<at(4);o.y+=hop(4,.724)}
       break
     case 'kkultteok':
-      if(page===6&&name==='oppa'){move(2.631,.871,step(4,1.689));o.reach=.972*during(5);o.lean+=.235*during(5)}
+      if(page===5){
+        o.x=({nuna:-3.65,oppa:-2.52,dog:2.85,agi:3.84})[name]
+        if(name==='oppa'){
+          const press=[2,3,4].reduce((a,j)=>a+step(j,.31,-.19)-step(j,.48,.34),0)
+          o.reach=.62+.32*press;o.lean=.067+.213*press;o.down=.129*press
+        }
+        if(name==='dog')move(2.85,1.96,step(7,.96))
+        o.nod-=.19;o.yaw=o.x<0?.81:-.81;o.look=Math.sign(-o.x)
+      }
+      if([2,7].includes(page)){o.x=[-3.3,-2.13,-.982,.014][i];o.yaw=.64;o.look=1}
+      if(page===6&&name==='agi'){move(-1.62,-2.46,step(4,1.689));o.look=-1;o.reach=.944*during(5);o.lean+=.235*during(5);o.yaw=-.94}
+      if(page===3&&name==='dog')move(.38,1.79,step(4,1.53))
+      if(page===12){
+        o.roll=[.072,-.038,.112][i];o.yaw=.012;o.sleep=1;o.hideFeet=true;o.x=(i-1)*1.76;o.y=name==='agi'?.038:name==='oppa'?-.18:-.23;o.z=-1.15;o.nod=.156
+      }
       if(page===8&&name==='dark'){o.cry=step(5)*(1-step(9));o.sad=1-step(10);o.y=.125+.186*step(10)}
       if(page===10&&name!=='dark')o.y+=hop(7)+hop(8)
       break
@@ -150,8 +165,8 @@ export function playPart(c){
       if(name==='chick')o.y+=.506
       break
     case 'night_before':
-      if(page===8&&first){o.absent=t<at(2);o.y+=3.723*(1-step(3,.827,-.461));o.x=-.649;o.z=.155}
-      if(page===11&&first){o.y+=4.146*fit(scene.lines.length-1,scene.lines.length);o.x=-.483}
+      if(page===8&&first){o.absent=t<at(2);o.y+=3.125*(1-step(3,.827,-.461));o.x=-.649;o.z=.155}
+      if(page===11&&first){o.y+=3.316*fit(scene.lines.length-1,scene.lines.length);o.x=-.483}
       break
     case 'nutcracker':
       if(page===7&&name==='king')move(1.457,5.142,fit(4,scene.lines.length))
@@ -178,6 +193,7 @@ export function playPart(c){
       }
       break
     case 'rapunzel':
+      if(page===6&&first){o.x=1.6;o.y=2.373;o.z=-1.531;o.hideFeet=true}
       if(name==='rap')o.short=page>8||page===8&&t>=at(6)+.282
       if(page===8&&last){o.reach=during(6);o.angry=step(4)}
       if(page===10){o.x*=1-.67*step(7,2.662);o.reach=step(7)}

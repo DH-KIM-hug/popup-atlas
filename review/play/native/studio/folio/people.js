@@ -1,21 +1,22 @@
+import {wardrobe,finishDoll} from './tailoring.js?v=leaf1'
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {outfit,bellSkirt} from '../../cast/paper-outfit.js?v=fern2'
-import {group,cut,oval,rect,soft,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim} from './paper.js?v=fold2'
+import {group,cut,oval,rect,soft,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim} from './paper.js?v=leaf1'
 
 export function expression(head,z,w,y,kind){
   const eyes=[],brows=[],tears=[]
   for(const s of sides){
     const x=s*w
-    disk(head,x*1.42,y-.091,z-.012,.071,.044,'#f29373',(o)=>{for(const a of sides)o('#ffce9e',a*.016,0,.006,.019,-.33)})
+    disk(head,x*1.42,y-.091,z+.002,.074,.055,'#f29373',(o)=>{for(const a of sides)o('#ffce9e',a*.016,0,.006,.019,-.33)})
     const cup=has(kind,'frog crab')
     const eye=group(head,cup?s*.289:x,cup?.288:y,cup?.283:z+.015)
-    disk(eye,0,0,0,.038,.051,ink,(o)=>{o(ivory,-.01,.017,.01);o('#a9633e',.007,-.026,.012,.006)})
+    disk(eye,0,0,0,cup?.052:.042,cup?.06:.052,ink,(o)=>{o(ivory,-.01,.017,.01);o('#a9633e',.007,-.026,.012,.006)})
     eyes.push(eye)
     brows.push(disk(head,x,y+.092,z+.012,.061,.011,'#653629'));brows.at(-1).visible=!cup
     tears.push(patch(head,x*1.22,y-.093,z+.027,soft([[0,.056],[-.037,-.017],[0,-.061],[.04,-.016]]),sky))
   }
   const smile=patch(head,0,y-.170,z+.052,soft([[-.073,.023],[0,-.016],[.073,.023],[.047,-.026],[0,-.043],[-.047,-.026]]),ink)
-  const talk=disk(head,0,y-.174,z+.059,.061,.055,'#722137',o=>o(rose,0,-.032,.046,.024))
+  const talk=disk(head,0,y-.165,z+.059,.061,.055,'#722137',o=>o(rose,0,-.032,.046,.024))
   return (t,o)=>{
     const shut=Math.max(o.sleep||0,1-Math.abs((t+o.phase)%3.89-.18)/.126)
     eyes.forEach((e,i)=>{
@@ -31,8 +32,8 @@ export function expression(head,z,w,y,kind){
     talk.scale.y=.51+.65*Math.max(o.level,o.surprise)
   }
 }
-function hairdo(h,k,c,hair){
-  const long=has(k,'apron girl dress mer royal braid lady fairy hanbok witch')
+function hairdo(h,k,c,hair,v){
+  const long=!v.kerchief&&!v.plait&&!has(v.who,'turnip.girl patjuk.halmi')&&has(k,'apron girl dress mer royal braid lady fairy witch')
   if(long){
     for(const s of sides){
       const lock=group(h,s*.317,-.096,-.09)
@@ -49,15 +50,16 @@ function hairdo(h,k,c,hair){
     for(let i=0;i<3;i++)l('#fff3d239',.014,[-.368+.085*i,.21],[-.245+.086*i,.331],[-.135+i*.074,.394])
   },0,235)
   if(k==='braid'){const plait=group(h);plait.name='plait';for(let j=0;j<9;j++)disk(plait,.384+.025*sin(j*2.6),-.16-j*.137,.015,.096,.127,hair).rotation.z=(j%2?1:-1)*.53}
-  if(has(k,'king royal prince lady')){
+  if(v.kerchief||v.hat)return
+  if(v.crown){
     patch(h,0,.388,.116,[[-.167,0],[-.23,.236],[-.083,.114],[0,.283],[.093,.101],[.233,.245],[.159,0]],gold,(o,a,r)=>{r('#b96725',-.17,.024,.34,.018);o(red,0,.098,.036,.047)})
   }else if(has(k,'witch fairy elf dwarf santa girl cap bandit')){
-    const tall=has(k,'witch fairy'),hat=k==='santa'?red:c
+    const tall=has(k,'witch fairy dwarf'),hat=k==='santa'?red:c
     if(k!=='girl'){
       patch(h,0,.312,.128,soft([[-.41,0],[-.233,.319],[tall?.125:-.016,tall?.717:.34],[.354,tall?.555:.235],[.39,0]],1),hat,(o,a,r)=>r(k==='santa'?ivory:gold,-.38,.059,.78,.06))
       disk(h,0,.306,.161,tall?.57:.42,.068,k==='santa'?ivory:shade(hat))
       if(!tall)disk(h,.302,.55,.137,.087,.086,ivory)
-    }else disk(h,.19,.453,0,.224,.203,hair)
+    }else if(v.who!=='turnip.girl')disk(h,.19,.453,0,.224,.203,hair)
   }else if(has(k,'noble scholar hanbok')){
     disk(h,0,.458,-.021,.16,.168,hair)
     if(k==='noble'){trim(h,0,.498,.096,.49,.364,ink);disk(h,0,.329,.161,.625,.048,ink)}
@@ -66,14 +68,15 @@ function hairdo(h,k,c,hair){
     trim(h,0,.553,.1,.704,.535,navy);trim(h,0,.342,.14,.744,.066,gold);disk(h,0,.53,.141,.08,.088,gold)
   }
 }
-export function person(H,{name,kind:k,color,size,hair}){
-  const c=inks[color],skin='#ffc994',locks=inks[hair]||(has(k,'santa elder king dwarf')?inks.ash:has(k,'kid hanbok noble scholar')?ink:shade(wood))
-  const skirt=has(k,'apron lady fairy witch girl dress royal hanbok braid')
+export function person(H,spec){
+  const {id,name,kind:k,color,size,hair}=spec,v=wardrobe(spec)
+  const c=v.c,skin='#ffcea1',locks=v.hair||inks[hair]||(has(k,'santa elder king dwarf')?inks.ash:has(k,'kid hanbok noble scholar')?ink:shade(wood))
+  const skirt=!v.shorts&&has(k,'apron lady fairy witch girl dress royal hanbok braid')
   const rig=paperBody(H.scene,name,size,skirt?{step:.279,swing:.104,footRoll:.33}:{}),{body,neck,root,limbs}=rig
-  const trimColor=has(k,'prince soldier king noble royal')?gold:ivory
-  const wrap=outfit(H,rig,{sleeve:c,cuff:trimColor,skin,hose:skirt?ivory:navy,leather:has(k,'girl royal apron')?red:shade(wood),sole:ink,trim:trimColor,boots:!skirt})
-  const dress=skirt&&bellSkirt(H,rig,{hem:.253,dress:name==='snow'?inks.yellow:c,apron:k==='apron'?ivory:null,trim:trimColor})
-  const jacket=name==='snow'?navy:k==='hanbok'&&color!=='yellow'?ivory:c
+  const trimColor=v.edge||(has(k,'prince soldier king noble royal')?gold:ivory)
+  const wrap=outfit(H,rig,{sleeve:v.who==='turnip.grandma'?ivory:c,cuff:trimColor,skin,hose:v.hose||(skirt?ivory:navy),shortSleeve:v.who==='turnip.girl'||k==='elf'||v.who==='hansel.hans',leather:has(k,'girl royal apron')?red:shade(wood),sole:ink,trim:trimColor,boots:!skirt})
+  const dress=skirt&&bellSkirt(H,rig,{hem:.253,dress:v.who==='kongjwi.kong'?'#f3dfb3':c,apron:k==='apron'?ivory:null,trim:trimColor})
+  const jacket=id==='sunmoon'&&name==='mom'?rose:id==='heungbu'&&name==='nwife'?inks.wine:k==='hanbok'&&color!=='yellow'?ivory:c
   wrap(body,'coat',jacket,[[.569,.235,.157,.079],[.826,.22,.15,.067],[1.089,.264,.149,.071],[1.18,.097,.08,.032]])
   wrap(body,'neck',skin,[[1.106,.089,.071,.032],[1.354,.099,.072,.029]])
   for(const s of sides)trim(body,s*.098,1.084,.154,.183,.096,trimColor,s*.55)
@@ -88,11 +91,12 @@ export function person(H,{name,kind:k,color,size,hair}){
   const head=group(neck,0,.392,0)
   wrap(head,'face',skin,[[-.339,.113,.092,.057],[-.283,.294,.155,.084],[-.109,.394,.182,.094],[.21,.38,.173,.078],[.354,.183,.101,.042]])
   wrap(head,'hair',locks,[[.209,.39,.18,.078],[.368,.323,.173,.069],[.462,.181,.143,.044],[.49,.081,.072,.027]])
-  for(const s of sides)disk(head,s*.388,-.067,.033,.082,.096,skin,o=>o('#f0966b',0,0,.034,.048))
-  hairdo(head,k,c,locks)
-  const face=expression(head,.194,.144,-.047,k)
-  disk(head,0,-.107,.214,.023,.013,'#c9744d')
-  if(has(k,'santa king elder dwarf cobbler')){
+  for(const s of sides)disk(head,s*.381,-.067,.024,.082,.096,skin,o=>o('#f0966b',0,0,.034,.048))
+  hairdo(head,k,c,locks,v)
+  finishDoll({head,body,wrap,limbs},spec,v,locks)
+  const face=expression(head,.212,.158,-.04,k)
+  disk(head,0,-.11,.219,.024,.017,'#c9744d')
+  if(has(k,'santa king elder dwarf cobbler')&&v.who!=='beauty_beast.father'){
     patch(head,0,-.157,.202,soft([[-.351,.065],[-.182,-.055],[0,-.113],[.195,-.05],[.332,.075],[.268,-.159],[.123,-.254],[-.097,-.269],[-.274,-.17]]),locks)
     for(const s of sides)disk(head,s*.081,-.141,.225,.097,.031,locks).rotation.z=-s*.23
   }
@@ -110,14 +114,14 @@ export function person(H,{name,kind:k,color,size,hair}){
     const {x,y,z,yaw,walk,reach,pull,lean,down,look,sleep}=o
     const side=look>0?1:0,weights=[pull,pull]
     weights[side]=Math.max(reach,pull)
-    const hands=sides.map(s=>[s*(pull?.137:.357),pull?.991:.99+.204*o.surprise+.071*sin(3*t),pull?.493:.392])
+    const hands=sides.map(s=>[s*(pull?.137:.357),pull?.991:.99+.204*o.surprise+.071*sin(3*t),pull?.545:.364])
     root.rotation.z=o.roll
     const {turn,sway}=rig.pose({x,y,z,yaw,dist:walk.d/size,distance:walk.total/size,heading:walk.dir,
       hands,weights,lean,down,roll:.021*sin(t*2+o.phase),twist:pull?-.16:0})
     if(dress)dress.fit()
     extra.visible=!o.uncoat
     if(k==='braid')head.getObjectByName('plait').visible=!o.short
-    head.rotation.set(.018*cos(t*2)+.093*o.level+o.nod,-.46*sin(turn)+.188*look,.039*sway+.029*sin(2*t+o.phase)+.21*sleep,'YXZ')
+    head.rotation.set(-.104+.017*cos(t*2)+.072*o.level+o.nod,-.53*sin(turn)+.157*look,.039*sway+.029*sin(2*t+o.phase)+.21*sleep,'YXZ')
     face(t,o)
     for(const l of limbs){
       l.leg.base.visible=!tail&&!o.hideFeet

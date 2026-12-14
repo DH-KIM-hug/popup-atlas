@@ -1,12 +1,13 @@
+import {pigment,markings} from './markings.js?v=leaf1'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
-import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=fold2'
-import {expression,person} from './people.js?v=fold2'
+import {group,oval,rect,soft,petal,disk,sides,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=leaf1'
+import {expression,person} from './people.js?v=leaf1'
 
 export function makeActor(H,spec){
-  const {name,kind:k,color,size,hair}=spec
+  const {id,name,kind:k,color,size,hair}=spec
   if(has(k,'apron elder prince dress bandit cap scholar fairy lady royal elf cobbler king witch noble hanbok girl boy mer santa soldier braid dwarf coat kid'))return person(H,spec)
-  const c=inks[color],accent=inks[hair]||shade(c),pale=k==='wolf'?inks.oat:ivory
+  const c=pigment(spec),accent=inks[hair]||shade(c),pale=k==='wolf'?inks.oat:ivory
   const root=group(H.scene),torso=group(root),K=paperKit(H,{T:.022,ppu:144})
   root.name=name;root.scale.setScalar(size)
   function strip(p,label,color,y,w,d,h){
@@ -41,7 +42,7 @@ export function makeActor(H,spec){
       const bushy=has(k,'fox squirrel wolf')
       patch(tail,0,0,0,leaf(bushy?.54:.175,bushy?.82:.5),accent,(o,a,r)=>{if(bushy)r(ivory,-.23,.56,.46,.3)},pi/2)
       tail.rotation.x=-.86
-      if(has(k,'dog pig goat')||hair){
+      if(k==='dog'||k==='pig'||hair){
         strip(torso,'collar',inks[hair]||inks.blue,hy-.32,.342,.289,.069).position.z=z0
         disk(torso,0,hy-.362,z0+.297,.069,.071,gold)
       }
@@ -113,13 +114,13 @@ export function makeActor(H,spec){
       const bill=strip(h,'bill',inks.rust,0,.115,len/2,.054)
       bill.rotation.x=.06;bill.position.set(0,-.106,.209+len/2)
     }else if(!has(k,'frog crab turtle ant hopper')){
-      const snout=k==='pig'?rose:pale
+      const snout=k==='pig'?'#df6f72':pale
       disk(h,0,-.112,.228,k==='pig'?.168:.141,.096,snout)
       if(k==='pig')for(const s of sides)disk(h,s*.076,-.109,.264,.028,.041,wood)
       else disk(h,0,-.087,.266,.061,.045,k==='mouse'?rose:ink)
     }
   }
-  const face=expression(h,airy||obj?.105:.254,k==='frog'||k==='crab'?.19:.174,k==='frog'||k==='crab'?-.041:.015,k)
+  const face=expression(h,airy||obj?.105:.254,k==='frog'||k==='crab'?.19:.177,k==='frog'||k==='crab'?-.041:.015,k)
   if(k==='tiger'||k==='cat'||k==='fox'||k==='wolf'){
     for(const side of sides){
       for(let j=0;j<3;j++)trim(h,side*.258,-.101-j*.047,.267,.122,.012,k==='wolf'?ivory:ink,(j-1)*.25*side)
@@ -130,15 +131,16 @@ export function makeActor(H,spec){
     for(const side of sides)patch(h,side*.316,.208,.015,soft([[-.097,0],[.086,0],[.165*side,.414],[.002,.252]],1),gold)
     patch(torso,0,y0+.16,.357,soft([[-.268,.48],[.265,.48],[.356,-.132],[0,-.058],[-.356,-.132]]),navy,(o,a,r)=>{for(let j=0;j<3;j++)o(gold,0,.027+.126*j,.025)})
   }
-  if(k==='rabbit'&&name==='rabbit'){trim(torso,0,.979,.364,.605,.088,red);trim(torso,.239,.876,.374,.118,.294,red,.435)}
+  if(k==='rabbit'&&id==='rabbit'){trim(torso,0,.979,.364,.605,.088,red);trim(torso,.239,.876,.374,.118,.294,red,.435)}
   if(k==='ant'||k==='hopper'){
     for(const s of sides)for(const j of [0,1])trim(torso,.331*s,.494+j*.214,.026,.09,.385,shade(c),s*(.78+j*.5))
     if(k==='hopper')for(const s of sides)disk(torso,.354*s,.617,-.213,.239,.534,inks.lime).rotation.z=.316*s
   }
-  if(k==='goat'||k==='pig'||k==='sheep'){
+  if(k==='pig'||k==='sheep'){
     const tie=inks[hair]||[navy,rose,red,fern,gold,inks.teal,inks.lilac][name.length%7]
     for(const s of sides)patch(h,0,-.374,.081,[[0,0],[s*.123,.082],[s*.136,-.069]],tie)
   }
+  markings(spec,h,torso,c,y0,strip)
   const sizeY=hy+(airy?.8:.433)
   function pose(t,o){
     const {walk,sleep,phase}=o
@@ -158,7 +160,7 @@ export function makeActor(H,spec){
       pivot.visible=!o.hideFeet&&sleep<.58
     }
     for(const [i,w] of wings.entries())w.rotation.z=sides[i]*(.16+.09*sin(t*2.3+phase)+o.reach*.93+o.fly*(1.35+.573*sin(t*8)))
-    h.rotation.set(.069*sin(2.3*t+phase)+o.nod+.1*o.level,-.69*sin(o.yaw)+.21*o.look,.06*g.q+.177*sleep,'YXZ')
+    h.rotation.set(-.104+.069*sin(2.3*t+phase)+o.nod+.1*o.level,-.69*sin(o.yaw)+.21*o.look,.06*g.q+.177*sleep,'YXZ')
     face(t,o)
   }
   return {root,pose,head:h,height:sizeY*size,quad,bird,airy}

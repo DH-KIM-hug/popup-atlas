@@ -1,7 +1,8 @@
-import {readings,routeVoices} from './voices.js?v=fold3'
-import {boot} from './paper.js?v=fold3'
+import {dies} from './printshop.js?v=leaf1'
+import {readings,routeVoices} from './voices.js?v=leaf1'
+import {boot} from './paper.js?v=leaf1'
 import {createDirector} from '../../lib/director.js?v=fold3'
-import {makeFilm} from './film.js?v=fold3'
+import {makeFilm} from './film.js?v=leaf1'
 const el=id=>document.getElementById(id)
 function report(error){
   el('load').textContent='이야기를 불러오지 못했어요. 다시 열어 주세요.'
@@ -11,7 +12,8 @@ function report(error){
 addEventListener('unhandledrejection',event=>report(event.reason))
 addEventListener('error',event=>report(event.message))
 const id=new URLSearchParams(location.search).get('book')
-if(!Object.hasOwn((await import('./books.js?v=fold3')).books,id))throw Error('동화를 찾을 수 없어요')
+if(!Object.hasOwn((await import('./books.js?v=leaf1')).books,id))throw Error('동화를 찾을 수 없어요')
+const sheets=dies(id)
 const base=new URL('../../tales/'+id+'/script.json',import.meta.url)
 const source=await (await fetch(new URL('script.json',base))).json()
 const packed=await readings(source)
@@ -39,7 +41,7 @@ for(const {id,v,delta} of cues){
   D.plan.push({url:new URL(v.clip,base).href,key:v.clip,t:D.timeline.byId[id].t0+delta,dur:v.dur,gain:.8,bus:'SFX'})
 }
 if(packed&&!D.capture)await routeVoices(id,D.plan)
-const film=makeFilm(H,D.timeline,id)
+const film=makeFilm(H,D.timeline,id,await sheets)
 if(D.capture)window.folio={H,film,D}
 let time=0,paused=false,seeking=false,poster=true,coverAt=0
 const bar=el('progress'),pause=el('pause'),duration=D.timeline.duration

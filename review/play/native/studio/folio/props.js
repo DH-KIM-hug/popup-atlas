@@ -1,4 +1,4 @@
-import {group,cut,soft,petal,board,block,oval,rect,disk,sides,seed,slotted,put,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,pine,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=fold2'
+import {group,cut,soft,petal,board,block,oval,rect,disk,sides,seed,slotted,put,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,pine,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=leaf1'
 import {paperKit} from '../../cast/paper.js'
 export function prop(H,k){
   const g=group(H.scene),pieces=[]
@@ -128,7 +128,12 @@ export function prop(H,k){
   }else if(has(k,'rose wheat hay bush leaf lily sprout herb')){
     sprig(0,0,k==='wheat'?1.224:.771,has(k,'wheat hay')?gold:inks.lime)
     if(has(k,'rose lily'))panel(petal(6,0,0,.312,.303),k==='rose'?red:rose,0,.714,.138,o=>o(gold,0,0,.069))
-  }else if(has(k,'wheel thread ring mirror medal drum bell')){
+  }else if(k==='mirror'){
+    for(const s of sides)bar(.281*s,.162,.104,.397,wood,-s*.34)
+    dot(0,.791,.646,.708,navy);dot(0,.791,.575,.643,gold,.026);dot(0,.791,.537,.606,'#a8c9df',.054)
+    for(const s of sides)dot(.592*s,.791,.056,.054,gold,.063)
+    panel(petal(6,0,0,.138,.129,.212),gold,0,1.476,.073)
+  }else if(has(k,'wheel thread ring medal drum bell')){
     dot(0,.52,.519,.523,gold)
     dot(0,.52,.387,.392,k==='mirror'?sky:k==='ring'?ivory:inks.ochre,.032)
     if(k==='wheel')for(let j=0;j<6;j++)bar(0,.52,.933,.048,wood,j*pi/6,.06)
@@ -159,7 +164,16 @@ export function prop(H,k){
       if(k==='logs')dot(j*.376,.182,.156,.156,inks.oat,.357)
       else dot(0,.604,.423,.352,inks.oat).rotation.x=-pi/2
     }
-  }else if(has(k,'gift box lantern belt materials bricks mat')){
+  }else if(k==='lantern'){
+    const body=group(g)
+    disk(body,0,.704,0,.138,.165,wood)
+    disk(body,0,.704,.035,.101,.117,ivory)
+    block(body,0,.117,0,.469,.408,.331,'#ffc957')
+    for(const s of sides)trim(body,s*.219,.331,.185,.039,.451,wood)
+    bar(0,.084,.591,.106,wood,0,.195)
+    panel([[-.331,0],[0,.217],[.339,0]],wood,0,.531,.211)
+    dot(0,.282,.064,.143,ivory,.196)
+  }else if(has(k,'gift box belt materials bricks mat')){
     const c=k==='gift'?red:k==='bricks'?inks.brick:k==='lantern'?gold:wood
     block(g,0,0,0,1.096,.72,.789,c,(o,a,r)=>{for(let j=0;j<4;j++)r(shade(c),-.56,j*.175,1.12,.022)})
     if(k==='gift'){bar(0,.35,.151,.74,gold,0,.422);bar(0,.351,1.118,.156,gold,0,.421)}

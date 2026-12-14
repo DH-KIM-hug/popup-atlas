@@ -7,7 +7,7 @@ function book(id,inks,company,pages){
   company.split(' ').forEach((item,i)=>{
     const [name,kind,color,size,hair]=item.split('.')
     if(size&&!(Number(size)>=32&&Number(size)<150))throw Error(id+' height '+item)
-    cast[String.fromCharCode(97+i)]={name,kind,color,size:Number(size||100)/100,hair}
+    cast[String.fromCharCode(97+i)]={id,name,kind,color,size:Number(size||100)/100,hair}
   })
   books[id]={id,inks:inks.split(' '),cast,pages:pages.trim().split(/\s+/).map(s=>{
     const [place,players,prop,act]=s.split('/')
@@ -16,15 +16,15 @@ function book(id,inks,company,pages){
 }
 book('ant_grasshopper','fern gold brick','ant.ant.wood ants.ant.wood.82 baby.ant.brick.57 hop.hopper.fern',`
 grass/ad/wheat/play grass/abd/grain/carry grass/bd/fiddle/play rain/ad/leaf/shelter amber/ab/grain/carry snow/ad/leaf/shiver den/acd/door/knock den/abcd/grain/feast den/abcd/fiddle/play blossom/ad/fiddle/dance`)
-book('beauty_beast','pine rose honey','beast.beast.cocoa.119 belle.apron.fern.93.wood father.elder.moss prince.prince.navy sisa.dress.plum.91 sisb.dress.rose.92',`
+book('beauty_beast','pine rose honey','beast.beast.cocoa.119 belle.apron.fern.93.wood father.elder.moss prince.prince.navy sisa.dress.plum.91 sisb.dress.lime.92',`
 cottage/cbef/box house/bcef/rose/give blizzard/c/lantern/walk roses/ca/rose/pick hearth/bc/rose/give castle/ba/door/enter hall/ba/meal/feast royal/ba/mirror/show house/bcef/ring/show roses/ba/spring/sleep castle/bad/rose/change`)
 book('bremen','moss brick gold','boss.bandit.rust cat.cat.honey.65 dog.dog.ivory.80 donkey.donkey.slate.112 miller.cap.oat robber.bandit.pine rooster.rooster.brick.51',`
 mill/de/sack/leave lane/dc/bush/join wall/dcb/fence/join farm/dcbg/fence/join grass/dcbg/notes/play dusk/dcbg/lantern/walk nightHouse/dcbg/window/tower nightRoom/afg/meal/peek nightHouse/dcbgf/window/tower nightRoom/cbgf/stool/scare farm/dcbg/notes/dance`)
 book('byeoljubu','jade coral navy','boar.boar.cocoa crab.crab.coral.60 doctor.scholar.ivory gull.gull.ivory.64 jara.turtle.olive.91 king.dragon.teal.115 octo.octopus.coral.74 rabbit.rabbit.oat.84 sage.elder.ivory squirrel.squirrel.rust.62',`
 reef/cf/fan/sick palace/egf/scroll/show beach/de/shell/walk pine/aehj/acorn/join glade/eh/pouch/show ocean/eh/waves/ride reef/beh/gate/ride palace/ehf/throne/bow palace/ehf/pouch/show beach/eh/shell/leave pine/ei/herb/give palace/ef/herb/dance`)
-book('cinderella','blue lilac gold','cind.apron.slate.94.wood fairy.fairy.lilac prince.prince.navy sisa.dress.plum sisb.dress.rose step.lady.wine gown.royal.sky.94.wood mouse.mouse.slate.49',`
+book('cinderella','blue lilac gold','cind.apron.slate.94.wood fairy.fairy.lilac prince.prince.navy sisa.dress.rose.99.rust sisb.dress.gold.98.ink step.lady.wine gown.royal.sky.94.wood mouse.mouse.slate.49',`
 hearth/afde/broom/sweep salon/adef/letter/show nightRoom/ab/broom/sad moon/ab/pumpkin/grow moon/ahb/coach/show moon/abg/stars/change ball/gce/clock/dance ball/gc/clock/dance steps/gc/shoe/drop salon/acde/shoe/fit hall/gdec/rose/bow`)
-book('elves_shoemaker','teal red honey','custa.cap.wine custb.lady.plum custc.cap.navy elfa.elf.red.58 elfb.elf.fern.58 shoe.cobbler.wood wife.apron.teal.95.rust',`
+book('elves_shoemaker','teal red honey','custa.cap.blue custb.apron.rose custc.cap.pine elfa.elf.red.58 elfb.elf.fern.58 shoe.cobbler.wood wife.apron.teal.95.rust',`
 shop/fg/leather/work shop/fg/shoes/show shop/fa/shoes/give shop/fbc/coins/show workshop/fg/lantern/peek workshop/fdeg/shoes/work shop/fg/thread/work shop/fg/gift/work workshop/fg/gift/peek workshop/de/gift/show workshop/fdeg/shoes/dance shop/fg/shoes/feast`)
 book('fox_crane','rust teal moss','crane.crane.ivory.117 fox.fox.rust.93',`
 glade/ba/letter/give kitchen/ba/plate/feast kitchen/ba/plate/lap pond/ab/lily/enter salon/ab/bottle/lap pond/ba/bottle/bow garden/ba/meal/feast lantern/ab/meal/dance`)
@@ -32,57 +32,57 @@ book('frog','jade yellow sky','baby.frog.lime.57 babyb.frog.fern.55 babyc.frog.l
 pond/dabc/lily/hop grass/abc/leaf/hop grass/abce/fence/join pond/ad/lily/hop pond/bdc/lily/puff pond/abdc/bubbles/burst grass/abce/flag/hop moon/dabc/lily/sleepAll`)
 book('frog_prince','leaf gold coral','frog.frog.fern.50 king.king.red.117 prin.royal.yellow.92.gold prince.prince.navy.99',`
 castle/c/ball/bounce spring/c/ball/bounce spring/c/ball/sink spring/ca/spring/plead spring/ca/ball/recover gate/ca/door/knock hall/cab/throne/bow hall/ca/meal/feast bedroom/cad/pillow/change roses/cd/ball/bounce`)
-book('gingerbread','teal cranberry honey','cow.ox.oat.118 fox.fox.rust grandpa.elder.teal granny.apron.red.96.ash man.cookie.honey.67 mowa.cap.pine mowb.cap.ochre pig.pig.rose thresha.cap.rust threshb.cap.blue',`
+book('gingerbread','teal cranberry honey','cow.ox.oat.118 fox.fox.rust grandpa.elder.teal granny.apron.plum.96.ash man.cookie.honey.67 mowa.cap.pine mowb.cap.ochre pig.pig.rose thresha.cap.rust threshb.cap.blue',`
 kitchen/dc/dough/work kitchen/dc/cookie/work bakery/dce/oven/escape snow/dce/footprints/chase barn/ije/wheat/chase grass/fge/hay/chase pasture/ae/fence/chase lane/he/fence/chase stream/eb/bush/join stream/eb/crumbs/catch hearth/cd/cookie/show`)
 book('goldilocks','red honey moss','baby.bear.honey.63 dad.bear.cocoa.118 goldi.apron.red.81.gold mom.bear.wood',`
 kitchen/bda/bowls/feast kitchen/bda/bowls/leave pine/c/bush/walk house/c/door/knock kitchen/c/bowls/taste salon/c/chairs/break bedroom/c/beds/sleepAll kitchen/bda/bowls/enter bedroom/bdac/beds/sleep salon/cbda/chairs/bow kitchen/bdca/bowls/feast`)
-book('hansel','pine coral cream','bird.bird.blue.48 duck.duck.ivory.75 father.cap.cocoa gret.apron.red.75.honey hans.cap.teal.80 step.lady.wine witch.witch.plum',`
+book('hansel','pine coral cream','bird.bird.blue.48 duck.duck.ivory.75 father.cap.rust gret.apron.red.75.wood hans.cap.teal.80 step.lady.wine witch.witch.plum',`
 nightRoom/edcf/lantern/peek nightHouse/ed/stones/pick pine/edc/stones/walk lane/ecd/crumbs/drop glade/ed/bush/sad pine/ade/crumbs/lap candy/ed/candies/enter bakery/edg/cage/trap bakery/edg/oven/scare stream/edb/waves/ride house/edc/box/give`)
 book('heungbu','jade rose gold','dok.goblin.rust.114 heung.scholar.oat nol.noble.wine nwife.hanbok.rose.94 bird.swallow.navy.49',`
 village/bc/rice/show hanok/bcd/rice/bow hut/be/nest/heal amber/be/nest/fly blossom/be/seed/drop hut/b/gourd/grow hanok/ced/nest/pick hanok/ca/gourd/burst hanok/bc/coins/bow village/bcd/meal/feast`)
-book('kkultteok','teal gold coral','agi.dog.ivory.64 dark.cloud.slate.86 nuna.girl.gold.85.ink oppa.boy.blue.90.ink',`
-lane/cad/kite/walk factory/acd/chimney/show factory/cad/door/knock works/cad/belt/work works/cad/cloud/work works/cad/button/press works/cad/tank/show works/cbad/cloud/grow storm/cbd/bolt/shiver rain/abc/sprout/grow meadow/acd/rainbow/show bedroom/acd/pillow/sleepAll`)
+book('kkultteok','teal gold coral','agi.boy.ivory.68.ink dark.cloud.slate.71 nuna.dress.fern.85.ink oppa.boy.sky.82.ink dog.dog.ivory.57.blue',`
+lane/cdae/kite/walk factory/cdae/chimney/show factory/cdea/door/knock works/cdae/belt/work works/cdea/cloud/work works/acde/button/press works/cdae/tank/show works/cdbae/cloud/grow storm/acbde/bolt/shiver rain/cdae/sprout/grow meadow/cdae/rainbow/show bedroom/cda/pillow/sleepAll`)
 book('kongjwi','pine yellow rose','fairy.fairy.sky kong.hanbok.yellow.94.ink ox.ox.cocoa.118 pat.hanbok.rose sparrow.bird.wood.50 step.hanbok.plum toad.frog.olive.53 won.noble.blue',`
 hanok/bdf/broom/sweep field/bcf/hoe/work well/bf/well/work hut/bg/jar/show yard/bef/rice/lap loom/ba/thread/work stream/b/shoe/drop hanok/bdh/shoe/show court/bh/shoe/fit village/bfh/meal/feast`)
 book('lion_mouse','gold rust moss','lion.lion.honey.136 mouse.mouse.slate.46',`
 savanna/a/stump/sleepAll savanna/ba/stump/sleep savanna/ab/stump/catch savanna/ab/stump/plead dusk/ba/net/trap dusk/ba/net/gnaw grass/ba/stump/dance`)
-book('little_mermaid','ocean gold lilac','granny.mer.plum.104.ash lady.dress.ivory mer.mer.teal.94.gold prince.prince.navy sisa.mer.rose sisb.mer.blue sisc.mer.lilac sisd.mer.jade sise.mer.coral witch.witch.pine girl.dress.ivory.94.gold',`
+book('little_mermaid','ocean gold lilac','granny.mer.plum.104.ash lady.dress.ivory mer.mer.teal.94.gold prince.prince.navy sisa.mer.rose.98.cocoa sisb.mer.blue.98.ink sisc.mer.lilac.98.wood sisd.mer.jade.98.honey sise.mer.coral.98.rust witch.witch.pine girl.dress.ivory.94.gold',`
 reef/ca/shell/swim ocean/cd/ship/swim storm/cd/waves/rescue beach/cdb/shell/sleepMiddle palace/ac/pearl/show deep/cj/bottle/give steps/kd/pearl/join roses/kd/rose/walk deck/kdb/ring/bow sunrise/efcghi/foam/swim beach/c/foam/fade`)
 book('magic_jar','pine ochre brick','farmer.scholar.oat father.elder.ash rich.noble.wine wife.hanbok.blue',`
 field/a/hoe/work field/a/jar/grow hut/ad/tools/multiply yard/ad/coins/multiply village/a/rice/give hanok/ac/jar/give court/c/coins/multiply court/cb/jar/multiply court/cb/jar/break village/acd/meal/feast`)
-book('magpie','pine teal rust','chick.magpie.ink.41 dad.magpie.navy.67 mom.magpie.ink.65 sch.scholar.pine snake.snake.olive.98 wife.hanbok.pine',`
+book('magpie','pine teal rust','chick.magpie.ink.41 dad.magpie.navy.67 mom.magpie.ink.65 sch.noble.sky snake.snake.olive.98 wife.hanbok.pine',`
 pine/d/scroll/walk tallTree/cade/nest/trap tallTree/dbce/nest/scare tallTree/acb/nest/fly nightHouse/de/lantern/knock nightRoom/df/lantern/trap moon/bc/moon/fly temple/bc/bell/ring nightRoom/de/bell/scare temple/d/bell/sad blossom/abcd/nest/dance`)
 book('night_before','pine red honey','santa.santa.red.108 child.girl.rose.72 father.cap.navy deer.deer.wood.78',`
 christmas/cb/gift/sleepAll bedroom/b/candies/dream nightRoom/c/window/peek nightRoom/c/window/show snow/ad/sleigh/fly snow/ad/sleigh/fly roof/ad/sleigh/fly christmas/ac/fireplace/enter christmas/ac/sack/show christmas/ac/stockings/give christmas/ac/fireplace/leave snow/ad/sleigh/fly`)
 book('nutcracker','navy red gold','clara.dress.rose.84.wood doll.soldier.red.62 fairy.fairy.rose fritz.boy.rust.83 godfather.cap.plum king.mouse.slate.76 prince.prince.red.94',`
 christmas/ae/gift/give christmas/aeb/box/enter christmas/abd/nut/break nightRoom/ab/scarf/heal nightRoom/ab/clock/show nightRoom/bf/drum/chase nightRoom/abf/shoe/scare salon/abg/stars/change snow/ag/bridge/walk candy/acg/candies/dance bedroom/ab/pillow/show`)
-book('patjuk','rust pine gold','bam.chestnut.wood.50 ddong.mound.cocoa.48 halmi.hanbok.rose.93.ash jara.turtle.olive.57 jeolgu.mortar.slate.62 jige.frame.wood.69 myeongseok.mat.gold.65 songgot.pin.slate.53 tiger.tiger.honey.128',`
+book('patjuk','rust pine gold','bam.chestnut.wood.50 ddong.mound.cocoa.48 halmi.hanbok.blue.93.ash jara.turtle.olive.57 jeolgu.mortar.slate.62 jige.frame.wood.69 myeongseok.mat.gold.65 songgot.pin.slate.53 tiger.tiger.honey.128',`
 field/c/beans/work field/ci/beans/scare hearth/c/pot/sad hearth/acd/porridge/feast hearth/bche/porridge/feast yard/cfg/porridge/feast nightHouse/ci/door/knock hearth/aidhe/pot/scare nightHouse/bigf/mat/roll yard/cadbhfge/porridge/feast`)
 book('princess_pea','blue rose gold','king.king.wine.109 pea.dress.ivory.90.wood prince.prince.blue queen.lady.wine.99.ash',`
 castle/c/map/walk storm/b/door/shiver gate/abd/door/knock bedroom/d/pea/drop bedroom/d/mattresses/grow bedroom/db/ladder/show bedroom/b/mattresses/restless bedroom/bd/pea/sad hall/bcd/ring/dance`)
 book('rabbit','leaf red gold','rabbit.rabbit.ivory.93 turtle.turtle.olive.86 owl.owl.wood.75 cat.cat.rust.72',`
 meadow/ab/flag/join lane/ab/flag/bow meadow/cdab/drum/play track/ba/flag/race grass/a/footprints/run glade/a/stump/sleepAll cloud/a/medal/dream track/b/flag/run glade/ab/stump/pass finish/ab/ribbon/win meadow/abd/medal/dance`)
-book('rapunzel','moss plum gold','father.cap.cocoa gothel.lady.pine.103.ash mother.apron.rose prince.prince.red rap.braid.fern.93.gold',`
+book('rapunzel','moss plum gold','father.cap.cocoa gothel.lady.pine.103.ash mother.apron.rose prince.prince.red rap.braid.lime.93.gold',`
 wall/ac/herb/show moon/ab/herb/pick tower/be/braid/show tower/be/braid/climb loft/e/notes/play tower/bd/notes/peek tower/de/braid/climb loft/eb/braid/snip tower/db/braid/climb meadow/de/rose/join`)
-book('red_hen','red teal yellow','cat.cat.gold.76 chick.chick.yellow.45 dog.dog.ivory.87 hen.hen.red.87 pig.pig.rose.94',`
+book('red_hen','red teal yellow','cat.cat.slate.76 chick.chick.yellow.45 dog.dog.ivory.87 hen.hen.red.87 pig.pig.rose.94',`
 farm/adbce/seed/show field/db/sprout/grow field/adbec/wheat/work mill/adce/sack/work kitchen/cdbea/dough/work bakery/db/oven/show kitchen/adbce/bread/feast kitchen/adce/sandwich/work kitchen/adbce/sandwich/give farm/adbce/meal/feast`)
-book('sleeping_beauty','rose blue honey','fblue.fairy.blue.65 fgreen.fairy.fern.65 forange.fairy.rust.65 fpurple.fairy.plum.65 fred.fairy.red.65 fyellow.fairy.yellow.65 grandpa.elder.cocoa granny.elder.ash king.king.wine old.witch.plum prince.prince.navy princess.royal.rose.91.gold queen.lady.blue young.fairy.sky.74',`
+book('sleeping_beauty','rose blue honey','fblue.fairy.blue.65.oat fgreen.fairy.fern.65.ink forange.fairy.rust.65.wood fpurple.fairy.plum.65.rust fred.fairy.red.65.wood fyellow.fairy.yellow.65.ink grandpa.elder.cocoa granny.apron.ochre.93.ash king.king.wine old.lady.ash.95.ash prince.prince.navy princess.royal.rose.91.gold queen.lady.blue young.fairy.sky.74',`
 royal/im/cradle/show hall/iam/plates/feast hall/ijn/cradle/scare hall/abcdef/cradle/dance hall/ijn/cradle/show loft/lh/wheel/enter loft/lhm/wheel/prick ball/inm/clock/sleepAll thorns/gk/gate/walk royal/kl/pillow/sleep ball/jlkim/rose/wake`)
-book('snow_white','pine red navy','dwarfa.dwarf.red.67 dwarfb.dwarf.blue.66 dwarfc.dwarf.gold.63 dwarfd.dwarf.fern.69 dwarfe.dwarf.plum.65 dwarff.dwarf.rust.68 dwarfg.dwarf.teal.62 granny.witch.wine hunter.cap.pine mirror.spirit.sky.75 prince.prince.blue queen.lady.plum snow.royal.yellow.90.ink',`
+book('snow_white','pine red navy','dwarfa.dwarf.yellow.67 dwarfb.dwarf.fern.66 dwarfc.dwarf.red.63 dwarfd.dwarf.rust.69 dwarfe.dwarf.plum.65 dwarff.dwarf.rust.68 dwarfg.dwarf.teal.62 granny.witch.slate hunter.cap.pine mirror.spirit.sky.75 prince.prince.blue queen.lady.plum snow.royal.yellow.90.ink',`
 royal/lj/mirror/show pine/im/bush/leave house/m/door/knock kitchen/m/plates/taste bedroom/m/beds/sleepAll bedroom/abcdmefg/beds/peek cottage/abcmdefg/meal/feast bedroom/abcdmefg/pillow/work house/hm/apple/poison blossom/abcdmefgk/glass/sleepCenter castle/abcdmefgk/rose/wake`)
-book('sun_wind','sky gold jade','man.coat.wood sun.sun.yellow wind.wind.sky',`
+book('sun_wind','sky gold jade','man.coat.brick sun.sun.yellow wind.wind.sky',`
 cloud/bc/cloud/show cloud/bc/flag/bow pasture/cab/leaf/blow pasture/cab/leaf/shiver pasture/cab/sun/shine meadow/cab/coat/drop stream/a/waves/show cloud/bc/rainbow/dance`)
-book('sunmoon','jade rust rose','boy.kid.blue.78.ink girl.hanbok.rose.74.ink mom.hanbok.rose rich.hanbok.plum tiger.tiger.honey.124',`
+book('sunmoon','jade rust rose','boy.kid.blue.78.ink girl.hanbok.rose.74.ink mom.hanbok.rose.98.ink rich.hanbok.plum tiger.tiger.honey.124',`
 hut/abc/rice/leave hanok/cd/cakes/give pine/ce/cakes/give hill/ce/cakes/give dusk/ce/basket/chase nightHouse/abe/door/knock well/abe/well/peek tallTree/abe/rope/treetop cloud/abe/rope/lift field/e/wheat/fall sunrise/ab/moon/change`)
 book('three_pigs','leaf brick honey','mom.pig.rose.112 piga.pig.rose.84.gold pigb.pig.blush.87.blue pigc.pig.rose.89.red wolf.wolf.slate.117',`
 meadow/abcd/basket/leave village/bcd/materials/show straw/b/hay/build timber/c/logs/build brick/bd/bricks/build straw/eb/hay/huff timber/ebc/logs/huff hearth/bcd/pot/work brick/ed/bricks/blow hearth/ebcd/pot/chimney village/bcd/meal/dance`)
-book('turnip','fern red honey','cat.cat.honey.57 dog.dog.ivory.66 grandma.apron.coral.94.ash grandpa.elder.teal girl.girl.red.74.wood mouse.mouse.slate.39',`
+book('turnip','fern red honey','cat.cat.honey.57 dog.dog.ivory.66 grandma.apron.rust.94.ash grandpa.elder.pine girl.girl.red.74.wood mouse.mouse.slate.39',`
 garden/d/seed/plant garden/d/turnip/grow garden/d/turnip/pull garden/dc/turnip/pull garden/dce/turnip/pull garden/dceb/turnip/pull garden/dceba/turnip/pull garden/dcebaf/turnip/pull garden/dcebaf/turnip/uproot kitchen/dcebaf/meal/feast`)
 book('ugly_duckling','teal gold lilac','cat.cat.rust ducks.chick.yellow.62 farmer.cap.cocoa geese.goose.ivory.96 hen.hen.rust hero.duck.slate.68 mom.duck.ivory rooster.rooster.red swan.swan.ivory white.swan.ivory.111',`
 reeds/gbf/eggs/hatch pond/gbf/lily/swim farm/gfbh/fence/sad reeds/f/bush/peek lake/fd/waves/fly amber/f/leaf/leave ice/cf/ice/rescue hearth/afe/stool/sad blossom/fi/waves/fly lake/fj/waves/change lake/gji/lily/dance`)
-book('unicorn','lilac gold sky','deer.deer.wood horse.horse.oat kid.cap.ochre.78 sheep.sheep.ivory.88 uni.unicorn.ivory.113',`
+book('unicorn','lilac gold sky','deer.deer.wood horse.horse.oat kid.royal.rose.78.wood sheep.sheep.ivory.88 uni.unicorn.ivory.113',`
 hill/c/kite/show cloud/cd/cloud/enter lane/cd/map/walk moon/ac/lantern/join pine/ca/leaf/show falls/b/rainbow/enter grass/bc/basket/feast lane/c/footprints/walk meadow/c/footprints/peek blossom/ce/rainbow/join cloud/ce/stars/ride bedroom/ce/pillow/sleepAll`)
-book('witch_candy','plum gold coral','bear.bear.wood.80 cat.cat.ink.65 fox.fox.rust.76 kid.witch.plum.77 rabbit.rabbit.ivory.69 witch.witch.plum.107.teal',`
+book('witch_candy','plum gold coral','bear.bear.wood.80 cat.cat.ink.65 fox.fox.rust.76 kid.witch.plum.77.wood rabbit.rabbit.ivory.69 witch.witch.plum.107.teal',`
 village/adef/letter/give cauldron/bf/pot/work cauldron/bdf/ingredients/show cauldron/df/pumpkin/brew lantern/df/pumpkin/change cauldron/df/bat/brew lantern/d/bat/change cauldron/df/candies/brew lantern/df/ghost/change lantern/abcdef/ghost/dance`)
 book('wolf_goats','leaf blue rose','kid.goat.ivory.55 mom.goat.ivory.99 wolf.wolf.slate.128 two.goat.ivory.60 three.goat.ivory.57 four.goat.ivory.59 five.goat.ivory.53 six.goat.ivory.58 seven.goat.ivory.50',`
 kitchen/badefghi/basket/leave cottage/adefghic/door/knock house/ac/chalk/show cottage/adefghic/door/knock salon/adefghic/clock/hide salon/ba/clock/peek glade/bac/stump/sleep glade/bacdefghi/stones/free well/c/well/fall meadow/badefghi/meal/feast`)

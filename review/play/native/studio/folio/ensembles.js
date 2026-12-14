@@ -1,10 +1,12 @@
+import {dressStage} from "./bindings.js?v=leaf1"
+import {workshop} from './workshop.js?v=leaf1'
 // Additional performers and connected mechanisms. A copy of a folded figure
 // shares its printed geometry. Its position and its timing belong to this set.
-import {group,patch,trim,board,disk,soft,petal,rect,block,pi,sin,cos,ivory,wood,ink,red,gold,sky,fern,inks,sides} from './paper.js?v=fold2'
-import {prop} from './props.js?v=fold2'
+import {group,patch,trim,board,disk,soft,petal,rect,block,pi,sin,cos,ivory,wood,ink,red,gold,sky,fern,inks,sides} from './paper.js?v=leaf1'
+import {prop} from './props.js?v=leaf1'
 export function ensemble(H,id){
   const stock=new Map()
-  return function stage({idx,actors,step,fit,during,t,at,sc,props,bodies,poster}){
+  return function stage({idx,actors,step,fit,during,t,at,sc,props,bodies,poster,plate,turn,collapse}){
     const page=idx+1
     for(const part of stock.values())part.visible=false
     const need=(key,build)=>{
@@ -13,6 +15,7 @@ export function ensemble(H,id){
       part.visible=true
       return part
     }
+    dressStage({id,idx,plate,H,stock,need,bodies,t,step,fit,poster,turn,collapse,props})
     function add(k,x,y,z,scale=1){
       const obj=need(k,()=>prop(H,k).g)
       obj.position.set(x,y,z);obj.scale.setScalar(scale)
@@ -102,21 +105,10 @@ export function ensemble(H,id){
       props.gourd.g.rotation.z=-.9*v
     }
     if(id==='kkultteok'){
-      if(page===4||page===5){
-        need('belt',()=>{
-          const p=group(H.scene,0,.121,-1.062)
-          block(p,0,.512,0,4.945,.264,.887,inks.teal)
-          for(let i=-5;i<=5;i++)disk(p,i*.424,.647,.436,.122,.122,wood,o=>o(gold,0,0,.045))
-          for(const s of sides)block(p,s*1.718,0,0,.271,.533,.49,inks.ochre)
-          return p
-        })
-        if(page===4)props.belt.g.visible=false
-        add('cloud',-2+4*fit(2,sc.lines.length),1.048+1.776*step(6,1.526),-.876,.556)
-        if(page===5)props.cloud.g.visible=false
-      }
-      if(page===6){
-        const puff=add('cloud',.447,.948+3.092*step(6,1.646),-1,.346)
-        puff.visible=t<at(7)+.51
+      workshop({scene:H.scene,need,page,t,at,step})
+      if(page===4){
+        const steam=add('cloud',.145,1.296+step(7,1.693)*1.38,-1.62,.736)
+        steam.visible=t>=at(6)
       }
       if(page===10){
         const V=step(10)
