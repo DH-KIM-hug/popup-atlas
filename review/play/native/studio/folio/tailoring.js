@@ -1,6 +1,6 @@
 // Colour separations and costume pieces taken from the character studies
 // in tools/native/cutbook/figures.txt. A costume belongs to a story and role.
-import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,fern,sky,inks,shade,has,sin,cos,pi,petal} from './paper.js?v=tales11'
+import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,fern,sky,inks,shade,has,sin,cos,pi,petal} from './paper.js?v=tales12'
 const swatch={
   'cinderella.step':['#50253b','#553227','#dfc6ac'],
   'cinderella.fairy':['#a98dc9','#f9e4ce','#faf0d4'],
@@ -76,7 +76,13 @@ const swatch={
   'night_before.child2':['#f5aa31','#622f22','#fff4ce','#e6a142'],
   'night_before.mom':['#ec87a3','#703729','#fae7ba','#fff6dc'],
   'night_before.santa':['#c7241d','#fff0cf','#fff4d5','#c92922'],
-  'nutcracker.clara':['#995576','#71321c','#edab83'],
+  'nutcracker.clara':['#9e536c','#9a5029','#ffe9c9'],
+  'nutcracker.doll':['#c13025','#854322','#f5b236','#203255'],
+  'nutcracker.flat':['#c52a20','#783619','#f9b83b','#22355e'],
+  'nutcracker.round':['#213561','#7a3b22','#fab641','#fff0cc'],
+  'nutcracker.godfather':['#8c3655','#b0947c','#fcd991','#694332'],
+  'nutcracker.fairy':['#b54960','#683520','#bfda69','#ffceae'],
+  'nutcracker.fritz':['#b34925','#5b3019','#fff3d7','#354260'],
   'nutcracker.prince':['#ae3723','#553623','#f3c252'],
   'elves_shoemaker.shoe':['#366436','#98613e','#f8dcac','#705641'],
   'elves_shoemaker.elfa':['#c5b39b','#f8bc32','#c5b39b','#ffcea1'],
@@ -101,7 +107,7 @@ const swatch={
 export function wardrobe(spec){
   const {id,name,kind:k}=spec,who=id+'.'+name
   const [color,hair,edge,hose]=k==='goblin'?['#88a7c4','#482927','#c78521','#85a1c1']:swatch[who]||[]
-  const crown=has(k,'king royal prince lady')&&name!=='gown'&&name!=='old'&&name!=='gothel'&&name!=='step'
+  const crown=id!=='nutcracker'&&has(k,'king royal prince lady')&&name!=='gown'&&name!=='old'&&name!=='gothel'&&name!=='step'
   const hat=has(who,'turnip.grandpa beauty_beast.father sun_wind.man ugly_duckling.farmer magic_jar.farmer hansel.father snow_white.hunter sleeping_beauty.grandpa elves_shoemaker.custa elves_shoemaker.custc')
   const kerchief=has(who,'bremen.brown turnip.grandma elves_shoemaker.wife bremen.boss bremen.robber sleeping_beauty.granny')
   const plait=has(who,'frog_prince.prin hansel.gret sleeping_beauty.princess kongjwi.kong kongjwi.bride')
@@ -630,7 +636,14 @@ export function finishDoll({head:h,body,wrap,limbs},spec,v,locks){
       if(who!=='goldilocks.goldi')bow(h,.392*s,.274,.109,rose,.7)
     }
   }
-  if(who==='turnip.girl'||who==='patjuk.halmi'){
+  if(who==='patjuk.halmi'){
+    const bun=group(h,.132,-.044,-.257)
+    disk(bun,0,0,0,.269,.237,'#ae9b8b')
+    trim(bun,0,.014,.021,.712,.029,'#bc822c',.127)
+    disk(bun,.368,.063,.029,.044,.036,'#d1962c')
+    for(const d of sides)disk(h,d*.201,.243,.216,.26,.103,locks).rotation.z=-.541*d
+  }
+  if(who==='turnip.girl'){
     disk(h,0,.306,-.304,.236,.239,locks)
     trim(h,0,.322,-.239,.322,.076,edge||red)
   }

@@ -1,9 +1,9 @@
 // 사탕 마녀의 핼러윈. The cat sits, covers its nose, stretches forward
 // and eventually gets up to join the parade.
-import {prepare,score,march,sample} from './ghost.js?v=tales11'
-import {T,V,group,disk,patch,trim,block,soft,petal,inks,ink,ivory,red,gold,wood,sky,sides,mix,sin,cos,ease,pi} from '../paper.js?v=tales11'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,wave,jump,peek,hug,startle,head,mouth,wrist,inFrame} from '../stage.js?v=tales11'
-import {sweet,cauldron,gourd,component,light,batWings,disguise,burst,stir} from './sweets.js?v=tales11'
+import {prepare,score,march,sample} from './ghost.js?v=tales12'
+import {T,V,group,disk,patch,trim,block,soft,petal,inks,ink,ivory,red,gold,wood,sky,sides,mix,sin,cos,ease,pi} from '../paper.js?v=tales12'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,wave,jump,peek,hug,startle,head,mouth,wrist,inFrame} from '../stage.js?v=tales12'
+import {sweet,cauldron,gourd,component,light,batWings,disguise,burst,stir} from './sweets.js?v=tales12'
 
 function invitation(s){
   const {actor,at,until,plate,step,over,beat,t,now,use,after,world}=s

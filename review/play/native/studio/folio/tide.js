@@ -1,8 +1,8 @@
-import {T,V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from './paper.js?v=tales11'
+import {T,V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from './paper.js?v=tales12'
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {gaitAt} from '../../cast/rig.js'
 import {paperKit} from '../../cast/paper.js'
-import {expression} from './people.js?v=tales11'
+import {expression} from './people.js?v=tales12'
 const sea='#2a9698',deep='#165869',silk='#234673',cream='#ffefca',jet='#302b34',mandarin='#eb6330',orange='#f69827'
 
 export function folds(H,corner=.868){
@@ -127,7 +127,7 @@ function dragon(H,spec){
 export function turtle(H,spec){
   const {id,name,size}=spec
   const official=id==='byeoljubu',fold=folds(H)
-  const c=official?'#b29a51':'#7faf53',shell=official?'#82432e':'#5c8035'
+  const c=official?'#b29a51':id==='patjuk'?'#b4bc62':'#7faf53',shell=official?'#82432e':id==='patjuk'?'#818139':'#5c8035'
   const root=group(H.scene),body=group(root),legs=[],eyes=[]
   fold(body,0,0,0,'#f7d186',[[.163,.283,.443],[.29,.452,.794],[.39,.473,.836]])
   fold(body,0,0,0,shell,[[.362,.467,.799],[.459,.474,.784],[.647,.417,.679],[.812,.293,.498],[.894,.168,.257],[.921,.064,.101]])
@@ -154,6 +154,7 @@ export function turtle(H,spec){
   const h=group(neck,0,.474,.041)
   fold(h,0,0,0,c,[[-.238,.139,.196],[-.143,.283,.28],[.057,.291,.309],[.218,.236,.237],[.267,.15,.162]])
   if(official)courtCap(h,fold,.224,.874)
+  if(id==='patjuk')for(const d of sides)disk(h,.237*d,-.067,.234,.084,.072,'#ffb28a').rotation.y=.7*d
   fold(h,0,-.069,.294,c,[[-.093,.117,.137],[-.042,.173,.211],[.048,.124,.202],[.104,.081,.106]])
   const brows=[],cheeks=[]
   for(const d of sides){
@@ -175,7 +176,7 @@ export function turtle(H,spec){
     neck.rotation.x=.893+.365*o.lean+.59*o.sleep-.143*rear+.031*sin(3.219*t)
     h.rotation.set(-.964+o.nod+.227*o.sad+.301*rear+.053*o.level,-.312*sin(o.yaw)+.147*o.look+o.focus,.027*cos(t*3.61),'YXZ')
     look(eyes,t,o)
-    lips.scale.y=o.open?.652+.535*o.level:.156
+    lips.scale.y=o.open?.652+.535*o.level:.156+(o.bite||0)*1.096+(o.eat||0)*.728
     lips.rotation.x=-.093
     lips.rotation.z=o.sad>.48?.139:0
     for(let i=0;i<2;i++){

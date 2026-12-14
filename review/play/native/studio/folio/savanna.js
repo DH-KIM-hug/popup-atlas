@@ -1,10 +1,10 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales11'
-import {folds} from './tide.js?v=tales11'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales12'
+import {folds} from './tide.js?v=tales12'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales11'
+import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales12'
 
 const honey='#ffb323',belly='#ffdc84',chocolate='#57302b',coral='#fa8988',tan='#d17a26',rust='#cd491d',apricot='#ff8122'
-const mouseFur='#987d70',earPink='#fca4a7',feet='#ee8587',dark='#312633',cotton='#faebce'
+const earPink='#fca4a7',dark='#312633',cotton='#faebce'
 
 function paw(fold,root,front){
   const g=group(root)
@@ -187,6 +187,8 @@ export function lion(H,spec){
 
 
 export function fieldMouse(H,spec){
+  const nut=spec.id==='nutcracker'
+  const mouseFur=nut?({king:'#bd8767',brown:'#985c40',grey:'#9e8c8a'})[spec.name]:'#987d70',feet=nut?'#ffdeb4':'#ee8587'
   const root=group(H.scene),body=group(root),h=group(root),fold=folds(H)
   root.name=spec.name
   fold(body,0,0,0,mouseFur,[[-.388,.113,.185],[-.217,.248,.279],[.027,.266,.302],[.27,.22,.227],[.404,.147,.176]])
@@ -204,12 +206,23 @@ export function fieldMouse(H,spec){
   snout.rotation.x=pi/2
   fold(snout,0,0,0,mouseFur,[[0,.287,.198],[.189,.203,.13],[.38,.084,.069],[.427,.037,.047]])
   const nose=group(h,0,-.052,.549)
-  fold(nose,0,0,0,dark,[[-.068,.042],[0,.078],[.066,.041]])
+  fold(nose,0,0,0,nut?'#fa8b89':dark,[[-.068,.042],[0,.078],[.066,.041]])
   const blink=eyes(h,{x:.216,y:.035,z:.241,w:.042,height:.048,yaw:.833,cheek:.084,iris:dark})
   for(const d of sides){
     const cheek=group(h,.283*d,-.104,.159)
     cheek.rotation.y=d*1.031
     disk(cheek,0,0,.013,.09,.088,earPink)
+  }
+  if(nut){
+    if(spec.name==='king'){
+      const crown=group(h,0,.267,.027)
+      crown.rotation.z=-.139
+      for(let i=0;i<6;i++){
+        const a=i*pi/3
+        patch(crown,.155*sin(a),0,.155*cos(a),[[-.095,-.04],[.095,-.04],[.114,.066],[0,.189],[-.114,.066]],gold,(o,a,r)=>r('#e39624',-.095,.009,.19,.018),a)
+      }
+    }
+    for(const d of sides)for(let j=-1;j<=1;j++)trim(h,.263*d,-.094+j*.044,.369,.225,.012,ivory,d*(.22*j+.111)).rotation.y=d*.505
   }
   const jaw=group(h,0,-.16,.339)
   const opened=disk(jaw,0,0,0,.119,.063,chocolate,o=>o(rose,0,-.039,.079,.033))

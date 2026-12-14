@@ -1,9 +1,9 @@
 // A play is evaluated from the audio clock, including during a reverse seek.
 // A director blocks the actors first. Only then can the props follow the actual
 // pins in the hands or the mouth. All positions below are in the book's units.
-import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=tales11'
-import {makeActor} from './animals.js?v=tales11'
-import {prop} from './props.js?v=tales11'
+import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=tales12'
+import {makeActor} from './animals.js?v=tales12'
+import {prop} from './props.js?v=tales12'
 export const floor=.078
 export const clamp=u=>Math.max(0,Math.min(1,u))
 export const pulse=(t,a,b,r=.32)=>ease(t,a-r,a)*(1-ease(t,b,b+r))
@@ -174,18 +174,46 @@ export function stage(H,b,actors,props){
 export function foreground(s,name,outline,z,original=null){
   const g=s.use('near '+name+' on '+s.plate,g=>{
     const a=outline.map(([x,y])=>new T.Vector2(x,y))
-    const indices=T.ShapeUtils.triangulateShape(a,[]).flat()
+    const faces=T.ShapeUtils.triangulateShape(a,[])
     const n=a.length
-    const uv=[],xyz=[],colors=[]
-    for(const back of [0,1])for(const {x,y} of a){
-      uv.push(x,1-y)
+    const uv=[],xyz=[],colors=[],indices=[]
+    const crease=original?null:s.world.crease
+    const vertex=({x,y},back=0)=>{
+      const i=xyz.length/3
+      uv.push(x,1-(crease?crease.stock(y):y))
       const v=s.sight(x,y,z)
       xyz.push(v.x,v.y,v.z-back*.063)
       colors.push(1,1,1)
+      return i
     }
+    // A face spanning two folds would interpolate straight across the
+    // crease. Split the triangles in screen space before projecting them.
+    function clip(poly,row,d){
+      const out=[]
+      for(let j=0;j<poly.length;j++){
+        const p=poly[j],q=poly[(j+1)%poly.length]
+        if(d*(p.y-row)>=0)out.push(p)
+        if((p.y-row)*(q.y-row)<0)out.push(new T.Vector2(mix(p.x,q.x,(row-p.y)/(q.y-p.y)),row))
+      }
+      return out
+    }
+    if(crease){
+      const rows=[0,...crease.rows,1]
+      for(const face of faces)for(let j=1;j<rows.length;j++){
+        const poly=clip(clip(face.map(i=>a[i]),rows[j-1],1),rows[j],-1)
+        if(poly.length<3)continue
+        const ids=poly.map(p=>vertex(p))
+        for(let k=2;k<ids.length;k++)indices.push(ids[0],ids[k-1],ids[k])
+      }
+    }else{
+      for(const p of a)vertex(p)
+      indices.push(...faces.flat())
+    }
+    const start=xyz.length/3
+    for(const back of [0,1])for(const p of a)vertex(p,back)
     for(let i=0;i<n;i++){
       const j=(i+1)%n
-      indices.push(i,j,n+i,n+i,j,n+j)
+      indices.push(start+i,start+j,start+n+i,start+n+i,start+j,start+n+j)
     }
     const geometry=new T.BufferGeometry()
     for(const [label,buf,d] of [['position',xyz,3],['uv',uv,2],['color',colors,3]])geometry.setAttribute(label,new T.Float32BufferAttribute(buf,d))

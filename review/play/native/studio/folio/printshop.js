@@ -1,12 +1,12 @@
 import {paperMaterial} from 'papercraft/lib/paperkit-3d.js'
-import {T,group,pi,sin,cos,rise} from './paper.js?v=tales11'
-import {lightCue} from './lighting.js?v=tales11'
-import {candyStage} from './halloween.js?v=tales11'
-import {plates} from './plates.js?v=tales11'
+import {T,group,pi,sin,cos,rise} from './paper.js?v=tales12'
+import {lightCue} from './lighting.js?v=tales12'
+import {candyStage} from './halloween.js?v=tales12'
+import {plates} from './plates.js?v=tales12'
 
 export async function dies(id){
   if(id==='witch_candy')return null
-  const r=await fetch(new URL('dies/'+id+'.bin?v=tales11',import.meta.url))
+  const r=await fetch(new URL('dies/'+id+'.bin?v=tales12',import.meta.url))
   if(!r.ok)throw Error(id+' die '+r.status)
   const bytes=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   const view=new DataView(bytes),sheets={}
@@ -192,6 +192,12 @@ export function press(H,id,sheets){
   const cuts=[]
   const empty=new T.BufferGeometry()
   let current,registration=''
+  // The tabletop, doorway or blanket that covers a player needs the
+  // inverse of the same crease that gave the floor its playing space.
+  let crease
+  function foldPage(y,from,to,pivot){
+    return from===to||y<pivot?y:y<from?pivot+(y-pivot)*(to-pivot)/(from-pivot):to+(y-from)*(1-to)/(1-from)
+  }
   function layout(camera,cue){
     const p=camera.position,pitch=-camera.rotation.x
     const focus=Math.tan(camera.fov*pi/360)
@@ -200,7 +206,8 @@ export function press(H,id,sheets){
     // Keep the top of each building and the source horizon in the frame.
     // The extra walking space comes out of the floor, not the whole room.
     const apron=foot>.9?foot:Math.min(foot,.709),pivot=Math.min(.39,apron*.7)
-    const height=y=>foot===apron||y<pivot?y:y<foot?pivot+(y-pivot)*(apron-pivot)/(foot-pivot):apron+(y-foot)*(1-apron)/(1-foot)
+    const height=y=>foldPage(y,foot,apron,pivot)
+    crease=foot===apron?null:{rows:[pivot,apron],stock:y=>foldPage(y,apron,foot,pivot)}
     for(const m of [stock,...cuts]){
       if(m.geometry===empty)continue
       const {position,uv}=m.geometry.attributes
@@ -282,5 +289,5 @@ export function press(H,id,sheets){
     }
     return remnants.get(key)
   }
-  return {show,root,stock,cutMaterial}
+  return {show,root,stock,cutMaterial,get crease(){return crease}}
 }
