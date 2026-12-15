@@ -1,8 +1,8 @@
 // 골디락스와 곰 세 마리. First the child discovers things in threes.
 // After her nap the family discovers the consequences in the same order.
-import {V,pi,sin,cos,sides,cut,group,board,block,patch,trim,disk,petal,oval,soft,leaf,ink,ivory,wood,red,fern,sky,gold,inks,mix,ease} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame,recess,foreground} from '../stage.js?v=tales24'
-import {table,bowl,spoon,chair,chairs,bed} from './furniture.js?v=tales24'
+import {V,pi,sin,cos,sides,cut,group,board,block,patch,trim,disk,petal,oval,soft,leaf,ink,ivory,wood,red,fern,sky,gold,inks,mix,ease} from '../paper.js?v=tales25'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame,recess,foreground} from '../stage.js?v=tales25'
+import {table,bowl,spoon,chair,chairs,bed} from './furniture.js?v=tales25'
 const bears='bda',places=[-1.727,0,1.727],radii=[1.187,.984,.777]
 function kitchen(s){
   const {actor,t,page,step,progress,at,beat,over}=s
@@ -372,6 +372,7 @@ function nap(s){
     const y=bed(s,i,x,v[i],0,sinking)
     if(v[i]>0)lie(kid,v[i],y,sleep)
   }
+  upstairs(s,kid,0,0)
   kid.y+=.107*arc(step(3,.361,1.881))
   kid.surprise=beat(4,-.057,.463)+beat(6,-.05,.547)
   kid.sad=beat(4,.323,.693)+beat(6,.437,.741)
@@ -408,27 +409,67 @@ function returnHome(s){
     dad.sad=beat(9,.127,.887)
   }
 }
-function snag(s,kid,amount){
-  if(amount<=.02)return
-  const frame=s.use('open casement',g=>{
-    for(const d of sides){
-      block(g,.526*d,0,0,.089,1.349,.132,wood)
-      const pane=group(g,.482*d,.074,.042)
-      pane.rotation.y=d*1.123
-      block(pane,-d*.21,0,0,.411,1.167,.041,sky)
-      trim(pane,-d*.209,.53,.037,.411,.038,wood)
-    }
-    block(g,0,0,.052,1.277,.114,.394,'#85442c')
-    block(g,0,1.31,.051,1.14,.101,.134,wood)
-    disk(g,.537,.157,.177,.067,.061,inks.slate)
+// A single window above the chest. The hem catches on the brass pull
+// below the sill. Both the window and the pull survive the page break.
+function upstairs(s,kid,attempt,caught){
+  const z=-1.373
+  const p=s.sight(.112,.442,z)
+  const w=s.sight(.208,.442,z).x-p.x
+  const g=s.use('upstairs sill',g=>{
+    block(g,0,0,0,2*w,.119,.351,'#85442c')
+    // A short brass coat hook, screwed into the cabinet return.
+    const hook=group(g)
+    disk(hook,0,0,.041,.075,.083,'#8e5323')
+    trim(hook,.029,.024,.093,.048,.143,'#d28b35',-.763)
+    disk(hook,.066,.078,.124,.045,.045,gold)
+    return {hook}
   })
-  inFrame(frame,-3.271,.452,-.496)
+  inFrame(g,...p.toArray())
+  const {hook}=g.userData.parts
+  hook.position.copy(s.sight(.199,.649,-.18)).sub(p)
+  if(attempt<=0)return
+  const latch=hook.localToWorld(V(.065,.074,.126))
+  const step=s.sight(.261,.731,.229)
+  const run=attempt
+  go(kid,step.x,step.z,run,-1.27)
+  kid.lean+=.124*run
+  kid.nod+=.077*caught
+  kid.surprise=caught
+  const escape=s.page===9?1-s.over(8,-.157,.362):0
+  kid.yaw=mix(kid.yaw,mix(.592,-1.302,escape),run)
+  kid.look=mix(kid.look,mix(1,-1,escape),run)
+  // The reach to the sill leads the tug. After she turns she takes
+  // the cloth in her own hand and eases it off the hook.
+  const free=s.page===10?s.beat(1,.165,.814):0
+  arm(kid,1,.418,1.434,.355,run*escape,'open')
+  arm(kid,-1,.349,1.398,.34,run*escape,'open')
+  if(free){
+    kid.down+=.162*free
+    kid.lean+=.156*free
+    kid.yaw-=1.398*free
+    kid.nod+=.122*free
+    grasp(kid,-1,latch,free)
+  }
+  if(caught<=0)return
   const fabric=s.use('caught hem',g=>{
-    patch(g,0,0,0,[[0,0],[.423,.173],[.41,-.127]],red,(o,a,r,l)=>l(ivory,.022,[.021,.008],[.393,-.091]))
+    const m=patch(g,0,0,0,[[0,0],[.931,.078],[1,-.014],[.974,-.122]],red,(o,a,r,l)=>l(ivory,.012,[.041,-.004],[.982,-.098]))
+    return {m}
   })
-  inFrame(fabric,-2.734,.61,-.24,amount,-.139)
-  kid.surprise=amount
-  arm(kid,1,.434,.753,.414,amount,'hold')
+  s.after(()=>{
+    const {cloth}=kid.obj.dress
+    const {m}=fabric.userData.parts
+    // Choose the part of the actual folded hem nearest the catch,
+    // independent of the direction she turns back to the bears.
+    const pt=cloth.worldToLocal(latch.clone())
+    const theta=Math.atan2(pt.z,pt.x)
+    const end=cloth.localToWorld(V(.331*cos(theta),.309,.265*sin(theta)))
+    const start=end.clone().lerp(latch,caught)
+    const delta=end.clone().sub(start)
+    fabric.position.copy(start)
+    fabric.quaternion.setFromUnitVectors(V(1,0,0),delta.clone().normalize())
+    m.scale.set(delta.length(),caught,1)
+    fabric.visible=delta.length()>.004
+  })
 }
 function awake(s){
   const {actor,over,beat,step,progress,at,t}=s
@@ -449,25 +490,30 @@ function awake(s){
     return o
   })
   const baby=family[2]
-  go(baby,1.242,.696,over(3,.101,.773),1.063)
+  go(baby,1.347,.627,over(3,.101,.773),1.063)
   peek(baby,beat(3,.709,.936))
-  grasp(baby,1,V(1.691,.879+.208*lift,.454),beat(4,.094,.923))
+  grasp(baby,1,V(1.691,.801+.174*lift,.454),beat(4,.094,.923))
   startle(kid,beat(5,.093,.871))
   const catchIt=step(7,.225,.571)
   kid.tilt-=.341*sin(pi*catchIt)
   kid.nod+=.214*catchIt
   kid.yaw+=1.773*over(8,-.151,.365)
-  snag(s,kid,catchIt)
+  upstairs(s,kid,step(7,.814,-.487),catchIt)
   kid.sad=beat(8,.257,.897)
-  for(const o of family)o.look=mix(o.look,-1,flee)
+  for(const [i,o] of family.entries()){
+    // Make a clear lane to the window and leave the little bed in view.
+    go(o,[-1.182,.104,1.043][i],[-.205,-.194,.604][i],over(6,-.067,.533+.082*i),-.734)
+    o.look=mix(o.look,-1,flee)
+  }
 }
 function repair(s){
   const {actor,t,plate,over,beat,progress,after,use}=s
   if(plate==='gl_bg_bed_side_v2'){
     const kid=actor('c',-2.779,.648,.6)
-    snag(s,kid,1-over(1,.31,.87))
-    kid.lean+=.291*beat(1,.123,.784)
-    for(const [i,ch] of [...bears].entries())actor(ch,[-1.59,-.346,1.087][i],-.393,-.796)
+    bed(s,2,beds[2],0)
+    upstairs(s,kid,1-over(1,.721,1.041),1-over(1,.539,.768))
+    kid.lean+=.061*beat(1,.123,.784)
+    for(const [i,ch] of [...bears].entries())actor(ch,[-1.182,.104,1.043][i],[-.205,-.194,.604][i],-.734)
     return
   }
   const kid=actor('c',-2.612,.659,.754),dad=actor('b',2.776,.056,-.921)

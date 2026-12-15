@@ -1,8 +1,8 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales24'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales24'
-import {weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales24'
-import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales24'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
+import {weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
+import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales25'
 
 const wine='#8e1d35',amber='#f2a936'
 function bloom(g,x,y,z,r=.221,dye='#d82231'){
@@ -340,9 +340,9 @@ function promise(s){
 function quarters(s){
   const {actor,beat,t,over,plate,progress}=s
   if(plate==='bb_bg_garden_v2'){
-    const dad=actor('c',-4.13,-.073,.793),belle=actor('b',-3.118,.541,.641)
+    const dad=actor('c',-4.13,.376,.793),belle=actor('b',-3.118,.541,.641)
     const beast=actor('a',1.765,.209,-.712)
-    go(dad,-2.093,.187,over(1,.015,.793),.749)
+    go(dad,-1.988,.408,over(1,-.133,.936),.749)
     go(belle,-.788,.472,over(1,-.133,.936),.503)
     holdTogether(s,dad,belle,1-over(3,.071,.239))
     go(beast,.951,.173,over(2,.149,.647),-.717)
@@ -588,12 +588,16 @@ function finale(s){
     const d=i?1:-1
     go(o,.246+d*.523,.612,over(5,-.159,.207),-.518*d)
     o.x+=d*.524*(cos(2*pi*u)-1)
-    o.z+=d*.697*sin(2*pi*u)
+    o.z+=d*.524*sin(2*pi*u)
     o.yaw-=2*pi*u
     o.joy=over(4,.257,.779)
     jump(o,progress(7,.849,.513+.361*i),.276)
   }
-  holdTogether(s,belle,prince,beat(5,.202,.922))
+  // Keep the same two hands clasped even on the far side of the turn.
+  const clasp=beat(5,.202,.922)
+  const joint=V(.246-.136*sin(2*pi*u),1.028+.043*sin(4*pi*u),.612+.136*cos(2*pi*u))
+  grasp(belle,1,joint,clasp)
+  grasp(prince,-1,joint,clasp)
   const dad=actor('c',-6.273,-.037,.927)
   const guests=[dad,...sisters(s,5.863)]
   for(let i=0;i<3;i++){

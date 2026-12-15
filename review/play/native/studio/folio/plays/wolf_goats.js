@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales24'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales24'
-import {pendulum,chute,cover,stoneRing} from './kids.js?v=tales24'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
+import {pendulum,chute,cover,stoneRing} from './kids.js?v=tales25'
 const kids='adefghi'
 function family(s,first,last){
   const {actor,t,over,progress,beat}=s
@@ -325,7 +325,10 @@ function rescue(s){
   mum.haunch=over(1,.366,.819)
   const sew=beat(2)+beat(7,-.064,.884)
   bend(mum,.536+.184*sew)
-  const working=V(.711+.43*(open-stitch),.784+.116*cos(t*9.408),.865)
+  const travel=open-stitch
+  mum.x+=.246*travel
+  mum.z+=.282*(sew+travel*(1-sew))
+  const working=V(.686+.358*travel,.762+.078*cos(t*9.408),.796)
   grasp(mum,1,working,sew)
   if(open<1)after(()=>{
     const m=s.use('scissors',g=>{

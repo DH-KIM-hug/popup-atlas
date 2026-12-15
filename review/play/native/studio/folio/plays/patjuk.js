@@ -1,13 +1,13 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales24'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales24'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales24'
-import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales24'
-import {folds} from '../tide.js?v=tales24'
-import {foreground} from '../stage.js?v=tales24'
-import {hanok,onggi,blossom,riceBowl,grainSack,spoon,mat} from './village.js?v=tales24'
-import {plate,crock,bench,bottle,butterfly} from './supper.js?v=tales24'
-import {foley} from './foley.js?v=tales24'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
+import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales25'
+import {folds} from '../tide.js?v=tales25'
+import {foreground} from '../stage.js?v=tales25'
+import {hanok,onggi,blossom,riceBowl,grainSack,spoon,mat} from './village.js?v=tales25'
+import {plate,crock,bench,bottle,butterfly} from './supper.js?v=tales25'
+import {foley} from './foley.js?v=tales25'
 
 const rice='#ffedc1',bean='#8b3027',tile='#322d32',earth='#b37136'
 const plays=[null,field,field,cook,arrivals,arrivals,arrivals,fire,slip,shoreside,feast]
@@ -179,7 +179,14 @@ function soup(s,key,p,k=1,fill=1,turn=0,pan=false){
 function door(s,open=0,shake=0){
   const g=s.use('kitchen door',g=>{
     const width=1.532
-    block(g,0,0,0,width,2.533,.078,'#201925')
+    // Carry the planked wall right down to the sill. The threshold was
+    // out in the middle of the unbroken kitchen floor.
+    board(g,0,0,-.082,width,2.615,'#243559',(o,a,r,l)=>{
+      for(let i=-2;i<=2;i++)o('#55698c',i*.39,.246,.487,.461+.223*cos(2.4*i))
+      r('#bccae7',-.82,0,1.64,.269)
+      for(let i=0;i<15;i++)o(ivory,.74*sin(i*1.47),.475+1.852*(i%7)/7,.014)
+    })
+    block(g,0,0,.063,1.749,.061,.317,'#704026')
     for(const d of sides){
       block(g,.827*d,0,0,.181,2.811,.248,'#60331f')
       for(let j=-1;j<=1;j++)trim(g,.828*d+.035*j,1.311,.127,.008,2.546,'#83452b',.016*j)
@@ -196,7 +203,8 @@ function door(s,open=0,shake=0){
     trim(hinge,-1.288,1.237,.129,.06,.121,tile)
     return {hinge}
   })
-  inFrame(g,gate,floor,-.731)
+  const y=s.sight(.831,.646,-.731).y
+  inFrame(g,gate,y,-.731)
   g.userData.parts.hinge.rotation.y=1.371*open+.048*shake*sin(19.724*s.now)
 }
 function kitchen(s,open=0,shake=0){
@@ -305,7 +313,7 @@ function hiding(s,ch,yardView=false){
     case 'd': Object.assign(o,{x:jar-.06,y:.915,z:-.279,yaw:.434,scale:.481});break
     case 'b': Object.assign(o,{x:.012,z:1.815,flat:1});break
     case 'h': Object.assign(o,{x:1.283,z:1.685,y:-.226,folded:1,yaw:-.242});break
-    case 'e': Object.assign(o,{x:gate-.229,y:2.789,z:-.704,folded:1,yaw:-.447});break
+    case 'e': Object.assign(o,{x:gate-.229,y:2.789+s.sight(.831,.646,-.731).y-floor,z:-.704,folded:1,yaw:-.447});break
     case 'g': Object.assign(o,{x:strawX,z:.693,yaw:-.418,folded:1,curl:1});break
     case 'f': Object.assign(o,{x:rackX+.379,z:-1.048,folded:1,yaw:-.15,lean:-.146});break
   }
@@ -412,7 +420,7 @@ function arrivals(s){
     if(p<page){hiding(s,ch);continue}
     const {t0,t1,segs}=sc.lines[l-1]
     const arrive=segs[1].t0,listen=segs[2].t0
-    open=Math.max(open,pulse(t,t0+.289,t0+1.31,.643))
+    open=Math.max(open,pulse(t,t0+.015,t0+1.018,.549))
     if(t<t0-.207)continue
     if(t>t1-.842){
       const h=hiding(s,ch,outside)
@@ -425,10 +433,16 @@ function arrivals(s){
       continue
     }
     const start=outside?4.995:3.613
-    const o=s.actor(ch,start,-.361,-.738)
-    const walk=ease(t,t0-.119,arrive-.079),bow=arc(ease(t,arrive-.241,arrive+.487))
+    const o=s.actor(ch,start,outside?-.361:-1.108,-.738)
+    const walk=ease(t,t0+(outside?-.119:.156),arrive-.079),bow=arc(ease(t,arrive-.241,arrive+.487))
     const ask=pulse(t,arrive+.142,listen-.381,.447)
     go(o,x+({d:1.598,f:1.604,g:1.722}[ch]||1.372),arrivalZ,walk,ch==='d'?-.976:-.396)
+    if(!outside){
+      o.y+=(s.sight(.831,.646,-.731).y-floor)*(1-ease(walk,.027,.183))
+      o.z=mix(-1.108,.116,ease(walk,0,.106))
+      o.z=mix(o.z,arrivalZ,ease(walk,.106,1))
+      o.absent=t<t0-.15
+    }
     stroll(o,walk,ch)
     o.wiggle=ask
     o.nod+=.76*bow-.337*ask
@@ -977,6 +991,7 @@ function feast(s){
   a.shut=hold
   a.tilt-=.092*hold
   a.lean+=.31*hold
+  a.z+=.201*hold
   a.down+=.19*hold
   const hooray=beat(2,.069,.274)
   both(a,.597,1.421,.226,hooray,'open')
@@ -984,8 +999,8 @@ function feast(s){
   both(a,.459,.663,.372,hold,'hold')
   both(a,.173,1.064,.401,serve,'hold')
   const seats=[-3.954,-2.936,-1.746,-.821,.565,1.853,3.617]
-  const close=[[-.678,1.061],[-1.614,1.048],[.143,1.094],[.864,1.086],[1.448,.674],[2.521,.464],[3.788,.277]]
-  const reunion=over(3,.331,.774)-over(4,.511,1.038)
+  const close=[[-.678,.966],[-1.614,1.048],[.143,.976],[.864,1.086],[1.448,.674],[2.521,.464],[3.788,.277]]
+  const reunion=over(3,.331,.739)-over(4,.693,1.038)
   const sipTime=at(5)+6.499
   const lastEat=pulse(t,sipTime+.497,sipTime+1.616,.497)
   if(serve>0)s.after(()=>{
@@ -1025,7 +1040,7 @@ function feast(s){
     o.wiggle=cheer
     o.tilt+=.115*cheer*sin(t*7.493)
     if(['a','b'].includes(ch)&&hold>0)s.after(()=>{
-      grasp(a,ch==='a'?-1:1,head(o,.145*(ch==='a'?-1:1),-.016,.167),hold)
+      grasp(a,ch==='a'?-1:1,head(o,.148*(ch==='a'?-1:1),.067,-.033),hold)
       a.obj.pose(s.now,a)
     })
     halo(s,'guest '+ch,V(o.x,o.y+o.obj.height*.79,o.z),call,gold,5,.414)

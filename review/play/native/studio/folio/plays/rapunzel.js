@@ -1,14 +1,14 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales24'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales24'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales24'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales24'
-import {folds} from '../tide.js?v=tales24'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales24'
-import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales24'
-import {foley} from './foley.js?v=tales24'
-import {T} from '../paper.js?v=tales24'
-import {bentStrip} from '../marionette.js?v=tales24'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales25'
+import {folds} from '../tide.js?v=tales25'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales25'
+import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales25'
+import {foley} from './foley.js?v=tales25'
+import {T} from '../paper.js?v=tales25'
+import {bentStrip} from '../marionette.js?v=tales25'
 
 // One window. The sill, the wall bracket, the turn of the plait and both
 // climbing routes are laid out in the same coordinates on all five visits.
@@ -588,7 +588,13 @@ function garden(s){
   a.tuck=arc(vault)
   a.nod+=.209*arc(vault)
   a.down+=.187*arc(land)
-  for(const d of sides)grasp(a,d,V(-2.728+.183*d,1.572,.249),arc(vault))
+  // Plant the palms to push off, release the coping before the hips
+  // pass it, then make room for the knees on the garden side.
+  const brace=ease(vault,.008,.141)*(1-ease(vault,.243,.397))
+  a.yaw-=.956*brace
+  a.z+=.275*brace
+  a.lean+=.196*brace
+  for(const d of sides)grasp(a,d,V(-2.728+.183*d,1.572,.249),brace)
   const come=step(1,1.876,3.427)
   go(a,-1.128,.609,come,1.017)
   const pull=over(2,.129,.322),reach=step(2,.813,-.291)
@@ -631,7 +637,7 @@ function garden(s){
 }
 function lullaby(s){
   const {beat,t,step,over}=s
-  const rock=beat(7,.414,.998)+beat(8,0,.347)
+  const rock=Math.max(beat(7,.414,.998),beat(8,0,.347))
   const cradle=s.use('cradle',g=>{
     const fold=folds(s.H,.813)
     for(const d of sides){
@@ -663,13 +669,13 @@ function lullaby(s){
   const angle=.113*sin(3.531*t)*rock
   inFrame(cradle,x,floor+.145,z,1.21,angle,-.166)
   cradle.userData.parts.baby.position.z=.111+.012*cos(t*4)
-  const b=person(s,'b',.581,.204,-.891,1.135)
+  const b=person(s,'b',.533,.541,-1.059,1.135)
   const cook=over(8,.287,.708)
   b.joy=.458
   b.tilt+=.079*sin(3.531*t)*rock
   b.lean+=.219*rock
   b.nod+=.281*(1-cook)
-  grasp(b,-1,cradle.localToWorld(V(.764,.736,.391)),rock)
+  grasp(b,-1,cradle.localToWorld(V(.761,.758,.343)),rock)
   arm(b,1,.092,1.036,.287,rock)
   go(b,1.043,.286,cook,.909)
   const pot=s.use('boiling oats',g=>{

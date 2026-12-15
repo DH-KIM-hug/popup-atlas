@@ -1,12 +1,12 @@
 import {paperMaterial} from 'papercraft/lib/paperkit-3d.js'
-import {T,group,pi,sin,cos,rise,ease} from './paper.js?v=tales24'
-import {lightCue} from './lighting.js?v=tales24'
-import {candyStage} from './halloween.js?v=tales24'
-import {plates} from './plates.js?v=tales24'
+import {T,group,pi,sin,cos,rise,ease} from './paper.js?v=tales25'
+import {lightCue} from './lighting.js?v=tales25'
+import {candyStage} from './halloween.js?v=tales25'
+import {plates} from './plates.js?v=tales25'
 
 export async function dies(id){
   if(id==='witch_candy')return null
-  const r=await fetch(new URL('dies/'+id+'.bin?v=tales24',import.meta.url))
+  const r=await fetch(new URL('dies/'+id+'.bin?v=tales25',import.meta.url))
   if(!r.ok)throw Error(id+' die '+r.status)
   const bytes=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   const view=new DataView(bytes),sheets={}
@@ -139,6 +139,7 @@ function print(bytes,stock,cue){
     g.fillStyle=inkFill;g.strokeStyle=inkFill
     g.lineWidth=1.72;g.stroke(path);g.fill(path,'evenodd')
     if(key==='sb_bg_stairs'&&(left/W<.105||right/W>.307||low/H>.367))continue
+    if(key==='tp_bg_brick_in'&&left<.371*W)continue
     if(button||area<165||area>62000||loops.length>32||low/H>foot*.01+.04||!loops.length)continue
     if(top===0&&right-left>W*.46)continue
     if(loops.reduce((sum,l)=>sum+l.length,0)>540)continue
@@ -146,6 +147,25 @@ function print(bytes,stock,cue){
     card(layers[layer],loops,.082+layer*.138,W,H)
   }
   if(at!==bytes.length)throw Error('incomplete path')
+  if(key==='tp_bg_brick_in'){
+    // Make space on the return wall for an opening. Continue the masonry,
+    // skirting and boards over the end of the table and both stools.
+    g.save()
+    g.scale(W/928,H/522)
+    g.clip(new Path2D('M0 0H253V257H302V290H348V429H0Z'))
+    g.fillStyle='#d7a67d';g.fillRect(0,0,350,368)
+    for(let j=0;j<12;j++)for(let i=-1;i<6;i++){
+      const x=i*69+(j%2)*33
+      g.beginPath();g.roundRect(x,j*32-7,65,27,4)
+      g.fillStyle=['#bc6747','#a8553c','#da946b','#c97c54'][(j*3+i+1)%4];g.fill()
+    }
+    g.fillStyle='#753e26';g.fillRect(0,365,350,17)
+    for(let j=0;j<3;j++){
+      g.fillStyle=['#975432','#a86845','#b67651'][j];g.fillRect(0,382+j*18,350,18)
+      g.fillStyle='#864625';g.fillRect(0,382+j*18,350,1.5)
+    }
+    g.restore()
+  }
   if(key==='sw_bg_forest_v2'){
     // Keep the source shaft of light but bring the forest into twilight.
     // Tint only the set so the two figures can remain in the pool of light.
@@ -296,6 +316,9 @@ export function press(H,id,sheets,openings){
     // The shortcut is the lower leaf of a two-storey scene. Its sunset
     // stays on that leaf and the upper meadow receives its own sky.
     const split=cue[1]==='rh_bg_shortcut_lb'
+    // The house burst is the closer exterior view in the original book.
+    // Frame its door and pane together for the whole shot.
+    const burst=cue[1]==='br_lb_house_burst'
     const opening=openings?.[cue[1]]
     const height=y=>split?.481+.519*y:foldPage(y,foot,apron,pivot)
     crease=foot===apron?null:{rows:[pivot,apron],stock:y=>foldPage(y,apron,foot,pivot)}
@@ -304,7 +327,8 @@ export function press(H,id,sheets,openings){
       const {position,uv}=m.geometry.attributes
       const levels=m.geometry.userData.levels
       for(let i=0;i<position.count;i++){
-        const u=uv.getX(i),y=height(1-uv.getY(i)),h=focus*(1-2*y)
+        const x=uv.getX(i),v=1-uv.getY(i)
+        const u=burst?.5+1.9*(x-.5):x,y=burst?(v-.25)*1.9:height(v),h=focus*(1-2*y)
         const rayY=h*fwd-tilt,rayZ=-fwd-h*tilt
         const wall=(base-p.z)/rayZ
         const floor=foot<.9&&rayY<0?(.063-p.y)/rayY:Infinity

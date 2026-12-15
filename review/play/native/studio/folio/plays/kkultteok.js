@@ -1,13 +1,13 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales24'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales24'
-import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales24'
-import {foreground} from '../stage.js?v=tales24'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales24'
-import {folds} from '../tide.js?v=tales24'
-import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales24'
-import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales24'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales24'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
+import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales25'
+import {foreground,recess} from '../stage.js?v=tales25'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
+import {folds} from '../tide.js?v=tales25'
+import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales25'
+import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales25'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales25'
 
 
 const milk='#fffaf0',water='#74b9ee',cuff='#2667a4',rim='#8d9495',stone='#ccd2d1',sun='#ffcf34'
@@ -192,26 +192,42 @@ export default function play(s){
 play.width=i=>[0,10.658,10.268,10.713,10.828,10.771,10.589,10.729,9.148,10.538,10.734,10.593,9.862][i]
 
 
+// The door on the elevation has its own handles. Recess the printed
+// threshold so there is no strip of the closed door left on the floor.
+play.openings={cf4_bg_04_door:[.466,.854,.768]}
 function doors(s,open){
   const p=s.sight(.662,.692,-1.471)
+  p.y=floor
   const portal=s.use('blue factory doors',g=>{
     const a=[],radius=2.133,side=2.696
     const arch=[[0,.013],[radius,.013],[radius,side]]
     for(let i=1;i<=22;i++)arch.push([radius*cos(i*pi/44),side+1.347*sin(i*pi/44)])
     const doorway=arch.slice(1,-1).concat([...arch].slice(1).reverse().map(([x,y])=>[-x,y]))
-    patch(g,0,0,0,doorway,'#383b42',(o,m,r,l)=>{
-      r('#514843',-2,.081,4,.193)
-      for(let j=0;j<8;j++){
-        const x=j*.48-1.69
-        o('#777067',x,.834,.17)
-        o('#474a52',x,.834,.05)
-        if(!(j%2))r('#6b6f70',x-.051,.212,.102,.477)
-      }
-      r('#88877b',-2,1.026,4,.046)
-      l('#6c635a',.049,[0,3.55],[0,2.941])
-    })
-    block(g,0,-.119,.457,4.256,.245,1.343,'#978778')
-    const lamp=group(g,0,2.996,.069)
+    const room=group(g)
+    patch(room,0,-.081,0,doorway,'#414855',(o,m,r,l)=>{
+      r('#31303e',-2.15,0,4.3,.294)
+      for(let i=0;i<5;i++)o('#717984',-1.69+i*.823,1.674,.664,.414+.147*(i%2))
+      r('#484654',-2.15,.905,4.3,.411)
+      l('#878987',.036,[0,4.115],[0,3.006])
+    }).scale.set(1.019,1.021,1)
+    block(room,0,.913,.127,4.269,.421,.312,'#38323b')
+    for(let j=-4;j<=4;j++){
+      const x=j*.468
+      disk(room,x,1.119,.31,.179,.18,'#ad8a6b')
+      disk(room,x,1.119,.341,.059,.059,'#534956')
+      if(j%2===0)block(room,x,.013,.088,.121,.897,.109,'#756858')
+    }
+    // Carry the flagstones out to the uncut pavement. Bring the side
+    // jambs forward to meet the pivots and cover the ends of the boards.
+    for(let j=0;j<6;j++)block(g,0,-.111,.277-j*.572,4.247+.083*j,.142,.58,j%2?'#817963':'#928570')
+    for(const d of sides){
+      block(g,d*2.177,-.067,-.066,.211,2.816,.338,'#dbc69e')
+      block(g,d*2.177,-.103,.036,.242,.417,.255,'#b5a588')
+    }
+    for(let j=-1;j<=1;j++)block(g,1.521*j,-.096,1.572,1.516,.103,1.602,'#d6cdbf')
+
+    block(g,0,-.094,.706,4.393,.129,.303,'#b69874')
+    const lamp=group(room,0,2.996,.069)
     disk(lamp,0,-.059,.038,.097,.137,'#ffdd83')
     patch(lamp,0,0,.061,[[-.208,-.079],[-.056,.121],[.094,.124],[.244,-.075]],'#a68a6b')
     for(const d of sides){
@@ -234,10 +250,11 @@ function doors(s,open){
       block(leaf,1.917,.74,.082,.108,.51,.191,'#f7e7c1')
       a.push(wing)
     }
-    return {a,lamp}
+    return {a,lamp,room}
   })
   inFrame(portal,...p.toArray(),1)
-  const {a,lamp}=portal.userData.parts
+  const {a,lamp,room}=portal.userData.parts
+  recess(s,portal,room,2.527)
   for(const [i,wing] of a.entries()){
     const d=sides[i]
     wing.rotation.y=d*((i?.286:.026)+(i?1.212:1.441)*ease(open,.053*i,.941+.059*i))
@@ -247,7 +264,7 @@ function doors(s,open){
 }
 function entrance(s){
   const {over,beat}=s
-  const widen=over(6,.063,.903)
+  const widen=over(6,.168,.909)
   const path=doors(s,widen)
   const family=cousins(s,[-4.672,-3.489,-2.428],[.461,.781,1.019])
   const dog=pupper(s,-.962,.58,1.389)
@@ -258,16 +275,23 @@ function entrance(s){
     peek(o,beat(4,.127*i,.857))
     o.tilt+=.118*sin(s.t*2.914+i)*beat(5)
     o.surprise=beat(6,.061*i,.316+.196*i)
-    const enter=ease(s.t,s.span(7,.077*(2-i)),s.span(8,.986-.156*i))
-    go(o,path.x-.904+.871*i,-1.091,enter,2.543)
+    // The left leaf opens towards the reader. Walk around its free edge
+    // before turning through the arch, then listen from inside the room.
+    const clear=over(6,.071*i,.465+.069*i)
+    go(o,o.x-.311,1.494+.116*(2-i),clear,.821)
+    const round=over(7,.109*(2-i)-.076,.696+.037*(2-i))
+    const enter=ease(s.t,s.span(7,.437+.147*(2-i)),s.span(8,.921-.162*i))
+    go(o,path.x-1.114+.958*i,1.563,round,2.354)
+    go(o,path.x-1.143+.973*i,-1.989-.178*i,enter,2.683)
+    o.y+=.035*ease(enter,.543,.728)
     o.lean+=.251*arc(enter)
     o.y+=.029*(.5+.5*sin(s.t*8.72))*arc(enter)
     arm(o,1,.181,1.154,.333,arc(enter))
     listen(o,beat(8,.287,.971),-1)
   }
   go(dog,path.x-1.104,-.223,over(1,-.228,.918),.829)
-  const lean=over(4,.043,.77)-over(6,.001,.423)
-  go(dog,path.x-.652,-.884,over(4,.092,.647),2.391)
+  const lean=over(4,.043,.77)-over(6,-.176,-.052)
+  go(dog,path.x-.652,-.703,over(4,.092,.647),2.391)
   dog.feed=path.clone().add(V(.067,.526+.028*sin(s.t*12.11),.239))
   dog.sniff=.632*lean
   dog.focus=.174*lean
@@ -275,9 +299,17 @@ function entrance(s){
   dog.wag=beat(5,.041,.878)
   dog.prick=beat(6)
   dog.nod+=.171*lean
-  go(dog,path.x+.266,-.173,over(6,-.041,.316),2.931)
-  go(dog,path.x+.443,-2.373,over(7,-.347,.693),2.967)
-  dog.absent=over(7)>.577
+  // Pull the nose out of the gap, sidestep clear of both free corners,
+  // then come back through the middle after the doors have swung past.
+  const back=over(6,-.071,.166)
+  go(dog,path.x-.658,.26,back,.736)
+  if(back>0)dog.yaw=mix(2.391,.736,ease(back,0,.617))
+  go(dog,path.x+.046,.597,over(6,.142,.461),2.921)
+  const pass=over(7,-.267,.632)
+  go(dog,path.x+.395,-2.524,pass,2.357)
+  go(dog,path.x+1.701,-2.615,over(7,.468,.993),-.607)
+  dog.y+=.035*ease(pass,.364,.578)
+  dog.tilt+=.174*beat(8)
   for(let j=0;j<3;j++){
     const u=over(8,.043+.286*j,.337+.286*j)
     halo(s,'rumble '+j,path.clone().add(V(0,1.983,.187)),u,gold,10,.852)
@@ -335,8 +367,8 @@ function waterline(s){
   peek(d,beat(3))
   d.nod-=.147*touch
   d.yaw+=.432*touch
-  d.x+=.08*touch
-  d.z-=.212*touch
+  d.x+=.211*touch
+  d.z+=.033*touch
   for(let j=0;j<3;j++){
     const fall=ease(t,span(2,.024+.329*j),span(2,.272+.329*j))
     const roll=ease(t,span(3,-.156+.052*j),span(3,.746+.116*j))
@@ -348,7 +380,7 @@ function waterline(s){
     q.y+=.162*sin(pi*drift)
     const k=ease(fall,0,.119)*(1-ease(drift,.496,1))
     if(j===2){
-      const near=q.clone().add(V(-.079,-.267,.12))
+      const near=q.clone().add(V(-.119,-.329,.063))
       grasp(d,1,near,touch)
       s.after(()=>{
         const p=q.clone().lerp(wrist(d,1).add(V(.133,.047,-.042)),touch)
@@ -912,9 +944,12 @@ function embrace(s){
   const [c,d,a]=kids
   for(const [i,o] of [c,d].entries()){
     const side=i===0?1:-1
-    o.lean+=.163*family
-    grasp(o,-side,V(a.x-side*.249,1.131,1.597),family)
-    grasp(o,side,V(a.x-side*.332,1.043,1.654),family)
+    o.z+=family*(i?.438:.236)
+    o.lean+=.242*family
+    // One arm embraces the younger child from the back. The other
+    // comes across in front, short of the child's chin.
+    grasp(o,side,V(a.x-side*.217,1.174,1.262),family)
+    grasp(o,-side,V(a.x-side*.334,1.101,1.612),family)
   }
   both(a,.507,1.231,.253,family)
   const pup=pupper(s,2.761,.811,-.917)

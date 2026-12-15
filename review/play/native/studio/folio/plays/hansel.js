@@ -1,14 +1,14 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales24'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales24'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales24'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales24'
-import {sack,loaf,coin,berry,shrub} from './market.js?v=tales24'
-import {folds} from '../tide.js?v=tales24'
-import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales24'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales24'
-import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales24'
-import {foreground} from '../stage.js?v=tales24'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales25'
+import {sack,loaf,coin,berry,shrub} from './market.js?v=tales25'
+import {folds} from '../tide.js?v=tales25'
+import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales25'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales25'
+import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales25'
+import {foreground} from '../stage.js?v=tales25'
 
 
 const flint='#edeee8',iron='#4d3a36',black='#302530',brass='#f8c74a',icing='#fff6d0',sugar='#eb6c7b',cake='#b85820'
@@ -35,12 +35,13 @@ function latch(g){
   disk(g,0,.105,.107,.039,.043,ink)
   trim(g,0,.061,.111,.026,.082,ink)
 }
-function plank(g,w,h){
+function plank(g,w,h,handle=true){
   for(let j=0;j<5;j++)block(g,w*(j+.5)/5,0,0,w*.194,h,j%2?.088:.092,j%2?'#814627':'#8f4a24')
   for(const f of [.199,.742]){
     trim(g,w*.51,h*f,.063,w*.978,.137,iron)
     for(const u of [.131,.873])disk(g,u*w,h*f,.091,.028,.028,edgeIron)
   }
+  if(!handle)return
   disk(g,.827*w,.413*h,.083,.092,.097,'#423330')
   disk(g,.827*w,.413*h,.121,.049,.053,'#be8a55')
 }
@@ -218,9 +219,9 @@ function returnAtNight(s){
   const out=over(5,.261,.999)
   const p=sight(.259,.619,-1.103)
   const d=s.actor('d',2.658,.686,-1.226)
-  const e=s.actor('e',3.697,.916,-1.169)
+  const e=s.actor('e',3.533,.809,-1.169)
   for(const [i,o] of [d,e].entries()){
-    go(o,p.x+.563*i,-1.099,out,-1.463)
+    go(o,p.x+.436*i,-1.099,out,-1.463)
     o.scale=1-.514*out
     o.groundScale=.983
     o.nod+=.34*beat(5,.082,.614)
@@ -242,8 +243,7 @@ function throughLeaves(s){
 }
 function locked(s){
   const {beat,over,t}=s
-  if(t>=s.at(5)){trail(s,true);return}
-  const door=s.sight(.242,.638,-1.03)
+  if(s.plate==='hg_bg_trail'){trail(s,true);return}
   const c=s.actor('c',-.615,-.279,-.268)
   const f=s.actor('f',-2.066,-.442,.649)
   const d=s.actor('d',1.927,.819,-.568)
@@ -252,23 +252,35 @@ function locked(s){
   arm(f,1,.613,1.182,.281,beat(1,.147,.816),'point')
   c.sad=beat(1)
   c.nod+=.291*beat(1)
-  if(t>=s.at(2)&&t<s.at(3)){
+  if(s.plate==='hg_bg_house_night_v2'){
+    // He tries from indoors, at the very same jamb he hid behind.
     c.absent=f.absent=d.absent=true
-    const rattle=beat(2,.098,.657)
-    const p=V(door.x-.673,floor,-.381)
-    const leafDoor=s.use('bolted door',g=>plank(g,1.181,1.768))
-    inFrame(leafDoor,...p.toArray(),1,0,.063*rattle*sin(t*19.13))
-    const q=p.clone().add(V(.971,.921,.173))
-    inFrame(s.use('padlock',latch),...q.toArray(),1.195,rattle*.317*sin(19.13*t))
-    e.x=q.x+.537;e.z=.027
-    e.lean+=.272*rattle
-    e.yaw=-1.047
-    e.sad=beat(2,.563,.987)
-    e.nod+=.344*beat(2,.644,.984)
-    grasp(e,-1,q,rattle)
+    const z=-1.037
+    const a=s.sight(.832,.684,z),b=s.sight(1.037,.061,z)
+    const w=b.x-a.x,h=b.y-a.y
+    const locked=s.use('bolted door',g=>{
+      plank(g,w,h,false)
+      const catchAt=group(g,w*.141,h*.211,.127)
+      trim(g,0,.161,-.034,w*.42,.101,iron)
+      latch(catchAt)
+      return {catchAt}
+    })
+    inFrame(locked,...a.toArray())
+    const {catchAt}=locked.userData.parts
+    const rattle=beat(2,.166,.576)
+    catchAt.rotation.z=.229*rattle*sin(t*17.28)
+    const q=catchAt.localToWorld(V(-.068,.058,.057))
+    const near=over(2,-.067,.182)
+    e.x=q.x-1.521;e.z=q.z+.284;e.yaw=1.217
+    go(e,q.x-.51,q.z+.133,near,1.345)
+    const sigh=beat(2,.671,.998)
+    e.sad=sigh;e.nod+=.309*sigh
+    e.focus-=.247+.171*sigh
+    e.lean+=.156*rattle+.184*sigh+.047*rattle*sin(17.28*t)
+    grasp(e,1,q,rattle)
     return
   }
-  if(t>=s.at(3)){
+  if(t>=s.at(3)-.18){
     f.absent=true
     c.yaw+=1.037
     wave(c,1,over(3,.039,.811))
@@ -599,10 +611,12 @@ function thief(s,e,d,g){
   jump(e,over(5,.001,.436),.431)
   const sit=over(5,.39,.64)-over(9,.69,.982)
   e.seat=sit
+  e.z+=.211*sit
+  e.yaw-=.137*sit
   sitDown(e,sit)
   e.sad=beat(5,.338,.944)+beat(6)+beat(7)
   e.nod+=.24*beat(6)
-  for(const side of sides)grasp(e,side,V(p.x+.258*side,.799,p.z+.773),sit)
+  for(const side of sides)grasp(e,side,V(p.x+.202*side,.799,p.z+.748),sit)
   e.joy=beat(10)+beat(11)
   const shoo=beat(5,.074,.409)
   g.x=1.136;g.yaw=-.86
@@ -624,11 +638,17 @@ function thief(s,e,d,g){
   go(d,1.912,.063,steal,1.046)
   const take=over(7,.287,.564)
   const bring=over(7,.563,.993)
-  go(d,-.70,.964,bring,-.441)
+  // Set the keys down from right to left. The star is the nearest key
+  // to the cage, and Gretel walks it over before turning it in the lock.
+  go(d,.538,.817,bring,.143)
+  go(d,-.228,.879,over(8,.191,.846),.389)
   d.nod+=.154*beat(7)
   const choose=over(9,.109,.455)
   const unlock=over(9,.451,.951)
+  go(d,-.947,1.114,choose,-1.04)
+  go(d,-.785,1.067,over(10,.306,.764),-.524)
   bend(d,unlock-swing,.637)
+  bend(d,over(8,.797,1.001)*(1-choose),.751)
   const table=V(-.103,.51,1.398)
   lowTable(s,'keys',.321,1.441,1.596,.432,'#b8683b')
   const ring=V(2.296,.797,.064)
@@ -638,24 +658,27 @@ function thief(s,e,d,g){
     const select=over(8,tips[i],tips[i]+.319)
     const lift=arc(select)
     const from=ring.clone().add(V(i*.117,0,0))
-    const to=table.clone().add(V(.453*i,.134,0))
+    const to=table.clone().add(V(.453*(2-i),.134,-.085))
     const lock=q.clone().add(V(.356,.009,.113))
     const final=i===2
     const m=s.use('key '+i,g=>key(g,i))
     d.nod+=.179*lift
     d.focus+=.268*i*lift
-    grasp(d,1,to.clone().add(V(0,.338*lift,0)),lift)
+    const raised=to.clone().add(V(0,.338*lift,0))
+    grasp(d,1,raised,lift)
     if(final){
-      grasp(d,-1,lock,choose-swing)
-      d.yaw-=.448*(choose-swing)
+      const handoff=over(8,.827,1.074)
+      const grip=to.clone().lerp(lock,choose)
+      grip.y+=.184*arc(choose)
+      grasp(d,-1,grip,handoff-swing)
       d.joy=beat(9,.021,.387)
     }
     s.after(()=>{
       const w=wrist(d,1)
       const p=from.lerp(w,ease(take,.196,.84))
       p.lerp(to,ease(bring,.627,.942))
-      p.y+=.451*lift
-      if(final)p.lerp(wrist(d,-1),choose).lerp(lock,unlock)
+      p.lerp(w,final?lift*(1-over(8,.827,1.074)):lift)
+      if(final)p.lerp(wrist(d,-1),over(8,.827,1.074)).lerp(lock,unlock)
       const intact=final?1-ease(over(10,-.071,.236),.017,.289):1
       inFrame(m,...p.toArray(),intact*(.847+.48*lift),pi/2+pi+.348*lift+(final?-pi/2*choose:0))
       m.rotation.x=final?unlock*pi:0
@@ -924,8 +947,10 @@ function backHome(s){
     const near=over(3,.61,.962)
     const target=V(c.x+dx,.865+.089*lift,c.z+dz+.157)
     grasp(c,sign,target,near)
-    const chest=V(c.x+dx*.391,1.034+.208*lift,c.z+dz*.989)
-    for(const side of sides)grasp(o,side,chest.clone().add(V(.097*side,0,.058*side)),near)
+    for(const side of sides){
+      const x=.283*sign+.077*side,z=.263+.092*lift+.069*side
+      grasp(o,side,V(c.x+x*cos(turn)+z*sin(turn),1.034+.208*lift,c.z+z*cos(turn)-x*sin(turn)),near)
+    }
   }
   dim(s,.361*over(7,.625,1.098))
 }

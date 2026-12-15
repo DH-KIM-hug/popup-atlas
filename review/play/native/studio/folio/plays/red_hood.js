@@ -1,18 +1,18 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales24'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales24'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales24'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales24'
-import {sack,loaf,coin,berry,shrub} from './market.js?v=tales24'
-import {folds} from '../tide.js?v=tales24'
-import {foreground} from '../stage.js?v=tales24'
-import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales24'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales25'
+import {sack,loaf,coin,berry,shrub} from './market.js?v=tales25'
+import {folds} from '../tide.js?v=tales25'
+import {foreground} from '../stage.js?v=tales25'
+import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales25'
 
-import {throughWindow,spread,bedsteadAt,nearBed,farBed} from './bedside.js?v=tales24'
-import {cottage,doorX,doorY,doorZ} from './cottage.js?v=tales24'
-import {brush} from '../cottage-wolf.js?v=tales24'
-import {bloom,lobes,petalInk,carry,hamper,snack,stowed} from './basket.js?v=tales24'
-import {T,cut} from '../paper.js?v=tales24'
+import {spread,bedsteadAt,nearBed,farBed} from './bedside.js?v=tales25'
+import {cottage,doorX,doorY,doorZ} from './cottage.js?v=tales25'
+import {brush} from '../cottage-wolf.js?v=tales25'
+import {bloom,lobes,petalInk,carry,hamper,snack,stowed} from './basket.js?v=tales25'
+import {T,cut} from '../paper.js?v=tales25'
 
 export default function play(s){
   const scene=[null,errand,promise,trail,wolf,flowers,shortcut,visit,gulp,rescue,stones,tea][s.page]
@@ -1275,22 +1275,22 @@ function sleepIn(s,full=1,gap=0,lower=0,wake=0){
 
 function atWindow(s){
   const {t,at,step,beat}=s
-  const p=s.sight(.509,.225,-3.31)
-  const walk=step(1,3.371,-.366),leave=step(2,1.262,2.838)
-  const hear=beat(1,.563,.92,.388),tap=beat(2,.213,.484,.264)
-  const d=s.actor('d',-2.157,p.z,1.339,p.y-1.677)
-  throughWindow(s,d)
-  d.scale=d.groundScale=.866
-  go(d,p.x,p.z,walk,.662)
+  // The brim crosses the centre stile before he turns an ear to the
+  // snore. He doubles back along the garden path to the door on the left.
+  const p=s.sight(.524,.218,-3.17)
+  const walk=step(1,3.018,-.317),leave=step(2,1.413,2.401)
+  const hear=beat(1,.584,.994,.451),listen=beat(2,-.038,.508,.351)
+  const d=s.actor('d',-1.756,p.z,1.343,p.y-1.736)
+  d.scale=d.groundScale=.923
+  go(d,p.x,p.z,walk,.452)
   d.look=1
-  d.focus+=.34*hear+.247*beat(2,-.014,.633)
-  d.tilt-=.188*hear
-  d.lean+=.174*hear
-  d.nod+=.334*hear+.151*tap
-  d.surprise=.832*hear
-  arm(d,-1,.459,1.379,.238,hear,'open')
-  arm(d,1,.39,1.361,.326+.077*sin((t-at(2))*19),tap,'hold')
-  if(leave)go(d,-2.149,p.z,leave,-1.256)
+  d.focus+=.208*hear+.321*listen
+  d.tilt-=.194*hear+.091*listen
+  d.lean+=.121*hear+.148*listen
+  d.nod+=.193*hear+.118*listen
+  d.surprise=.729*hear
+  arm(d,-1,.373,1.429,.208,Math.max(hear,.864*listen),'open')
+  if(leave)go(d,-1.756,p.z,leave,-1.256)
 }
 function snipBeats(s){
   const first=s.at(4)+3.187

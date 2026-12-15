@@ -1,12 +1,12 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales24'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales24'
-import {folds} from '../tide.js?v=tales24'
-import {foreground} from '../stage.js?v=tales24'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales24'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales24'
-import {sack,loaf,coin,berry,shrub} from './market.js?v=tales24'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales24'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
+import {folds} from '../tide.js?v=tales25'
+import {foreground} from '../stage.js?v=tales25'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales25'
+import {sack,loaf,coin,berry,shrub} from './market.js?v=tales25'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales25'
 
 
 const castIron='#535274',edge='#777899',iron='#343453',cinnamon='#d9742d',butter='#ffc954'
@@ -146,7 +146,9 @@ function kitchen(s){
   inFrame(dough,...p.toArray(),1-over(5,.838,.913))
   dough.scale.x*=.632+.673*roll
   dough.scale.y*=1-.733*roll
-  const q=V(p.x,1.343-.229*roll,.643+.239*cos(roll*6*pi))
+  const q=V(p.x,1.306-.203*roll,.576+.157*cos(roll*6*pi))
+  d.z+=.139*start
+  d.yaw*=1-start
   const reach=start-lift
   d.lean+=.243*reach+.116*sin(6*pi*roll)*reach+.414*press
   d.nod+=.316*start
@@ -176,8 +178,8 @@ function sugar(s){
   c.nod+=.294*beat(1)
   c.focus-=.231
   d.nod+=.138
-  ironRange(s,V(3.312,floor,-.681),0,0,.695)
-  const pan=V(.071,1.292,.657),tilt=.376
+  ironRange(s,V(3.047,floor,-.451),0,0,.906)
+  const pan=V(.071,1.263,.657),tilt=.435
   const baking=tray(s,pan,.901,tilt)
   lowTable(s,'hold',.082,.184,1.972,.683,'#c7843f')
   const stand=s.use('support',g=>{
@@ -216,11 +218,30 @@ function sugar(s){
     d.lean+=.157*arc(u)
     d.yaw+=.377*arc(u)
     const w=clamp(arc(u)*1.782)
-    grasp(d,1,p,w)
+    const near=ease(u,.095,.487)*(1-ease(u,.811,1))
+    d.x+=.294*near;d.z+=.251*near
+    d.lean-=.215*near
+    const dip=(1-near)*w
+    d.yaw=mix(d.yaw,-1.072,dip)
+    d.x-=.316*dip
+    const grip=p.clone().add(V(-.284,i===1?-.497:-.394,.116).multiplyScalar(near))
+    grasp(d,1,grip,w)
     s.after(()=>{
-      const q=wrist(d,1).lerp(p,ease(u,.316,.64))
-      const m=s.use('sugar'+i,g=>disk(g,0,0,0,.081,.076,paint[i]))
-      inFrame(m,q.x,q.y,q.z+.088,w)
+      const q=wrist(d,1)
+      const tip=q.clone().lerp(p,ease(u,.128,.597))
+      const m=s.use('sugar'+i,g=>disk(g,0,0,0,.061,.059,paint[i]))
+      inFrame(m,tip.x,tip.y,tip.z+.056,w)
+      const bag=s.use('piping cone '+i,g=>{
+        patch(g,0,0,0,[[0,1],[-.108,.127],[-.047,.015],[-.067,-.136],[.075,-.137],[.043,.005],[.108,.127]],ivory,(o,a,r,l)=>{
+          r(paint[i],-.126,.191,.256,.119)
+          r('#a7623c',-.081,.038,.167,.029)
+        })
+      })
+      const h=tip.clone().sub(q)
+      bag.position.copy(q);bag.position.z+=.047
+      bag.rotation.z=Math.atan2(-h.x,h.y)
+      bag.scale.set(w,Math.hypot(h.x,h.y),1)
+      bag.visible=bag.scale.y>.024
       halo(s,'shine'+i,mark,ease(u,.593,.956),gold,7,.267)
     })
   }
@@ -233,7 +254,7 @@ function oven(s){
   const {progress,over,t,beat}=s
   const {c,d}=couple(s,.734,-1.111)
   c.yaw=.612;c.look=1
-  d.yaw=.816
+  d.yaw=.139+1.284*over(1,.117,.414)
   const p=V(2.434,floor,-.391)
   const fit=over(1,.079,.447)
   const closed=over(1,.447,.661)
@@ -242,16 +263,19 @@ function oven(s){
   const door=ironRange(s,p,angle,closed,1.037)
   const plate=V(.98,1.187,.512).lerp(p.clone().add(V(0,.899,.046)),fit)
   const pan=tray(s,plate,.542,.874+.126*fit)
-  d.x+=.798*arc(fit)
-  d.z+=.369*arc(fit)
-  const reach=1-over(1,.317,.474)
-  for(const side of sides)grasp(d,side,plate.clone().add(V(side*.411,0,.202)),reach)
+  d.x+=.747*arc(fit)+.167*(1-fit)+.193*arc(fit)*fit
+  d.z+=.186*arc(fit)+.271*(1-fit)
+  // When the lip of the tray lands on the rack, release its far
+  // handle and guide the nearer edge until the tray is fully inside.
+  const reach=1-over(1,.261,.383)
+  for(const side of sides)grasp(d,side,plate.clone().add(V(side*.411,0,.202)),side>0?reach:1-over(1,.302,.407))
   const hot=beat(1,.626,.928)+beat(2,.069,.94)
   const crank=clamp(arc(open)*1.344+arc(closed)*1.241)
   const handle=door.localToWorld(V(-.474,.392,.207))
   d.x+=crank*.769
-  d.z+=crank*.431
-  d.lean+=.283*crank
+  d.z+=crank*.517
+  d.lean+=.371*crank
+  d.down+=.213*crank
   grasp(d,1,handle,crank)
   c.nod-=.242*hot
   c.shut=beat(2,.046,.596)

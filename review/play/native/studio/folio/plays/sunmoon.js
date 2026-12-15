@@ -1,8 +1,8 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales24'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales24'
-import {cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales24'
-import {foreground} from '../stage.js?v=tales24'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
+import {cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
+import {foreground} from '../stage.js?v=tales25'
 const colors=[ivory,'#f991ab','#b4cd6c','#fff0cd','#ffca4f','#c19bdf']
 const child=['a','b']
 // Each dumpling has a place in the basket, even during a hand-off.
@@ -510,17 +510,17 @@ function clouds(s){
     o.shut=.86*prayer;o.sad=beat(1)+beat(2)
     lookUp(o,beat(3)+beat(4))
     o.scale=1-.158*reach
-    o.x=mix(o.x,x+(i?.396:-.378),reach)
-    o.z+=.842*reach
+    o.x=mix(o.x,x+(i?.32:-.325),reach)
+    o.z+=.789*reach
     const cross=over(8,.316,.734)
     const switchToCloud=(i?1:-1)*cross
     o.x+=switchToCloud*1.367
     o.y+=reach*(i?.288:1.503)+climb*1.639+.049*sin(7*t)*hold+arc(cross)*.406
     o.y-=cross*(i?.01:1.225)
-    o.yaw+=(i?-1:1)*(.376*hold-.169*cross)
+    o.yaw+=(i?-1:1)*(.888*hold-.169*cross)
     const beatLeg=climb*14*pi+i*pi+3*pi*reach
     o.climb=beatLeg+.571;o.tuck=hold
-    for(const d of sides)grasp(o,d,V(x,o.y+o.size*(1.04+.187*d*sin(beatLeg)),.949),hold)
+    for(const d of sides)grasp(o,d,V(x,o.y+o.size*(.969+.139*d*sin(beatLeg)),.949),hold)
     o.joy=beat(7)+beat(8)
     wave(o,i?1:-1,over(8,.661+i*.057,1))
     const bank=s.use('cloud bank '+i,g=>cloud(g,i?'#ecd9fe':ivory))
@@ -541,7 +541,8 @@ function sorghum(s){
   const length=over(2,.473,.977),lift=over(4,.059,.934)
   const breakAt=over(5,.528,.689),drop=over(6,-.173,.364),land=over(6,.281,.59)
   const swing=beat(5,.082,.604)*.063*sin(13.678*t)
-  w.x-=.354*reach*(1-drop)
+  w.x-=.143*reach*(1-drop)
+  w.yaw+=.671*reach*(1-drop)
   w.x+=.052*sin(4.915*t)*reach*(1-drop)
   w.z+=.407*reach*(1-drop)
   w.y+=1.871*lift*(1-drop)
@@ -561,7 +562,7 @@ function sorghum(s){
   const broken=braid(s,'old end',ropeX+drop*.752,bottom-.23*drop,1.939,true,.056*sin(t*4)*lift*(1-drop)-1.568*drop)
   broken.rotation.x=-.142*drop
   for(const d of sides){
-    const p=V(ropeX,w.y+1.351+.229*d*sin(w.climb),.933)
+    const p=V(ropeX,w.y+1.316+.161*d*sin(w.climb),.933)
     grasp(w,d,p,reach*(1-breakAt))
     if(breakAt>.01){
       w.worldHands=null

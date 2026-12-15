@@ -1,9 +1,9 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales24'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales24'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales24'
-import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales24'
-import {sack,loaf,coin,berry,shrub} from './market.js?v=tales24'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
+import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales25'
+import {sack,loaf,coin,berry,shrub} from './market.js?v=tales25'
 
 // d c b g are the four successive voices. The last entry in each chord
 // comes from the mouth of the standing singer, even when it is on a perch.
@@ -205,17 +205,55 @@ function tower(s){
   }
   halo(s,'reach',sill,over(6,.72,1.078),gold,7,.863)
 }
-function feast(s){
-  const {t,over,beat}=s
-  const r=s.actor('g',2.989,1.66,-1.791,1.169)
-  const whisper=over(5,.078,.68)
-  r.yaw+=1.311*whisper;r.nod+=.561*whisper
-  r.tilt=.124*sin(t*2.638);r.reach=beat(6,.158,.729)
-  const frame=s.use('rim of lookout',g=>{
-    block(g,.044,0,0,2.667,.151,.576,'#6f4130')
-    block(g,1.018,.151,0,.164,3.677,.373,'#6f4130')
+// From the branch outside, the lower right pane is open to the rooster.
+// The sill supports both feet. The men and table stay beyond the glazing.
+function lookout(s){
+  const z=2.03
+  const {x,y}=s.sight(.5,.82,z),w=s.sight(1,.82,z).x*2
+  const tall=s.sight(.5,.035,z).y-y
+  const frame=s.use('thieves window',g=>{
+    const beam='#774336',golden='#ce8b50',rim='#643137'
+    const span=w*.906,left=-span/2,right=span/2
+    const wall='#303058',stone='#453c68'
+    board(g,0,-1.72,0,w*1.18,1.72,wall)
+    for(const a of sides){
+      block(g,a*(right+.626),-.024,0,1.176,tall+.61,.12,wall)
+      block(g,a*right,0,.024,.217,tall+.19,.247,beam)
+      block(g,a*(right-.089),0,.133,.043,tall+.124,.054,golden)
+      for(let j=0;j<4;j++)board(g,a*(right+.204),.184+j*.838,.073,.153,.209,stone)
+    }
+    block(g,0,tall,.016,span+.432,.477,.27,rim)
+    block(g,0,tall-.038,.157,span+.332,.082,.046,golden)
+    block(g,0,-.321,.047,span+.46,.317,.372,rim)
+    block(g,0,-.157,.336,span+.633,.157,.862,beam)
+    block(g,0,-.039,.767,span+.613,.038,.021,golden)
+    for(let i=-5;i<=5;i++)board(g,.777*i,-.707+.076*cos(2*i),.029,.66,.225,i%3?stone:'#3f345a')
+    const upright=span*.206
+    block(g,upright,0,.018,.094,tall,.09,beam)
+    block(g,upright-.024,.001,.069,.027,tall,.023,golden)
+    block(g,0,tall*.701,.068,span-.168,.114,.079,beam)
+    block(g,0,tall*.701,.118,span-.162,.024,.021,golden)
+    // Small folded sprays of the same night ivy as the preceding page.
+    for(let i=0;i<12;i++){
+      const a=i>6?1:-1,j=i%7
+      const sprig=group(g,a*(right+.033-j*.086),tall+.112-.055*j,.233+.019*i)
+      patch(sprig,0,0,0,leaf(.313,.461-.09*cos(5*i)),i%2?'#453257':'#67416a')
+      trim(sprig,0,.188,.022,.017,.283,'#91627b')
+      sprig.rotation.z=a*(i%2?1.813:2.921)
+    }
   })
-  inFrame(frame,2.721,1.024,1.817,1,0,.379)
+  inFrame(frame,x,y,z)
+  return V(x+.312*w,y+.014,z+.426)
+}
+function feast(s){
+  const {t,over,beat}=s,p=lookout(s)
+  const r=s.actor('g',p.x,p.z,-1.779,p.y)
+  const whisper=over(5,.078,.68)
+  r.scale=1.458
+  r.yaw+=1.093*whisper
+  r.nod+=.529*whisper+.131*beat(2,.355,.827)
+  r.lean+=.183*beat(2)+.126*whisper
+  r.tilt=.124*sin(t*2.638);r.reach=beat(6,.158,.729)
   const a=s.actor('a',-.744,.036,.09),f=s.actor('f',-2.212,.105,.628),h=s.actor('h',.677,.084,-.577)
   lowTable(s,'booty',-.697,.871,3.971,.738,wood,true)
   const u=over(3,.015,.515),v=beat(4,.209,.859)
@@ -243,27 +281,60 @@ function feast(s){
     }
   })
 }
+// Cover the printed cross with the pane that actually gives way. The
+// frame stays on the wall when the robbers run out through the door.
+function breakPane(s,pane,hit){
+  const frame=s.use('burst casement',g=>{
+    board(g,0,-.479,0,.934,.953,'#f9bb59')
+    for(const d of sides){
+      block(g,d*.459,-.491,.03,.061,.986,.077,'#543735')
+      block(g,0,d*.461-.031,.031,1.024,.072,.079,'#603c32')
+    }
+    const glass=group(g,0,0,.025)
+    board(glass,0,-.416,0,.852,.841,'#ffdd89')
+    for(const d of sides){
+      trim(glass,.197*d,.192,.03,.018,.266,'#ffefad',-.713)
+      trim(glass,.153*d,-.147,.03,.02,.137,'#ffefad',-.713)
+    }
+    board(glass,0,-.441,.047,.047,.878,'#945331')
+    board(glass,0,-.031,.051,.883,.051,'#945331')
+    return {glass}
+  })
+  inFrame(frame,pane.x,pane.y,pane.z-.392)
+  const {glass}=frame.userData.parts
+  glass.rotation.y=hit*1.539
+  glass.scale.setScalar(1-hit)
+  glass.visible=hit<1
+}
 function window(s){
   const {actor,over,beat,sight,t}=s
-  const pane=sight(.551,.549,-1.375),door=sight(.461,.613,-1.263)
+  const pane=sight(.584,.536,-2.854),door=sight(.426,.677,-2.731)
+  // All four start under the lit window, in the same order and with
+  // the same footing as the close view. Each takes off in turn.
+  const perch=sight(.537,.776,-1.247),scale=.533
   const launch=over(3,.558,.953)
   if(t<s.at(5)-.18){
+    breakPane(s,pane,ease(launch,.171,.288))
     for(let j=0;j<4;j++){
-      const x=clamp(launch*1.416-(3-j)*.138)
-      const o=s.actor(band[j],pane.x-1.139-.036*j,pane.z+1.478,1.241)
-      o.y=mix(floor+[0,1.479,2.263,2.908][j]*.524,pane.y,x)+arc(x)*(.966-.179*j)
-      o.scale=.524*(1-x*x*x)
-      o.x=mix(o.x,pane.x,x);o.z=mix(o.z,pane.z,x)
+      const x=ease(launch,.166*(3-j),1-.166*j)
+      const o=s.actor(band[j],perch.x-[0,.147,.215,.304][j]*scale,perch.z,1.184)
+      const tuck=ease(x,.336,.929)
+      o.y=mix(floor+[0,1.493,2.287,2.922][j]*scale,pane.y-.343,x)+arc(x)*(.231-.047*j)
+      o.down=.116*tuck
+      o.lean=.436*tuck
+      o.scale=scale*(1-.27*tuck)*(1-ease(x,.783,1))
+      o.x=mix(o.x,pane.x,x);o.z=mix(o.z,pane.z-.324,x)
+      o.yaw+=.807*ease(x,0,.6)
       o.fly=arc(x)
       sing(s,o,.714*clamp(beat(2)+beat(3,.119*j,.106+.119*j)),1.101)
     }
-    sprinkle(s,'crash',pane.x,pane.y,-.307,over(3,.624,1.036),sky,18,.941,1.529,.964)
-    sprinkle(s,'shatter',pane.x,pane.y,-.021,over(3,.721,1.121),ivory,13,.554,1.884,.743)
+    sprinkle(s,'crash',pane.x,pane.y,pane.z+.521,over(3,.657,.988),sky,18,.941,1.529,.964)
+    sprinkle(s,'shatter',pane.x,pane.y,pane.z+.734,over(3,.702,1.061),ivory,13,.554,1.884,.743)
     for(const [i,k] of [...'afh'].entries()){
       const w=over(4,.182*i-.185,.573+.189*i)
       const o=actor(k,door.x,door.z,.024,door.y)
       const d=[-1,1,-1][i]
-      o.scale=.347+.559*w
+      o.scale=.533+.373*w
       go(o,[ -4.181,4.129,-2.014 ][i],i===2?1.794:.533,w,d*.987)
       o.y=mix(door.y,floor,ease(w,0,.29))
       o.absent=w===0

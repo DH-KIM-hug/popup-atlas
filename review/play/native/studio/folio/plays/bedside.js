@@ -1,11 +1,11 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales24'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales24'
-import {folds} from '../tide.js?v=tales24'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
+import {foreground,floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
+import {folds} from '../tide.js?v=tales25'
 
 
-import {T,cut} from '../paper.js?v=tales24'
-import {lobes} from './basket.js?v=tales24'
+import {T,cut} from '../paper.js?v=tales25'
+import {lobes} from './basket.js?v=tales25'
 
 // The daybed has two elevations in the book. Both have a fitted sheet,
 // a round finial on each post and a separate quilt with a movable binding.
@@ -262,50 +262,64 @@ export function spread(s,b,rise=0,held=0,kick=0,weight=0){
   })
 }
 
-// Mask the outside route against the printed casement. The brim and
-// feather pass behind each curtain and the observer leaves by the left.
+// The outdoor walker belongs between the summer garden and the room.
+// Register both faces of the wall to the same four rays as the casement.
+// The reveal, sash and sill stay put when someone passes outside.
+const windowBox={left:.441,right:.574,top:.101,bottom:.393,z:-2.08}
+function casement(s){
+  const {left,right,top,bottom,z}=windowBox
+  const mid=(left+right)/2
+  const o=s.sight(mid,bottom,z),w=s.sight(right,bottom,z).x-s.sight(left,bottom,z).x
+  const h=s.sight(mid,top,z).y-o.y
+  // Limit the lifted print to this bay, away from the rug and the bed.
+  for(const [id,a,b,c,d] of [
+    ['lintel',.292,0,.622,top],['apron',.292,bottom,.622,.64],
+    ['left jamb',.292,top,left,bottom],['right jamb',right,top,.622,bottom]
+  ])foreground(s,'granny '+id,[[a,b],[c,b],[c,d],[a,d]],z)
+  s.use('summer behind the window',g=>{
+    const front=-3.85,p=s.sight(mid,bottom,front),q=s.sight(mid,top,front)
+    const W=2*s.sight(right,bottom,front).x-2*p.x,H=q.y-p.y
+    g.position.copy(p)
+    board(g,0,-.036,0,W+.157,H+.124,'#95cde7',(o,a)=>{
+      o('#d6ede8',-.239*W,.417*H,.304*W,.086*H)
+      o('#d6ede8',-.157*W,.461*H,.112*W,.075*H)
+      for(let j=-3;j<=3;j++)o('#547e44',W*.149*j,.06*H,W*.238,H*(.344+.154*sin(j*.885)))
+    })
+    disk(g,-.247*W,.755*H,.047,.132*W,.132*W,'#ffce3f')
+    for(const d of sides){
+      const bush=patch(g,d*W*.35,-.061,.08,soft([[-.396,0],[-.334,.25],[-.172,.248],[-.153,.432],[.036,.484],[.198,.409],[.244,.561],[.432,.528],[.451,0]],2),d===1?'#8fb545':'#93af53')
+      bush.scale.set(d*W,H*.671,1)
+    }
+  })
+  const g=s.use('room sash',g=>{
+    const frame='#f5d394',light='#ffe8b4',shade='#c08753'
+    const rail=s.sight(mid,.292,z).y-o.y
+    for(const d of sides){
+      const j=d*w*.5
+      block(g,j,0,.017,.119,h,.136,frame)
+      trim(g,j-d*.049,h*.5,.088,.022,h,shade)
+      trim(g,j+d*.043,h*.5,.091,.012,h,light)
+    }
+    block(g,0,h-.039,.012,w+.085,.109,.123,frame)
+    block(g,0,-.074,.041,w+.362,.137,.361,frame)
+    trim(g,0,-.028,.239,w+.337,.019,light)
+    // The lower rail crosses the coat, leaving the face in a clear pane.
+    const cross=group(g,0,0,.047)
+    cross.name='indoor crossbars'
+    trim(cross,0,h*.5,0,.072,h,frame)
+    trim(cross,-.022,h*.5,.017,.012,h,light)
+    trim(cross,0,rail,.014,w,.079,frame)
+    trim(cross,0,rail+.021,.033,w,.014,light)
+    return {rail}
+  })
+  inFrame(g,...o.toArray())
+}
 function clockwork(s){
   const time=s.now
-  const z=-2.125
-  const opening=s.sight(.505,.405,z)
-  const edge=s.sight(.579,.10,z)
-  const w=2*(edge.x-opening.x),h=edge.y-opening.y
-  const g=s.use('room sash',g=>{
-    const panels=[]
-    for(const d of sides){
-      const frame=group(g,w*.5*d,0,.024)
-      for(const u of [0,1]){
-        trim(frame,-d*u*w*.5,h*.5,0,.062,h+.051,'#eac585')
-        trim(frame,-d*w*.25,u*h,0,w*.5,.076,'#fedd9e')
-      }
-      trim(frame,-d*w*.25,h*.511,0,w*.5,.059,'#ffe6bc')
-      panels.push({frame,d})
-      const swag=group(g,d*(w/2+.223),-.211,.067)
-      const plait=patch(swag,0,0,0,soft([[-.283,-.092],[.284,-.081],[.176,.918],[.27,2.331],[-.324,2.351],[-.168,.831]],1),'#cb94b8',(o,a,r,l)=>{
-        for(let j=-2;j<=2;j++){
-          const x=j*.128
-          l(j%2?'#8b5376':'#deb0c5',j%2?.033:.051,[x,-.072],[.521*x,.926],[x,2.351])
-        }
-      })
-      plait.scale.x=d
-      trim(swag,0,.838,.027,.417,.071,'#ae6f8b')
-      disk(swag,0,.838,.058,.051,.047,'#eec079')
-    }
-    trim(g,0,h+.154,.029,w+1.147,.077,maple)
-    for(const d of sides)disk(g,d*(w*.5+.57),h+.162,.068,.113,.113,walnut)
-    block(g,0,-.035,.011,w+.221,.067,.204,'#f4ce8c')
-    return {panels}
-  })
-  inFrame(g,opening.x,opening.y,z)
-  const visible=s.page===9&&s.t<s.at(2)+4.141
-  const welcome=visible?s.step(1,.617,.349)*(1-s.step(2,.881,2.993)):0
-  for(const {frame,d} of g.userData.parts.panels)frame.rotation.y=d*1.508*welcome
+  const z=windowBox.z
+  casement(s)
   const cuckoo=s.use('chiming clock',g=>{
     const weights=group(g)
-    for(const d of sides){
-      trim(g,d*.108,-.273,0,.011,.53,walnut)
-      disk(g,d*.108,-.527,0,.084,.113,maple)
-    }
     trim(weights,0,-.37,.031,.027,.747,walnut)
     disk(weights,0,-.694,.052,.139,.126,'#b96a36',o=>o('#efb85a',0,.011,.092))
     patch(g,0,0,.067,[[-.263,-.18],[.264,-.18],[.264,.233],[0,.469],[-.265,.224]],walnut)
@@ -319,19 +333,4 @@ function clockwork(s){
   const hook=s.sight(.349,.206,z+.219)
   inFrame(cuckoo,...hook.toArray())
   cuckoo.userData.parts.weights.rotation.z=.244*sin(time*4.232)
-}
-
-// Clip only the passing visitor to the four rays through the aperture.
-// The rest of the room stays on the same folds while he walks past.
-export function throughWindow(s,person){
-  const T=s.H.THREE
-  const center=s.sight(.5,.25,-3.314)
-  const points=[[.431,.099],[.58,.099],[.58,.404],[.431,.404]].map(([x,y])=>s.sight(x,y,-2.179))
-  const planes=points.map((p,j)=>{
-    const plane=new T.Plane().setFromCoplanarPoints(s.H.camera.position,p,points[(j+1)%4])
-    if(plane.distanceToPoint(center)<0)plane.negate()
-    return plane
-  })
-  person.opening=planes
-  s.H.renderer.localClippingEnabled=true
 }

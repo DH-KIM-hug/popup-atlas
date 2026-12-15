@@ -1,16 +1,16 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales24'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales24'
-import {folds} from '../tide.js?v=tales24'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales24'
-import {hanok,onggi,blossom,riceBowl,grainSack,spoon,mat} from './village.js?v=tales24'
-import {sack,loaf,coin,berry,shrub} from './market.js?v=tales24'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales24'
-import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales24'
-import {foreground} from '../stage.js?v=tales24'
-import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales24'
-import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales24'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales24'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
+import {folds} from '../tide.js?v=tales25'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales25'
+import {hanok,onggi,blossom,riceBowl,grainSack,spoon,mat} from './village.js?v=tales25'
+import {sack,loaf,coin,berry,shrub} from './market.js?v=tales25'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
+import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales25'
+import {foreground} from '../stage.js?v=tales25'
+import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales25'
+import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales25'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales25'
 
 
 // The sesame cakes and the painted shoes are each passed on, piece by piece.
@@ -901,8 +901,8 @@ function gate(s,b){
     q.yaw+=fail*.29*sin(f*17.313)
     both(q,.114,.952,.342,1-ease(f,.427,.698))
     const goBack=ease(f,.529,1.268)
-    go(q,-.204,-1.298,goBack,-1.156)
-    go(q,-4.228+1.117*i,-1.376,ease(f,1.248,2.565),.65)
+    go(q,-.204,-.618,goBack,-1.156)
+    go(q,-3.886+1.144*i,-.461,ease(f,1.248,2.565),.65)
     if(fit){guest=q;tryOn=fit}
   }
   const come=over(4,-.073,.617)
@@ -923,8 +923,14 @@ function gate(s,b){
   const bend=over(5,-.081,.253)-over(5,.544,.916)
   h.joy=over(5,.617,.878)
   const crouch=over(3,-.156,.073)-over(3,.882,1.075)
-  kneeling(h,bend+.792*crouch)
-  h.lean+=.139*tryOn
+  const fitting=Math.max(bend,crouch)
+  h.x+=.21*fitting+.052*bend
+  h.z+=.405*fitting
+  h.yaw+=.878*fitting
+  h.focus-=.22*fitting
+  kneeling(h,bend+.984*crouch)
+  h.down+=.149*fitting
+  h.lean+=.139*tryOn-.219*bend
   h.angry=0;h.sad=beat(3,.757,.967)
   const present=over(4,.333,.659)
   both(h,.169,1.141-.239*crouch-.219*present,.493,1,'hold')
@@ -937,10 +943,10 @@ function gate(s,b){
     const sole=foot(target,0)
     const pos=sole.getWorldPosition(V())
     const approach=pos.clone().add(V(-.275,.018,.081))
-    const w=guest?tryOn:clamp(bend*1.348)
+    const w=guest?tryOn:bend
     if(w>0){
       const p=approach.clone().lerp(pos,on)
-      for(const d of sides)grasp(h,d,p.clone().add(V(-.021,.062,d*-.102)),w*(1-open))
+      for(const d of sides)grasp(h,d,p.clone().add(V(d<0?-.253:-.028,.095,d*-.143)),w*(1-open))
       h.obj.pose(t,h)
     }
     const hand=between(h).add(V(.006,-.027,.032))

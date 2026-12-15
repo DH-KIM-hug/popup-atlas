@@ -1,8 +1,8 @@
 // wc_cutb_all_transform. Each costume pins to the same hinges as the
 // character underneath. The camera may see the backs of the wings.
-import {V,group,patch,disk,trim,soft,sides,sin,cos} from '../paper.js?v=tales24'
+import {V,group,patch,disk,trim,soft,sides,sin,cos} from '../paper.js?v=tales25'
 import {paperKit} from '../../../cast/paper.js'
-import {batWings} from './sweets.js?v=tales24'
+import {batWings} from './sweets.js?v=tales25'
 
 const seed='#ffcd50',berry='#ed352c',leaf='#4d943e',frog='#76b745',lime='#c6da54'
 const gold='#ffd13b',beak='#ff861e',duck='#ffe454',ivory='#fff5d7',brown='#4d2619'

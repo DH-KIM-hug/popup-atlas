@@ -1,5 +1,5 @@
-import {V,group,sin,cos,pi,disk,patch,trim,block,ink,ivory,red,rose,wood,gold,sky,inks,soft,sides,ease,mix} from '../paper.js?v=tales24'
-import {inFrame,arm,both,wrist,head,mouth,axis,arc,floor,clamp} from '../stage.js?v=tales24'
+import {V,group,sin,cos,pi,disk,patch,trim,block,ink,ivory,red,rose,wood,gold,sky,inks,soft,sides,ease,mix} from '../paper.js?v=tales25'
+import {inFrame,arm,both,wrist,head,mouth,axis,arc,floor,clamp} from '../stage.js?v=tales25'
 // A pin always measures the final solved joint, including turns and breathing.
 export function pin(s,o,side,token,scale=1,y=0,tilt=0,x=0,z=.021,key=token,yaw=0){
   s.after(()=>{

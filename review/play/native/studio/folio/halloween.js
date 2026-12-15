@@ -1,14 +1,14 @@
 // Four independent stages, measured against wc_bg_street, wc_bg_shop_front,
 // wc_bg_kitchen and wc_bg_rooftops_lb. Local coordinates run up from the sill.
 // One drawing unit = 100 units on the 928 × 522 elevation.
-import {T,paint,group,block,disk,trim,rect,soft,petal,cut,seed,pi,sin,cos,sides,ease} from './paper.js?v=tales24'
-import {lightCue} from './lighting.js?v=tales24'
-import {plates} from './plates.js?v=tales24'
-import {board,patch,night,tile,lintel,brass,milk,clay,ink,plum,arch,glow} from './halloween-paper.js?v=tales24'
-import {street,curb} from './october.js?v=tales24'
+import {T,paint,group,block,disk,trim,rect,soft,petal,cut,seed,pi,sin,cos,sides,ease} from './paper.js?v=tales25'
+import {lightCue} from './lighting.js?v=tales25'
+import {plates} from './plates.js?v=tales25'
+import {board,patch,night,tile,lintel,brass,milk,clay,ink,plum,arch,glow} from './halloween-paper.js?v=tales25'
+import {street,curb} from './october.js?v=tales25'
 function stars(g,z,n=68){
   const random=seed(1625)
-  const sky=board(g,4.64,-1.54,z,12,6.51,night,(o,a)=>{
+  const sky=board(g,4.64,-1.54,z,13.85,6.51,night,(o,a)=>{
     // The punched stars share one sheet. Print the relief once for the
     // whole sky, preserving the original positions, sizes and paper edge.
     const cuts=new Path2D()
@@ -95,13 +95,18 @@ function boxFlowers(g,x){
   }
 }
 function shop(g){
-  stars(g,-1.63,49);moon(g,9,3.76,.556)
-  houses(g)
+  stars(g,-3.76,49);moon(g,9,3.76,.556)
+  const town=group(g,0,0,-2.177)
+  houses(town)
   fence(g,-.069,7,0,-.061);fence(g,8.137,7,0,-.061)
-  block(g,4.64,0,-.346,6.592,2.612,.675,'#fad6a0',(o,a,r)=>{
+  // The children walk through the same arch as the hinged door. Leave
+  // the wall intact on either side of the opening so it hides the turn.
+  const opening=arch(.671,2.034).map(([x,y])=>[x,y+.046])
+  const wall=cut(g,rect(6.592,2.612),'#fad6a0',(o,a,r)=>{
     r('#dbad71',-3.34,0,6.69,.452)
     for(let i=0;i<33;i++)o('#d49e67',3.1*sin(i*7.19),.21+1.986*Math.abs(sin(i*2.421)),.115,.073)
-  })
+  },4.64,0,-.107,{holes:[opening],thickness:.18,pxPerUnit:124})
+  wall.name='sweet shop wall'
   block(g,1.906,2.779,-.4,.471,1.201,.433,'#8a4862')
   for(let j=0;j<5;j++){
     const w=7.013-.419*j
@@ -125,20 +130,22 @@ function shop(g){
     for(const s of [0,1])trim(g,x,1.385,.126,.047,1.146,lintel,s*pi/2)
     boxFlowers(g,x)
   }
-  patch(g,4.64,0,.053,arch(.796,2.16),lintel)
-  glow(patch(g,4.64,.03,.086,arch(.604,1.913),'#ffc152',(o,a,r,l)=>{
-    r('#b46924',-.64,.31,1.32,.344)
+  cut(g,arch(.814,2.19),lintel,null,4.64,0,.047,{holes:[opening],thickness:.121})
+  glow(board(g,4.64,-.14,-2.127,3.42,2.839,'#feaf46',(o,a,r,l)=>{
+    r('#ac5725',-1.71,.28,3.42,.41)
+    for(let j=-5;j<=5;j++)r('#88361c',j*.194,.28,.011,.41)
     for(let j=-2;j<=2;j++){
       const x=j*.208
       r('#fff1d0',x,.64,.016,.188)
       o('#d06922',x,.876,.096);o(milk,x,.876,.052)
       o('#a66321',x,1.148,.083,.105)
     }
-    r('#b97027',-.64,1,1.33,.062)
-  }),.56)
-  block(g,4.64,.004,.259,1.825,.087,.52,'#ad8163')
-  const door=group(g,5.257,.084,.129)
-  const shut=arch(.613,1.894).map(([x,y])=>[x-.613,y])
+    r('#94421c',-1.7,1,3.4,.062)
+  }),.39)
+  block(g,4.64,.004,-.807,1.825,.087,2.56,'#ad8163')
+  const door=group(g,5.312,.061,.129)
+  door.name='shop swing door'
+  const shut=arch(.674,2.013).map(([x,y])=>[x-.674,y])
   patch(door,0,0,0,shut,'#723b65',(o,a,r)=>{
     for(let j=0;j<8;j++)r('#542542',-j*.158,0,.019,2.1)
   })
@@ -154,8 +161,8 @@ function shop(g){
     }
   }
   const flock=bats(g,[[3.04,2.159,.219,0],[3.81,2.171,.221,0],[5.71,2.159,.212,0]],true)
-  return (t,elapsed)=>{
-    door.rotation.y=-.009-1.385*ease(elapsed,-.13,1.12)
+  return (t,elapsed,lit,idx)=>{
+    door.rotation.y=.009+(idx===0?1.292:.997)*ease(elapsed,-.13,1.12)
     flock.forEach((m,i)=>m.rotation.z=.071*sin(t*1.811+i))
   }
 }
@@ -297,7 +304,10 @@ export function candyStage(H,root){
     const {scene,set,animate}=scenes.get(key)
     scene.visible=true
     const pitch=-camera.rotation.x,focus=Math.tan(camera.fov*pi/360)
-    const y=(h/2.61-1)*focus
+    // At the finale the full company dances between the open door and
+    // the cauldron. Leave an apron beyond the sweep of the door.
+    const baseline=build===shop&&idx!==0?3.46:h
+    const y=(baseline/2.61-1)*focus
     const d=paper?(camera.position.y-.06)/(sin(pitch)+y*cos(pitch)):camera.position.z/cos(pitch)+2.42
     const scale=d*focus/2.61
     set.scale.setScalar(scale)
@@ -306,7 +316,7 @@ export function candyStage(H,root){
     const elapsed=line?t-at(line)+.18:age
     const lit=idx===0?ease(t,at(3)+.73,at(3)+1.24):1
     const fire=idx===1?ease(t,at(3)-.217,at(3)+.43):1
-    animate(t,poster||idx!==0?2:elapsed,lit)
+    animate(t,poster||idx!==0?2:elapsed,lit,idx)
     const stove=build===kitchen
     // The invitation reaches the shop as the light spills out through the opening.
     if(build===shop&&idx===0)flame.color.set('#ffb953')

@@ -1,73 +1,94 @@
 // The six faces on wc_cut_parade. A mouth changes colour with the
 // candy, independently of walking, laughing, looking back or blinking.
+import {formed} from './formed.js?v=tales25'
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
 import {outfit} from '../../cast/paper-outfit.js?v=fern2'
-import {V,group,cut,disk,patch,trim,soft,oval,pi,sin,cos,mix,ease,shade,sides} from './paper.js?v=tales24'
+import {V,group,cut,disk,patch,trim,soft,oval,pi,sin,cos,mix,ease,shade,sides} from './paper.js?v=tales25'
 const cream='#fff0cb',sugar='#ffe0b8',rose='#f99683',lemon='#ffcc49',licorice='#291929',felt='#66357b',velvet='#482257',grape='#552865',caramel='#f79323',mint='#59cbbd',aqua='#339d99',cocoa='#5d331e'
 const star=(r,x=0,y=0)=>Array.from({length:10},(_,j)=>[sin(j*pi/5)*r*(j%2?.53:1)+x,cos(j*pi/5)*r*(j%2?.53:1)+y])
 const clamp=w=>Math.max(0,Math.min(1,w))
+// Blush, coat markings and noses share the head print. Only the thin
+// eye and mouth cuts have to move when a speaker looks aside or sings.
+function facePrint(name){
+  const kid=name==='kid',person=kid||name==='witch',bear=name==='bear',cat=name==='cat'
+  const y=person?-.039:-.009
+  return (o,a,r,l,P)=>{
+    if(name==='fox'){
+      const half=[[0,-.039],[.077,-.042],[.131,.09],[.224,.119],[.286,.065],[.319,-.059],[.505,-.034],[.477,-.275],[.239,-.409],[0,-.419]]
+      const pts=soft([...half,...half.slice(1,-1).reverse().map(([x,y])=>[-x,y])],2)
+      a(butter,g=>{g.beginPath();for(const [x,y] of pts)g.lineTo(x,y);g.closePath();g.fill()})
+    }
+    if(cat){
+      const pts=soft([[-.318,-.138],[-.116,-.036],[0,.134],[.118,-.039],[.304,-.114],[.221,-.328],[0,-.404],[-.238,-.317]],2)
+      a(butter,g=>{g.beginPath();for(const [x,y] of pts)g.lineTo(x,y);g.closePath();g.fill()})
+      for(let i=-1;i<=1;i++){
+        a('#d45824',g=>{g.beginPath();g.moveTo(.119*i-.046,.401);g.lineTo(.119*i+.05,.401);g.lineTo(.146*i+.021,.167+.041*i*i);g.fill()})
+        for(const d of sides)l(russet,.023,[.395*d,-.109+i*.065],[.486*d,-.095+i*.09])
+      }
+    }
+    if(bear)o(cream,0,-.138,.157,.144)
+    for(const d of sides)o(name==='rabbit'?'#ffc2ab':rose,d*(person?.241:bear?.266:.293),y-.098,person?.056:.066,person?.051:.062)
+    if(person)o('#d5804e',0,y-.064,.018,.016)
+    else o(name==='rabbit'?'#a99779':'#50271c',0,-.069,bear?.045:cat?.035:.031,bear?.032:.024)
+    if(cat)l('#50271c',.014,[0,-.076],[0,-.128])
+  }
+}
 function candyFace(h,name){
-  const person=name==='witch'||name==='kid',grizzly=name==='bear'
-  const z=person?.234:.283,w=person?.152:.181,y=person?-.034:.005
-  const dark='#361e21'
+  const person=name==='witch'||name==='kid',cat=name==='cat',bear=name==='bear'
+  const dark='#46281e',w=person?.155:bear?.166:.181,y=person?-.039:-.009
+  const ink=(p,x,y,z,pts,c=dark,draw=null)=>{
+    const m=cut(p,pts,c,draw,x,y,z,{thickness:.004,edgeWidth:0,pxPerUnit:480})
+    m.castShadow=false
+    return m
+  }
   const eyes=sides.map(d=>{
     const x=d*w
-    const blush=disk(h,d*(w+.079),y-.104,z-.005,person?.061:.056,person?.056:.05,rose,(o,a,r,l)=>{
-      for(const u of sides)l('#fda895',.007,[.017*u-.007,-.011],[.017*u+.003,.012])
-    })
-    const dot=disk(h,x,y,z+.018,.038,.044,dark,o=>{
-      o('#5e321f',.008,-.017,.02,.013);o(cream,-.012,.017,.007)
-    })
-    const lid=patch(h,x,y,z+.019,soft([[-.054,-.013],[-.033,.025],[0,.036],[.036,.021],[.054,-.018],[.027,.002],[.001,.008],[-.032,-.002]],1),dark)
-    const brow=patch(h,x,y+.092,z+.011,soft([[-.057,-.012],[-.028,.018],[.003,.022],[.041,.011],[.048,-.009],[.008,.005],[-.01,.004],[-.026,.003]],1),cocoa)
-    return {blush,d,x,dot,lid,brow}
+    const dot=ink(h,x,y,.248,oval(0,0,.039,.046))
+    const lid=ink(h,x,y,.248,soft([[-.054,-.013],[-.033,.025],[0,.036],[.036,.021],[.054,-.018],[.027,.002],[.001,.008],[-.032,-.002]],1))
+    const brow=ink(h,x,y+.083,.246,soft([[-.049,-.013],[-.026,.02],[.003,.024],[.039,.013],[.044,-.007],[.008,.006],[-.01,.005],[-.026,.003]],1),cocoa)
+    for(const m of [dot,lid,brow])m.rotation.y=.139*d
+    return {d,x,dot,lid,brow}
   })
-  if(person)disk(h,0,y-.079,z+.019,.018,.016,'#e8945f')
-  const corner=y-(person?.154:.153)
-  const mouth=group(h,0,corner,z+.04)
-  const lip=patch(mouth,0,0,0,soft([[-.076,.017],[-.018,-.013],[.034,-.009],[.077,.022],[.046,-.028],[0,-.042],[-.039,-.031]],1),dark)
-  const laugh=patch(mouth,0,0,.012,soft([[-.109,.06],[0,.027],[.108,.059],[.088,-.041],[.043,-.101],[-.029,-.102],[-.091,-.067]],1),dark,(o,a,r,l)=>{
-    o('#ff8f7b',-.012,-.089,.068,.038)
-  },0,333)
-  const talk=disk(mouth,0,0,.013,.056,.071,'#6e252c',o=>o('#f18777',0,-.053,.044,.019))
-  const spell=disk(mouth,0,0,.016,.063,.082,'#1b1420')
-  const grin=patch(mouth,0,0,.017,soft([[-.103,.048],[.003,.006],[.102,.051],[.077,-.051],
-    [.016,-.089],[-.053,-.081],[-.087,-.041]],2),'#1b1420')
+  const corner=person?-.181:-.157
+  const mouth=group(h,0,corner,person?.249:.251)
+  mouth.rotation.x=.154
+  const lip=ink(mouth,0,0,0,cat?soft([[-.09,.016],[-.054,-.034],[-.017,.008],[0,.048],[.018,.005],[.056,-.033],[.088,.019],[.091,-.016],[.056,-.058],[0,-.021],[-.059,-.053],[-.088,-.024]],1):soft([[-.077,.029],[-.037,-.009],[0,-.014],[.038,-.005],[.077,.033],[.067,-.01],[.011,-.044],[-.045,-.032],[-.072,-.009]],1))
+  const smile=soft([[-.087,.042],[0,.014],[.085,.043],[.061,-.042],[.023,-.07],[-.035,-.067],[-.077,-.036]],1)
+  const laugh=ink(mouth,0,0,0,smile,'#652627',o=>o('#ff9581',0,-.063,.058,.031))
+  const talk=ink(mouth,0,0,0,oval(0,0,.047,.052),'#703026',o=>o('#f3957d',0,-.045,.035,.015))
+  const spell=ink(mouth,0,0,0,oval(0,0,.046,.054),'#241720')
+  const grin=ink(mouth,0,0,0,smile,'#241720')
   return (t,o)=>{
     const blink=1-Math.abs((t+o.phase*.916)%3.793-.142)/.106
     const closed=clamp(Math.max(o.shut,o.sleep,blink))
     const happy=clamp(o.joy),surprise=clamp(o.surprise),speaking=o.open?o.level:0
     const glance=o.gaze??o.look
-    for(const {blush,d,x,dot,lid,brow} of eyes){
-      const wink=o.wink===d
-      const squint=happy>.619||wink
-      dot.position.set(x+.021*glance,y+.017*(o.watch||0)+.007*surprise,z+.018)
-      dot.scale.set(1+.048*surprise,(1-.946*closed)*(1+.171*surprise),1)
-      dot.visible=!squint
-      lid.visible=squint
+    for(const {d,x,dot,lid,brow} of eyes){
+      dot.position.set(x+.018*glance,y+.014*(o.watch||0)+.005*surprise,.249-.003*glance*d)
+      dot.scale.set(1+.036*surprise,(1-.946*closed)*(1+.111*surprise),1)
+      dot.visible=!(happy>.682||o.wink===d)
+      lid.visible=!dot.visible
       lid.rotation.z=.057*d
-      blush.scale.setScalar(.964+.136*happy)
-      brow.rotation.z=-d*(.136+.551*o.sad-.714*o.angry+.073*glance)
-      brow.position.y=y+.079+.028*surprise+.014*speaking+.006*sin(t*2.116+d+o.phase)
-      brow.visible=person||surprise>.249||o.sad>.12
+      brow.rotation.z=-d*(.136+.51*o.sad-.714*o.angry+.073*glance)
+      brow.position.y=y+.081+.02*surprise+.008*speaking+.004*sin(t*2.116+d+o.phase)
+      brow.visible=person
     }
-    const black=o.shade||0
-    const smiling=happy>.489||!!o.open&&o.level>.428&&surprise<.53
-    const enchanted=black>.033
+    const black=o.shade||0,enchanted=black>.033
+    const smiling=happy>.488||!!o.open&&speaking>.44&&surprise<.53
     laugh.visible=smiling&&!enchanted
-    grin.visible=enchanted&&happy>.45
+    grin.visible=enchanted&&(happy>.431||(bear||cat)&&surprise<.45)
     spell.visible=enchanted&&!grin.visible
     talk.visible=!enchanted&&!laugh.visible&&(!!o.open||surprise>.541)
     lip.visible=!enchanted&&!talk.visible&&!laugh.visible
     lip.rotation.z=o.sad>.44?pi:0
-    spell.scale.set(.974+.198*surprise,.886+.278*surprise+.164*speaking+.09*sin(t*5.721+o.phase),1)
+    spell.scale.set(.897+.064*surprise,.824+.197*surprise+.147*speaking+.077*sin(t*5.721+o.phase),1)
     spell.scale.multiplyScalar(clamp(black*1.47))
-    grin.scale.set(1+.176*happy,.766+.197*speaking+.151*sin(8.355*t+o.phase),1)
-    talk.scale.y=.476+.524*Math.max(surprise,speaking)
-    laugh.scale.set(.794+.216*happy,.463+.457*Math.max(happy,speaking)+.089*cos(11.87*t),1)
-    mouth.position.y=corner+.009*happy-.017*surprise-.009*grizzly
+    grin.scale.set(.812+.161*happy,.764+.184*speaking+.089*sin(8.355*t+o.phase),1)
+    talk.scale.y=.415+.51*Math.max(surprise,speaking)
+    laugh.scale.set(.84+.143*happy,.479+.481*Math.max(happy,speaking)+.053*cos(11.87*t),1)
+    mouth.position.y=corner+.006*happy-.006*surprise-.007*bear
   }
 }
 function curls(h){
@@ -105,9 +126,13 @@ function curls(h){
   }
 }
 function fringe(h){
-  disk(h,0,.032,-.157,.412,.371,cocoa)
+  formed(h,oval(0,0,.463,.384),cocoa,null,.21).position.set(0,.01,-.15)
+  for(const d of sides)for(let i=0;i<3;i++){
+    const m=disk(h,d*(.308+.047*i),-.076-.02*i,-.104-.042*i,.111,.232-.025*i,cocoa)
+    m.rotation.z=d*(.208+.086*i)
+  }
   for(const d of sides)patch(h,d*.32,0,.016,soft([[-.091,.252],[.065,.277],[.119,.074],[.092,-.214],[-.031,-.132],[-.068,-.178],[-.041,.011]],2),'#51271d')
-  patch(h,0,0,.211,soft([[-.371,-.049],[-.399,.199],[-.232,.361],[-.048,.401],[.239,.382],[.378,.247],[.386,-.012],[.276,.083],[.274,.036],[.164,.191],[.074,.083],[.081,.174],[-.105,.047],[-.069,.154],[-.276,.065],[-.249,.121]],1),cocoa,(o,a,r,l)=>{
+  patch(h,0,0,.249,soft([[-.371,-.049],[-.399,.199],[-.232,.361],[-.048,.401],[.239,.382],[.378,.247],[.386,-.012],[.276,.083],[.274,.036],[.164,.191],[.074,.083],[.081,.174],[-.105,.047],[-.069,.154],[-.276,.065],[-.249,.121]],1),cocoa,(o,a,r,l)=>{
     l('#8a4e29',.011,[-.301,.156],[-.126,.226],[-.041,.321])
     l('#824522',.008,[.124,.182],[.209,.238])
   },0,267)
@@ -214,17 +239,26 @@ function costume(rig,wrap,kid){
 
 // Joint locations are measured from each shoe to the peak of its own
 // picture. The little cape, tiered skirt, hat tip and charm hang separately.
-function outsideSkirt(rig,o,unit,radius,height,front){
+// Wrist positions when walking and when waiting, in the character's
+// own pattern. The bear folds its arms around a broad pumpkin.
+const rest={
+  kid:[.382,.654,.196,.101,.789,.36],witch:[.51,.579,.207,.51,.579,.208],
+  rabbit:[.368,.626,.142,.118,.778,.331],bear:[.534,.644,.209,.127,.847,.438],
+  fox:[.38,.641,.133,.132,.744,.362],cat:[.326,.594,.15,.171,.587,.229]
+}
+function restingHands(rig,o,unit,name){
+  const [radius,height,front,x,y,z]=rest[name]
   // Keep the resting palms in front of flared paper. Only the free part
   // of a gesture receives the counter-swing. A world grip is left intact.
   const hands=[...(o.hands||[null,null])],weights=[...(o.weights||[0,0])]
   const m=rig.measure,w=o.walk
   const gait=w.total?gaitAt(w.d/unit,w.total/unit,{L:m.thigh+m.shin,step:m.step,lift:m.swing}):null
   const forward=Math.cos(w.dir-o.yaw)<0?-1:1
+  const together=(1-(gait?.env||0))*(1-clamp(o.change||0))*(1-clamp(o.crawl||0))
   for(const {s,i} of rig.limbs){
     if(o.worldHands?.[i]||weights[i]===1)continue
     const swing=gait?-.743*gait.feet[i].z*forward:0
-    const free=[s*(radius-.043*Math.abs(swing)),height+swing*swing*2,front+swing]
+    const free=[s*mix(radius,x,together),mix(height+1.81*swing*swing,y,together),mix(front+swing,z,together)]
     hands[i]=free.map((v,j)=>mix(v,hands[i]?.[j]??v,weights[i]))
     weights[i]=1
   }
@@ -265,18 +299,27 @@ export function sorceress(H,{name,size}){
   const kid=name==='kid',c=kid?felt:grape
   const rig=paperBody(H.scene,name,size,{
     shoulder:kid?.248:.296,shoulderY:1.101,shoulderZ:.079,
-    upper:kid?.277:.302,fore:kid?.268:.304,step:stepOf(name),
+    upper:kid?.259:.316,fore:kid?.248:.306,step:stepOf(name),
     swing:.158,footRoll:.486,stance:kid?.128:.147
   })
   const {body,root,neck,limbs}=rig
   const wrap=outfit(H,rig,{sleeve:c,cuff:c,shortSleeve:true,skin:sugar,hose:cream,leather:kid?'#cd3025':'#6a371f',sole:kid?'#76342c':'#452323',trim:kid?'#bc261d':'#7e462b'})
+  for(const {arm} of limbs){
+    for(const node of [arm.base,arm.joint])for(const m of node.children){
+      if(m.isMesh&&(m.name==='upper arm'||m.name==='forearm'))m.scale.x=1.13
+    }
+    if(kid){
+      // The butter-coloured sleeves end at the two wrist pins.
+      wrap(arm.joint,'long cuff','#ffe7ae',[[-arm.lower+.013,.092,.069,.034],[-.078,.081,.059,.031],[.031,.074,.059,.033]])
+      wrap(arm.joint,'hem','#f7d48c',[[-arm.lower+.017,.094,.071,.034],[-arm.lower+.035,.092,.072,.036]])
+    }
+  }
   const {skirt,cape}=costume(rig,wrap,kid)
   const head=group(neck,0,.355,.001)
   head.scale.setScalar(kid?1.126:1.084)
-  wrap(head,'cheeks',sugar,[[-.345,.139,.112,.086],[-.251,.344,.161,.103],[-.078,.404,.213,.148],[.093,.381,.193,.116],[.296,.272,.108,.089],[.373,.152,.087,.053]])
-  disk(head,0,.002,.198,.389,.348,sugar)
-  wrap(head,'nape',kid?cocoa:aqua,[[-.244,.289,.081,.046,0,-.122],[.013,.417,.174,.112,0,-.091],[.223,.442,.256,.177],[.366,.319,.199,.132]])
-  for(const d of sides)disk(head,d*.383,-.102,.136,.074,.072,sugar)
+  const profile=soft([[-.393,.066],[-.336,.279],[-.145,.362],[.13,.37],[.331,.286],[.397,.112],[.391,-.123],[.29,-.283],[.12,-.35],[-.116,-.35],[-.294,-.284],[-.402,-.125]],2)
+  formed(head,profile,sugar,facePrint(name),.25,kid?cocoa:aqua)
+  for(const d of sides)disk(head,d*.382,-.095,.043,.068,.072,sugar)
   if(kid)fringe(head)
   else curls(head)
   const charm=hats(head,wrap,kid)
@@ -285,15 +328,15 @@ export function sorceress(H,{name,size}){
     const {x,y,z,walk,yaw,phase,lean,tilt,look,down}=o
     const unit=size*(o.groundScale??o.scale??1)
     root.rotation.z=o.roll
-    const target=outsideSkirt(rig,o,unit,kid?.437:.506,kid?.667:.594,kid?.248:.251)
+    const target=restingHands(rig,o,unit,name)
     const goals={x,y,z,yaw,heading:walk.dir,dist:walk.d/unit,distance:walk.total/unit,lean,down,
       roll:tilt*.509+.016*sin(t*2+phase),twist:o.twist||0,...target,worldHands:o.worldHands}
     // Resolve a partial hand-hold from this frame's hanging palm.
     if(o.worldHands?.some((p,i)=>p&&o.weights[i]<1)){
-      rig.pose({...goals,worldHands:null})
+      rig.pose({...goals,...restingHands(rig,{...o,worldHands:null,weights:[0,0]},unit,name),worldHands:null})
       goals.worldHands=o.worldHands.map((p,i)=>{
         if(!p||o.weights[i]>=1)return p
-        const palm=body.localToWorld(V(limbs[i].s*(kid?.437:.506),kid?.667:.594,kid?.248:.251))
+        const palm=limbs[i].hand.getWorldPosition(V())
         goals.weights[i]=1
         return palm.lerp(V(...p),o.weights[i]).toArray()
       })
@@ -322,13 +365,15 @@ export function sorceress(H,{name,size}){
     for(const l of limbs){
       const w=o.weights?.[l.i]||0
       const gesture=o.signs?.[l.i]||(w>.547?'open':'rest')
-      const angle=gesture==='point'?l.s*(o.fingerAngle??1.569):gesture==='open'?undefined:l.s*mix(.21,.604,w)
+      const d=l.hand.position.clone().applyQuaternion(l.arm.joint.quaternion).applyQuaternion(l.arm.base.quaternion)
+      const angle=gesture==='point'?l.s*(o.fingerAngle??1.569):Math.atan2(d.x,-d.y)
       l.gesture.show(gesture,.121*sway,angle)
-      l.gesture.wrist.scale.setScalar(1+.126*(o.imitate||0))
+      const scale=1.06+.071*(o.imitate||0)
+      l.gesture.wrist.scale.set(l.s*scale,scale,1)
     }
     animate(t,o)
   }
-  return {rig,root,head,dress:skirt,human:true,height:size*(kid?2.41:2.387),muzzle:.287,pose}
+  return {rig,root,head,dress:skirt,human:true,height:size*(kid?2.41:2.387),muzzle:.261,pose}
 }
 
 
@@ -361,11 +406,9 @@ function animalHead(h,wrap,name,c){
       inside.scale.set(.657,.743,1)
     }
   }
-  wrap(h,'cheeks',c,[[-.388,.193,.113],[-.331,.337,.147],[-.198,.474,.207],[.029,.482,.194],[.228,.43,.18],[.346,.264,.117],[.371,.173,.092]])
   if(fox){
-    const edge=[[0,.396],[.249,.366],[.429,.216],[.461,.084],[.556,.01],[.478,-.026],[.539,-.092],[.439,-.11],[.476,-.189],[.368,-.229],[.281,-.341],[0,-.381]]
-    patch(h,0,0,.176,[...edge,...edge.slice(1,-1).reverse().map(([x,y])=>[-x,y])],c)
-    patch(h,0,0,.213,soft([[-.49,-.036],[-.327,-.069],[-.251,.084],[-.142,.086],[-.079,-.049],[.067,-.047],[.124,.083],[.246,.091],[.304,-.071],[.476,-.044],[.373,-.259],[.129,-.384],[-.199,-.361],[-.376,-.271]],2),butter)
+    const edge=[[0,.395],[.249,.366],[.429,.216],[.461,.084],[.556,.01],[.478,-.026],[.539,-.092],[.439,-.11],[.476,-.189],[.368,-.229],[.281,-.341],[0,-.381]]
+    formed(h,[...edge,...edge.slice(1,-1).reverse().map(([x,y])=>[-x,y])],c,facePrint(name))
     const hat=group(h,-.057,.334,.111)
     hat.rotation.z=.197
     disk(hat,0,0,.094,.301,.103,cream).rotation.x=-.901
@@ -373,20 +416,10 @@ function animalHead(h,wrap,name,c){
       l('#ecbf6b',.014,[-.243,.003],[-.082,-.011],[.151,.018],[.204,.033])
     })
   }else{
-    disk(h,0,0,.171,bear?.491:.462,.39,c)
-    if(cat){
-      patch(h,0,-.044,.221,soft([[-.319,-.065],[-.14,.007],[0,.143],[.144,-.017],[.317,-.063],[.21,-.274],[0,-.324],[-.207,-.285]],2),butter)
-      for(let i=-1;i<=1;i++){
-        patch(h,.12*i,.334,.215,soft([[-.054,.035],[.049,.039],[.093,-.221],[.009,-.12]],1),russet)
-        for(const d of sides)trim(h,.412*d,-.092+i*.069,.195,.106,.029,russet,.272*d)
-      }
-    }
-    if(bear){
-      const stem=group(h);stem.name='pumpkin bonnet';cap(stem)
-      disk(h,0,-.126,.246,.184,.157,cream)
-    }
+    const cheeks=soft([[0,.394],[.24,.351],[.408,.211],[.485,-.016],[.469,-.216],[.298,-.345],[0,-.383],[-.295,-.345],[-.46,-.216],[-.482,-.016],[-.41,.217],[-.239,.355]],2)
+    formed(h,bear?oval(0,0,.488,.393):cheeks,c,facePrint(name))
+    if(bear){const stem=group(h,0,-.021,.019);stem.name='pumpkin bonnet';cap(stem)}
   }
-  disk(h,0,-.071,.286,bear?.048:.032,bear?.032:.024,bunny?'#9b9070':'#50271c')
   return ears
 }
 function neckRibbon(g){
@@ -456,7 +489,7 @@ export function paradeGuest(H,{name,size}){
   const bunny=name==='rabbit',cat=name==='cat',fox=name==='fox',bear=name==='bear'
   const c=bunny?butter:bear?'#cf9051':fox?tangerine:orange
   const rig=paperBody(H.scene,name,size,{hip:.443,stance:.156,ankle:.089,thigh:.183,shin:.178,
-    shoulder:bear?.351:.279,shoulderY:1.024,shoulderZ:bear?.112:.073,upper:.269,fore:.256,step:stepOf(name),swing:.242,footRoll:.414})
+    shoulder:bear?.343:cat?.258:.271,shoulderY:bear?1.002:1.023,shoulderZ:bear?.152:.093,upper:bear?.261:cat?.259:.236,fore:bear?.25:cat?.241:.218,step:stepOf(name),swing:.242,footRoll:.414})
   const {body,root,limbs}=rig,K=paperKit(H,{T:.021,ppu:162})
   const wrap=(p,n,col,rows)=>K.tube(n,rows.map(([y,w,d])=>[y,w,d,.77*Math.min(w,d)]),{parent:p,tint:col,capBottom:true,capTop:true})
   const h=group(body,0,1.453,.042),ears=animalHead(h,wrap,name,c)
@@ -467,17 +500,15 @@ export function paradeGuest(H,{name,size}){
   const paw=fox?chestnut:c
   for(const {arm,leg,hand,foot,s} of limbs){
     for(const chain of [arm,leg]){
-      const w=chain===arm?.103:.118
+      const w=chain===arm?(bear?.118:cat?.107:.092):.118
       for(const [p,b] of [[chain.base,chain.upper],[chain.joint,chain.lower]]){
-        wrap(p,'fold',c,[[-b-.03,w*.82,w*.77],[-b*.54,w,w],[.042,w*.94,w*.8]])
-        disk(p,0,0,.039,w,w,c)
+        wrap(p,'fold',c,[[-b-.048,w*.64,w*.53],[-b+.02,w*.934,w*.68],[-b*.48,w,w*.695],[.012,w*.964,w*.775],[.056,w*.74,w*.55]])
       }
     }
-    disk(hand,0,.012,.054,.112,.109,paw,(o,a,r,l)=>{
-      if(cat)for(const d of sides)l(russet,.011,[.029*d,.032],[.043*d,.121])
-    })
-    if(!cat)for(let i=-1;i<=1;i++)disk(hand,i*.063,.093-.019*i*i,.061,.051,.064,paw)
-    disk(hand,s*.093,.009,.053,.039,.059,paw)
+    const shape=cat?oval(0,.034,.106,.111):soft([[-.074,-.049],[-.102,.047],[-.092,.117],[-.059,.137],[-.031,.123],[-.004,.157],[.034,.15],[.046,.122],[.076,.138],[.107,.092],[.091,.029],[.071,-.054]],1)
+    cut(hand,shape,paw,(o,a,r,l)=>{
+      if(cat)for(const d of sides)l(russet,.011,[.031*d,.052],[.043*d,.141])
+    },0,0,.003,{edgeWidth:.003,thickness:.086,pxPerUnit:260})
     wrap(foot,cat?'paw':'shoe',toe,[[0,.118,.138],[.043,.134,.163],[.083,.139,.176],[.143,.114,.102]]).position.z=.035
     disk(foot,0,.071,.179,.129,.071,toe,(o,a,r,l)=>{
       if(cat)for(const d of sides)l(russet,.012,[.033*d,-.065],[.039*d,.007])
@@ -497,7 +528,7 @@ export function paradeGuest(H,{name,size}){
       for(const {leg} of limbs)leg.base.visible=!hide
     }
     const seated=cat?clamp(o.haunch||0):0
-    const {hands,weights}=bear?outsideSkirt(rig,o,unit,.528,.662,.182):o
+    const {hands,weights}=restingHands(rig,o,unit,name)
     const {sway,turn}=rig.pose({x,y,z,yaw,lean:lean+.323*(o.crawl||0),down:o.down+.218*seated,roll:tilt,
       dist:walk.d/unit,distance:walk.total/unit,heading:walk.dir,hands,weights,
       worldHands:o.worldHands,twist:o.twist||0})
@@ -518,5 +549,5 @@ export function paradeGuest(H,{name,size}){
     }
     animate(t,o)
   }
-  return {rig,root,head:h,height:2.02*size,pose,quad:false,muzzle:.318}
+  return {rig,root,head:h,height:2.02*size,pose,quad:false,muzzle:.266}
 }

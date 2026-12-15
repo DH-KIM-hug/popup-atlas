@@ -1,11 +1,11 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales24'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales24'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales24'
-import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales24'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales24'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
+import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales25'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales25'
 
-import {folds} from '../tide.js?v=tales24'
+import {folds} from '../tide.js?v=tales25'
 const satin='#dbeafa'
 function sew(s,o){
   if(o.obj.sewn)return
@@ -160,14 +160,16 @@ export function fitShoe(s,prince,girl,u,match,k){
   const leg=match?ease(u,0,.347):Math.min(1,forward*1.321)
   girl.offer=leg
   if(leg>.005)girl.bare=1
-  const bend=match?ease(u,.062,.347):forward
+  const bend=match?ease(u,.062,.347):ease(forward,.045,.761)
   kneel(prince,bend)
-  prince.x+=.038*bend
+  prince.x-=.097*bend
+  prince.yaw-=.641*bend
+  prince.down+=.111*bend
   prince.lean-=.087*bend
   prince.nod+=.149*bend
   const show=match?ease(u,.278,.58):ease(forward,.16,.81)
   const foot=V(girl.x+.416,.481,girl.z+.156)
-  for(const d of sides)grasp(prince,d,foot.clone().add(V(.199,-.053,d*.126)),show)
+  for(const d of sides)grasp(prince,d,foot.clone().add(V(.184+.051*d,-.023,d*.126)),show)
   s.after(()=>{
     const a=between(prince)
     const l=girl.obj.rig.limbs[1]

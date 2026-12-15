@@ -1,10 +1,10 @@
 // 사탕 마녀의 핼러윈. The cat sits, covers its nose, stretches forward
 // and eventually gets up to join the parade.
-import {prepare,score,march,sample} from './ghost.js?v=tales24'
-import {T,V,group,disk,patch,trim,block,soft,petal,inks,ink,ivory,red,gold,wood,sky,sides,mix,sin,cos,ease,pi} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,wave,jump,peek,hug,startle,head,mouth,wrist,inFrame} from '../stage.js?v=tales24'
-import {changes} from './candy-costumes.js?v=tales24'
-import {sweet,cauldron,gourd,component,light,batWings,burst,stir} from './sweets.js?v=tales24'
+import {prepare,score,march,sample} from './ghost.js?v=tales25'
+import {T,V,group,disk,patch,trim,block,soft,petal,inks,ink,ivory,red,gold,wood,sky,sides,mix,sin,cos,ease,pi} from '../paper.js?v=tales25'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,wave,jump,peek,hug,startle,head,mouth,wrist,inFrame} from '../stage.js?v=tales25'
+import {changes} from './candy-costumes.js?v=tales25'
+import {sweet,cauldron,gourd,component,light,batWings,burst,stir} from './sweets.js?v=tales25'
 
 function invitation(s){
   const {actor,at,until,plate,step,over,beat,t,now,use,after,world}=s
@@ -30,19 +30,20 @@ function invitation(s){
       jump(o,over(4,.364+.084*i,.682+.071*i),.18)
       o.nod-=.148
       const order=[2,1,0,3][i]
-      const start=at(5)-.32+.632*order,duration=[3.19,2.826,2.125,3.545][i]
-      const u=clamp((t-start)/duration)
+      const time=t-at(5)
+      const cross=.79+.995*order
+      const u=clamp((time+.391-.319*order)/(cross+.391-.319*order))
       // Follow the child single file. Once past the sill, the wall masks
       // the last step. No shrink-to-nothing at the door.
       const sill=world.root.userData.sill
-      const turn=ease(u,.361,.717)
-      go(o,0,sill.z-1.41,ease(u,0,.965),x<0?pi:-pi)
-      const side=x<0?1:-1
-      o.x=x*(1-ease(u,0,.692))
-      o.z=mix(z,sill.z-1.41,ease(u,.29,.995))
-      o.yaw=side*mix(mix(.79,1.732,ease(u,0,.162)),pi,turn)
-      o.look=side*(1-turn);o.y+=.079*ease(u,.437,.773)
-      o.absent=o.z<sill.z-.047
+      const inside=ease(time,cross-.087,cross+.657)
+      const past=ease(time,cross+.414,cross+1.147)
+      go(o,-.068,sill.z+.401,ease(u,0,1),pi)
+      go(o,-.038,sill.z-1.184,inside,pi)
+      go(o,-1.77,sill.z-1.493,past,-1.735)
+      o.y+=.101*ease(inside,0,.332)
+      o.lean+=.227*arc(inside)
+      o.absent=past===1
     }
     return o
   })

@@ -1,8 +1,8 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales24'
-import {folds} from './tide.js?v=tales24'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales25'
+import {folds} from './tide.js?v=tales25'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales24'
-import {T,cut} from './paper.js?v=tales24'
+import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales25'
+import {T,cut} from './paper.js?v=tales25'
 import {paperKit} from '../../cast/paper.js'
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {outfit,bellSkirt} from '../../cast/paper-outfit.js?v=fern2'
@@ -279,32 +279,7 @@ export function villager(H,{name,size}){
   const rig=paperBody(H.scene,name,size,{step:man?.396:child?.311:.281,swing:man?.171:.111,footRoll:man?.51:.365,upper:.278,fore:.267})
   const {root,limbs}=rig
   const {head,cap,cape,skirt,animate}=tailor(H,rig,name)
-  let casement=null
   function pose(t,o){
-    if(o.opening||casement?.visible){
-      if(!casement){
-        // The outfit shares some paper edges with other actors. A
-        // private set of materials keeps the window on this figure only.
-        const mesh=[],copies=new Map()
-        const copy=m=>{
-          if(!copies.has(m))copies.set(m,m.clone())
-          return copies.get(m)
-        }
-        root.traverse(node=>{
-          if(!node.isMesh)return
-          const base=node.material
-          const cut=Array.isArray(base)?base.map(copy):copy(base)
-          mesh.push({node,base,cut})
-        })
-        casement={mesh,copies,visible:false}
-      }
-      if(o.opening)for(const m of casement.copies.values()){
-        m.clippingPlanes=o.opening
-        m.clipShadows=true
-      }
-      casement.visible=!!o.opening
-      for(const {node,base,cut} of casement.mesh)node.material=o.opening?cut:base
-    }
     const unit=size*Math.max(.06,o.groundScale??o.scale??1)
     const {yaw,walk,phase,lean,tilt}=o
     const toePitch=.385*(o.toes||0)

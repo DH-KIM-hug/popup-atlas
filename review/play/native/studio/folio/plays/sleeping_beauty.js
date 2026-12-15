@@ -1,12 +1,12 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales24'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales24'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales24'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales24'
-import {folds} from '../tide.js?v=tales24'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales24'
-import {sack,loaf,coin,berry,shrub} from './market.js?v=tales24'
-import {foreground} from '../stage.js?v=tales24'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales25'
+import {folds} from '../tide.js?v=tales25'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales25'
+import {sack,loaf,coin,berry,shrub} from './market.js?v=tales25'
+import {foreground} from '../stage.js?v=tales25'
 
 // The eight guests each keep their own place, their own colour and their own gift.
 const doops=[1.283,2.327,3.57,4.647]
@@ -653,7 +653,7 @@ function wagon(s){
   const r=actor(s,'r',-2.174+x,.801,-1.102,1.071)
   const q=actor(s,'s',2.137+x,.537,-.693,1.025)
   for(const [i,o] of [r,q].entries()){
-    o.walk={d:1.343*fetch+8.611*away,total:9.954,dir:-1.571}
+    o.walk=away>0?{d:8.611*away,total:8.611,dir:-1.571}:{d:1.343*fetch,total:1.343,dir:-1.571}
     o.lean+=.07+.129*arc(away)
     o.tilt+=jostle*.707*sin(10.33*t+.217*i)
     o.absent=o.x<-6.149
@@ -682,9 +682,8 @@ function wagon(s){
   for(const i of [0,-1])wheel(s,'collected '+i,V(x+.882*i,y+.003,z+.033*i),.643,.461*i+sin(9.184*t)*jostle,i*.269,.036*i+jostle*sin(t*13.606+2.3*i))
   const h=V(x+1.504,y+.142,z+.237)
   const front=V(x-1.368,y+.146,z+.456)
-  const grasping=step(7,.691,1.912)*(1-step(7,.566,3.932))
   const reach=step(7,.661,1.727)*(1-step(7,.737,4.317))
-  q.x+=.945*reach-.714*deliver*(1-step(7,.766,4.368))
+
   const bend=step(7,.586,1.928)*(1-load)
   turn(q,-.851,reach)
   q.lean+=.324*bend+.149*reach
@@ -696,15 +695,18 @@ function wagon(s){
   const base=V(x+.876,y+.017,z+.151)
   raised.lerp(base,deliver)
   raised.y+=.191*arc(deliver)
+  // Follow the spindle right up to the wagon instead of reaching from
+  // a fixed mark a full arm's length outside the cart.
+  q.x=mix(q.x,raised.x+.47,reach)
+  q.z=mix(q.z,raised.z-.331,reach)
+  q.down+=.122*bend
   for(const dir of sides){
     const grip=h.clone().add(V(dir*.083,.056,.081+dir*.179))
     grip.lerp(raised.clone().add(V(.223*dir,.368,.066+dir*.153)),reach)
     grasp(q,dir,grip)
   }
   s.after(()=>{
-    const carry=wrist(q,-1).add(V(-.284,-.37,.114))
-    const put=raised.clone().lerp(carry,.53*grasping)
-    wheel(s,'collected 1',put,.643,.047+sin(8*t)*jostle,.213*deliver,.046*arc(load)+.019*deliver)
+    wheel(s,'collected 1',raised,.643,.047+sin(8*t)*jostle,.213*deliver,.046*arc(load)+.019*deliver)
   })
   arm(r,1,.411,.891,.031,1,'hold')
   s.after(()=>{

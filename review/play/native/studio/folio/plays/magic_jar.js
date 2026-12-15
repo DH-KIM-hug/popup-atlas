@@ -1,14 +1,14 @@
-import {V,cut,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales24'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales24'
-import {folds} from '../tide.js?v=tales24'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales24'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales24'
-import {hanok,onggi,blossom,riceBowl,grainSack,spoon,mat} from './village.js?v=tales24'
-import {sack,loaf,coin,berry,shrub} from './market.js?v=tales24'
-import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales24'
-import {foreground} from '../stage.js?v=tales24'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales24'
+import {V,cut,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
+import {folds} from '../tide.js?v=tales25'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales25'
+import {hanok,onggi,blossom,riceBowl,grainSack,spoon,mat} from './village.js?v=tales25'
+import {sack,loaf,coin,berry,shrub} from './market.js?v=tales25'
+import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales25'
+import {foreground} from '../stage.js?v=tales25'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales25'
 
 // A folded onggi. Its lip, belly and foot are the same pieces in the pit,
 // in both pairs of hands, around every emerging duplicate and on the floor.
@@ -524,8 +524,10 @@ function gate(s){
   const run=ease(t,s.span(5,.633),s.until(6)+.21)
   const h=over(4,.168,.521)-over(5,.356,.633)
   c.x-=.446*h;c.z+=.053*h
+  // They share the load only while the pot is between their bodies.
+  const give=1-over(4,.552,.771),take=over(4,.517,.823)
   carrying(a,1-pull)
-  carrying(c,over(4,.316,.711))
+  carrying(c,take)
   if(run>0){
     c.run=1
     go(c,6.722,-1.334,run,1.476)
@@ -535,7 +537,7 @@ function gate(s){
     const p=loadPosition(a,.869).lerp(loadPosition(c,.869),hand)
     p.y+=.067*arc(hand)
     const k=.794
-    for(const [o,w] of [[a,1-pull],[c,over(4,.316,.711)]]){
+    for(const [o,w] of [[a,give],[c,take]]){
       if(w<.002)continue
       const turn=o.yaw-.54*sin(o.yaw)
       for(const side of sides){

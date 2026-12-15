@@ -1,6 +1,6 @@
-import {T,V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales24'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales24'
+import {T,V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
 
 // Sheet components reusable at any angle. Keep lines anchored to the
 // endpoints of the handles so paper never stretches between moving wrists.
@@ -72,7 +72,10 @@ export function stars(s,key,p,u,n=3,c=gold,r=.672){
 export function holdTogether(s,a,b,w=1){
   if(w<=0)return
   const sign=b.x>=a.x?1:-1
-  const p=V((a.x+b.x)*.5,(a.y+b.y)*.5+.812*(a.size+b.size)*.5+.052*sin(4.411*s.now),(a.z+b.z)*.5+.241)
+  // Hands recede with the pair, including when they walk away into a
+  // miniature landscape. Measure the join in the same space as the feet.
+  const k=((a.scale??1)+(b.scale??1))*.5
+  const p=V((a.x+b.x)*.5,(a.y+b.y)*.5+(.812*(a.size+b.size)*.5+.052*sin(4.411*s.now))*k,(a.z+b.z)*.5+.241*k)
   grasp(a,sign,p,w);grasp(b,-sign,p,w)
 }
 export function halo(s,key,p,u,col=gold,n=8,r=.742){

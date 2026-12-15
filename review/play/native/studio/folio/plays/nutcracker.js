@@ -1,11 +1,11 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales24'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales24'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales24'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales24'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales24'
-import {folds} from '../tide.js?v=tales24'
-import {foreground} from '../stage.js?v=tales24'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales25'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales25'
+import {folds} from '../tide.js?v=tales25'
+import {foreground} from '../stage.js?v=tales25'
 
 
 const milk='#fff0d2',blue='#235bad',scarlet='#c02b20',sun='#ffbe36'
@@ -151,14 +151,16 @@ function unwrap(s){
   p.x=-.146
   const send=over(1,.114,.896),lid=over(2,-.061,.391),up=over(2,.285,.763),hop=arc(up)
   const a=school(s,'a',-1.249,.619)
-  const e=school(s,'e',.825,-.531,-.103)
+  const e=school(s,'e',.513,-.371,.027)
   const d=school(s,'d',2.135,-.81)
   go(d,1.757,-.315,over(1,.115,.798),-.738)
   d.nod+=.159;peek(d,over(2,0,.326)-over(3,.296,.883))
   e.joy=.773;e.lean+=.232*arc(send);e.nod+=.233*arc(over(1))
   const q=V( .362,1.041,.286).lerp(p,send)
   q.y+=.09*arc(send)
-  const letGo=1-over(1,.871,1.12)
+  e.x-=.163*arc(send)
+  e.down+=.115*arc(send)
+  const letGo=1-over(1,.343,.763)
   for(const sign of sides)grasp(e,sign,q.clone().add(V(.354*sign,.158,0)),letGo)
   if(!letGo)point(e,-1,s.beat(3,.026,.837),-.059)
   gift(s,q,.999,lid)
@@ -172,8 +174,11 @@ function unwrap(s){
   a.joy=.179+over(3,.62,.949)*.632
   a.surprise=hop
   const reach=ease(t,at(2)-.611,at(2)+.006)*(1-over(2,.166,.639))
-  bend(a,reach,.724)
-  grasp(a,1,V(q.x-.387,q.y+.543+.255*lid,q.z+.078-.204*lid),reach)
+  a.x+=.248*reach
+  a.z+=.141*reach
+  bend(a,reach,.523)
+  // A corner of the lid traces a circle about its back hinge.
+  grasp(a,1,V(q.x-.388,q.y+.52+.273*sin(1.88*lid),q.z-.303+.273*cos(1.88*lid)),reach)
   if(t>at(4)-.379)wave(a,1,s.progress(4,1.791,-.236))
   halo(s,'spring',p.clone().add(V(0,.803,0)),over(2,.44,.895),sun,9,.488)
 }
@@ -280,7 +285,10 @@ function knot(s){
   both(d,.083,.953,.275,.901)
   d.nod+=.166*(1-done)+.15*arc(snug)
   go(a,-.586,.236,ease(t,at(1)+1.692,at(2)+.52),1.281)
-  a.lean+=.117*wrap-.096*tight;a.twist=.572*wrap*(1-snug)
+  const moveIn=pick*(1-wrap)
+  a.x+=.172*wrap+.166*moveIn
+  a.z+=.187*wrap+.169*moveIn
+  a.lean+=.235*wrap-.096*tight;a.twist=.127*wrap*(1-snug)
   a.tilt=.139*wrap
   a.sad=1-.928*tight;a.joy=.726*done
   a.nod+=.173*(1-pick)+.149*arc(snug)
@@ -298,9 +306,9 @@ function knot(s){
   if(take>0){
     b.x+=.169*take
     const back=over(3,.142,.537)
-    a.x-=.186*back;a.yaw-=.501*back
+    a.x-=.091*back;a.z+=.099*back;a.yaw-=.572*back
     a.tilt+=.174*back;a.focus-=.239*back;a.nod+=.114*back
-    b.y-=.148*take
+    b.y-=.101*take
     b.yaw+=.52*take
   }
   s.after(()=>{
@@ -341,7 +349,7 @@ function tuck(s){
   const close=step(4,.772,-.125),lower=step(4,.955,.568)
   const walk=step(4,2.66,1.889),sit=step(4,.826,4.48),doze=step(4,1.326,4.959)
   const yawn=pulse(t,at(4)+4.047,at(4)+4.825,.365)
-  go(a,1.556,.538,close,1.228)
+  go(a,1.704,.683,close,1.228)
   const seat=sight(.19,.816,.272)
   go(a,seat.x,seat.z,walk,.273)
   a.y=mix(a.y,seat.y,sit)
@@ -354,7 +362,7 @@ function tuck(s){
   both(a,.139,.776,.321,sit)
   arm(a,-1,.081,1.328,.344,yawn)
   if(walk===0){
-    b.x=mix(a.x+.969,b.x,lower)
+    b.x=mix(a.x+.748,b.x,lower)
     b.y=mix(.794,b.y,lower)+.132*arc(lower)
     b.roll=mix(1.273,b.roll,lower);b.z=mix(.913,b.z,lower)
     const w=1-step(4,.361,1.459)
@@ -816,9 +824,9 @@ function morning(s){
   a.joy=.692*wake
   both(a,.131,.839,.307,1-wake)
   if(stretch)both(a,.493,1.488,.152,stretch,'open')
-  go(a,1.837,.58,reach,1.229)
+  go(a,2.043,.699,reach,1.229)
   go(a,1.103,.954,hold,.391)
-  bend(a,arc(pick),.936)
+  bend(a,arc(pick)*.716,.936)
   const b=nest(s)
   b.x-=.438*pick;b.y+=.134*pick+.087*arc(hold)-.421*hold;b.z+=.14*pick+.315*hold
   b.roll-=1.939*pick;b.yaw-=.238*pick
@@ -830,12 +838,12 @@ function morning(s){
   if(grab)s.after(()=>{
     for(const side of sides){
       const q=b.obj.rig.body.localToWorld(V(side*.216,1.079-.213*side,.148))
-      grasp(a,side,q.lerp(a.obj.rig.body.localToWorld(V(.153*side,.948+.065*side,.392)),hold),grab)
+      grasp(a,side,q.lerp(a.obj.rig.body.localToWorld(V(.153*side,.948+.065*side,.392)),pick),grab)
     }
     a.obj.pose(t,a)
     // Lift at the elbows, then turn away from the basket with the doll.
     const anchor=b.obj.rig.body.localToWorld(V(0,.955,-.055))
-    b.obj.root.position.addScaledVector(between(a).sub(anchor),hold)
+    b.obj.root.position.addScaledVector(between(a).sub(anchor),pick)
   })
   halo(s,'last wink',sight(.673,.31,-.744),clamp((t-at(1)-.197)/2.284),milk,7,.759)
   if(hold===1&&t>at(2)+4.108&&t<at(2)+4.681){b.sleep=0;b.wink=-1}

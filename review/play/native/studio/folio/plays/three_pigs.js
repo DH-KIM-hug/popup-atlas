@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales24'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales24'
-import {bundle,entry,house} from './houses.js?v=tales24'
+import {V,pi,sin,cos,sides,group,cut,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
+import {recess,foreground,floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
+import {bundle,house} from './houses.js?v=tales25'
 const band=['flute','fiddle','drum'],pink='bcd'
 function storybook(s,o,w,read){
   if(!w)return
@@ -203,41 +203,140 @@ function chase(s){
   if(k)w.tilt+=.095*beat(5)*sin(t*7.62)
   w.yaw-=.461*over(5,.589,.971)
 }
+// The wood sits inside the brick arch. The painted door is covered by
+// the room at the back of the recess, even when the leaf opens fully.
+function brickDoor(s,open){
+  const z=-1.158
+  const p=s.sight(.564,.672,z),q=s.sight(.623,.394,z)
+  const w=q.x-p.x,h=q.y-p.y
+  const door=s.use('brick house threshold',g=>{
+    const arch=[[-w,0],[w,0],...Array.from({length:26},(_,i)=>[w*cos(i*pi/25),h-w+w*sin(i*pi/25)])]
+    const room=group(g)
+    patch(room,0,0,0,arch,'#70402a',(o,a,r,l)=>{
+      r('#d79b5a',-w,.297,w*2,h)
+      r('#a3602e',-w,.297,w*2,.119)
+      r('#60372a',-.39,.417,.659,.623)
+      r('#ffa938',-.349,.467,.584,.53)
+      r('#703724',-.088,.449,.038,.56)
+      r('#703724',-.391,.718,.684,.043)
+      for(const d of sides)o('#8d4224',d*.481,.624,.15,.42)
+    }).scale.set(1.066,1.088,1)
+    const hinge=group(g,w,0,.054)
+    hinge.scale.x=-1
+    patch(hinge,w,0,0,arch,'#88462a',(o,a,r,l)=>{
+      for(let j=-2;j<=2;j++)l('#5c301d',.019,[j*w*.35,0],[j*w*.35,h])
+      for(const y of [.249,.62*h]){
+        r('#542f23',-w,y,.321,.071)
+        for(const x of [-w+.087,-w+.25])o('#be8145',x,y+.035,.017)
+      }
+    })
+    disk(hinge,w*1.698,h*.414,.063,.075,.075,gold)
+    const panel=group(g,0,0,.009)
+    cut(panel,arch.map(([x,y])=>[x*1.146,(y+.076)*1.012-.03]),'#683a28',null,0,0,0,
+      {holes:[arch.map(([x,y])=>[x*.987,y+.062])],thickness:.106})
+    for(let j=0;j<5;j++)block(g,0,-.084,-.29-.512*j,2*w,.079,.532,'#a0643b')
+    return {room,hinge}
+  })
+  inFrame(door,...p.toArray())
+  const {room,hinge}=door.userData.parts
+  recess(s,door,room,2.562)
+  // Swing into the house to keep the approach on the left clear.
+  hinge.rotation.y=-open*1.494
+  foreground(s,'brickwork right',[[.565,.346],[.776,.346],[.776,.709],[.617,.709],[.618,.495],[.611,.442],[.591,.411],[.565,.394]],z)
+  foreground(s,'brickwork left',[[.44,.346],[.565,.346],[.565,.394],[.539,.409],[.517,.444],[.509,.497],[.509,.696],[.444,.696]],z)
+  foreground(s,'brick steps',[[.481,.673],[.633,.673],[.641,.716],[.478,.716]],z+.045)
+  return p
+}
 function shelter(s){
   const {actor,t,plate,beat,over,progress,step}=s
   if(plate==='tp_bg_brick_outv2'){
-    const door=s.use('open front door',g=>entry(g,wood))
-    inFrame(door,.324,.051,-1.104,1.459,0,-1.408*over(3,.041,.313))
-    const d=actor('d',1.031,-.593,-.612)
-    d.absent=t<s.span(3,.15)
-    arm(d,-1,.541,.961,.358,beat(3,.033,.467),'open')
-    wave(d,-1,over(3,.346,.837))
+    const open=over(3,-.058,.191),p=brickDoor(s,open)
+    const d=actor('d',p.x+.092,p.z-1.062,.09,p.y)
+    d.scale=.841
+    d.absent=open<.047
+    go(d,p.x+.045,p.z+.373,over(3,.061,.21),.821)
+    go(d,p.x+1.104,p.z+.705,over(3,.19,.322),-1.042)
+    d.y=mix(p.y,floor,over(3,.136,.269))
+    d.nod+=.153*open
+    wave(d,-1,over(3,.282,.601))
+    const returnToDoor=over(3,.745,.876),follow=over(3,.856,1.012)
+    go(d,p.x+.073,p.z+.272,returnToDoor,2.93)
+    go(d,p.x,p.z-1.351,follow,pi)
+    d.y=mix(d.y,p.y,returnToDoor)
     for(let i=0;i<2;i++){
       const o=actor(pink[i],-5.416+i*1.503,.641-.174*i,1.458)
       go(o,-2.158+i*1.147,o.z,over(1,.094-.102*i,.961-.128*i),.787)
       const huff=beat(2,-.288,1,.421)
       bend(o,huff*(.818+.201*cos(7.513*t+i)),.683)
       o.open=huff>.211
-      go(o,.166+.457*i,-.879,over(3,.377-.113*i,1.015-.227*i),1.931)
-      o.absent=o.z<-.739
+      const start=.348-.239*i,near=over(3,start,start+.291)
+      const cross=over(3,start+.273,start+.441)
+      const past=over(3,start+.397,start+.607)
+      go(o,p.x,p.z+.46,near,2.986)
+      go(o,p.x+.051,p.z-1.048,cross,2.995)
+      go(o,p.x-1.323,p.z-1.368,past,-1.517)
+      o.y+=ease(near,.476,1)*(p.y-floor)+.062*arc(near)
+      o.scale=1-.172*ease(near,.227,.933)
+      o.lean+=.179*arc(cross)
+      o.absent=past===1
     }
     return
   }
-  const bolt=over(4,.536,.74)
+  // Reverse shot. The leaf swings into the room. Follow its brass
+  // handle, then slide the bolt through the keeper on the jamb.
+  const bolt=over(4,.536,.74),close=over(4,.012,.412)
   const door=s.use('latch',g=>{
-    entry(g,'#935538',true)
-    const slide=trim(g,-.15,.536,.092,.768,.061,ink)
-    for(const i of [-1,0,1])trim(g,-.324+i*.201,.536,.153,.064,.154,gold)
-    return {slide}
+    const jamb=group(g)
+    const arch=w=>[[-w,0],[w,0],...Array.from({length:27},(_,i)=>[w*cos(i*pi/26),1.964+w*sin(i*pi/26)])]
+    patch(jamb,0,0,0,arch(.959),'#703d28')
+    patch(jamb,0,0,.042,arch(.863),'#995a38')
+    patch(jamb,0,0,.084,arch(.779),'#f0cc88',(o,a,r,l)=>{
+      r('#93ac63',-.8,0,1.6,.861)
+      o('#8da46a',.446,.806,.811,.497)
+      o('#607917',-.534,.682,.726,.804)
+      r('#b68c5c',-.8,0,1.6,.148)
+    })
+    const hinge=group(jamb,-.776,.035,.212)
+    patch(hinge,.777,0,0,arch(.778),'#975036',(o,a,r,l)=>{
+      for(let j=1;j<7;j++)l('#773a21',.019,[.222*j-.777,0],[.222*j-.777,2.724])
+      for(const y of [.397,1.981]){
+        r('#542b21',-.786,y,1.566,.123)
+        for(let i=0;i<5;i++)o('#d69846',-.63+.31*i,y+.061,.024)
+      }
+    })
+    const slide=trim(hinge,1.184,.728,.094,.813,.082,ink)
+    for(const i of [1.001,1.339])trim(hinge,i,.729,.16,.068,.163,gold)
+    const knob=disk(hinge,1.414,.966,.105,.084,.084,gold)
+    trim(jamb,.852,.756,.284,.121,.162,gold)
+    const pin=group(slide,0,0,.041)
+    disk(pin,0,0,0,.059,.062,'#cf8338')
+    return {hinge,slide,pin,knob}
   })
-  inFrame(door,-2.193,floor,-.673,1.727,0,-1.219*(1-over(4,.058,.423)))
-  door.userData.parts.slide.position.x=.081-.359*bolt
+  inFrame(door,-3.594,floor,-.858,1.125)
+  const {slide,pin,hinge,knob}=door.userData.parts
+  hinge.rotation.y=-1.073*(1-close)
+  slide.position.x=.978+.369*bolt
   for(let j=0;j<3;j++){
-    const o=actor('dbc'[j],-1.815+j*1.279,.54,-.742)
+    const o=actor('dbc'[j],-2.18+j*1.366,.572-.171*j,-.912)
     const push=beat(4,0,.738-j*.085)
-    arm(o,-1,.426,1.113,.357,push,'open')
-    bend(o,push*.63)
-    if(!j)grasp(o,-1,V(-2.17-.384*bolt,1.041,-.139),beat(4,.438,.86))
+    if(j){
+      both(o,.332,1.087,.417,push,'open')
+      bend(o,push*.473)
+    }else{
+      const handle=knob.getWorldPosition(V())
+      const latch=pin.getWorldPosition(V())
+      const reach=over(4,.394,.545),away=over(4,.782,.981)
+      const p=handle.lerp(latch,reach)
+      const k=1-away
+      const step=p.clone().add(V(.475,0,.269))
+      o.x=mix(o.x,step.x,k);o.z=mix(o.z,step.z,k)
+      o.walk={d:close*1.644,total:1.644,dir:2.53}
+      o.yaw=-.912-.837*k
+      o.focus+=.364*k
+      o.nod+=.131*reach
+      o.down+=.071*reach*k
+      grasp(o,-1,p,k)
+    }
     go(o,-.809+j*.992,.362+.23*(j===1),over(5,.052*j,.721+j*.072),.467*(1-j))
     jump(o,progress(6,.874,.254+.129*j),.292)
     both(o,.489,1.13,.189,beat(6,.623,1),'open');o.joy=beat(6)
@@ -281,7 +380,11 @@ function cauldron(s,x,boil,heat){
     }
     const steam=group(g)
     for(let j=0;j<9;j++)disk(steam,0,0,0,.071,.071,j%2?sky:ivory)
-    for(const d of sides)disk(g,d*.827,.966,.082,.213,.089,ink)
+    for(const d of sides){
+      disk(g,d*.827,.966,.082,.213,.089,ink)
+      const grip=block(g,d*.94,.902,.07,.089,.083,.548,'#562f2b')
+      for(const side of sides)disk(grip,0,.036,.272*side,.058,.054,gold)
+    }
     disk(g,0,1.054,.147,.916,.206,ink)
     disk(g,0,1.083,.172,.867,.174,'#9bd4da')
     const front=patch(g,0,0,.397,soft([[-.833,1.091],[-.677,.578],[-.389,.31],[.391,.31],[.693,.552],[.831,1.091],[0,.87]],2),'#382632',(o,a,r,l)=>{
@@ -342,10 +445,15 @@ function drop(s){
     lookUp(o,beat(1,.126,.929))
     if(i===2)point(o,-1,beat(1,.399,.934),.476)
     if(i<2){
+      const side=i?1:-1
+      const pull=over(2,-.164,.016)*(1-over(2,.901,1.092))
       go(o,i===0?-1.389:1.327,.613,push,i?-.734:.849)
-      const pull=beat(2,-.072,.922,.581)
-      for(const d of sides)grasp(o,d,V(x+(i?1:-1)*.94,1.021,.164+.158*d),pull)
-      o.lean+=.162*pull
+      o.x=mix(o.x,x+side*1.337,pull)
+      o.z=mix(o.z,.211,pull)
+      o.yaw=mix(o.yaw,-side*1.501,pull)
+      o.look=-side
+      for(const d of sides)grasp(o,d,V(x+side*.94,1.021,.211+side*.237*d),pull)
+      o.lean+=.098*pull
     }else{
       const feed=over(4,.033,.549)
       const axe=beat(4,-.153,.622)
@@ -418,3 +526,4 @@ export default function pigs(s){
   }
 }
 pigs.width=page=>[0,10.65,9.269,9.634,9.634,10.65,10.761,10.761,9.512,11.558,10.172,11.492][page]
+pigs.openings={tp_bg_brick_outv2:[.509,.62,.695]}

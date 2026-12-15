@@ -1,14 +1,14 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales24'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales24'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales24'
-import {sack,loaf,coin,berry,shrub} from './market.js?v=tales24'
-import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales24'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales24'
-import {boot,hues,cutouts,shears,sew,hammer,gift,sock} from './cobble.js?v=tales24'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
+import {sack,loaf,coin,berry,shrub} from './market.js?v=tales25'
+import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales25'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales25'
+import {boot,hues,cutouts,shears,sew,hammer,gift,sock} from './cobble.js?v=tales25'
 
-import {dressShop} from './workclothes.js?v=tales24'
-import {room,candle,coatTrees,door,slot,top,tx,cz} from './shoeshop.js?v=tales24'
+import {dressShop} from './workclothes.js?v=tales25'
+import {room,candle,coatTrees,door,slot,top,tx,cz} from './shoeshop.js?v=tales25'
 
 function clap(o,u,n=3){
   const w=ease(u,0,.116)-ease(u,.876,1)
@@ -275,10 +275,10 @@ function hide(s,presents){
   const light=ease(match,.766,1),w=arc(match)
   const wick=candle(s,light)
   const stick=beat(5,presents?-.059:.099,presents?.21:.802)
-  g.yaw+=.997*stick
-  grasp(g,1,wick.clone().add(V(-.19,.128,-.097)),stick)
+  g.yaw=mix(g.yaw,.192,stick)
+  grasp(g,1,wick.clone().add(V(-.19,-.081,-.293)),stick)
   if(stick>0)s.after(()=>{
-    const p=wrist(g,1),q=p.clone().add(V(.26,-.097,0)).lerp(wick,light*stick)
+    const p=wrist(g,1),q=p.clone().add(V(.19,.081,.293)).lerp(wick,light*stick)
     cord(s,'match',p,q,.033*stick,inks.oat)
     flame(s,'lit',q,.411*stick*(1-light))
   })
@@ -345,7 +345,7 @@ function elves(s,forGifts){
     o.absent=u===0
     go(o,-2.611-.805*i,1.031,ease(u,0,1),.961)
     const land=i?-1.605:-.329
-    go(o,land,.646,ease(hop,.073,.883),i?.369:-.417)
+    go(o,land,forGifts?.646:.782,ease(hop,.073,.883),i?.369:-.417)
     jump(o,hop,1.011)
     o.y+=(top-floor)*ease(hop,.139,.539)
     o.y+=.109*sin(3*pi*u)**2
@@ -353,6 +353,7 @@ function elves(s,forGifts){
     o.tilt+=.144*sin(5*pi*u)
     if(!forGifts) {
       const sit=over(3,.322+.046*i,.536+.052*i)-over(7,.007,.191)
+      o.lean+=.197*sit
       foldedLegs(s,o,sit)
       const off=progress(7,.937,1.873+.323*(1-i))
       const away=progress(7,1.821,2.692+.391*(1-i))
@@ -379,7 +380,7 @@ function midnight(s){
     const x=i?-1.469:-.523
     const p=V(x,top+.043,.993)
     const reach=take*(1-lift)
-    bend(o,.365*beat(3,.641,.984))
+    bend(o,.365*beat(3,.641,.984)+.377*reach)
     for(const d of sides)grasp(o,d,p.clone().add(V(.143*d,.123,.051)),reach)
     const atWork=beat(4,.032,.914)
     if(i)hammer(s,'elf',o,p.clone().add(V(0,.033+.103*make,.029)),progress(4,5.322,.053),atWork,8)
@@ -433,6 +434,7 @@ function makeGifts(s){
   room(s)
   const {actor,over,beat,t}=s
   const g=actor('g',-1.648,.123,.067),f=actor('f',.301,.107,-.147)
+  g.z+=.109*beat(1)
   const swatch=V(-1.629,top+.149,.603)
   const stitch=over(1,.024,.484),knit=over(1,.527,.963)
   sew(s,'shirt',g,swatch,stitch,beat(1,.063,.451))
@@ -462,6 +464,8 @@ function makeGifts(s){
   shears(s,'tiny',f,cut,beat(4,.052,.739),.836)
   const last=V(.361,top,.759)
   const reveal=over(6,.127,.436)
+  f.z+=.148*beat(5)
+  f.yaw+=.208*beat(5)
   hammer(s,'little',f,last.clone().add(V(0,.093,0)),taps,beat(5,.096,.919))
   both(f,.191,1.136,.461,reveal,'hold')
   if(cut>0)s.after(()=>{

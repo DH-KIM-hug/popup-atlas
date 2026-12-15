@@ -1,16 +1,19 @@
-import {wardrobe,finishDoll} from './tailoring.js?v=tales24'
+import {wardrobe,finishDoll} from './tailoring.js?v=tales25'
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {outfit,bellSkirt} from '../../cast/paper-outfit.js?v=fern2'
-import {V,group,cut,oval,rect,soft,disk,sides,mix,ease,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim} from './paper.js?v=tales24'
+import {V,group,cut,oval,rect,soft,disk,sides,mix,ease,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim} from './paper.js?v=tales25'
 
-export function expression(head,z,w,y,kind){
+export function expression(head,z,w,y,kind,formed=false){
   const eyes=[],brows=[],tears=[],joy=[]
   for(const s of sides){
     const x=s*w
-    disk(head,x*1.42,y-.091,z+.002,.074,.055,'#f29373',(o)=>{for(const a of sides)o('#ffce9e',a*.016,0,.006,.019,-.33)})
+    if(!formed)disk(head,x*1.42,y-.091,z+.002,.074,.055,'#f29373',(o)=>{for(const a of sides)o('#ffce9e',a*.016,0,.006,.019,-.33)})
     const cup=has(kind,'frog crab')
     const eye=group(head,cup?s*.289:x,cup?.288:y,cup?.283:z+.015)
-    disk(eye,0,0,0,cup?.052:.042,cup?.06:.052,ink,(o)=>{o(ivory,-.01,.017,.01);o('#a9633e',.007,-.026,.012,.006)})
+    if(formed){
+      cut(eye,oval(0,0,.04,.048),'#3b2220',null,0,0,.001,{edgeWidth:0,thickness:.005,pxPerUnit:346}).castShadow=false
+      eye.rotation.y=.165*s
+    }else disk(eye,0,0,0,cup?.052:.042,cup?.06:.052,ink,(o)=>{o(ivory,-.01,.017,.01);o('#a9633e',.007,-.026,.012,.006)})
     eyes.push(eye)
     joy.push(patch(head,x,y,z+.038,soft([[-.061,-.024],[-.038,.031],[.001,.047],[.044,.028],[.062,-.023],[.026,.005],[0,.014],[-.021,.009]],1),ink))
     brows.push(disk(head,x,y+.092,z+.012,.061,.011,'#653629'));brows.at(-1).visible=!cup
@@ -19,6 +22,12 @@ export function expression(head,z,w,y,kind){
   const smile=patch(head,0,y-.170,z+.052,soft([[-.073,.023],[0,-.016],[.073,.023],[.047,-.026],[0,-.043],[-.047,-.026]]),ink)
   const laugh=patch(head,0,y-.174,z+.062,soft([[-.094,.046],[0,.021],[.094,.046],[.055,-.063],[0,-.081],[-.055,-.063]],1),'#722137',o=>o('#ff9181',0,-.069,.06,.037))
   const talk=disk(head,0,y-.165,z+.059,.061,.055,'#722137',o=>o(rose,0,-.032,.046,.024))
+  if(formed)for(const m of [smile,laugh,talk]){
+    m.position.y-=kind==='pig'?.047:.012
+    m.position.z=.303
+    m.scale.x=.901
+    m.castShadow=false
+  }
   let lips
   return (t,o)=>{
     const shut=Math.max(o.shut||0,o.sleep||0,1-Math.abs((t+o.phase)%3.89-.18)/.126)
@@ -26,6 +35,10 @@ export function expression(head,z,w,y,kind){
       const s=sides[i]
       e.scale.y=1-.904*shut;e.position.x=(has(kind,'frog crab')?.289:w)*s+.029*o.look
       joy[i].visible=o.joy>.51||!!o.wink&&s===o.wink;e.visible=!joy[i].visible
+      if(formed){
+        e.position.z=z+.018-.005*s*o.look
+        brows[i].visible=o.angry+o.sad+o.surprise>.15
+      }
       brows[i].rotation.z=-s*(.08+.42*o.sad-.37*o.angry)
       brows[i].position.y=y+.094+.033*o.surprise-.025*shut
       tears[i].visible=o.cry>.3

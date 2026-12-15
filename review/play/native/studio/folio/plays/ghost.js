@@ -1,12 +1,12 @@
 // wc_ghost and the v6 parade in game/stories/witch_candy/fx.gd.
 // The reader sees the seventh marcher a few beats before the six friends do.
-import {books} from '../books.js?v=tales24'
-import {stepOf} from '../masquerade.js?v=tales24'
+import {books} from '../books.js?v=tales25'
+import {stepOf} from '../masquerade.js?v=tales25'
 import {gaitAt} from '../../../cast/rig.js'
 import {paperKit} from '../../../cast/paper.js'
-import {T,V,group,disk,patch,soft,ivory,rose,gold,sides,mix,sin,cos,ease,pi} from '../paper.js?v=tales24'
-import {clamp,arc,pulse,arm,both,wave,jump,startle,mouth,wrist,inFrame} from '../stage.js?v=tales24'
-import {sweet,light} from './sweets.js?v=tales24'
+import {T,V,group,disk,patch,soft,ivory,rose,gold,sides,mix,sin,cos,ease,pi} from '../paper.js?v=tales25'
+import {clamp,arc,pulse,arm,both,wave,jump,startle,mouth,wrist,inFrame} from '../stage.js?v=tales25'
+import {sweet,light} from './sweets.js?v=tales25'
 const order='fcaebd'
 const line='R08_ghost:4',lap=9.3,flyAt=8.56,flyTime=7.46,vanish=flyAt+flyTime+.466
 export function prepare(staging){
@@ -377,6 +377,10 @@ export function march(s){
     const gasp=pulse(t,start+.202,start+.763,.267)
     jump(o,clamp((t-start)/.934),i===0?.289:.394)
     startle(o,gasp)
+    // The jump brings the paws in to the cheeks at different heights.
+    // For the cat the near paw goes under the chin, clear of the whiskers.
+    const [width,height]=[[.454,1.363],[.413,1.256],[.489,1.248],[.466,1.221],[.316,1.201],[.374,1.288]][i]
+    for(const d of sides)arm(o,d,width+.028*d,height-.049*d,.29+.021*d,gasp,'open')
     const giggle=pulse(t,7.784+i*.069,8.51+i*.04,.253)
     o.tilt+=.115*sin(11*t-i*.349)*giggle
     // Each friend slips into a grin at a different beat of the imitation.

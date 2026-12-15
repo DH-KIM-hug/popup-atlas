@@ -1,15 +1,15 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales24'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales24'
-import {folds} from '../tide.js?v=tales24'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales24'
-import {sack,loaf,coin,berry,shrub} from './market.js?v=tales24'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales24'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales24'
-import {hanok,onggi,blossom,riceBowl,grainSack,spoon,mat} from './village.js?v=tales24'
-import {foreground} from '../stage.js?v=tales24'
-import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales24'
-import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales24'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
+import {folds} from '../tide.js?v=tales25'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
+import {sack,loaf,coin,berry,shrub} from './market.js?v=tales25'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales25'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales25'
+import {hanok,onggi,blossom,riceBowl,grainSack,spoon,mat} from './village.js?v=tales25'
+import {foreground} from '../stage.js?v=tales25'
+import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales25'
+import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales25'
 
 
 const mud='#774534',wheat='#d5954b',vine='#547329',lime='#91b63d',rice='#fff7e4',brown='#86512a',rind='#e9df8d'
@@ -173,7 +173,8 @@ function nest(s,p,shake,fall,leaving=0){
 }
 function cradle(s,b,a,catchIt,heal,fast=false){
   const {t}=s
-  const q=V(b.x+(fast?.496:-.619),b.y+mix(.118,.756,catchIt),b.z+.366)
+  const q=V(b.x+(fast?.401:-.388),b.y+mix(.118,.901,catchIt),b.z+.371)
+  b.yaw+=(fast?.171:-.247)*catchIt
   const wrap=arc(heal)
   b.down+=.41*arc(catchIt)
   b.lean+=.469*arc(catchIt)+.188*wrap
@@ -188,7 +189,7 @@ function cradle(s,b,a,catchIt,heal,fast=false){
   a.band=ease(heal,.086,.889)
   const support=fast?1:-1
   grasp(b,support,V(a.x,a.y+.037,a.z),catchIt)
-  const reach=q.clone().add(V(.126*sin(turn),.026+.135*cos(turn),.123))
+  const reach=q.clone().add(V(.083*sin(turn),.041+.078*cos(turn),.074))
   grasp(b,-support,reach,catchIt)
   s.after(()=>{
     const p=wrist(b,support)

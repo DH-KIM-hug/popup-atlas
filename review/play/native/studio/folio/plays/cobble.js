@@ -1,9 +1,9 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales24'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales24'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales24'
-import {folds} from '../tide.js?v=tales24'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales24'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales24'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
+import {folds} from '../tide.js?v=tales25'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales25'
 
 
 const dark='#63331d',hide='#a35222',thread='#ffe3a5'
@@ -86,7 +86,7 @@ export function sew(s,key,o,q,u,w=1,knit=false){
   const p=q.clone()
   p.x+=o.size*(u-.5)*.276
   grasp(o,-1,p.clone().add(V(-.077*o.size,.113*o.size,0)),w)
-  grasp(o,1,p.clone().add(V(.133*o.size+.186*o.size*pull,(.123+.514*pull)*o.size,0)),w)
+  grasp(o,1,p.clone().add(V(.133*o.size+.186*o.size*pull,(.123+.397*pull)*o.size,0)),w)
   o.nod+=.268*w
   s.after(()=>{
     const r=wrist(o,1),l=wrist(o,-1)
@@ -112,7 +112,7 @@ export function hammer(s,key,o,q,u,w,hits=3){
   const up=sin(pi*hits*u)**2
   const long=o.size*.414
   const p=q.clone().add(V(.065,.129*o.size,.019))
-  const aim=p.clone().add(V(.388*o.size,(.116+.467*up)*o.size,0))
+  const aim=p.clone().add(V((.388-.093*up)*o.size,(.116+.359*up)*o.size,-.091*up*o.size))
   grasp(o,1,aim,w)
   grasp(o,-1,q.clone().add(V(-o.size*.203,-.032,.008)),w)
   o.nod+=(.213+.056*(1-up))*w
