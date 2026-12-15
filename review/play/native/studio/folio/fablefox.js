@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales23'
-import {folds} from './tide.js?v=tales23'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales24'
+import {folds} from './tide.js?v=tales24'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales23'
+import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales24'
 
 const russet='#ef6922',bib='#fff0cb',black='#3e201e',blush='#ff8a8d'
 function tail(root,fold){

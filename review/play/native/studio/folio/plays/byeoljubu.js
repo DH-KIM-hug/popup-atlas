@@ -1,10 +1,10 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales23'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales23'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales23'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales23'
-import {sack,loaf,coin,berry,shrub} from './market.js?v=tales23'
-import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales23'
-import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales23'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales24'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales24'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales24'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales24'
+import {sack,loaf,coin,berry,shrub} from './market.js?v=tales24'
+import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales24'
+import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales24'
 
 const plum='#784187',vine='#1f604b'
 function palace(s){

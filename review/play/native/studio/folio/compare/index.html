@@ -18,16 +18,16 @@ footer{flex-wrap:wrap}#original{background:#61324e;margin-left:auto}
 @media(max-width:740px){#original{grid-column:1/-1;margin:0}}
 #scenes{margin:16px 0 0}#scenes a{display:inline-block;font-size:.88em;padding:.23em .81em;margin:3px .38em 0 0}#scenes [aria-current=true]{background:#5d3454;border-color:#5d3454;color:#fff6eb}</style></head>
 <body><main>
-<header><a href="../?v=tales23">‹ 종이 그림동화 책장</a><span id="count"></span></header>
+<header><a href="../?v=tales24">‹ 종이 그림동화 책장</a><span id="count"></span></header>
 <h1>같은 장면, 달라진 종이 무대</h1>
 <p>동화를 고르면 같은 대목의 이전 무대와 새 종이 무대를 나란히 볼 수 있어요.</p>
 <nav><select aria-label="동화 고르기"></select><div><button id="prev">‹ 이전</button> <button id="next">다음 ›</button></div></nav>
 <div id="scenes" aria-label="사탕 마녀 장면 고르기" hidden></div>
 <section><figure><figcaption>이전 무대</figcaption><img id="before"></figure><figure><figcaption>새 종이 무대</figcaption><img id="after"></figure></section>
-<footer><span id="chapter"></span><a id="original" href="../parade/?v=tales23" hidden>팝업 원작과 함께 재생</a><a id="motion" hidden>움직이는 장면</a><a id="play">이 장면 보기 ›</a></footer>
+<footer><span id="chapter"></span><a id="original" href="../parade/?v=tales24" hidden>팝업 원작과 함께 재생</a><a id="motion" hidden>움직이는 장면</a><a id="play">이 장면 보기 ›</a></footer>
 </main>
 <script type="module">
-import {shots} from './shots.js?v=tales23'
+import {shots} from './shots.js?v=tales24'
 const keys=Object.keys(shots),el=id=>document.getElementById(id),menu=document.querySelector('select')
 for(const key of keys)menu.add(new Option(shots[key][0],key))
 function render(){
@@ -52,11 +52,11 @@ function render(){
  el('original').hidden=!(candy&&n===9)
  el('motion').hidden=false
  const clip=candy?{1:2,3:13,5:14,7:5,9:6,10:7}[n]:null
- el('motion').href='../motion.html?v=tales23#'+id+(clip?'/'+clip:'')
- el('play').href='../play.html?v=tales23&book='+id+'&chapter='+n+(candy&&n===9?'&line=4':'')
+ el('motion').href='../motion.html?v=tales24#'+id+(clip?'/'+clip:'')
+ el('play').href='../play.html?v=tales24&book='+id+'&chapter='+n+(candy&&n===9?'&line=4':'')
  for(const side of ['before','after']){
    const img=el(side)
-   img.src=extra?'examples/'+n+'-'+side+'.jpg?v=tales23':(side==='before'?'before/':'../covers/')+id+'.jpg?v=tales23'
+   img.src=extra?'examples/'+n+'-'+side+'.jpg?v=tales24':(side==='before'?'before/':'../covers/')+id+'.jpg?v=tales24'
    img.alt=title+' '+card+' '+img.previousElementSibling.textContent
  }
 }

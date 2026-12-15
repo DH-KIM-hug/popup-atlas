@@ -1,9 +1,9 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales23'
-import {folds} from './tide.js?v=tales23'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales24'
+import {folds} from './tide.js?v=tales24'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales23'
+import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales24'
 
-import {harness,puppyFace} from './puppy.js?v=tales23'
+import {harness,puppyFace} from './puppy.js?v=tales24'
 
 // Turnip · tn2_dog, tn2_cat and tn2_mouse each have different ways of
 // bracing. The front feet only change to hands when the hips take the load.

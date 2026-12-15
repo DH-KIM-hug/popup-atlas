@@ -1,9 +1,9 @@
 // Colour separations and costume pieces taken from the character studies
 // in tools/native/cutbook/figures.txt. A costume belongs to a story and role.
-import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,fern,sky,inks,shade,has,sin,cos,pi,petal} from './paper.js?v=tales23'
-import {briarCostume} from './briar.js?v=tales23'
-import {onTheRoad} from './zephyr.js?v=tales23'
-import {appleCostume} from './ebony.js?v=tales23'
+import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,fern,sky,inks,shade,has,sin,cos,pi,petal} from './paper.js?v=tales24'
+import {briarCostume} from './briar.js?v=tales24'
+import {onTheRoad} from './zephyr.js?v=tales24'
+import {appleCostume} from './ebony.js?v=tales24'
 const swatch={
   'snow_white.dwarfa':['#f7be25','#fff3d8','#b08042','#da921a'],
   'snow_white.dwarfb':['#258549','#fff7d9','#2c6242','#226335'],

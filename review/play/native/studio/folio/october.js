@@ -1,7 +1,7 @@
 // wc_bg_street, wc_cut_parade. Seven folded layers from the last light
 // on the hills down to the maple leaves on the near edge of the road.
-import {T,V,cut,group,trim,disk,soft,seed,pi,sin,cos,sides,ease,mix} from './paper.js?v=tales23'
-import {board,patch,lintel,brass,milk,clay,ink,plum,arch,glow} from './halloween-paper.js?v=tales23'
+import {T,V,cut,group,trim,disk,soft,seed,pi,sin,cos,sides,ease,mix} from './paper.js?v=tales24'
+import {board,patch,lintel,brass,milk,clay,ink,plum,arch,glow} from './halloween-paper.js?v=tales24'
 const barley='#edbf8b',smoke='#34304a',pine='#23364a',grape='#673867',honey='#ffb332'
 const paperWhite=new T.Color('#fff')
 const star=(x,y,r)=>Array.from({length:10},(_,i)=>{

@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales23'
-import {folds} from './tide.js?v=tales23'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales24'
+import {folds} from './tide.js?v=tales24'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales23'
+import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales24'
 
 // Red Hen. The blue triangle at the nape folds into two dotted flaps.
 // Each raised wing has its own shoulder, wrist and fan of primary feathers.

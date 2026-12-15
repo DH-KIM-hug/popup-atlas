@@ -1,8 +1,8 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales23'
-import {folds} from './tide.js?v=tales23'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales24'
+import {folds} from './tide.js?v=tales24'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales23'
-import {cut,T} from './paper.js?v=tales23'
+import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales24'
+import {cut,T} from './paper.js?v=tales24'
 
 // rh_wolf_peek and whisper have a long ivory muzzle, pink pointed ears,
 // a dark tail brush and light feet. The cap and nightgown move on pins

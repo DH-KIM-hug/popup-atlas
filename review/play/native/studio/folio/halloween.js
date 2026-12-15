@@ -1,21 +1,27 @@
 // Four independent stages, measured against wc_bg_street, wc_bg_shop_front,
 // wc_bg_kitchen and wc_bg_rooftops_lb. Local coordinates run up from the sill.
 // One drawing unit = 100 units on the 928 × 522 elevation.
-import {T,paint,group,block,disk,trim,rect,soft,petal,cut,seed,pi,sin,cos,sides,ease} from './paper.js?v=tales23'
-import {lightCue} from './lighting.js?v=tales23'
-import {plates} from './plates.js?v=tales23'
-import {board,patch,night,tile,lintel,brass,milk,clay,ink,plum,arch,glow} from './halloween-paper.js?v=tales23'
-import {street,curb} from './october.js?v=tales23'
+import {T,paint,group,block,disk,trim,rect,soft,petal,cut,seed,pi,sin,cos,sides,ease} from './paper.js?v=tales24'
+import {lightCue} from './lighting.js?v=tales24'
+import {plates} from './plates.js?v=tales24'
+import {board,patch,night,tile,lintel,brass,milk,clay,ink,plum,arch,glow} from './halloween-paper.js?v=tales24'
+import {street,curb} from './october.js?v=tales24'
 function stars(g,z,n=68){
   const random=seed(1625)
-  const sky=board(g,4.64,-1.54,z,12,6.51,night,(o,a,r)=>{
+  const sky=board(g,4.64,-1.54,z,12,6.51,night,(o,a)=>{
+    // The punched stars share one sheet. Print the relief once for the
+    // whole sky, preserving the original positions, sizes and paper edge.
+    const cuts=new Path2D()
     for(let i=0;i<n;i++){
       const x=random()*11-5.5,y=random()*3.6+2.02
       o(milk,x,y,.014+random()*.015)
-      if(i%4===0){
-        a(milk,petal(4,x,y,.073,.078,.383))
-      }
+      if(i%4)continue
+      const [start,...outline]=petal(4,x,y,.073,.078,.383)
+      cuts.moveTo(...start)
+      for(const pt of outline)cuts.lineTo(...pt)
+      cuts.closePath()
     }
+    a(milk,cuts)
   })
   glow(sky,.29)
 }

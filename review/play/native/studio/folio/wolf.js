@@ -2,7 +2,7 @@
 // rise onto two feet to knock, or lie on the grass with all four paws out.
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
-import {V,sin,cos,pi,group,sides,patch,disk,soft,trim,ivory,mix,shade} from './paper.js?v=tales23'
+import {V,sin,cos,pi,group,sides,patch,disk,soft,trim,ivory,mix,shade} from './paper.js?v=tales24'
 const slate='#8c898a', soot='#343340', cream='#ffedc8',pink='#f29291',white='#fff6dd'
 const down=V(0,-1,0),up=V(0,1,0)
 export function wolf(H,{name,size,id}){
