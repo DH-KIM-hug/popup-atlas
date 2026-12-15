@@ -4,7 +4,7 @@ import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
 import {outfit} from '../../cast/paper-outfit.js?v=fern2'
-import {V,group,cut,disk,patch,trim,soft,oval,pi,sin,cos,mix,ease,shade,sides} from './paper.js?v=tales22'
+import {V,group,cut,disk,patch,trim,soft,oval,pi,sin,cos,mix,ease,shade,sides} from './paper.js?v=tales23'
 const cream='#fff0cb',sugar='#ffe0b8',rose='#f99683',lemon='#ffcc49',licorice='#291929',felt='#66357b',velvet='#482257',grape='#552865',caramel='#f79323',mint='#59cbbd',aqua='#339d99',cocoa='#5d331e'
 const star=(r,x=0,y=0)=>Array.from({length:10},(_,j)=>[sin(j*pi/5)*r*(j%2?.53:1)+x,cos(j*pi/5)*r*(j%2?.53:1)+y])
 const clamp=w=>Math.max(0,Math.min(1,w))

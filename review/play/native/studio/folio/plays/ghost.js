@@ -1,12 +1,12 @@
 // wc_ghost and the v6 parade in game/stories/witch_candy/fx.gd.
 // The reader sees the seventh marcher a few beats before the six friends do.
-import {books} from '../books.js?v=tales22'
-import {stepOf} from '../masquerade.js?v=tales22'
+import {books} from '../books.js?v=tales23'
+import {stepOf} from '../masquerade.js?v=tales23'
 import {gaitAt} from '../../../cast/rig.js'
 import {paperKit} from '../../../cast/paper.js'
-import {T,V,group,disk,patch,soft,ivory,rose,gold,sides,mix,sin,cos,ease,pi} from '../paper.js?v=tales22'
-import {clamp,arc,pulse,arm,both,wave,jump,startle,mouth,wrist,inFrame} from '../stage.js?v=tales22'
-import {sweet,light} from './sweets.js?v=tales22'
+import {T,V,group,disk,patch,soft,ivory,rose,gold,sides,mix,sin,cos,ease,pi} from '../paper.js?v=tales23'
+import {clamp,arc,pulse,arm,both,wave,jump,startle,mouth,wrist,inFrame} from '../stage.js?v=tales23'
+import {sweet,light} from './sweets.js?v=tales23'
 const order='fcaebd'
 const line='R08_ghost:4',lap=9.3,flyAt=8.56,flyTime=7.46,vanish=flyAt+flyTime+.466
 export function prepare(staging){

@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales22'
-import {folds} from './tide.js?v=tales22'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales23'
+import {folds} from './tide.js?v=tales23'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales22'
+import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales23'
 
 const honey='#ffb323',belly='#ffdc84',chocolate='#57302b',coral='#fa8988',tan='#d17a26',rust='#cd491d',apricot='#ff8122'
 const earPink='#fca4a7',dark='#312633',cotton='#faebce'

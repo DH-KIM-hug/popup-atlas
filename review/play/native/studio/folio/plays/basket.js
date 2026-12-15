@@ -1,10 +1,10 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales22'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales22'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales22'
-import {folds} from '../tide.js?v=tales22'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales23'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales23'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales23'
+import {folds} from '../tide.js?v=tales23'
 
 
-import {cut} from '../paper.js?v=tales22'
+import {cut} from '../paper.js?v=tales23'
 import {paperKit} from '../../../cast/paper.js'
 const scarlet='#ee2a29',apple='#d72029',milk='#fff6dc',brown='#8e532a',wheat='#e1a555',dark='#643620',green='#638c39'
 export const petalInk=[scarlet,'#ffd333','#389de2']

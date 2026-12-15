@@ -3,7 +3,6 @@
 #start .go{bottom:10%;right:50%;white-space:nowrap}
 #chapter:not(:empty){margin:.58em 0 0;border-radius:2em;background:#341b31d9;color:#fff5de;font-weight:720;font-size:clamp(13px,2.25vmin,22px);padding:.32em 1.09em}
 @media(max-height:495px) and (orientation:landscape){#title{margin-top:5vh}#start .go{bottom:6%}}
-@media(max-aspect-ratio:1/1){#title{margin-top:18vh}#start .go{bottom:17%}}
 @media(max-aspect-ratio:16/9){
  main>canvas{height:56.25vw!important;top:calc(50% - 28.125vw)!important}
  main{background:linear-gradient(#20172b,#553128 42%,#392026 68%,#191428)}
@@ -11,3 +10,22 @@
 @media(min-aspect-ratio:16/9){
  main>canvas{width:177.77778dvh!important;left:calc(50% - 88.88889dvh)!important}
 }
+
+/* Leave the sky clear for flight paths. Keep the subtitle switch at the same
+   location on the cover and during playback, including after rotation. */
+body.idle:not(.capture) #controls{display:flex;justify-content:flex-end;background:none}
+body.idle #controls>:not(#subs){display:none}
+#controls{
+ gap:clamp(6px,1.6vw,14px);
+ padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right));
+ bottom:env(safe-area-inset-bottom)
+}
+@media(min-aspect-ratio:1/1){
+ body:not(.capture) #cap{bottom:max(8%,calc(49px + env(safe-area-inset-bottom)))}
+ nav{padding-left:max(10px,env(safe-area-inset-left))}
+}
+#subs,#clock,#pause{white-space:nowrap;flex:none}
+#subs{min-height:36px}
+#progress{height:32px;margin:0}
+@media(max-width:520px){#clock{font-size:12px}#subs{padding-inline:.73em}#start .go{bottom:max(48px,10%)}}
+@media(max-aspect-ratio:1/1){#title{margin-top:18vh}#start .go{bottom:max(48px,17%)}}
