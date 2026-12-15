@@ -1,8 +1,8 @@
 // The silent reel is the same WebGL performance as the narrated book.
 // A clip is measured from the start of its first line to the end of its last.
-import {catalog} from './catalog.js?v=tales19'
+import {catalog} from './catalog.js?v=tales20'
 export const clips={
-  witch_candy:[['솥에서 퐁퐁',4,4,6],['초대장',1,1,3],['가게 문 앞',1,4,5],['불씨를 톡',2,2,4],['달밤 비행',7,1,3],['몰래 따라온 유령',9,4,4],['여섯 변신',10,3,5],['손잡고 폴짝',10,7,9],['까만 사탕',8,4,5],['어? 내 입이!',9,1,3],['들켰다!',9,4,4,4.12,8.86],['달을 돌아 뿅!',9,4,4,8.51]],
+  witch_candy:[['솥에서 퐁퐁',4,4,6],['초대장',1,1,3],['가게 문 앞',1,4,5],['불씨를 톡',2,2,4],['달밤 비행',7,1,3],['몰래 따라온 유령',9,4,4,-.173],['여섯 변신',10,3,5],['손잡고 폴짝',10,7,9],['까만 사탕',8,4,5],['어? 내 입이!',9,1,3],['들켰다!',9,4,4,4.12,8.86],['달을 돌아 뿅!',9,4,4,8.51],['냄새에 코를 막고',3,1,2],['호박 등불',5,1,4]],
   goldilocks:[['후후, 뜨거워!',2,2,4],['숲의 나비',3,2,4],['똑똑똑',4,3,6],['세 그릇',5,3,8],['의자 세 개',6,3,9],['이불 속',9,3,6],['함께 수리해요',10,5,8]],
   three_pigs:[['세 형제가 좋아하는 것',1,1,3],['사락사락 짚',3,2,4],['나무와 망치',4,2,4],['막내와 벽돌',5,3,6],['짚 모자',6,4,6],['무너진 판자',7,4,6],['빗장을 철컥',8,3,5],['지붕 위',9,4,7],['굴뚝에서 풍덩',10,5,8],['저녁 연주',11,3,5]],
   wolf_goats:[['엄마의 당부',1,3,6],['굵은 목소리',2,1,5],['분필을 와작',3,3,5],['밀가루 묻은 발',4,3,6],['시계 속 막내',5,2,4],['엄마 품으로',6,4,7],['슥삭, 폴짝',8,2,3],['우물에 풍덩',9,6,9],['일곱 방울',10,1,4]],
@@ -85,14 +85,15 @@ async function open(){
   status.textContent='종이 무대를 펼치고 있어요'
   status.hidden=false
   clock=null;$('#spoken').textContent=''
-  const url='play.html?v=tales19&book='+id
+  const url='play.html?v=tales20&book='+id
   $('#play').href=url
   if(book!==id){
     book=id
     box.src=url+'&capture&cap=0'
   }
   const timeout=performance.now()+36000
-  while(rev===serial){
+  for(;;){
+    if(rev!==serial)return
     const win=box.contentWindow,api=win?.__tale
     if(api?.ready&&api.tale===id){
       const tl=api.timeline,sc=tl.scenes[chapter-1]

@@ -1,38 +1,31 @@
 // Each role is cast from its own v3w sheet. Two foxes can have different skeletons.
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {paperKit} from '../../cast/paper.js'
-import {V,group,disk,patch,trim,oval,soft,petal,inks,ink,wood,fern,rose,red,ivory,gold,shade,sides,sin,cos,has} from './paper.js?v=tales19'
-import {expression} from './people.js?v=tales19'
-import {pigment} from './markings.js?v=tales19'
+import {V,group,disk,patch,trim,oval,soft,petal,inks,ink,wood,fern,rose,red,ivory,gold,shade,sides,sin,cos,has} from './paper.js?v=tales20'
+import {expression} from './people.js?v=tales20'
+import {pigment} from './markings.js?v=tales20'
 export const upright=new Set([
   'beauty_beast.beast','goldilocks.dad','goldilocks.mom','goldilocks.baby',
-  'witch_candy.bear','witch_candy.fox','witch_candy.rabbit','witch_candy.cat',
   'three_pigs.mom','three_pigs.piga','three_pigs.pigb','three_pigs.pigc',
   'wolf_goats.mom','sunmoon.tiger','byeoljubu.squirrel',
   'byeoljubu.rabbit','rabbit.rabbit','turnip.mouse','cinderella.mouse','cinderella.driver','cinderella.footman'
 ])
 export function playerAnimal(H,spec){
   const {id,kind:k,name,size}=spec
-  const party=id==='witch_candy',bear=k==='bear',pig=k==='pig',goat=k==='goat',tiger=k==='tiger',bunny=k==='rabbit',fox=k==='fox',mouse=k==='mouse'
-  const c=tiger?'#f68c28':party&&bear?'#ba7942':fox?'#f78329':pig?'#fca49e':pigment(spec)
-  const cat=k==='cat',beast=k==='beast'
+  const bear=k==='bear',pig=k==='pig',goat=k==='goat',tiger=k==='tiger',bunny=k==='rabbit',mouse=k==='mouse'
+  const c=tiger?'#f68c28':pig?'#fca49e':pigment(spec)
+  const beast=k==='beast'
   const court=id==='byeoljubu'
-  const toe=court&&bunny?'#623820':tiger?'#ffe0ac':party&&bunny?red:pig?'#a74555':goat||fox||party&&bear?'#492932':c
+  const toe=court&&bunny?'#623820':tiger?'#ffe0ac':pig?'#a74555':goat?'#492932':c
   const apron=name==='mom'||has(name,'pigb pigc')
   const cloth=pig?(name==='pigb'?'#418cc2':red):goat?'#ac2933':'#ef7831'
   const rig=paperBody(H.scene,name,size,{hip:.41,stance:.172,ankle:.093,thigh:.166,shin:.157,shoulder:.346,shoulderY:1.01,shoulderZ:.07,upper:.257,fore:.23,step:.253,swing:.196,footRoll:.39})
   const {body,limbs,root}=rig,K=paperKit(H,{T:.021,ppu:160})
   const wrap=(p,n,col,rows)=>K.tube(n,rows.map(([y,w,d])=>[y,w,d,.77*Math.min(w,d)]),{parent:p,tint:col,capBottom:true,capTop:true})
   const h=group(body,0,1.467,.047),ears=[]
-  const pumpkin=party&&bear
-  const orange='#f59020',cream='#ffdfa8'
-  wrap(body,'tummy',pumpkin?orange:apron?cloth:c,[[.287,.219,.181],[.395,.382,.268],[.643,pumpkin?.511:.427,.307],[.864,.389,.282],[1.053,.298,.207],[1.188,.183,.163]])
-  if(pumpkin){
-    for(const s of sides)disk(body,s*.171,.682,.278,.239,.357,'#df5314')
-    disk(body,0,.68,.313,.192,.366,orange)
-    disk(h,0,.402,.091,.266,.107,orange)
-    trim(h,.022,.507,.099,.092,.121,inks.fern,-.31)
-  }else if(apron){
+  const cream='#ffdfa8'
+  wrap(body,'tummy',apron?cloth:c,[[.287,.219,.181],[.395,.382,.268],[.643,.427,.307],[.864,.389,.282],[1.053,.298,.207],[1.188,.183,.163]])
+  if(apron){
     const pocket=name==='mom'?ivory:shade(cloth,.88)
     patch(body,0,.405,.318,soft([[-.239,.266],[.239,.266],[.202,.048],[0,-.014],[-.213,.045]]),pocket,(o,a,r,l)=>{
       for(let j=-3;j<=3;j++)l('#813920',.008,[j*.054,.216],[j*.054+.031,.216])
@@ -57,7 +50,7 @@ export function playerAnimal(H,spec){
         disk(p,0,0,.039,w,w,c)
       }
     }
-    const tip=fox||goat||tiger||court&&bunny?toe:c
+    const tip=goat||tiger||court&&bunny?toe:c
     if(tiger){
       for(const p of [arm.base,arm.joint,leg.base]){
         patch(p,0,0,.113,[[-.103,-.021],[.122,-.109],[-.068,-.102]],'#512e21')
@@ -96,9 +89,9 @@ export function playerAnimal(H,spec){
       ear.scale.x=s
       continue
     }
-    const shape=fox?soft([[-ew,-.101],[0,.428],[ew,.052],[.107,-.146]],1):oval(0,eh*.61,ew,eh)
+    const shape=oval(0,eh*.61,ew,eh)
     patch(ear,0,0,0,shape,c)
-    patch(ear,0,.016,.032,shape,court||bear||fox?cream:rose).scale.set(.61,.64,1)
+    patch(ear,0,.016,.032,shape,court||bear?cream:rose).scale.set(.61,.64,1)
     if(court&&bunny){
       ear.position.x=s*.191
       patch(ear,0,.444,.027,soft([[-.098,.014],[0,.162],[.092,.068],[.061,-.051]],1),toe)
@@ -115,7 +108,6 @@ export function playerAnimal(H,spec){
   }else{
     if(tiger)patch(h,0,-.147,.26,soft([[-.482,.069],[-.364,.141],[-.143,.103],[0,.181],[.154,.092],[.395,.13],[.482,.063],[.313,-.191],[0,-.269],[-.312,-.178]],2),'#ffdfa1')
     else disk(h,0,-.136,.265,.19,.144,bear?'#ffe2bc':ivory)
-    if(fox)for(const s of sides)disk(h,s*.224,-.163,.253,.222,.108,ivory).rotation.z=s*.184
     disk(h,0,-.079,.308,bear?.075:.053,bear?.053:.04,mouse||bunny?rose:ink)
   }
   if(goat){
@@ -136,9 +128,6 @@ export function playerAnimal(H,spec){
     trim(body,0,1.057,.248,.675,.128,dye)
     trim(body,.263,.93,.297,.125,.321,dye,.24)
   }
-  if(fox){
-    patch(h,0,.414,.197,soft([[-.327,0],[.041,.211],[.302,.062],[.142,-.017],[-.149,-.071]],1),ivory)
-  }
   if(name==='piga'){
     const cap=group(h,.074,.424,.047)
     cap.rotation.z=.164
@@ -157,22 +146,7 @@ export function playerAnimal(H,spec){
     disk(cap,0,.006,.186,.289,.114,ivory).rotation.x=-1.307
     trim(cap,0,.097,.184,.013,.105,'#d8b688')
   }
-  if(party&&(fox||bunny)){
-    const dye=fox?'#523478':party?gold:inks.blue
-    for(const s of sides)patch(body,0,1.099,.26,soft([[0,0],[s*.32,.002],[s*.474,-.436],[s*.162,-.289]]),dye,o=>o(cream,.241*s,-.147,.028))
-    disk(body,0,1.038,.295,.077,.071,gold)
-  }
   const tail=group(body,0,.524,-.213)
-  if(cat){
-    const path=soft([[0,0],[-.466,-.251],[-.842,-.07],[-.912,.651],[-.746,.732],[-.636,.539],[-.637,.157],[-.442,.021],[-.156,.193]],2)
-    patch(tail,0,0,0,path,c,(o,a,r,l)=>{
-      for(let j=0;j<5;j++)l('#ae431d',.082,[-.56,.062+j*.144],[-1.016,.126+j*.144])
-    })
-    for(const s of sides){
-      patch(h,.174*s,.333,.246,[[0,.081],[-.07,.052],[.027,-.164],[.074,.051]],'#b94920')
-      for(let j=0;j<2;j++)trim(h,s*.429,-.143-.076*j,.239,.124,.037,'#bf491a',-.291*s)
-    }
-  }
   if(court&&bunny){
     wrap(body,'waistcoat','#3a77b8',[[.549,.448,.342],[.728,.456,.352],[1.072,.336,.248],[1.172,.216,.211]])
     for(let j=0;j<2;j++)disk(body,0,.698+.207*j,.368-.029*j,.046,.048,gold)
@@ -186,10 +160,9 @@ export function playerAnimal(H,spec){
     },-.509)
     for(const d of sides)disk(body,d*.111,.727,.275,.127,.284,ivory)
   }
-  if(fox||tiger||k==='squirrel'&&!court||mouse){
+  if(tiger||k==='squirrel'&&!court||mouse){
     const w=mouse?.036:tiger?.092:.221
     patch(tail,0,0,0,soft(tiger?[[-.062,.031],[-.697,-.267],[-1.124,-.088],[-1.137,.621],[-.953,.652],[-.898,.443],[-.929,.086],[-.583,-.056],[-.084,.184]]:[[-.083,0],[-.552,-.23-w],[-.879,-.07-w],[-1.045,.64],[-.71,.304+w],[-.492,.031+w],[.053,.168]],2),c,(o,a,r,l)=>{
-      if(fox)r(ivory,-1.13,.328,.58,.381)
       if(tiger){r(ink,-1.24,.489,.44,.25);for(let j=0;j<4;j++)l(ink,.076,[-.818,j*.163-.146],[-1.193,j*.163-.09])}
     })
   }

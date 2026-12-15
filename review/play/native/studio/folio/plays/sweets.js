@@ -2,8 +2,8 @@
 // The fire, lid, liquid and swirl turn on separate hinges. The spoon's axis
 // is calculated between an actual wrist and a moving point inside the rim.
 import {paperKit} from '../../../cast/paper.js'
-import {T,V,group,patch,disk,trim,soft,oval,petal,cut,sides,ink,ivory,wood,red,gold,sky,fern,rose,inks,pi,sin,cos,mix,ease} from '../paper.js?v=tales19'
-import {inFrame,axis,arc,wrist} from '../stage.js?v=tales19'
+import {T,V,group,patch,disk,trim,soft,oval,petal,cut,sides,ink,ivory,wood,red,gold,sky,fern,rose,inks,pi,sin,cos,mix,ease} from '../paper.js?v=tales20'
+import {inFrame,axis,arc,wrist} from '../stage.js?v=tales20'
 const orange='#f79520',peel='#e6620d',aubergine='#38263d',honey='#ffd54a'
 const stars=(n,r)=>Array.from({length:n*2},(_,j)=>[sin(j*pi/n)*r*(j%2?.416:1),cos(j*pi/n)*r*(j%2?.416:1)])
 const colors=[red,'#ffcd11','#349ee0',orange,'#9e57bd','#302039']
@@ -203,42 +203,4 @@ export function batWings(g){
       for(const [x,y] of [[.351,-.046],[.842,.139],[1.101,.676]])l('#ab71c5',.033,[0,.131],[s*.361,.496],[x*s,y])
     })
   }
-}
-
-export function disguise(g,i){
-  // Body cuts are fastened to the waist. Headdresses ride the neck pin.
-  const waist=group(g),hat=group(g),dye=['#e33f48','#7db942','#ffd432','#69408d','#378fd2','#f48c12'][i]
-  if(i===0){
-    const strawberry=soft([[0,.391],[-.534,.476],[-.615,.127],[-.483,-.222],[-.186,-.463],[0,-.513],[.264,-.444],[.598,-.071],[.592,.436]])
-    patch(waist,0,0,.046,strawberry,dye,o=>{
-      for(const s of sides)for(let j=0;j<3;j++)for(let k=0;k<2;k++)o(ivory,s*(.097+.211*k+.073*(j%2)),.262-j*.228,.036,.063,s*.26)
-    })
-    patch(hat,0,.412,.061,petal(5,0,0,.288,.177,.302),fern)
-    trim(hat,.066,.553,.079,.057,.152,fern,-.41)
-  }
-  if(i===1){
-    disk(waist,0,-.032,.026,.443,.399,dye,o=>o('#edf198',0,-.068,.309,.278))
-    disk(hat,0,.334,0,.539,.172,dye)
-    for(const s of sides)disk(hat,s*.287,.503,.049,.192,.207,dye,o=>{o(ivory,0,.019,.139);o(ink,0,.024,.083)})
-  }
-  if(i===2){
-    disk(waist,0,0,0,.567,.422,dye)
-    for(const s of sides)disk(waist,s*.441,.039,.064,.177,.292,honey).rotation.z=-s*.824
-    disk(hat,0,.38,.024,.43,.18,dye)
-    disk(hat,0,-.152,.043,.26,.107,'#f38d22',(o,a,r,l)=>l('#bf5810',.017,[-.24,0],[.24,0]))
-  }
-  if(i===3)batWings(waist)
-  if(i===4){
-    disk(waist,.031,.046,0,.612,.416,dye,(o,a,r,l)=>{
-      for(let j=0;j<=6;j++)o('#aae6fc',.372-.131*j,.101-.117*(j%2),.072,.093)
-    })
-    for(const s of sides)disk(waist,.578,.137*s,.034,.107,.296,'#256ab3').rotation.z=-s*.652
-    patch(hat,0,.347,0,soft([[-.344,0],[.103,.341],[.211,.203],[.344,0]]),dye)
-  }
-  if(i===5){
-    gourd(waist,.487)
-    disk(hat,.014,-.184,.048,.115,.033,'#794034')
-    for(const s of sides)disk(hat,s*.138,-.172,.062,.129,.059,'#6d341f').rotation.z=s*.441
-  }
-  return {waist,hat}
 }

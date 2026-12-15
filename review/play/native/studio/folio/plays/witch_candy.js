@@ -1,9 +1,10 @@
 // 사탕 마녀의 핼러윈. The cat sits, covers its nose, stretches forward
 // and eventually gets up to join the parade.
-import {prepare,score,march,sample} from './ghost.js?v=tales19'
-import {T,V,group,disk,patch,trim,block,soft,petal,inks,ink,ivory,red,gold,wood,sky,sides,mix,sin,cos,ease,pi} from '../paper.js?v=tales19'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,wave,jump,peek,hug,startle,head,mouth,wrist,inFrame} from '../stage.js?v=tales19'
-import {sweet,cauldron,gourd,component,light,batWings,disguise,burst,stir} from './sweets.js?v=tales19'
+import {prepare,score,march,sample} from './ghost.js?v=tales20'
+import {T,V,group,disk,patch,trim,block,soft,petal,inks,ink,ivory,red,gold,wood,sky,sides,mix,sin,cos,ease,pi} from '../paper.js?v=tales20'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,wave,jump,peek,hug,startle,head,mouth,wrist,inFrame} from '../stage.js?v=tales20'
+import {changes} from './candy-costumes.js?v=tales20'
+import {sweet,cauldron,gourd,component,light,batWings,burst,stir} from './sweets.js?v=tales20'
 
 function invitation(s){
   const {actor,at,until,plate,step,over,beat,t,now,use,after,world}=s
@@ -205,7 +206,21 @@ function kitchen(s){
     cat.yaw+=.358*stirTime
     water.lerp(mixColor,ease(spin,.073,.957))
     kid.lean+=.305*stirTime;kid.nod+=.213*stirTime
-    for(const o of friends)o.look+=.573*sin(spin*6*pi)*stirTime
+    for(const [i,o] of friends.entries()){
+      const reach=beat(drop,.13+i*.13,.29+i*.185)
+      o.nod+=.176*reach-.114*beat(drop,-.08,.716)
+      o.lean+=.174*reach
+      o.tilt+=.106*reach*(1-i)
+      o.look=mix(o.look,-1,beat(drop,-.092,.49))
+      const follow=sin(spin*6*pi-i*.463)*stirTime
+      o.look+=.573*follow
+      o.tilt+=.124*follow
+      o.nod+=.183*stirTime
+      o.focus+=.126*follow
+      if(i===0)arm(o,-1,.411,1.163,.44,reach,'open')
+      if(i===1)both(o,.258,.961,.474,stirTime,'hold')
+      if(i===2)o.shut+=.956*beat(drop,.727,.861)
+    }
     boil+=.521*stirTime
     const u=clamp((t-startPop)/1.19)
     flash+=sin(u*pi)
@@ -216,6 +231,23 @@ function kitchen(s){
     arm(kid,1,mix(.477,.145,bite),mix(1.213,1.416,bite),.333,reach,'hold')
     kid.nod-=sin(pi*u)*.307;kid.nod+=.146*bite
     kid.joy=beat(end,.54,.912)
+    if(final){
+      const eatIt=ease(t,s.span(5,.844),s.span(5,1.224))
+      kid.shade=eatIt
+      const mirror=beat(5,.812,1.404)
+      kid.surprise=mirror
+      kid.joy*=1-mirror
+      kid.shut=arc(bite)
+      for(const [i,o] of [cat,witch,...friends].entries()){
+        const high=beat(5,-.273,.423)
+        const left=beat(5,.612+i*.033,1.735)
+        o.nod-=.362*high
+        o.lean+=.145*left
+        o.look=mix(o.look,i?-1:1,left)
+        o.focus+=(i?-1:1)*left*.307
+        o.surprise=Math.max(o.surprise,left*.716)
+      }
+    }
     if(!final){
       wave(witch,-1,over(end-1,.139,.864))
       witch.joy=beat(end,.098,.911)
@@ -223,15 +255,16 @@ function kitchen(s){
     after(()=>{
       if(final){
         const up=clamp((t-startPop)/1.116),take=over(5,.404,.813)
-        const pos=V(0,1.202+1.323*up+.092*sin(t*3.96),1.02)
+        const pos=V(-.218*up,1.202+1.473*up+.077*sin(t*3.96),1.02)
         const dish=use('milk white plate',g=>{
           disk(g,0,0,-.085,.619,.133,ivory)
           disk(g,0,.045,-.039,.554,.092,'#dbbda3')
         })
-        inFrame(dish,...pos.toArray(),up*(1-take))
+        inFrame(dish,...pos.toArray(),up*(1-ease(take,0,.716)))
         const c=use('black lozenge',g=>sweet(g,5))
-        pos.y+=.231
+        pos.y+=.284
         pos.lerp(wrist(kid),take).lerp(mouth(kid),bite)
+        pos.y+=.361*arc(take)
         inFrame(c,...pos.toArray(),up*(1-bite)*(1.551-.62*take),.116*sin(t*4))
         return
       }
@@ -262,6 +295,14 @@ export default function candy(s){
 }
 candy.prepare=prepare
 candy.score=score
+// The shop has many individual strips of paper. The first real frame of
+// the last page must be cheap even for a reader opening the parade link.
+candy.rehearse=({scenes})=>[
+  scenes[9].tFirst,
+  scenes[1].tFirst,
+  scenes[6].tFirst,
+  scenes[8].lines[3].t0+10
+]
 candy.width=page=>page===9?9.985:page===1||page===10||page===5?10.061:page===7?9.782:8.793
 
 function lantern(s){
@@ -338,7 +379,7 @@ function parade(s){
 }
 function finale(s){
   const {actor,t,step,at,over,progress,beat,use,after}=s
-  const cast=[...'deacbf'].map((ch,i)=>actor(ch,[-.855,-3.583,-2.192,2.362,3.643,.853][i],i===0?.428:i===5?.24:-.207+.41*(i%2)))
+  const cast=[...'deacbf'].map((ch,i)=>actor(ch,[-.918,-2.219,3.523,2.121,-3.595,.611][i],i===0?.428:i===5?.24:-.207+.41*(i%2)))
   const [kid,,,,,witch]=cast
   const kettle=cauldron(s,0,1,new T.Color('#c881e6'))
   const gone=step(3,1.321,.479)
@@ -359,7 +400,6 @@ function finale(s){
       arm(o,1,.471,1.228,.327,reach,'hold')
       jump(o,progress(3,.896,.137),.316)
     }
-    o.shade=1-step(4,.486,1+i*.814)
     o.nod-=.31*sin(pi*n);o.joy=beat(3,.035,.64)
     after(()=>{
       const candy=(j,side,u)=>{
@@ -375,35 +415,58 @@ function finale(s){
     const u=progress(4,.973,1.062+i*.814)
     const magic=step(4,.299,.998+i*.814)-step(5,.41,i*.084)
     jump(o,u,.359)
+    o.change=magic
     o.joy=Math.max(o.joy,magic)
     o.tilt+=.129*magic*sin(t*4.87+o.phase)
     both(o,.576,1.267+.097*sin(6*t+i),.26,magic)
-    if(i===1||i===2)jump(o,progress(4,1.31,5.65+i*.486),.546)
-    if(i===3||i===4){
-      o.y+=magic*(.722+.208*cos(4*t+i))
-      o.roll=-magic*.418
-    }
-    after(()=>{
-      if(magic>.001){
-        const change=use('costume '+i,g=>disguise(g,i))
-        const {hat,waist}=change.userData.parts
-        const p=head(o,0,0,o.obj.human?.329:.411)
-        const center=o.obj.rig.body.localToWorld(V(0,i===3?.973:.624,i===3?-.262:.414))
-        inFrame(hat,...p.toArray(),o.size*magic,o.roll)
-        inFrame(waist,...center.toArray(),o.size*magic*(i===0?.894:1),o.roll)
-        if(i===3)for(const w of waist.children)w.rotation.y=.658*sin(t*9.7)
-        burst(s,'surprise '+i,p,u,.771)
+    if(magic>0){
+      const seconds=t-at(4)-.998-i*.814
+      if(i===0){
+        o.roll=.323*magic*sin(5.3*seconds)
+        o.x-=.113*magic*sin(5.3*seconds)
+        o.yaw+=.486*magic
+        o.twist=.363*magic
+        o.focus-=.444*magic
+        o.down+=.119*magic
+        o.y-=.071*ease(magic,.58,1)
       }
-    })
+      if(i===1){
+        both(o,.678,1.225+.093*cos(t*5.147),.188,magic,'open')
+        for(const start of [1.194,3.026,5.008])jump(o,clamp((seconds-start)/1.259),.993*magic)
+      }
+      if(i===2){
+        both(o,.759,1.122+.177*sin(t*5.163),.217,magic,'open')
+        o.tilt+=.161*magic*sin(6.592*seconds)
+        jump(o,clamp((seconds-3.68)/1.027),.381*magic)
+      }
+      if(i===3||i===4){
+        const bat=i===3
+        if(bat)both(o,.686,1.193+.127*cos(t*6.316),.228,magic,'open')
+        o.y+=magic*((bat?1.297:.958)+.257*cos(3.99*seconds+i))
+        o.x+=magic*(bat?-.307:.268)*cos(2.831*seconds)
+        o.roll=magic*((bat?-.226:.164)+.176*cos(2.662*seconds+i))
+        o.nod+=magic*(bat?.26:.093)
+        o.focus-=.286*magic*o.look
+      }
+      if(i===5){
+        o.tilt+=.081*magic*sin(6.67*seconds)
+        arm(o,-1,.331,.961,.615,magic,'hold')
+      }
+      after(()=>{
+        const suit=use('costume '+i,g=>changes(s.H,g,o.obj,o.obj.root.name))
+        suit.userData.parts.fit(t,magic)
+        burst(s,'surprise '+i,head(o,0,0,.387),u,.776)
+      })
+    }
     if(i===0||i===5){
       jump(o,leap,.49)
-      const take=step(8,.716,-.059)*(1-step(9,.635))
+      const take=step(8,.716,-.059)*(1-step(9,.582,-.879))
       const hand=V(.017,.949+.49*arc(clamp((leap-.18)/.61)),.674)
       grasp(o,side,hand,take)
     }else wave(o,side,over(6,.12+.064*i,.613+.032*i))
     const salute=beat(9,.041,1.17,.446)
     both(o,.539,1.309+.101*sin(6*t+i),.215,salute,'open')
-    o.joy=Math.max(o.joy,salute)
+    o.joy=Math.max(o.joy,salute,i===0||i===5?.936*beat(8,.144,.989):0)
     jump(o,progress(9,.866,.13*i),.316)
   }
   jump(kid,progress(7,.911,.176),.352)

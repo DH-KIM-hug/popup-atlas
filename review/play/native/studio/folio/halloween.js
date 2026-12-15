@@ -1,43 +1,11 @@
 // Four independent stages, measured against wc_bg_street, wc_bg_shop_front,
 // wc_bg_kitchen and wc_bg_rooftops_lb. Local coordinates run up from the sill.
 // One drawing unit = 100 units on the 928 × 522 elevation.
-import {printCard} from 'papercraft/lib/paperkit-2d.js'
-import {paperMaterial} from 'papercraft/lib/paperkit-3d.js'
-import {T,paint,group,block,disk,trim,rect,soft,petal,cut,seed,pi,sin,cos,sides,ease} from './paper.js?v=tales19'
-import {lightCue} from './lighting.js?v=tales19'
-import {plates} from './plates.js?v=tales19'
-// Use a finer sheet on wide dark cards. Otherwise a single fibre on the
-// 22-unit floor prints at the size of a thumb rather than a thread.
-function board(p,x,y,z,w,h,c,draw){
-  const path=rect(w,h)
-  if(w<4)return cut(p,path,c,draw,x,y,z,{pxPerUnit:133,edgeColor:c,thickness:.032,edgeWidth:.009})
-  const paper=p.userData.stock
-  const {canvas,box}=printCard(path,{sheet:paper.sheet,paint:paint(c,draw),pxPerUnit:Math.min(126,1312/w),bleed:c,tooth:.105})
-  const map=new T.CanvasTexture(canvas)
-  map.colorSpace=T.SRGBColorSpace
-  map.repeat.set(1/box.w,1/box.h);map.offset.set(-box.x0/box.w,-box.y0/box.h)
-  const mat=paperMaterial({map,normalMap:paper.normalMap,normalScale:.43,side:T.DoubleSide})
-  return cut(p,path,c,null,x,y,z,{materials:[mat,mat],thickness:.028})
-}
-const patch=(p,x,y,z,path,c,draw,yaw=0,ppu=146)=>{
-  const m=cut(p,path,c,draw,x,y,z,{pxPerUnit:ppu,edgeColor:c,thickness:.035,edgeWidth:.009})
-  m.rotation.y=yaw
-  return m
-}
-const night='#1f294e',tile='#713e74',lintel='#784532',brass='#f7b347',milk='#ffe5ad',clay='#db7545',ink='#312439',plum='#542b55'
-const arch=(r,h)=>[[-r,0],[r,0],...Array.from({length:21},(_,j)=>[r*cos(j*pi/20),h-r+r*sin(j*pi/20)])]
-const white=new T.Color('#fff')
-const glow=(card,k=.54)=>{
-  card.traverse(m=>{
-    if(!m.isMesh)return
-    for(const mat of [m.material].flat()){
-      mat.emissive.set(0xffffff)
-      mat.emissiveMap=mat.map
-      mat.emissiveIntensity=k
-    }
-  })
-  return card
-}
+import {T,paint,group,block,disk,trim,rect,soft,petal,cut,seed,pi,sin,cos,sides,ease} from './paper.js?v=tales20'
+import {lightCue} from './lighting.js?v=tales20'
+import {plates} from './plates.js?v=tales20'
+import {board,patch,night,tile,lintel,brass,milk,clay,ink,plum,arch,glow} from './halloween-paper.js?v=tales20'
+import {street,curb} from './october.js?v=tales20'
 function stars(g,z,n=68){
   const random=seed(1625)
   const sky=board(g,4.64,-1.54,z,12,6.51,night,(o,a,r)=>{
@@ -100,84 +68,6 @@ function houses(g){
         const x=k*.56,y=rand()*.33+.402
         for(let h=0;h<4;h++)r(milk,x+.063*(h%2),y+.099*(h>>1),.046,.078)
       }
-    })
-  }
-}
-function maple(p,x,y,z,scale){
-  const twig=group(p,x,y,z)
-  twig.scale.setScalar(scale)
-  patch(twig,0,0,0,soft([[-.091,0],[-.038,1.06],[-.471,1.477],[-.042,1.207],[-.024,2.262],[.068,1.457],[.48,1.923],[.078,1.218],[.116,0]]),ink)
-  for(const [i,j] of [[-.337,1.893],[.347,1.95],[.016,2.27],[.015,1.682]]){
-    patch(twig,i,j,-.091,petal(11,0,0,.443,.456,.056),j>2?'#df8642':'#c1642f')
-  }
-}
-function street(g){
-  const windows=[]
-  stars(g,-1.59)
-  moon(g,8.37,2.98,.418)
-  houses(g)
-  maple(g,.043,.041,-.113,1.046)
-  maple(g,9.332,.061,-.169,1.081)
-  for(let i=0;i<5;i++){
-    const x=.84+1.881*i,y=[1.18,1.05,1.12,1.08,1.21][i]
-    const home=group(g,x,.047,-.42)
-    home.rotation.y=[.06,-.13,.11,-.071,.148][i]
-    const dormer=[.366,-.262,.206,-.118,0][i]
-    const c=i%2?'#d49970':'#eab77d'
-    block(home,0,0,0,1.726,y,.319,c)
-    const chimney=i%2?.565:-.46
-    board(home,chimney,y+.224,-.033,.166,.549,lintel)
-    trim(home,chimney,y+.73,-.011,.248,.062,clay)
-    patch(home,0,y,.199,[[-.94,0],[-.556,.604],[.545,.604],[.946,0]],i%2?plum:tile,(o,a,r,l)=>{
-      for(let j=0;j<3;j++)l('#431c493d',.024,[-.9+j*.12,.021+j*.183],[.9-j*.12,.021+j*.183])
-    }).rotation.x=-.461
-    const win=(x,y,w,h)=>glow(board(home,x,y,.212,w,h,'#ffbd53',(o,a,r,l)=>{
-      r(lintel,-.016,0,.032,h);r(lintel,-w/2,h*.45,w,.026)
-    }))
-    const pane=win(-.421,.518,.382,.379)
-    if(i===4){
-      pane.traverse(m=>{if(m.isMesh)for(const mat of [m.material].flat())windows.push(mat)})
-      // The end of the street is dark until Dahyeon reads the card.
-      const shutters=group(home,-.421,.721,.27)
-      for(const s of sides)board(shutters,s*.263,-.211,0,.086,.433,plum)
-    }
-    if(i===1||i===4)patch(home,.373,0,.227,arch(.209,.867),plum,o=>o(brass,-.12,.482,.024))
-    else win(.41,.518,.291,.38)
-    if(i===0||i===2)for(const x of [-.719,-.137])board(home,x,.489,.211,.147,.455,plum)
-    patch(home,dormer,y,.227,[[-.232,0],[.228,0],[.228,.235],[0,.448],[-.232,.235]],c)
-    if(i<4)win(dormer,y+.018,.214,.22).position.z=.26
-    else glow(disk(home,0,y+.129,.262,.157,.159,brass,(o,a,r)=>{
-      r(lintel,-.014,-.162,.028,.328);r(lintel,-.156,-.014,.314,.028)
-    }))
-    if(i===4){
-      for(let j=0;j<7;j++)board(home,-.66+j*.212,.818,.34,.213,.244,j%2?milk:'#c9516a').rotation.x=-.5
-      disk(home,.651,1.014,.433,.142,.142,clay,(o,a,r,l)=>{
-        l(milk,.029,...Array.from({length:55},(_,i)=>[.00244*i*cos(.229*i),.00244*i*sin(.229*i)]))
-      })
-    }
-  }
-  fence(g,-.13,40,0,-.106)
-  for(let i=0;i<23;i++){
-    const m=i%5
-    patch(g,.288+.339*i,.582-.043*m*(4-m),-.061,[[-.142,0],[0,-.202],[.137,0]],['#ed8733','#2e9991','#f19696'][i%3])
-  }
-  for(const x of [.996,7.57]){
-    trim(g,x,.57,0,.054,1.163,ink)
-    patch(g,x,.894,.046,[[-.132,0],[-.171,.323],[0,.49],[.17,.323],[.13,0]],ink)
-    glow(board(g,x,.93,.082,.177,.253,'#ffcd68'),1.42)
-    trim(g,x,1.051,.109,.015,.25,lintel)
-  }
-  for(const x of [1.16,5.56,8.48])pumpkin(g,x,.02,.148,.97)
-  const cutouts=bats(g,[[6.4,2.997,-.72,-.18],[7.115,2.679,-.71,.446]])
-  return (t,elapsed,lit)=>{
-    for(const mat of windows){
-      mat.color.set('#51315d').lerp(white,lit)
-      mat.emissiveIntensity=2.31*lit
-    }
-    cutouts.forEach((m,i)=>{
-      m.rotation.y=.63*sin(t*4+i)
-      m.position.x=5.65+i*.711+1.73*cos(t*.65+i*.77)
-      m.position.y=2.826+.219*sin(2.813*t+i)
     })
   }
 }
@@ -378,6 +268,7 @@ export function candyStage(H,root){
         const scene=group(root),set=group(scene)
         scene.userData.stock=set.userData.stock=H.paper
         const animate=build(set)
+        if(build===street)curb(scene)
         if(paper){
           const floor=board(scene,0,.063,5,22,13,paper,(o,a,r,l)=>{
             if(build===kitchen){

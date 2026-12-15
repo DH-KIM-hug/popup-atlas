@@ -1,8 +1,8 @@
-import {dies} from './printshop.js?v=tales19'
-import {readings,routeVoices} from './voices.js?v=tales19'
-import {boot} from './paper.js?v=tales19'
+import {dies} from './printshop.js?v=tales20'
+import {readings,routeVoices} from './voices.js?v=tales20'
+import {boot} from './paper.js?v=tales20'
 import {createDirector} from '../../lib/director.js?v=fold3'
-import {makeFilm} from './film.js?v=tales19'
+import {makeFilm} from './film.js?v=tales20'
 const el=id=>document.getElementById(id)
 function report(error){
   el('load').textContent='이야기를 불러오지 못했어요. 다시 열어 주세요.'
@@ -12,10 +12,10 @@ function report(error){
 addEventListener('unhandledrejection',event=>report(event.reason))
 addEventListener('error',event=>report(event.message))
 const id=new URLSearchParams(location.search).get('book')
-if(!Object.hasOwn((await import('./books.js?v=tales19')).books,id))throw Error('동화를 찾을 수 없어요')
+if(!Object.hasOwn((await import('./books.js?v=tales20')).books,id))throw Error('동화를 찾을 수 없어요')
 const sheets=dies(id)
 const base=new URL('../../tales/'+id+'/script.json',import.meta.url)
-const edition=id==='red_hood'?new URL('./scripts/red_hood.json?v=tales19',import.meta.url):base
+const edition=id==='red_hood'?new URL('./scripts/red_hood.json?v=tales20',import.meta.url):base
 const source=await (await fetch(edition)).json()
 const packed=await readings(source)
 const cues=[]
@@ -32,7 +32,7 @@ for(const scene of source.scenes){
 }
 el('title').textContent=source.title;document.title=source.title+' · 종이 극장'
 const scripts=['witch_candy','goldilocks','three_pigs','wolf_goats','sunmoon','ant_grasshopper','beauty_beast','bremen','byeoljubu','cinderella','elves_shoemaker','fox_crane','frog','frog_prince','gingerbread','hansel','heungbu','kkultteok','kongjwi','lion_mouse','little_mermaid','magic_jar','magpie','night_before','nutcracker','patjuk','princess_pea','rabbit','rapunzel','red_hen','sleeping_beauty','snow_white','sun_wind','turnip','ugly_duckling','unicorn','red_car','red_hood']
-const play=scripts.includes(id)?(await import('./plays/'+id+'.js?v=tales19')).default:null
+const play=scripts.includes(id)?(await import('./plays/'+id+'.js?v=tales20')).default:null
 play?.prepare?.(staging,source)
 const director=createDirector({base,staging,script:source})
 const H=boot()
@@ -70,7 +70,12 @@ D.attach(H,{update(t){
   if(!seeking)bar.value=t
   el('clock').textContent=stamp(t)+' / '+stamp(duration)
 }})
+let rehearsal=null
 H.setCameraController((t,dt,ctx)=>{
+  if(rehearsal!==null){
+    film.render(rehearsal,[],undefined,ctx)
+    return
+  }
   if(D.capture)window.folio.frame=at=>film.render(at,D.speakingAll(at),undefined,ctx)
   const show=poster&&!D.capture&&document.body.classList.contains('idle')
   film.render(t,D.speakingAll(t),show?coverAt:undefined,ctx)
@@ -122,4 +127,15 @@ if(!D.capture){
   }
   requestAnimationFrame(idle)
 }
-await D.ready()
+const ready=D.ready()
+// Draw folded sets while the voice recordings load. This only changes the
+// frame shown behind the loading card. Neither clock advances during it.
+if(!D.capture&&play.rehearse){
+  for(const at of play.rehearse(D.timeline)){
+    rehearsal=at
+    clock.step(0)
+  }
+  rehearsal=null
+  clock.step(0)
+}
+await ready

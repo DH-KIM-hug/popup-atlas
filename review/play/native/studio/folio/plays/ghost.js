@@ -1,9 +1,10 @@
 // wc_ghost and the v6 parade in game/stories/witch_candy/fx.gd.
 // The reader sees the seventh marcher a few beats before the six friends do.
+import {gaitAt} from '../../../cast/rig.js'
 import {paperKit} from '../../../cast/paper.js'
-import {T,V,group,disk,patch,soft,ivory,rose,gold,sides,mix,sin,cos,ease,pi} from '../paper.js?v=tales19'
-import {clamp,arc,pulse,go,arm,both,wave,jump,peek,startle,head,mouth,wrist,inFrame} from '../stage.js?v=tales19'
-import {sweet,light,burst} from './sweets.js?v=tales19'
+import {T,V,group,disk,patch,soft,ivory,rose,gold,sides,mix,sin,cos,ease,pi} from '../paper.js?v=tales20'
+import {clamp,arc,pulse,go,arm,both,wave,jump,peek,startle,head,mouth,wrist,inFrame} from '../stage.js?v=tales20'
+import {sweet,light} from './sweets.js?v=tales20'
 const line='R08_ghost:4',flyAt=8.56,flyTime=7.46,vanish=flyAt+flyTime+.466
 export function prepare(staging){
   // Allow the wordless punchline and flight to finish before the next voice.
@@ -36,19 +37,26 @@ function makeVisitor(H,g){
   const cowl=stock.tube('moonlit hood',[[-.291,.347,.237,.183],[.078,.343,.239,.19],[.238,.307,.212,.178],[.385,.225,.162,.159],[.452,.126,.117,.107],[.472,.052,.064,.043]],{parent:g,tint:cream,capTop:true,capBottom:true})
   light(cowl,.256)
   const folds=[],arms=[],eyes=[]
-  // Bell-shaped paper skirt with five overlapped scallops. They hinge from
-  // beneath the hood and lag behind the turn of the head.
-  for(let i=-2;i<=2;i++){
-    const r=group(g,i*.104,-.075,.154-.014*i*i)
-    const pts=soft([[-.154,.069],[.143,.061],[.123+.046*i,-.171],[.123+.059*i,-.341],[.024+.059*i,-.436],[.052*i-.069,-.405],[-.092+.034*i,-.293]],2)
-    light(patch(r,0,0,0,pts,i%2?'#f5ebf2':cream),.322)
+  // The original has a single wavy edge. Two hinged underskirts just
+  // peep past it as the hood banks, without looking like little feet.
+  const hem=soft([[-.343,.045],[-.319,.232],[-.254,.361],[-.156,.449],[.004,.49],
+    [.154,.451],[.267,.342],[.325,.238],[.346,.081],[.342,-.147],
+    [.384,-.248],[.466,-.359],[.467,-.402],[.428,-.429],[.351,-.402],
+    [.287,-.359],[.213,-.446],[.152,-.5],[.077,-.482],[0,-.403],
+    [-.078,-.472],[-.161,-.505],[-.238,-.424],[-.29,-.356],[-.364,-.407],
+    [-.456,-.421],[-.477,-.362],[-.385,-.241],[-.343,-.141]],2)
+  for(const d of sides){
+    const r=group(g,0,-.089,.192)
+    const pts=soft([[-.043,.17],[.307,.117],[.316,-.051],[.378,-.198],
+      [.466,-.319],[.413,-.369],[.311,-.288],[.21,-.396],[.132,-.431],
+      [.016,-.323],[-.077,-.294]],2).map(([x,y])=>[d*x,y])
+    light(patch(r,0,0,0,pts,'#eee4ec'),.282)
     folds.push(r)
   }
-  const hem=soft([[-.379,-.227],[-.324,.085],[-.306,.249],[-.197,.418],[.006,.502],[.188,.441],[.323,.268],[.343,.051],[.366,-.167],[.44,-.316],[.449,-.418],[.378,-.436],[.281,-.374],[.224,-.511],[.125,-.532],[.023,-.415],[-.102,-.548],[-.207,-.52],[-.289,-.374],[-.418,-.454],[-.461,-.374]],2)
   light(patch(g,0,-.012,.256,hem,cream),.276)
   for(const d of sides){
     const wing=group(g,d*.267,-.056,.082)
-    const shape=soft([[-.054,-.126],[.097,-.109],[.276,.051],[.253,.194],[.183,.218],[.108,.191],[-.094,-.023]],2)
+    const shape=soft([[-.054,-.131],[.102,-.114],[.298,.031],[.311,.202],[.25,.281],[.162,.268],[.127,.191],[-.094,-.023]],2)
     light(patch(wing,0,0,0,shape,cream),.347)
     wing.scale.x=d
     arms.push(wing)
@@ -71,11 +79,11 @@ function visitor(s,pos,swivel,scale,spin,emotion,velocity){
   inFrame(g,...pos.toArray(),scale,spin,swivel)
   g.rotation.x=-.117+.052*cos(t*5.5)
   folds.forEach((m,i)=>{
-    m.rotation.z=.142*sin(t*6.156-.77*i)-.098*velocity
+    m.rotation.z=.098*sin(t*6.156-1.177*i)-.174*velocity
     m.rotation.x=.124*sin(t*8.297-.924*i)
   })
   arms.forEach((m,i)=>{
-    m.rotation.z=sides[i]*(.054+.246*cos(t*5.693+i*.482)+.158*emotion)
+    m.rotation.z=sides[i]*(.103+.291*cos(t*5.693+i*.482)+.163*emotion)
     m.rotation.y=sides[i]*(.271*sin(t*5.717)+.376*emotion)
   })
   const smile=emotion>.362
@@ -99,15 +107,30 @@ function flight(s,start){
       pts.push(landmark(x+sign*r*cos(a),y+h*sin(a),z+depth*sin(a)))
     }
   }
-  loop(.996,1.119,.046,.468,.391,.391,1,9)
-  for(const [x,y] of [[1.731,.774],[2.329,.948],[3.446,1.272],[4.112,1.895],[5.038,2.184],[5.911,1.839],[6.707,1.49]])pts.push(landmark(x,y,.433))
-  loop(7.57,1.224,.044,.599,.453,.462,-1,10)
-  pts.push(landmark(6.948,1.736,.473),landmark(7.375,2.531,.323))
-  loop(8.286,2.803,-.298,.419,.322,.177,-1,10)
-  pts.push(landmark(7.534,2.217,.377),V(2.338,2.475,.291),V(2.787,2.63,.941))
+  loop(.996,1.267,.073,.436,.369,.438,1,10)
+  // Climb above the witch's hat before the low pass by the windows.
+  // The near return on the right clears Dahyun's hat by its own height.
+  for(const [x,y] of [[1.574,1.931],[2.121,2.356],[2.949,2.279],[3.763,1.557],
+    [4.294,1.417],[5.233,1.948],[5.919,2.259],[6.717,1.923]])pts.push(landmark(x,y,.372))
+  loop(7.57,1.568,.097,.597,.376,.437,-1,11)
+  pts.push(landmark(7.296,2.147,.331))
+  loop(8.237,2.799,-.278,.446,.302,.182,-1,12)
+  pts.push(landmark(7.584,2.328,.308),V(2.667,2.816,.316),V(2.976,2.746,.845))
   const curve=new T.CatmullRomCurve3(pts)
-  curve.arcLengthDivisions=150
-  return u=>curve.getPointAt(clamp(u))
+  curve.arcLengthDivisions=330
+  return u=>{
+    const k=clamp(u)
+    // Ease away from the hover and brake above the pointed hat.
+    const b=.084,f=x=>x*x/(2*b)
+    return curve.getPointAt((k<b?f(k):k>1-b?1-b-f(1-k):k-b*.5)/(1-b))
+  }
+}
+const paths=new WeakMap()
+function routeFor(s,start){
+  const street=s.world.root.userData.street
+  const stamp=street.position.z
+  if(paths.get(street)?.stamp!==stamp)paths.set(street,{stamp,route:flight(s,start)})
+  return paths.get(street).route
 }
 function trail(s,route,u,clock){
   if(u<=0||clock>flyTime+.643)return
@@ -122,66 +145,105 @@ function trail(s,route,u,clock){
     m.visible=lag<clock&&clock-lag<flyTime
     if(!m.visible)return
     m.position.copy(route((clock-lag)/flyTime))
+    m.position.z-=.423
     m.position.y+=.068*sin(clock*6.324+i*1.772)-.105*i/12
     m.rotation.z=clock*2.61+i
     m.scale.setScalar((1-i/12)**.61*(.71+.304*sin(clock*10.8+i*2.184)))
   })
 }
+// Eight punched paper stars fan out from behind the visitor on the poof.
+function vanishingStars(s,p,u){
+  if(u<=0||u>=1)return
+  const g=s.use('eight sparks above Dahyun',g=>{
+    for(let i=0;i<8;i++){
+      const path=Array.from({length:10},(_,j)=>{
+        const r=j%2?.051:.121
+        return [r*sin(j*pi/5),r*cos(j*pi/5)]
+      })
+      light(patch(g,0,0,0,path,[gold,ivory,'#ffab8e','#ffe787'][i%4]),.773)
+    }
+  })
+  g.position.copy(p)
+  g.children.forEach((m,i)=>{
+    const a=i*pi/4+.134
+    const reach=ease(u,-.136,.87)
+    const r=(.794+.243*(i%2))*reach
+    m.position.set(r*cos(a),.655*r*sin(a)+.221*reach+.103*arc(u),-.347+.237*cos(2*a))
+    m.rotation.set(.192,sin(i*.738+u*8),a+u*4.917)
+    m.scale.setScalar(.977*Math.pow(sin(pi*u),.626))
+  })
+}
 export function march(s){
   const t=s.t-s.at(4)
   const walk=clamp((t+.399)/5.951)*.613+.387*ease(t,-2.931,5.707)
-  const x0=-4.464,tail=mix(x0,-2.179,walk)
-  const tip=pulse(t,3.576,3.979,.551)
-  const duck=pulse(t,4.282,4.882,.316)
-  const appear=ease(t,1.308,2.21)
+  const x0=-3.946,tail=mix(x0,-2.179,walk)
+  const tip=pulse(t,3.408,3.799,.407)
+  const duck=pulse(t,4.206,4.926,.387)
+  const appear=ease(t,1.308,2.049)
   const show=ease(t,5.047,5.556)
   const tease=pulse(t,7.233,8.187,.273)
   const bob=sin(2*pi*t/1.014)
   const travel=t-flyAt
   const u=clamp(travel/flyTime),gone=clamp((t-vanish)/.375)
-  const ha=pulse(t,flyAt+flyTime-.051,vanish+.326,.197)
+  const ha=pulse(t,flyAt+flyTime-.363,vanish+.326,.207)
   const takeoff=V(-3.683,1.548,.083)
   let p,yaw,spin,velocity=0
   let scale=appear*(1-.623*duck),smile=tease
   if(travel>=0){
-    const route=flight(s,takeoff)
+    const route=routeFor(s,takeoff)
     p=route(u)
     const d=route(u+.006).sub(route(u-.006)).normalize()
-    velocity=d.x
-    yaw=.447*d.x
-    spin=-.416*d.x+.098*sin(t*6.387)
+    const bank=ease(u,0,.037)*(1-ease(u,.946,1))
+    velocity=d.x*bank
+    yaw=.426*velocity+.239*(1-bank)*(1-2*u)
+    spin=-.36*velocity+.115*sin(t*6.387)*bank
     scale=(1-.303*ease(u,0,.116)+.271*ease(u,.816,.987))*(1+.199*arc(gone))*(1-ease(gone,.248,1))
     smile=pulse(u,.127,.91,.066)+ha
     trail(s,route,u,travel)
-    burst(s,'the last golden star',p,clamp((t-vanish-.088)/.979),1.01)
+    vanishingStars(s,p,clamp((t-vanish-.139)/.888))
   }else{
-    const out=mix(.191,1.019,appear),raise=1.077+.114*bob+.118*sin(5*t)
-    const sneaking=V(tail-out+.08*sin(t*6),raise,-.013)
-    sneaking.lerp(V(tail+.963,2.187+.089*sin(7*t),-.098),tip)
-    sneaking.lerp(V(tail-.026,.509,-.227),duck)
-    p=sneaking.lerp(takeoff,show)
+    const out=mix(.191,1.197,appear),raise=.97+.092*bob+.116*sin(5*t)
+    const depth=-.961*(1-walk)
+    const sneaking=V(tail-out+.08*sin(t*6),raise,-.013+depth)
+    sneaking.lerp(V(tail+1.146,2.268+.089*sin(7*t),-.098+depth),tip)
+    sneaking.lerp(V(tail+.059,.632,-.284+depth),duck)
+    p=sneaking.lerp(takeoff.clone(),show)
     p.y+=(.091*sin(t*5.016)*pulse(t,5.757,8.178,.366)+.248*tease*(1+cos(t*10.499)))
-    yaw=.253+.181*cos(t*4.715)
-    spin=-.149*bob+.366*tease*sin(t*12.837)-.236*tip
+    yaw=.239+.181*cos(t*4.715)*(1-ease(t,8.168,flyAt))
+    spin=(-.149*bob+.366*tease*sin(t*12.837)-.236*tip)*(1-ease(t,8.194,flyAt))
   }
+  if(travel>0)s.world.root.userData.street.userData.wake(p,1-ease(u,.931,.998))
   visitor(s,p,yaw,scale,spin,smile,velocity)
   // The rabbit nearly spots it. The witch holds the last pose a little
   // longer than the rest, then the whole line looks back in a ripple.
   const places=[-2.179,-.861,.238,1.278,2.324,3.39]
   const cast=[...'fcaebd'].map((ch,i)=>{
     const x=places[i],z=[.383,.751,.227,.717,.31,.766][i]
-    const o=s.actor(ch,x+x0-places[0],z-.142,1.062)
+    const o=s.actor(ch,x+x0-places[0],z-1.063,1.062)
     go(o,x,z,walk,.692)
-    const high=.935+.058*sin(t*6.289-i*.323)
+    const m=o.obj.rig.measure
+    const gait=gaitAt(o.walk.d/o.size,o.walk.total/o.size||m.step,{L:m.thigh+m.shin,step:m.step,lift:m.swing})
     const bob=sin(t*6.191-i*.377),march=1-ease(t,5.013,5.741)
-    o.yaw=mix(o.yaw,1.187+.092*bob,march)
-    o.tilt+=.081*bob*march
-    o.shade=1
-    both(o,.663,1.307+.11*bob,.241,high*march,'open')
+    o.yaw=mix(o.yaw,1.1+.062*bob,march)
+    o.tilt+=(.052*bob-.043*gait.q)*march
+    o.shade=1-ease(gone,.1,1)
+    const girl=i===5,witch=i===0
+    o.imitate=march
+    for(const d of sides){
+      // Keep the ghost pose, but sweep each wrist against its own foot.
+      const swing=-d*gait.q
+      const lift=witch?1.416:girl?1.399:1.322
+      const x=witch?.748:girl?.648:.609
+      const y=lift+.033*bob+.063*swing
+      const z=(witch?.235:girl?.179:.181)+.119*swing
+      const room=Math.sqrt(Math.max(0,(m.upper+m.fore+.022)**2-(y-m.shoulderY)**2-(z-m.shoulderZ)**2))
+      arm(o,d,Math.min(x-.031*bob,m.shoulder+room),y,z,march,'open')
+    }
     o.nod-=.071*march
     const glance=pulse(t,4.282,4.75,.279)*(ch==='e'?1:ch==='c'?.67:0)
     o.look=mix(o.look,-1,glance);o.yaw=mix(o.yaw,-.735,glance)
-    o.nod+=glance*.165
+    o.nod+=glance*.198
+    o.surprise=Math.max(o.surprise,glance*.74)
     const turn=ease(t,5.39+.067*i,5.91+.067*i)
     const start=5.965+i*.072
     o.yaw=mix(o.yaw,-.952,turn);o.look=mix(o.look,-1,turn)
@@ -190,15 +252,22 @@ export function march(s){
     startle(o,gasp)
     const giggle=pulse(t,7.784+i*.069,8.51+i*.04,.253)
     o.tilt+=.115*sin(11*t-i*.349)*giggle
-    o.joy=giggle
+    // Each friend slips into a grin at a different beat of the imitation.
+    const grin=pulse(t,.648+.297*i,1.277+.297*i,.242)
+      +pulse(t,3.193+.167*i,3.737+.167*i,.187)
+    o.joy=Math.max(giggle,grin*(1-glance)*.796)
     jump(o,clamp((t-7.482-i*.071)/.839),i%2?.199:.267)
     if(travel>0){
       const track=ease(travel,0,.684)
       const target=Math.tanh((p.x-o.x)*1.201)
       o.look=mix(-1,target,track)
-      o.yaw=mix(o.yaw,.913*target,track)
-      o.nod-=.44*track*clamp((p.y-o.size*1.453)/1.473)
+      o.yaw=mix(o.yaw,.845*target,track)
+      const height=clamp((p.y-o.size*1.453)/1.473)
+      o.watch=height*track
+      o.gaze=mix(-1,target,track)
+      o.nod-=.386*track*height
       o.tilt+=track*(.065*target+.094*turnToMoon(t,i))
+      o.joy=Math.max(o.joy,.728*pulse(travel,2.124+.545*i,2.797+.545*i,.286))
       const follow=pulse(travel,1.476+i*.479,2.029+i*.479,.236)
       arm(o,i<2?-1:1,.546,1.381,.249,follow,'point')
       if(i===5){
@@ -213,8 +282,8 @@ export function march(s){
       }
       o.joy=Math.max(o.joy,gone)
     }
-    o.twist=.27*sin(o.yaw)
-    o.focus=.188*o.look
+    o.twist=(.15-.327*march)*sin(o.yaw)
+    o.focus=(.127+.078*march)*o.look
     return o
   })
   return cast
@@ -224,23 +293,43 @@ export function sample(s,cast){
   const {t,after,use,at,beat,step,progress,over}=s
   for(const [i,o] of cast.entries()){
     const n=Math.min(3,i+1)
-    const start=at(n)+(i===0?-.448:i===1?.523:.203+(i-2)*.576)
+    const start=at(n)+(i===0?-.981:i===1?.523:.203+(i-2)*.576)
     const catchIt=ease(t,start-.499,start+.136),bite=ease(t,start+.136,start+.594)
     const u=ease(t,start+.528,start+.802)
     const mask=pulse(t,start+.194,start+1.214,.329)
     const laugh=pulse(t,start+1.302,start+2.512,.218)
     o.surprise=mask;o.shade=u
     if(i===2)o.haunch=1-u
-    o.nod+=.207*arc(bite);o.shut=arc(bite)
+    if(i!==0){
+      const spot=beat(1,-.064+.043*i,.754+.037*i)
+      const turn=i===2?1:-1
+      o.look=mix(o.look,turn,spot)
+      o.focus+=turn*spot*.391
+      o.yaw=mix(o.yaw,turn*.747,spot)
+      o.surprise=Math.max(o.surprise,spot*.952)
+      o.tilt+=turn*.15*spot
+      const handsUp=beat(1,.303+.045*i,.587+.036*i)
+      arm(o,-turn,.203,1.198,.393,handsUp,'hold')
+      const witch=beat(2,.276+.028*i,1.001)
+      if(i>1){
+        o.focus+=witch*.242
+        o.look=mix(o.look,1,witch)
+        o.joy=Math.max(o.joy,.744*witch)
+      }
+      o.nod+=.207*arc(bite)
+      o.shut=arc(bite)
+    }
     const side=i===1||i===5?-1:1
-    arm(o,side,.433-.333*bite,1.191+.193*bite,.342,catchIt*(1-u),'hold')
+    if(i)arm(o,side,.433-.333*bite,1.191+.193*bite,.342,catchIt*(1-u),'hold')
     jump(o,clamp((t-start-.391)/.906),.214)
     const play=pulse(t,start+.954,start+1.928,.292)
     both(o,.537,1.357+.101*sin(t*6+i),.207,play,'open')
     o.tilt+=.107*play*sin(7*t)
     if(i<2)o.joy=laugh
     if(i===0){
-      arm(o,-1,.069,1.332,.351,beat(1,.126,.387),'point')
+      o.surprise=Math.max(o.surprise,beat(1,-.19,.364))
+      o.joy=beat(1,.488,.937)
+      arm(o,-1,.092,1.288,.381,beat(1,.067,.387),'point')
       wave(o,1,over(1,.574,.994))
       o.yaw-=.449*beat(1,.059,.676)
     }

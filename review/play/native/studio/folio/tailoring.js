@@ -1,9 +1,9 @@
 // Colour separations and costume pieces taken from the character studies
 // in tools/native/cutbook/figures.txt. A costume belongs to a story and role.
-import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,fern,sky,inks,shade,has,sin,cos,pi,petal} from './paper.js?v=tales19'
-import {briarCostume} from './briar.js?v=tales19'
-import {onTheRoad} from './zephyr.js?v=tales19'
-import {appleCostume} from './ebony.js?v=tales19'
+import {group,soft,disk,patch,trim,sides,ink,wood,gold,ivory,navy,red,rose,fern,sky,inks,shade,has,sin,cos,pi,petal} from './paper.js?v=tales20'
+import {briarCostume} from './briar.js?v=tales20'
+import {onTheRoad} from './zephyr.js?v=tales20'
+import {appleCostume} from './ebony.js?v=tales20'
 const swatch={
   'snow_white.dwarfa':['#f7be25','#fff3d8','#b08042','#da921a'],
   'snow_white.dwarfb':['#258549','#fff7d9','#2c6242','#226335'],
@@ -41,8 +41,6 @@ const swatch={
   'cinderella.prince':['#234e85','#623727','#fed876','#f7deb0'],
   'bremen.miller':['#f2dba9','#544038','#edd6ae','#67452c'],
   'bremen.boss':['#cd2828','#2e2123','#f8ecd7','#2e2123'],
-  'witch_candy.kid':['#59307a','#4b2820','#f3af35','#fff1ca'],
-  'witch_candy.witch':['#562870','#43baa3','#eda738','#ffe6ab'],
   'goldilocks.goldi':['#cf2830','#ffbf39','#fff1ce','#fff1d6'],
   'kkultteok.nuna':['#2f835c','#392527','#fff1cf','#28538f'],
   'kkultteok.oppa':['#51b4df','#322329','#ffd74c','#51b4df'],
@@ -910,32 +908,6 @@ export function finishDoll({head:h,body,wrap,limbs,dress},spec,v,locks){
   if(has(k,'bandit')||has(who,'magic_jar.rich kongjwi.won beauty_beast.father')){
     for(const s of sides)disk(h,.093*s,-.149,.247,.121,.048,k==='bandit'?ink:locks).rotation.z=-.34*s
   }
-  if(id==='witch_candy'){
-    for(const {leg} of limbs)for(const y of [-.166,-.068,.017]){
-      wrap(leg.joint,'candy stripes','#ee8833',[[y,.069,.071,.032],[y+.041,.069,.071,.032]])
-    }
-    // A separate brim encircles the crown, at a jaunty angle.
-    const crown=group(h,0,.334,.015)
-    crown.rotation.z=name==='kid'?.146:-.159
-    const brim=disk(crown,0,0,0,.658,.462,c)
-    brim.rotation.x=-1.482
-    wrap(crown,'purple felt',c,[[-.024,.423,.327,.237],[.084,.373,.296,.214],[.274,.299,.229,.172],[.449,.182,.151,.111],[.524,.097,.089,.066]])
-    wrap(crown,'satin band',name==='kid'?'#342149':gold,[[.084,.383,.302,.211],[.137,.366,.286,.205]])
-    const bend=group(crown,-.017,.444,.014)
-    bend.rotation.z=name==='kid'?1.181:1.279
-    wrap(bend,'folded hat tip',c,[[-.057,.118,.114,.069],[.057,.158,.121,.081],[.207,.093,.073,.059],[.298,.036,.043,.031]])
-    if(name==='kid')patch(crown,0,.228,.286,Array.from({length:10},(_,i)=>{
-      const a=i*pi/5,r=i%2?.068:.128
-      return [Math.sin(a)*r,Math.cos(a)*r]
-    }),gold)
-    if(name==='kid'){
-      for(const s of sides)patch(body,0,1.14,-.108,soft([[0,.022],[s*.258,-.028],[s*.517,-.432],[s*.293,-.509],[0,-.361]]),c)
-      bow(body,0,1.027,.213,'#f18a23',1.21)
-      for(const s of sides)disk(h,s*.396,-.19,.024,.124,.199,locks).rotation.z=s*.351
-    }else{
-      for(let i=-1;i<2;i++)patch(body,.142*i,.833,.221,petal(5,0,0,.071,.071,.333),gold)
-    }
-  }
   if(who==='goldilocks.goldi'){
     for(const s of sides){
       disk(h,s*.451,-.152,-.018,.195,.191,locks)
@@ -949,21 +921,6 @@ export function finishDoll({head:h,body,wrap,limbs,dress},spec,v,locks){
     for(const s of sides)disk(h,.431*s,-.101,.107,.176,.191,locks,(o,a,r,l)=>{
       l('#c78b1b',.016,...Array.from({length:32},(_,j)=>[j*.004*Math.cos(.29*j),j*.004*Math.sin(.29*j)]))
     })
-  }
-  if(who==='witch_candy.witch'){
-    for(const s of sides){
-      for(let i=0;i<=6;i++){
-        const x=.362+.237*Math.sin(.449*i)
-        const y=.217-.094*i
-        const m=disk(h,s*x,y,.066+.036*(i%2),.163,.159,i%2?'#5fcbb8':'#7cdfbf',(o,a,r,l)=>{
-          l('#287c72',.024,...Array.from({length:24},(_,j)=>[j*.0044*Math.cos(j*.388),j*.0044*Math.sin(j*.388)]))
-        })
-        m.rotation.z=i
-      }
-      for(let i=0;i<3;i++)disk(h,s*(.116+i*.144),.232-.049*i,.248,.116,.106,'#6bd2bb',(o)=>o('#399d97',-.026,.023,.036))
-      disk(body,.104*s,1.093,.187,.117,.117,ivory)
-    }
-    trim(body,0,.819,.182,.578,.129,'#db7620')
   }
   if(id==='kkultteok'){
     const oldest=name==='nuna',young=name==='agi',sole=young?'#ffcea1':oldest?ivory:'#1756a5'

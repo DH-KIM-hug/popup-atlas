@@ -15,7 +15,7 @@ footer a{color:#fffaf0;background:#22655a;border:0}footer a:hover{background:#17
 @media(max-width:740px){section{grid-template-columns:1fr;gap:10px}main{padding:15px}body{font-size:14px}button{padding:.42em .8em}h1{margin-top:.5em}p{margin-bottom:1em}footer{align-items:flex-start}footer span{max-width:60%}}
 #scenes{margin:16px 0 0}#scenes a{display:inline-block;font-size:.88em;padding:.23em .81em;margin:3px .38em 0 0}#scenes [aria-current=true]{background:#5d3454;border-color:#5d3454;color:#fff6eb}</style></head>
 <body><main>
-<header><a href="../?v=tales19">‹ 종이 그림동화 책장</a><span id="count"></span></header>
+<header><a href="../?v=tales20">‹ 종이 그림동화 책장</a><span id="count"></span></header>
 <h1>같은 장면, 달라진 종이 무대</h1>
 <p>동화를 고르면 같은 대목의 이전 무대와 새 종이 무대를 나란히 볼 수 있어요.</p>
 <nav><select aria-label="동화 고르기"></select><div><button id="prev">‹ 이전</button> <button id="next">다음 ›</button></div></nav>
@@ -24,17 +24,17 @@ footer a{color:#fffaf0;background:#22655a;border:0}footer a:hover{background:#17
 <footer><span id="chapter"></span><a id="motion" hidden>움직이는 장면</a><a id="play">동화 보기 ›</a></footer>
 </main>
 <script type="module">
-import {shots} from './shots.js?v=tales19'
+import {shots} from './shots.js?v=tales20'
 const keys=Object.keys(shots),el=id=>document.getElementById(id),menu=document.querySelector('select')
 for(const key of keys)menu.add(new Option(shots[key][0],key))
 function render(){
  const [book,chapter]=location.hash.slice(1).split('/')
  const id=keys.includes(book)?book:keys[0]
  const candy=id==='witch_candy'
- const samples={1:'초대장',3:'마녀의 부엌',5:'사탕 가게',7:'지붕 위의 달',10:'해피 핼러윈'}
- const extra=candy&&Object.hasOwn(samples,chapter)&&chapter!=='7'
+ const samples={1:'초대장',3:'마녀의 부엌',5:'사탕 가게',7:'지붕 위의 달',9:'몰래 따라온 유령',10:'해피 핼러윈'}
  const [title,defaultScene,caption]=shots[id]
- const n=extra?Number(chapter):defaultScene,card=candy?samples[n]:caption
+ const n=candy&&Object.hasOwn(samples,chapter)?Number(chapter):defaultScene,card=candy?samples[n]:caption
+ const extra=candy&&n!==defaultScene
  const tabs=el('scenes')
  tabs.hidden=!candy
  if(candy)tabs.replaceChildren(...Object.entries(samples).map(([value,label])=>{
@@ -46,12 +46,13 @@ function render(){
  menu.value=id
  el('count').textContent=(menu.selectedIndex+1)+' / '+keys.length
  el('chapter').textContent=title+' · '+n+'장 '+card
- el('motion').hidden=!['witch_candy','goldilocks','three_pigs','wolf_goats','sunmoon','ant_grasshopper','beauty_beast','bremen','byeoljubu','cinderella','elves_shoemaker','fox_crane','frog','frog_prince','gingerbread','hansel','heungbu','kkultteok','kongjwi','lion_mouse','little_mermaid','magic_jar','magpie','night_before','nutcracker','patjuk','princess_pea','rabbit','rapunzel','red_hen','sleeping_beauty','snow_white','sun_wind','turnip','ugly_duckling','unicorn','red_car','red_hood'].includes(id)
- el('motion').href='../motion.html?v=tales19#'+id
- el('play').href='../play.html?v=tales19&book='+id
+ el('motion').hidden=false
+ const clip=candy?{1:2,3:13,5:14,7:5,9:6,10:7}[n]:null
+ el('motion').href='../motion.html?v=tales20#'+id+(clip?'/'+clip:'')
+ el('play').href='../play.html?v=tales20&book='+id
  for(const side of ['before','after']){
    const img=el(side)
-   img.src=extra?'examples/'+n+'-'+side+'.jpg?v=tales19':(side==='before'?'before/':'../covers/')+id+'.jpg?v=tales19'
+   img.src=extra?'examples/'+n+'-'+side+'.jpg?v=tales20':(side==='before'?'before/':'../covers/')+id+'.jpg?v=tales20'
    img.alt=title+' '+card+' '+img.previousElementSibling.textContent
  }
 }

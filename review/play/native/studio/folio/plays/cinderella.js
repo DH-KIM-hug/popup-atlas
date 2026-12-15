@@ -1,13 +1,13 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales19'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales19'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales19'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales19'
-import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales19'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales19'
-import {sack,loaf,coin,berry,shrub} from './market.js?v=tales19'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales20'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales20'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales20'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales20'
+import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales20'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales20'
+import {sack,loaf,coin,berry,shrub} from './market.js?v=tales20'
 
-import {squash,coach,transform,depart} from './carriage.js?v=tales19'
-import {dressUp,shoe,kneel,fitShoe} from './slipper.js?v=tales19'
+import {squash,coach,transform,depart} from './carriage.js?v=tales20'
+import {dressUp,shoe,kneel,fitShoe} from './slipper.js?v=tales20'
 
 function parlor(s){
   const a=s.sight(.95,.588,-1.167)

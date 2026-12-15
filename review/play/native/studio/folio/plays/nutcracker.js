@@ -1,11 +1,11 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales19'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales19'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales19'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales19'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales19'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales19'
-import {folds} from '../tide.js?v=tales19'
-import {foreground} from '../stage.js?v=tales19'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales20'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales20'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales20'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales20'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales20'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales20'
+import {folds} from '../tide.js?v=tales20'
+import {foreground} from '../stage.js?v=tales20'
 
 
 const milk='#fff0d2',blue='#235bad',scarlet='#c02b20',sun='#ffbe36'
@@ -603,7 +603,8 @@ function prince(s){
   jump(a,s.progress(4,.862,.11),.117)
   const center=V(.551,1.422,.849)
   halo(s,'turn',center,u,milk,11,1.166)
-  for(let i=0;i<9&&u>0&&u<1;i++){
+  if(u<=0||u>=1)return
+  for(let i=0;i<9;i++){
     const m=s.use('red wood '+i,g=>patch(g,0,0,0,[[-.095,-.069],[.115,-.023],[.129,.193],[-.148,.119]],i%3?scarlet:sun))
     const f=u*8.22+2*pi*i/9
     inFrame(m,.574+.887*cos(f),.127+arc(u)*(1.269+.459*sin(i))+.066*i,.759+.617*sin(f),arc(u),f-.416,f/2)

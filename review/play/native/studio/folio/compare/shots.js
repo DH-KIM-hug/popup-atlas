@@ -1,8 +1,8 @@
 export const shots={
  "witch_candy": [
   "사탕 마녀의 핼러윈",
-  7,
-  "한 번 더!"
+  9,
+  "몰래 따라온 유령"
  ],
  "turnip": [
   "커다란 순무",

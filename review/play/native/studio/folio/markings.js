@@ -1,13 +1,13 @@
 // Signatures from the animal sheets. Keep the prints on the articulated
 // part that carries them, including tails, bibs and headwear.
-import {group,patch,trim,disk,soft,petal,pi,sin,cos,sides,inks,ink,ivory,red,gold,sky,rose,navy,wood,fern,shade,has} from './paper.js?v=tales19'
+import {group,patch,trim,disk,soft,petal,pi,sin,cos,sides,inks,ink,ivory,red,gold,sky,rose,navy,wood,fern,shade,has} from './paper.js?v=tales20'
 const furs={
   'byeoljubu.boar':'#645249','byeoljubu.rabbit':'#dea15d','byeoljubu.squirrel':'#ef8327',
   'bremen.rooster':'#fff7e8','bremen.dog':'#fff3d5','frog_prince.frog':'#42774b','turnip.cat':'#efb134','bremen.cat':'#e9a333','ugly_duckling.cat':'#f3be40',
-  'red_hen.cat':'#a68f83','witch_candy.cat':'#e87e23','kongjwi.ox':'#3e3130','gingerbread.cow':'#fbedd6',
+  'red_hen.cat':'#a68f83','kongjwi.ox':'#3e3130','gingerbread.cow':'#fbedd6',
   'goldilocks.dad':'#603629','goldilocks.mom':'#7a4931','goldilocks.baby':'#a96539',
   'kkultteok.dark':'#4d4250','beauty_beast.beast':'#835130','byeoljubu.king':'#32908c',
-  'heungbu.dok':'#7d9db9','witch_candy.kid':'#694187'
+  'heungbu.dok':'#7d9db9'
 }
 export function pigment({id,name,kind,color}){
   return furs[id+'.'+name]||(kind==='ant'?'#b52b20':kind==='hopper'?'#90b838':kind==='pig'?'#fa9e98':inks[color])
