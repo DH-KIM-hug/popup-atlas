@@ -1,7 +1,9 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales25'
-import {folds} from './tide.js?v=tales25'
+import {forepaws,followWrist} from './paws.js?v=tales26'
+import {formed} from './formed.js?v=tales26'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales26'
+import {folds} from './tide.js?v=tales26'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales25'
+import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales26'
 
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 
@@ -24,7 +26,7 @@ export function spectator(H,spec){
   const duck=k==='duck',cock=k==='rooster',bird=duck||cock,tabby=k==='cat',dog=k==='dog',judge=k==='raccoon'
   const cow=k==='cow',pig=k==='pig',wool=k==='sheep'
   const dark=judge?'#332931':cow?'#453133':pig?'#943946':bird?'#f3982c':wool?'#704731':c
-  const rig=paperBody(H.scene,name,size,{hip:.396,stance:.174,ankle:.089,thigh:.157,shin:.155,shoulder:.303,shoulderY:.941,shoulderZ:.034,upper:.264,fore:.232,step:.262,swing:.189,footRoll:.5})
+  const rig=paperBody(H.scene,name,size,{hip:.396,stance:.174,ankle:.089,thigh:.157,shin:.155,shoulder:.303,shoulderY:.941,shoulderZ:.034,upper:bird?.208:judge?.244:.231,fore:bird?.184:judge?.219:.204,step:.262,swing:.189,footRoll:.5})
   const {root,body,limbs}=rig,h=group(body,0,1.373,.078)
   fold(body,0,0,0,judge?milk:c,[[.258,.193,.187],[.356,.328,.24],[.626,.374,.283],[.982,.301,.209],[1.114,.199,.19]])
   if(tabby||dog)disk(body,0,.638,.252,.236,.303,milk)
@@ -55,7 +57,9 @@ export function spectator(H,spec){
     fold(foot,0,0,.039,dark,[[.001,.113,.161],[.073,.124,.172],[.142,.087,.121]])
     if(bird)for(let i=-1;i<=1;i++)disk(foot,.045*i,.025,.181,.043,.118,dark).rotation.x=1.57
   }
-  fold(h,0,0,0,wool?cream:c,[[-.342,.201,.191],[-.209,.391,.271],[.042,.419,.318],[.232,.339,.263],[.336,.182,.154]])
+  formed(h,soft([[0,.368],[.266,.316],[.398,.137],[.437,-.101],[.318,-.291],[0,-.36],[-.318,-.291],[-.437,-.101],[-.398,.137],[-.266,.316]],2),wool?cream:c,o=>{
+    for(const s of sides)o('#f4957c',s*.268,-.057,.058,.041)
+  },.316)
   if(wool)for(let j=0;j<16;j++)disk(h,.399*cos(j*pi/8),.036+.333*sin(j*pi/8),.036,.121,.129,milk)
   for(const d of sides){
     if(pig||dog||wool||cow){
@@ -81,7 +85,7 @@ export function spectator(H,spec){
     for(let i=0;i<3;i++)disk(h,.099*i-.104,.367,.143,.088,.116+.049*i,raspberry).rotation.z=.35*i
     for(const d of sides)disk(h,.064*d,-.253,.271,.074,.146,raspberry)
   }
-  const blink=eyes(h,{x:.183,y:.042,z:judge?.351:.321,w:.044,height:.051,yaw:.322,cheek:.059,iris:jet})
+  const blink=eyes(h,{x:.183,y:.042,z:judge?.351:.321,w:.044,height:.051,yaw:.184,cheek:0,iris:jet})
   if(cow||pig)disk(h,0,-.082,.364,.168,.094,'#f48488',o=>{for(const d of sides)o('#992941',d*.058,0,.023,.038)})
   else if(!bird){
     if(tabby||judge||dog)for(const d of sides)disk(h,.081*d,-.095,.333,.117,.107,milk)
@@ -96,7 +100,8 @@ export function spectator(H,spec){
     const seat=o.seat||0
     root.rotation.z=o.roll
     rig.pose({x:o.x,y:o.y,z:o.z,yaw:o.yaw,dist:walk.d/k,distance:walk.total/k,heading:walk.dir,lean:o.lean,down:o.down+.204*seat,
-      roll:o.tilt,hands:o.hands,weights:o.weights,worldHands:o.worldHands,twist:o.twist||0})
+      roll:o.tilt,...forepaws(rig,o,k,bird?.411:.396,.169),twist:o.twist||0})
+    for(const l of limbs)followWrist(l)
     h.rotation.set(-.138+o.nod-.523*o.lean,o.focus-.053*sin(o.yaw),.052*sin(3.64*t+o.phase)+.093*o.tilt)
     const w=Math.max(o.gape||0,o.level,o.joy*.481)
     talk.scale.y=.217+.893*w

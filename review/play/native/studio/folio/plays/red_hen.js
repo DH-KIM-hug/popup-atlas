@@ -1,14 +1,14 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
-import {folds} from '../tide.js?v=tales25'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales25'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales25'
-import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales25'
-import {foreground} from '../stage.js?v=tales25'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales26'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales26'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales26'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales26'
+import {folds} from '../tide.js?v=tales26'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales26'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales26'
+import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales26'
+import {foreground} from '../stage.js?v=tales26'
 
-import {tube,bentStrip} from '../marionette.js?v=tales25'
+import {tube,bentStrip} from '../marionette.js?v=tales26'
 const soil='#62402c',honey='#ffc336',grain='#ebb446',chaff='#ffe586',shell='#ffe8b9',brown='#774224',blue='#2481b3',aqua='#6bcce1',steel='#4b4550',crust='#ba6229'
 const chicks=['b','f','g'],friends=['a','c','e']
 const tales=[null,ask,plant,reap,mill,mixDough,bake,supper,bring,stack,picnic]
@@ -493,7 +493,7 @@ function windmill(s){
     disk(g,0,0,.066,.141,.137,brown)
     disk(g,0,0,.071,.063,.061,wood)
   })
-  const p=s.sight(.237,.195,-1.671)
+  const p=V(-2.761,2.555,-2.213)
   const n=s.t-s.at(4)
   inFrame(m,...p.toArray(),1.079,-.461-.569*n-1.676*Math.max(0,n))
 }

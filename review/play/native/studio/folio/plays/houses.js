@@ -1,7 +1,7 @@
 // tp2_straw_s1 through tp2_brick_s3. No picture of the finished house is
 // substituted. The same pins drive the construction and the collapse.
-import {pi,group,sin,cos,board,block,patch,trim,disk,soft,ink,wood,ivory,red,sky,inks,gold,sides,ease,mix,shade} from '../paper.js?v=tales25'
-import {inFrame,clamp,arc,floor} from '../stage.js?v=tales25'
+import {pi,group,sin,cos,board,block,patch,trim,disk,soft,ink,wood,ivory,red,sky,inks,gold,sides,ease,mix,shade} from '../paper.js?v=tales26'
+import {inFrame,clamp,arc,floor} from '../stage.js?v=tales26'
 const wheat='#edb33f',oak='#c1884f',tile='#9d472b',sun='#ffdb71'
 const planks=(w,h)=>(o,a,r,l)=>{
   for(let j=0;j<4;j++){
@@ -73,10 +73,10 @@ function cottage(g,k){
   }
   for(const d of [0,1])trim(window,0,0,.059,.065,.771,ivory,pi*.5*d)
   const frameTop=panel(0,1.796,-.004,.673,'gable')
-  patch(frameTop,0,0,0,[[-1.387,0],[0,1.309],[1.387,0]],straw?'#c38337':wood)
+  patch(frameTop,0,0,0,[[-1.387,0],[0,1.309],[1.387,0]],straw?'#c38337':brick?tile:wood)
   for(const d of sides)trim(frameTop,d*.66,.593,.049,.083,1.911,oak,.838*d)
   if(!straw){
-    const chimney=panel(.927,2.265,-.121,.833,'chimney')
+    const chimney=panel(.927,brick?2.417:2.265,-.121,.833,'chimney')
     block(chimney,0,0,0,.414,.803,.443,brick?'#bb6b44':oak)
     block(chimney,0,.803,0,.505,.094,.519,wood)
   }
@@ -84,12 +84,28 @@ function cottage(g,k){
     const width=1.657-i*.337,h=.52,base=1.697+.325*i
     const m=panel(0,base,.153-i*.026,.768+.041*i,'roof')
     const tiles=[]
+    if(brick){
+      const run=width+.039,top=run-.336
+      patch(m,0,0,.053,[[-run,-.074],[run,-.074],[top,.363],[-top,.363]],i%2?'#644137':'#80513c',(o,a,r,l)=>{
+        l('#d68556',.024,[-run,.014],[run,.014])
+        for(let j=-4;j<=4;j++){
+          const x=.429*(j+.53*(i%2))
+          l('#482f2b',.012,[x,-.083],[x-.042,.389])
+        }
+      })
+      continue
+    }
     const n=straw?14:7
     for(let j=0;j<=n;j++)tiles.push([-width+2*width*j/n,0],[-width+width*(2*j+1)/n,-(straw?.086:.145)])
     tiles.push([width,.014],[width-.455,h],[-width+.455,h])
     patch(m,0,0,0,soft(tiles,1),straw?(i%2?sun:wheat):i%2?'#99543a':'#793f27',(o,a,r,l)=>{
       for(let j=-n;j<=n;j++)l(straw?'#cc812d':'#592c23',.018,[j*width*2/n,.011],[j*(width-.421)*2/n,h])
     })
+  }
+  if(brick){
+    const cap=panel(0,3.016,.225,.921,'ridge')
+    patch(cap,0,0,0,[[-.313,-.024],[0,.252],[.313,-.024]],'#593a34')
+    block(cap,0,-.043,.017,.676,.067,.13,'#a86c51')
   }
   if(straw){
     const knot=panel(0,3.129,.074,.948,'straw')

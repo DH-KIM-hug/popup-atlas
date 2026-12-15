@@ -1,9 +1,9 @@
-import {T,V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales25'
-import {folds} from './tide.js?v=tales25'
+import {T,V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales26'
+import {folds} from './tide.js?v=tales26'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales25'
+import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales26'
 
-import {boy} from '../paper-car/cast.js?v=fern2'
+import {boy} from './ihyeon.js?v=tales26'
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 
 // The playroom and the land beyond the arch use the same toys. Each

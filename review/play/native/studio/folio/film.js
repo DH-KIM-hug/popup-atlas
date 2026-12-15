@@ -1,13 +1,18 @@
-// The lens belongs to a double spread. Beats within it are played by the
-// actors and the set, so a glance or a gesture never moves the camera.
-import {stage} from './stage.js?v=tales25'
-import {books} from './books.js?v=tales25'
-import {press} from './printshop.js?v=tales25'
-import {pi,sin,cos,ease,rise} from './paper.js?v=tales25'
+// Stage hands use the settled sight line even during a travelling shot.
+// The lens comes to rest before the conversation.
+import {ocean} from './ocean.js?v=tales26'
+import {panorama} from './valley.js?v=tales26'
+import {plates} from './plates.js?v=tales26'
+import {stage} from './stage.js?v=tales26'
+import {books} from './books.js?v=tales26'
+import {press} from './printshop.js?v=tales26'
+import {pi,sin,cos,ease,rise} from './paper.js?v=tales26'
 
 export function makeFilm(H,tl,id,sheets,play){
   const book=books[id],actors={},props={}
   const world=press(H,id,sheets,play.openings),direct=stage(H,book,actors,props)
+  const sea=id==='little_mermaid'||id==='byeoljubu'
+  const land=sea?ocean(H,id,world):panorama(H,id,world)
   if(book.chapters!==tl.scenes.length)throw Error(id+' page count')
   const {camera}=H
   const views=tl.scenes.map(({index})=>{
@@ -16,7 +21,7 @@ export function makeFilm(H,tl,id,sheets,play){
     if(!Number.isFinite(width)||width<=0)throw Error(id+' framing, page '+page)
     const high=play.high?.(page)
     const middle=high?2.09:play.airborne?.(page)?1.82:width*.168
-    const pitch=high?.174:.276
+    const pitch=sea?.144:high?.174:.276
     const dist=width/(2*Math.tan(14*pi/180)*(16/9))
     return {width,middle,y:middle+dist*sin(pitch),z:dist*cos(pitch)}
   })
@@ -36,11 +41,14 @@ export function makeFilm(H,tl,id,sheets,play){
     const {width,middle,y,z}=views[idx]
     camera.aspect=16/9;camera.fov=28;camera.near=.124;camera.far=110
     camera.position.set(0,y,z)
-    camera.lookAt(0,middle,0);camera.updateProjectionMatrix()
+    camera.lookAt(0,middle,0);camera.updateProjectionMatrix();camera.updateMatrixWorld()
     lens.target.set(0,middle,0);lens.setFocus(0,middle,0)
     const plate=world.show({idx,t,at:play.cueSet?i=>play.cueSet(idx+1,i,at):at,age,poster,camera})
     lens.fitShadow(lens.lights,lens.target)
-    return direct(play,{idx,t,sc,step,during,fit,at,until,plate,poster,idle,voices,age,duration,width,turn,world})
+    const ctx={idx,t,sc,step,during,fit,at,until,plate,poster,idle,voices,age,duration,width,turn,world,opening:plates[id][idx][0][1],previous:plates[id][idx-1]?.at(-1)?.[1]}
+    const cast=direct(play,ctx)
+    land.move(ctx,lens)
+    return cast
   }
   return {render,actors,props,stage:world.root}
 }

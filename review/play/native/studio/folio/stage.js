@@ -1,9 +1,9 @@
 // A play is evaluated from the audio clock, including during a reverse seek.
 // A director blocks the actors first. Only then can the props follow the actual
 // pins in the hands or the mouth. All positions below are in the book's units.
-import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=tales25'
-import {makeActor} from './animals.js?v=tales25'
-import {prop} from './props.js?v=tales25'
+import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=tales26'
+import {makeActor} from './animals.js?v=tales26'
+import {prop} from './props.js?v=tales26'
 export const floor=.078
 export const clamp=u=>Math.max(0,Math.min(1,u))
 export const pulse=(t,a,b,r=.32)=>ease(t,a-r,a)*(1-ease(t,b,b+r))
@@ -187,6 +187,7 @@ export function recess(s,door,room,depth){
 // the original contour, so a wall can hide an actor without a second rim.
 // Coordinates below are fractions of the printed sheet, measured from the top.
 export function foreground(s,name,outline,z,original=null){
+  if(!original&&s.world.onLand)throw Error('Unregistered cut '+name+' on '+s.plate)
   const g=s.use('near '+name+' on '+s.plate,g=>{
     const a=outline.map(([x,y])=>new T.Vector2(x,y))
     const faces=T.ShapeUtils.triangulateShape(a,[])

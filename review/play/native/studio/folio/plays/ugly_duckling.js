@@ -1,15 +1,15 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
-import {folds} from '../tide.js?v=tales25'
-import {foreground} from '../stage.js?v=tales25'
-import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales25'
-import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales25'
-import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales25'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales25'
-import {hanok,onggi,blossom,riceBowl,grainSack,spoon,mat} from './village.js?v=tales25'
-import {T} from '../paper.js?v=tales25'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales26'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales26'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales26'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales26'
+import {folds} from '../tide.js?v=tales26'
+import {foreground} from '../stage.js?v=tales26'
+import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales26'
+import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales26'
+import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales26'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales26'
+import {hanok,onggi,blossom,riceBowl,grainSack,spoon,mat} from './village.js?v=tales26'
+import {T} from '../paper.js?v=tales26'
 
 // The colour of the bill, the feet and the neck tell the passage of a
 // year. Four familiar small yellows make a long line on both shores.
@@ -402,7 +402,10 @@ function yard(s){
     mom.obj.pose(now,mom)
   })
   // Foreground hedges remain in front of the little bird on both walks.
-  foreground(s,'hedges',[[0,.782],[.046,.809],[.106,.879],[.148,.91],[.188,.984],[.189,1],[0,1]],2.227)
+  const hedge=s.use('garden hedge',g=>{
+    for(let j=0;j<5;j++)disk(g,.204*j,.056,.042*j,.237,.418-j*.057,j%2?'#759448':'#537446')
+  })
+  inFrame(hedge,-4.324,floor,2.227,1)
   for(const d of sides){
     const p=s.sight(.5+d*.455,.997,2.633)
     for(let j=0;j<4;j++)flower(s,'yard '+d+'.'+j,p.clone().add(V(-d*.164*j,.021,j*.052)),.404+.073*cos(j*3.987),'daisy',j%2?gold:milk)

@@ -1,8 +1,9 @@
-import {T,V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from './paper.js?v=tales25'
+import {forepaws,followWrist} from './paws.js?v=tales26'
+import {T,V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from './paper.js?v=tales26'
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {gaitAt} from '../../cast/rig.js'
 import {paperKit} from '../../cast/paper.js'
-import {expression} from './people.js?v=tales25'
+import {expression} from './people.js?v=tales26'
 const sea='#2a9698',deep='#165869',silk='#234673',cream='#ffefca',jet='#302b34',mandarin='#eb6330',orange='#f69827'
 
 export function folds(H,corner=.868){
@@ -107,7 +108,8 @@ function dragon(H,spec){
     const {walk}=o
     root.rotation.z=o.roll
     const {turn}=rig.pose({x:o.x,y:o.y,z:o.z,yaw:o.yaw,dist:walk.d/size,distance:walk.total/size,heading:walk.dir,
-      lean:o.lean,down:o.down,roll:o.tilt,twist:o.twist||0,hands:o.hands,weights:o.weights,worldHands:o.worldHands})
+      lean:o.lean,down:o.down,roll:o.tilt,twist:o.twist||0,...forepaws(rig,o,size,.484,.252)})
+    for(const l of rig.limbs)followWrist(l)
     h.rotation.set(o.nod+.081*o.level-.112,-.411*sin(turn)+.206*o.look+o.focus,.067*o.sad+.031*sin(t*2),'YXZ')
     look(eyes,t,o)
     talk.visible=o.open;talk.scale.y=.519+.74*o.level

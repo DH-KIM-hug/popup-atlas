@@ -1,5 +1,5 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales25'
-import {folds} from './tide.js?v=tales25'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales26'
+import {folds} from './tide.js?v=tales26'
 import {gaitAt} from '../../cast/rig.js'
 
 const silk='#fff6de',honey='#f6c435',brass='#ba7430',cocoa='#512e1e'

@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales25'
-import {folds} from './tide.js?v=tales25'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales26'
+import {folds} from './tide.js?v=tales26'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales25'
+import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales26'
 
 // The first fold opens from the breast. The outer vanes hinge a moment
 // later and trail on the upstroke. Feet tuck beneath the belly in flight.

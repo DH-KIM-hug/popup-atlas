@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,cut,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
-import {recess,foreground,floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
-import {bundle,house} from './houses.js?v=tales25'
+import {V,pi,sin,cos,sides,group,cut,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales26'
+import {recess,foreground,floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales26'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales26'
+import {bundle,house} from './houses.js?v=tales26'
 const band=['flute','fiddle','drum'],pink='bcd'
 function storybook(s,o,w,read){
   if(!w)return
@@ -167,7 +167,7 @@ function chase(s){
   w.lean+=.194*beat(3,.526,.983)
   w.surprise=beat(5,.159,.691)
   const wind=huff(s,w,4,1+k,k?-.011:.324,1,2.497)
-  house(s,k,1.607,-1.457,1,collapse,1,'house'+k,k?beat(1,.354,.871):0,wind*.093*sin(t*11.1))
+  house(s,k,1.526,-1.297,1,collapse,1,'house'+k,k?beat(1,.354,.871):0,wind*.093*sin(t*11.1))
   for(let j=0;j<=k;j++){
     const arriving=k===1&&j===0,x=k?1.061+j*1.029:1.651
     const o=actor(pink[j],arriving?-4.743:x,.335+.102*j,arriving?1.251:-.499)
@@ -514,6 +514,15 @@ function village(s){
   }
 }
 export default function pigs(s){
+  // During the crossing the house just left remains in the previous
+  // clearing. Re-evaluate its state on a seek, including the wreckage.
+  if(s.page>=4&&s.page<=7){
+    const lot=s.page>=6?s.page-6:s.page-3
+    for(let k=0;k<3;k++){
+      if(k===lot||s.page<6&&k>lot)continue
+      house(s,k,1.526+(k-lot)*8.32,-1.297,1,Number(s.page===7&&k===0))
+    }
+  }
   switch(s.page){
     case 1:return family(s)
     case 2:return shop(s)

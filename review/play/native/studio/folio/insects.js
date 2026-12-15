@@ -1,9 +1,10 @@
+import {formed} from './formed.js?v=tales26'
 // Six hinged cut legs for the ants. The front pair can trade walking for
 // a shared load. The long folded hind knees and veined wings belong to Hop.
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {paperKit} from '../../cast/paper.js'
-import {V,pi,sin,cos,group,soft,patch,trim,disk,ivory,rose,red,fern,gold,ink,shade,sides} from './paper.js?v=tales25'
-import {expression} from './people.js?v=tales25'
+import {V,pi,sin,cos,group,soft,patch,trim,disk,ivory,rose,red,fern,gold,ink,shade,sides} from './paper.js?v=tales26'
+import {expression} from './people.js?v=tales26'
 export function insect(H,spec){
   const {name,size,kind}=spec,hop=kind==='hopper'
   const redAnt=name==='baby'?'#e6432a':'#c83825',shell=hop?'#a8c943':redAnt
@@ -71,8 +72,12 @@ export function insect(H,spec){
     }
   }
   const width=hop?.388:.412
-  bead(h,0,0,0,width,.383,.224,shell)
-  disk(h,0,.001,.194,width,.367,shell)
+  formed(h,Array.from({length:44},(_,i)=>[width*cos(i*pi/22),.383*sin(i*pi/22)]),shell,o=>{
+    for(const d of sides){
+      o(hop?'#f09d71':'#ef8159',d*.233,-.088,.068,.044)
+      for(const j of sides)o(cream,.236*d+j*.021,-.087,.008,.014,.26)
+    }
+  },.253)
   const feelers=[],whites=[]
   for(const d of sides){
     const pivot=group(h,.16*d,.302,.031)
@@ -82,9 +87,9 @@ export function insect(H,spec){
     patch(side,0,0,0,soft([[-.018,-.05],[-.037,f*.56],[.111,f*1.08],[.322,f],[.328,f*.819],[.257,f*.817],[.244,f*.95],[.068,f*.72],[.019,f*.405],[.034,-.026]],2),hop?'#8dbc3e':dark)
     if(!hop)disk(side,.258,f*.937,.015,.061,.064,redAnt)
     feelers.push(pivot)
-    if(!hop)whites.push(disk(h,d*.167,.006,.252,.079,.094,cream))
+    if(!hop)whites.push(disk(h,d*.167,.006,.246,.072,.085,cream))
   }
-  const face=expression(h,.274,.154,.006,kind)
+  const face=expression(h,hop?.24:.258,.154,.006,kind,{insect:true})
   const muffler=group(body,0,hop?1.034:.931,.281)
   bead(muffler,0,0,0,.339,.104,.279,'#ed7022')
   trim(muffler,.204,-.19,.146,.122,.416,'#ec6726',.344)

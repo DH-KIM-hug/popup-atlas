@@ -1,14 +1,14 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
-import {sack,loaf,coin,berry,shrub} from './market.js?v=tales25'
-import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales25'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales25'
-import {boot,hues,cutouts,shears,sew,hammer,gift,sock} from './cobble.js?v=tales25'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales26'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales26'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales26'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales26'
+import {sack,loaf,coin,berry,shrub} from './market.js?v=tales26'
+import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales26'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales26'
+import {boot,hues,cutouts,shears,sew,hammer,gift,sock} from './cobble.js?v=tales26'
 
-import {dressShop} from './workclothes.js?v=tales25'
-import {room,candle,coatTrees,door,slot,top,tx,cz} from './shoeshop.js?v=tales25'
+import {dressShop} from './workclothes.js?v=tales26'
+import {room,candle,coatTrees,door,slot,top,tx,cz} from './shoeshop.js?v=tales26'
 
 function clap(o,u,n=3){
   const w=ease(u,0,.116)-ease(u,.876,1)

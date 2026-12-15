@@ -1,12 +1,13 @@
 import {paperMaterial} from 'papercraft/lib/paperkit-3d.js'
-import {T,group,pi,sin,cos,rise,ease} from './paper.js?v=tales25'
-import {lightCue} from './lighting.js?v=tales25'
-import {candyStage} from './halloween.js?v=tales25'
-import {plates} from './plates.js?v=tales25'
+import {T,group,pi,sin,cos,rise,ease} from './paper.js?v=tales26'
+import {lightCue} from './lighting.js?v=tales26'
+import {candyStage} from './halloween.js?v=tales26'
+import {routes} from './routes.js?v=tales26'
+import {plates} from './plates.js?v=tales26'
 
 export async function dies(id){
-  if(id==='witch_candy')return null
-  const r=await fetch(new URL('dies/'+id+'.bin?v=tales25',import.meta.url))
+  if(id==='witch_candy'||Object.values(routes[id].sets).every(([,mode])=>mode==='outside'))return null
+  const r=await fetch(new URL('dies/'+id+'.bin?v=tales26',import.meta.url))
   if(!r.ok)throw Error(id+' die '+r.status)
   const bytes=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   const view=new DataView(bytes),sheets={}
@@ -347,6 +348,20 @@ export function press(H,id,sheets,openings){
   function show({idx,t,at,age,poster,camera}){
     const cue=cues[idx].findLast(([n])=>!n||t>=at(n)-.18)
     const [line,key,mode]=cue
+    // Leave room for real buildings. A new exterior does not need a
+    // second painted landscape under it, or its colour map on the GPU.
+    if(routes[id].sets[key][1]==='outside'){
+      if(current!==cue){
+        H.mixMood(lightCue(cue))
+        root.name=key
+        root.userData.light=mode
+        root.userData.portraits=0
+        registration=''
+        crease=null
+        current=cue
+      }
+      return key
+    }
     if(current!==cue||t===0&&!poster){
       H.mixMood(lightCue(cue))
       root.name=key;root.userData.light=mode
@@ -411,5 +426,5 @@ export function press(H,id,sheets,openings){
     }
     return remnants.get(key)
   }
-  return {show,root,stock,cutMaterial,get crease(){return crease}}
+  return {show,root,stock,cutMaterial,get onLand(){return routes[id].sets[root.name]?.[1]==='outside'},get crease(){return crease}}
 }

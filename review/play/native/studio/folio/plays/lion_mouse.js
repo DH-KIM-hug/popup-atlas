@@ -1,16 +1,16 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
-import {folds} from '../tide.js?v=tales25'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales25'
-import {hanok,onggi,blossom,riceBowl,grainSack,spoon,mat} from './village.js?v=tales25'
-import {sack,loaf,coin,berry,shrub} from './market.js?v=tales25'
-import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales25'
-import {foreground} from '../stage.js?v=tales25'
-import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales25'
-import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales25'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales25'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales26'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales26'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales26'
+import {folds} from '../tide.js?v=tales26'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales26'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales26'
+import {hanok,onggi,blossom,riceBowl,grainSack,spoon,mat} from './village.js?v=tales26'
+import {sack,loaf,coin,berry,shrub} from './market.js?v=tales26'
+import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales26'
+import {foreground} from '../stage.js?v=tales26'
+import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales26'
+import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales26'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales26'
 
 
 // A right-facing lion in the grass, a left-facing lion in the clearing.
@@ -608,7 +608,10 @@ function dawn(s){
   const horizon=s.sight(.313,.398,-2.449)
   const high=s.sight(.313,.168,-2.449)
   inFrame(sunUp,...horizon.lerp(high,rise).toArray(),.46+.517*rise,-.146+.459*rise)
-  if(rise<.788)foreground(s,'distant hills',[[0,.422],[.126,.396],[.195,.421],[.278,.403],[.356,.372],[.464,.416],[.584,.436],[.62,.452],[1,.461],[1,1],[0,1]],-2.176)
+  const hill=s.use('sunrise ridge',g=>{
+    patch(g,0,0,0,soft([[-4.324,0],[-4.319,.415],[-2.68,.764],[-.173,.87],[1.44,.518],[3.14,.196],[4.834,0]],2),'#c69153')
+  })
+  inFrame(hill,-2.078,.031,-4.222,1)
   const run0=s.at(3)-.173,run1=s.span(5,.774),delta=run1-run0
   const x=clamp((t-run0)/delta),easeIn=.083
   const lap=(x<easeIn?x*x/(2*easeIn):x>1-easeIn?1-easeIn-(1-x)**2/(2*easeIn):x-easeIn*.5)/(1-easeIn)

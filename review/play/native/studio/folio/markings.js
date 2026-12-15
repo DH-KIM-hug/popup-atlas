@@ -1,6 +1,6 @@
 // Signatures from the animal sheets. Keep the prints on the articulated
 // part that carries them, including tails, bibs and headwear.
-import {group,patch,trim,disk,soft,petal,pi,sin,cos,sides,inks,ink,ivory,red,gold,sky,rose,navy,wood,fern,shade,has} from './paper.js?v=tales25'
+import {group,patch,trim,disk,soft,petal,pi,sin,cos,sides,inks,ink,ivory,red,gold,sky,rose,navy,wood,fern,shade,has} from './paper.js?v=tales26'
 const furs={
   'byeoljubu.boar':'#645249','byeoljubu.rabbit':'#dea15d','byeoljubu.squirrel':'#ef8327',
   'bremen.rooster':'#fff7e8','bremen.dog':'#fff3d5','frog_prince.frog':'#42774b','turnip.cat':'#efb134','bremen.cat':'#e9a333','ugly_duckling.cat':'#f3be40',

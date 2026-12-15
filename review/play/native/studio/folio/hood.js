@@ -1,8 +1,9 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales25'
-import {folds} from './tide.js?v=tales25'
+import {formed} from './formed.js?v=tales26'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales26'
+import {folds} from './tide.js?v=tales26'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales25'
-import {T,cut} from './paper.js?v=tales25'
+import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales26'
+import {T,cut} from './paper.js?v=tales26'
 import {paperKit} from '../../cast/paper.js'
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {outfit,bellSkirt} from '../../cast/paper-outfit.js?v=fern2'
@@ -117,7 +118,7 @@ function portrait(H,rig,name,wrap){
     disk(h,d*.399,-.111,.111,.069,.085,skin,o=>o('#e88866',0,-.013,.032,.043))
     if(!old)disk(h,d*.399,.023,.098,.056,.155,locks).rotation.z=-.302*d
   }
-  const face=cut(h,oval(0,-.022,.421,.403,52),skin,(o,a,r,l)=>{
+  const face=formed(h,oval(0,-.022,.421,.403,52),skin,(o,a,r,l)=>{
     for(const d of sides){
       o('#fb947e',.266*d,-.146,.078,.063)
       o('#ffb193',.27*d,-.123,.045,.019)
@@ -125,7 +126,7 @@ function portrait(H,rig,name,wrap){
     }
     o('#e78d65',0,-.127,.029,.022)
     o('#fff1bf',-.006,-.117,.022,.014)
-  },0,0,.118,{thickness:.124,edgeWidth:.006})
+  },.201)
   // Return the lining across the cut cheek edge. The roots of the
   // plaits sit in these two folds, including in profile.
   if(child){
@@ -165,7 +166,8 @@ function portrait(H,rig,name,wrap){
       patch(plait,.032*d,-.243,.01,soft([[-.033,0],[-.061,-.061],[-.089,-.084],[-.036,-.091],[-.068,-.109],[.009,-.133],[.073,-.086],[.064,-.027],[.031,.008]],1),locks)
       parts.push(plait)
     }
-    const eye=group(h,.16*d,-.057,.204)
+    const eye=group(h,.16*d,-.057,.202)
+    eye.rotation.y=d*.165
     const white=group(eye)
     disk(white,0,0,0,.043,.057,ink,o=>{
       o('#965221',.002,-.026,.029,.019)
@@ -176,7 +178,8 @@ function portrait(H,rig,name,wrap){
     eyes.push({d,eye,white,lid,brow})
   }
   if(old)rims(h,.169,-.067,.254,.14,'#56332c')
-  const lips=group(h,0,smileY,man?.258:.209)
+  const lips=group(h,0,smileY,man?.258:.199)
+  lips.rotation.x=man?0:.151
   const smile=patch(lips,0,0,0,soft([[-.075,.017],[-.019,-.013],[.031,-.011],[.074,.021],[.047,-.025],[0,-.046],[-.046,-.028]],1),ink)
   const round=disk(lips,0,0,.002,.042,.066,'#642439',o=>o('#ff7a6c',0,-.048,.036,.024))
   const laugh=patch(lips,0,0,.007,soft([[-.095,.031],[-.005,.019],[.098,.036],[.07,-.037],[.019,-.081],[-.041,-.077],[-.071,-.039]],1),'#732434',o=>o('#ff857f',0,-.069,.069,.032))

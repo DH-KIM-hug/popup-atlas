@@ -1,11 +1,11 @@
 // The six faces on wc_cut_parade. A mouth changes colour with the
 // candy, independently of walking, laughing, looking back or blinking.
-import {formed} from './formed.js?v=tales25'
+import {formed} from './formed.js?v=tales26'
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
 import {outfit} from '../../cast/paper-outfit.js?v=fern2'
-import {V,group,cut,disk,patch,trim,soft,oval,pi,sin,cos,mix,ease,shade,sides} from './paper.js?v=tales25'
+import {V,group,cut,disk,patch,trim,soft,oval,pi,sin,cos,mix,ease,shade,sides} from './paper.js?v=tales26'
 const cream='#fff0cb',sugar='#ffe0b8',rose='#f99683',lemon='#ffcc49',licorice='#291929',felt='#66357b',velvet='#482257',grape='#552865',caramel='#f79323',mint='#59cbbd',aqua='#339d99',cocoa='#5d331e'
 const star=(r,x=0,y=0)=>Array.from({length:10},(_,j)=>[sin(j*pi/5)*r*(j%2?.53:1)+x,cos(j*pi/5)*r*(j%2?.53:1)+y])
 const clamp=w=>Math.max(0,Math.min(1,w))
@@ -78,12 +78,13 @@ function candyFace(h,name){
     const black=o.shade||0,enchanted=black>.033
     const smiling=happy>.488||!!o.open&&speaking>.44&&surprise<.53
     laugh.visible=smiling&&!enchanted
-    grin.visible=enchanted&&(happy>.431||(bear||cat)&&surprise<.45)
+    grin.visible=enchanted&&o.oo===undefined&&(happy>.431||(bear||cat)&&surprise<.45)
     spell.visible=enchanted&&!grin.visible
     talk.visible=!enchanted&&!laugh.visible&&(!!o.open||surprise>.541)
     lip.visible=!enchanted&&!talk.visible&&!laugh.visible
     lip.rotation.z=o.sad>.44?pi:0
     spell.scale.set(.897+.064*surprise,.824+.197*surprise+.147*speaking+.077*sin(t*5.721+o.phase),1)
+    if(o.oo!==undefined)spell.scale.set(.59+.524*o.oo,.226+1.124*o.oo,1)
     spell.scale.multiplyScalar(clamp(black*1.47))
     grin.scale.set(.812+.161*happy,.764+.184*speaking+.089*sin(8.355*t+o.phase),1)
     talk.scale.y=.415+.51*Math.max(surprise,speaking)
@@ -243,8 +244,8 @@ function costume(rig,wrap,kid){
 // own pattern. The bear folds its arms around a broad pumpkin.
 const rest={
   kid:[.382,.654,.196,.101,.789,.36],witch:[.51,.579,.207,.51,.579,.208],
-  rabbit:[.368,.626,.142,.118,.778,.331],bear:[.534,.644,.209,.127,.847,.438],
-  fox:[.38,.641,.133,.132,.744,.362],cat:[.326,.594,.15,.171,.587,.229]
+  rabbit:[.369,.653,.153,.148,.793,.324],bear:[.516,.619,.214,.162,.822,.431],
+  fox:[.376,.633,.161,.147,.767,.342],cat:[.352,.637,.165,.183,.651,.231]
 }
 function restingHands(rig,o,unit,name){
   const [radius,height,front,x,y,z]=rest[name]
@@ -489,7 +490,7 @@ export function paradeGuest(H,{name,size}){
   const bunny=name==='rabbit',cat=name==='cat',fox=name==='fox',bear=name==='bear'
   const c=bunny?butter:bear?'#cf9051':fox?tangerine:orange
   const rig=paperBody(H.scene,name,size,{hip:.443,stance:.156,ankle:.089,thigh:.183,shin:.178,
-    shoulder:bear?.343:cat?.258:.271,shoulderY:bear?1.002:1.023,shoulderZ:bear?.152:.093,upper:bear?.261:cat?.259:.236,fore:bear?.25:cat?.241:.218,step:stepOf(name),swing:.242,footRoll:.414})
+    shoulder:bear?.343:cat?.258:.271,shoulderY:bear?1.002:1.023,shoulderZ:bear?.152:.093,upper:bear?.252:bunny?.217:fox?.229:.224,fore:bear?.234:bunny?.202:fox?.214:.208,step:stepOf(name),swing:.242,footRoll:.414})
   const {body,root,limbs}=rig,K=paperKit(H,{T:.021,ppu:162})
   const wrap=(p,n,col,rows)=>K.tube(n,rows.map(([y,w,d])=>[y,w,d,.77*Math.min(w,d)]),{parent:p,tint:col,capBottom:true,capTop:true})
   const h=group(body,0,1.453,.042),ears=animalHead(h,wrap,name,c)

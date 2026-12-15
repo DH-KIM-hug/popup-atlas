@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame,foreground,recess} from '../stage.js?v=tales25'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
-import {weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales26'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame,foreground,recess} from '../stage.js?v=tales26'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales26'
+import {weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales26'
 
 const workers='abef'
 function wheat(s,key,p,tilt=0,k=1,single=false){
@@ -211,12 +211,12 @@ function fall(s){
 }
 // Keep the three runs on the same folded snowbank. The opening in
 // ag_lb_snow_dusk is only 6% of the page. The last step takes an ant down
-// behind the lip, leaving a trail all the way up to the lamp.
+// through the dark doorway, with the lamp fixed up above the snow.
 function homeward(s,o,i){
   const time=s.t-s.at(5)-.436*(2-i)+.126
   if(time<=0)return
   const u=ease(time,0,3.306)
-  const start=V(o.x,floor,o.z),end=s.sight(.654+.005*(i-1),.328,-2.554)
+  const start=V(o.x,floor,o.z),end=V(2.073+.057*(i-1),floor,-2.263)
   const path=v=>{
     const p=start.clone().lerp(end,v)
     p.x+=.219*sin(2*pi*v)*sin(pi*v)+.176*arc(v)
@@ -230,8 +230,8 @@ function homeward(s,o,i){
   o.look=1
   o.walk={dir:o.yaw,d:distance*u,total:distance}
   o.lean+=.131*arc(u);o.nod-=.115*arc(u)
-  o.scale=1-.874*u
-  o.x=a.x;o.z=a.z;o.y=a.y+.179*arc(step)-.352*step
+  o.scale=1-.638*u
+  o.x=a.x;o.z=a.z;o.y=a.y+.078*arc(step)
   o.absent=step===1
   const steps=s.use('tracks to cellar '+i,g=>{
     const first=disk(g,0,0,0,.051,.028,'#a49fc1',(o,a,r,l)=>l('#eae8f5',.015,[-.049,-.014],[-.016,-.028],[.039,-.016]))
@@ -245,6 +245,7 @@ function homeward(s,o,i){
     m.position.copy(path(v))
     m.position.x+=side*.089*k
     m.position.y+=.039
+    m.rotation.x=-1.53
     m.rotation.z=-.751+side*.342
     m.scale.setScalar(k*ease(u,v,v+.042))
   })
@@ -252,8 +253,23 @@ function homeward(s,o,i){
 function snow(s){
   const {actor,t,over,beat,progress}=s
   weather(s,'snow',1,null,-1.73,89)
-  foreground(s,'crest',[[.604,.342],[.624,.317],[.635,.32],[.65,.319],[.663,.324],[.68,.32],[.697,.313],[.706,.351],[.702,.416],[.603,.405]],-2.398)
-  const lamp=s.sight(.654,.314,-2.872)
+  const lamp=V(2.068,1.697,-1.825)
+  // All three footprints end inside the same opening. Its frame and
+  // the top window are separate pieces, so a body cannot climb the wall.
+  const porch=s.use('winter threshold',g=>{
+    const arch=soft([[-.444,0],[-.444,.649],[-.331,.889],[0,1.025],[.331,.889],[.444,.649],[.444,0]],2)
+    patch(g,0,0,0,arch,'#efaa45',(o,a,r,l)=>{for(let j=-4;j<=4;j++)l('#f6c966',.064,[j*.094,0],[j*.079,.97])})
+    for(const d of sides){
+      block(g,d*.448,.014,.097,.105,.721,.183,'#8c4628')
+      disk(g,d*.438,.061,.112,.178,.077,'#e4eef9')
+    }
+    for(let j=-3;j<=3;j++)disk(g,j*.134,1.004-j*j*.026,.112,.161,.091,'#ecf2ff')
+  })
+  inFrame(porch,2.069,floor,-1.803,1,0,-.12)
+  const lintel=s.use('snow cap',g=>{
+    for(let j=-3;j<=3;j++)disk(g,j*.179,-j*j*.033,.1,.198,.137,'#ebf1fb')
+  })
+  inFrame(lintel,2.068,1.885,-1.877,.97)
   const glow=s.use('light from pantry',g=>{
     disk(g,0,0,0,.31,.067,'#ffac42',(o)=>o('#ffed97',0,-.029,.267,.08)).castShadow=false
   })

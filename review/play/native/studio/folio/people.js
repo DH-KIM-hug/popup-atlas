@@ -1,31 +1,52 @@
-import {wardrobe,finishDoll} from './tailoring.js?v=tales25'
+import {formed} from './formed.js?v=tales26'
+import {wardrobe,finishDoll} from './tailoring.js?v=tales26'
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {outfit,bellSkirt} from '../../cast/paper-outfit.js?v=fern2'
-import {V,group,cut,oval,rect,soft,disk,sides,mix,ease,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim} from './paper.js?v=tales25'
+import {V,group,cut,oval,rect,soft,disk,sides,mix,ease,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim} from './paper.js?v=tales26'
 
 export function expression(head,z,w,y,kind,formed=false){
   const eyes=[],brows=[],tears=[],joy=[]
+  const portrait=formed?.person
+  const insect=formed?.insect
+  const softEye=portrait&&formed.young
+  const dark=portrait?'#422724':'#392325'
   for(const s of sides){
     const x=s*w
     if(!formed)disk(head,x*1.42,y-.091,z+.002,.074,.055,'#f29373',(o)=>{for(const a of sides)o('#ffce9e',a*.016,0,.006,.019,-.33)})
     const cup=has(kind,'frog crab')
     const eye=group(head,cup?s*.289:x,cup?.288:y,cup?.283:z+.015)
     if(formed){
-      cut(eye,oval(0,0,.04,.048),'#3b2220',null,0,0,.001,{edgeWidth:0,thickness:.005,pxPerUnit:346}).castShadow=false
-      eye.rotation.y=.165*s
+      const rx=softEye?.041:portrait?.035:kind==='mouse'?.036:.04,ry=softEye?.052:portrait?.044:.048
+      cut(eye,oval(0,0,rx,ry),dark,o=>{
+        o('#885136',0,-ry*.518,rx*.599,ry*.279)
+        o('#fff8db',-rx*.274,ry*.349,rx*.266,ry*.22)
+      },0,0,.001,{edgeWidth:0,thickness:.005,pxPerUnit:454}).castShadow=false
+      eye.rotation.y=.146*s
     }else disk(eye,0,0,0,cup?.052:.042,cup?.06:.052,ink,(o)=>{o(ivory,-.01,.017,.01);o('#a9633e',.007,-.026,.012,.006)})
     eyes.push(eye)
     joy.push(patch(head,x,y,z+.038,soft([[-.061,-.024],[-.038,.031],[.001,.047],[.044,.028],[.062,-.023],[.026,.005],[0,.014],[-.021,.009]],1),ink))
     brows.push(disk(head,x,y+.092,z+.012,.061,.011,'#653629'));brows.at(-1).visible=!cup
     tears.push(patch(head,x*1.22,y-.093,z+.027,soft([[0,.056],[-.037,-.017],[0,-.061],[.04,-.016]]),sky))
+    if(formed){
+      const brow=brows.at(-1),lid=joy.at(-1)
+      for(const m of [brow,lid]){
+        m.rotation.y=.141*s
+        m.castShadow=false
+        m.position.z=z+.011
+      }
+      brow.scale.set(.81,.735,1)
+      lid.scale.set(.819,.84,.38)
+    }
   }
   const smile=patch(head,0,y-.170,z+.052,soft([[-.073,.023],[0,-.016],[.073,.023],[.047,-.026],[0,-.043],[-.047,-.026]]),ink)
   const laugh=patch(head,0,y-.174,z+.062,soft([[-.094,.046],[0,.021],[.094,.046],[.055,-.063],[0,-.081],[-.055,-.063]],1),'#722137',o=>o('#ff9181',0,-.069,.06,.037))
   const talk=disk(head,0,y-.165,z+.059,.061,.055,'#722137',o=>o(rose,0,-.032,.046,.024))
   if(formed)for(const m of [smile,laugh,talk]){
-    m.position.y-=kind==='pig'?.047:.012
-    m.position.z=.303
-    m.scale.x=.901
+    m.position.y+=portrait?.019:insect?.024:kind==='pig'?-.039:-.009
+    m.position.z=portrait?.201:insect?.257:.295
+    m.scale.z=.316
+    m.scale.x=portrait?.806:.901
+    m.rotation.x=portrait?.153:.11
     m.castShadow=false
   }
   let lips
@@ -33,14 +54,15 @@ export function expression(head,z,w,y,kind,formed=false){
     const shut=Math.max(o.shut||0,o.sleep||0,1-Math.abs((t+o.phase)%3.89-.18)/.126)
     eyes.forEach((e,i)=>{
       const s=sides[i]
-      e.scale.y=1-.904*shut;e.position.x=(has(kind,'frog crab')?.289:w)*s+.029*o.look
+      e.scale.y=(1-.904*shut)*(1+.169*o.surprise-.196*o.angry);e.position.x=(has(kind,'frog crab')?.289:w)*s+.029*o.look
       joy[i].visible=o.joy>.51||!!o.wink&&s===o.wink;e.visible=!joy[i].visible
       if(formed){
         e.position.z=z+.018-.005*s*o.look
-        brows[i].visible=o.angry+o.sad+o.surprise>.15
+        brows[i].visible=portrait&&!softEye||o.angry+o.sad+o.surprise>.15
+        brows[i].scale.y=.646+.313*o.angry
       }
       brows[i].rotation.z=-s*(.08+.42*o.sad-.37*o.angry)
-      brows[i].position.y=y+.094+.033*o.surprise-.025*shut
+      brows[i].position.y=y+(portrait?.086:.094)+.033*o.surprise-.025*shut
       tears[i].visible=o.cry>.3
       tears[i].position.y=y-.093-.254*((t+i*.23)%1)**2
     })
@@ -182,7 +204,23 @@ export function person(H,spec){
   const head=group(neck,0,.392,0)
   if(id==='night_before'&&k==='santa')head.scale.set(1.104,1.024,1.071)
   if(v.who==='goldilocks.goldi')head.scale.setScalar(1.133)
-  wrap(head,'face',skin,[[-.339,.113,.092,.057],[-.283,.294,.155,.084],[-.109,.394,.182,.094],[.21,.38,.173,.078],[.354,.183,.101,.042]])
+  // Print the cheeks and nose before pressing the face. The jaw, temples
+  // and ear tabs meet around the same rounded edge when the doll turns.
+  const young=has(k,'kid child girl boy elf')||has(name,'agi oppa nuna goldi clara fritz hans gretel son daughter girl boy')
+  const elder=has(k,'santa elder granny dwarf')||has(name,'grandpa grandma father granny')
+  const jaw=young?.317:elder?.297:.265,cheek=young?.412:.392
+  const faceCut=soft([[0,.376],[.255,.353],[.386,.234],[.395,.052],[cheek,-.119],[jaw,-.25],[.148,-.331],[0,-.345],[-.148,-.331],[-jaw,-.25],[-cheek,-.119],[-.395,.052],[-.386,.234],[-.255,.353]],2)
+  formed(head,faceCut,skin,(o,a,r,l)=>{
+    for(const d of sides){
+      const x=(young?.239:.225)*d
+      o(k==='goblin'?'#ca8892':young?'#f39a7c':elder?'#edaa84':'#f3a082',x,-.124,young?.078:.064,.047,.119*d)
+      o('#ffdbbb80',x-.013,-.11,.039,.013)
+      if(has(name,'goldi hans gretel agi girl son'))for(let j=-1;j<=1;j++)o('#bf724d',x+j*.022,-.123+.012*j*j,.0065)
+      if(elder)l('#b67359',.008,[d*.222,-.049],[d*.257,-.06])
+    }
+    o(k==='goblin'?'#686386':'#cc7756',.002,-.107,elder?.037:.024,elder?.024:.016)
+    o(k==='goblin'?'#a2bec6':'#ffdbb4',-.005,-.1,elder?.026:.017,.011)
+  },.202)
   if(id==='snow_white'&&k==='dwarf')head.scale.set(1.094,.985,1.066)
   const bare=v.who==='nutcracker.godfather'
   wrap(head,'hair',bare?skin:locks,[[.209,.39,.18,.078],[.368,.323,.173,.069],[.462,.181,.143,.044],[.49,.081,.072,.027]])
@@ -193,8 +231,7 @@ export function person(H,spec){
   for(const s of sides)disk(head,s*.381,-.067,.024,.082,.096,skin,o=>o('#f0966b',0,0,.034,.048))
   if(!bare)hairdo(head,k,c,locks,v)
   finishDoll({head,body,wrap,limbs,dress},spec,v,locks)
-  const face=expression(head,.212,.158,-.04,v.who==='nutcracker.doll'?'wooden':k)
-  disk(head,0,-.11,.219,.024,.017,'#c9744d')
+  const face=expression(head,.187,young?.158:elder?.142:.151,young?-.047:-.034,v.who==='nutcracker.doll'?'wooden':k,{person:true,young})
   if(id!=='ugly_duckling'&&id!=='turnip'&&id!=='snow_white'&&id!=='night_before'&&has(k,'santa king elder dwarf cobbler')&&v.who!=='beauty_beast.father'&&v.who!=='elves_shoemaker.shoe'){
     patch(head,0,-.157,.202,soft([[-.351,.065],[-.182,-.055],[0,-.113],[.195,-.05],[.332,.075],[.268,-.159],[.123,-.254],[-.097,-.269],[-.274,-.17]]),locks)
     for(const s of sides)disk(head,s*.081,-.141,.225,.097,.031,locks).rotation.z=-s*.23

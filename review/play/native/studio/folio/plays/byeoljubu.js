@@ -1,13 +1,15 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
-import {sack,loaf,coin,berry,shrub} from './market.js?v=tales25'
-import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales25'
-import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales25'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales26'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales26'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales26'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales26'
+import {sack,loaf,coin,berry,shrub} from './market.js?v=tales26'
+import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales26'
+import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales26'
 
 const plum='#784187',vine='#1f604b'
 function palace(s){
+  const drift=(s.now*.043)%1
+  shoal(s,'behind the palace',V(8.361-16.722*drift,2.658+.232*sin(s.now*.823),-4.091),-1,.576,5)
   for(const d of sides)bubbles(s,'court'+d,V(3.966*d,.131,-1.084),.96,15,4.792,.299)
 }
 function blanket(s,p,k){

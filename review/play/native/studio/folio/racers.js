@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales25'
-import {folds} from './tide.js?v=tales25'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales26'
+import {folds} from './tide.js?v=tales26'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales25'
+import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales26'
 
 const milk='#fff6e2',straw='#ffe7ca',vermilion='#d82238',rind='#ffbf26',jet='#452329',leafy='#82b451'
 const VERT=pi/2
@@ -85,7 +85,7 @@ export function hare(H,spec){
     const ear=group(h,.128*d,.267,-.085)
     fold(ear,0,0,0,milk,[[-.041,.069,.042],[.125,.099,.046],[.406,.13,.073],[.649,.107,.052],[.777,.047,.027],[.796,.012,.019]])
     disk(ear,0,.411,.067,.082,.312,'#f7989c')
-    const arm=hinge(fold,root,milk,milk,.123,.094,.078,-1,.249)
+    const arm=hinge(fold,root,milk,milk,.117,.091,.071,-1,.232)
     const leg=hinge(fold,root,milk,milk,.162,.155,.108,1,.257)
     const hand=group(root),foot=group(root)
     fold(hand,0,0,.012,milk,[[-.084,.085,.101],[.012,.094,.131],[.091,.064,.092]])
@@ -133,12 +133,12 @@ export function hare(H,spec){
       foot.rotation.set(f.pitch*.014+.62*fly,.078*d-2.784*fly+.122*d*curl,0,'YXZ')
       leg.pose(hip,footAim)
       const shoulder=point(.233*d,.472,0)
-      const paw=shoulder.clone().add(V(.076*d,-.392+.05*o.joy,.162-d*.223*g.q))
+      const paw=shoulder.clone().add(V(.083*d,-.364+.05*o.joy+.033*g.q*g.q,.139-.749*f.z))
       paw.lerp(shoulder.clone().add(V(.02*d,-.264+.086*d,.413+.017*d)),fly)
       paw.lerp(V(.22*d,.088,.86-.083*d),curl)
       finger(o,root,i,paw)
       const reach=shoulder.distanceTo(paw)
-      if(reach>.494)paw.lerp(shoulder,1-.494/reach)
+      if(reach>.461)paw.lerp(shoulder,1-.461/reach)
       hand.position.copy(paw)
       hand.rotation.x=.774*(1-curl-fly)-o.reach*.631
       arm.pose(shoulder,paw)

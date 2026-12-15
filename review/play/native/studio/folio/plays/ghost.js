@@ -1,15 +1,31 @@
 // wc_ghost and the v6 parade in game/stories/witch_candy/fx.gd.
 // The reader sees the seventh marcher a few beats before the six friends do.
-import {books} from '../books.js?v=tales25'
-import {stepOf} from '../masquerade.js?v=tales25'
+import {books} from '../books.js?v=tales26'
+import {stepOf} from '../masquerade.js?v=tales26'
 import {gaitAt} from '../../../cast/rig.js'
 import {paperKit} from '../../../cast/paper.js'
-import {T,V,group,disk,patch,soft,ivory,rose,gold,sides,mix,sin,cos,ease,pi} from '../paper.js?v=tales25'
-import {clamp,arc,pulse,arm,both,wave,jump,startle,mouth,wrist,inFrame} from '../stage.js?v=tales25'
-import {sweet,light} from './sweets.js?v=tales25'
+import {T,V,group,disk,patch,soft,ivory,rose,gold,sides,mix,sin,cos,ease,pi} from '../paper.js?v=tales26'
+import {clamp,arc,pulse,arm,both,wave,jump,startle,mouth,wrist,inFrame} from '../stage.js?v=tales26'
+import {sweet,light} from './sweets.js?v=tales26'
 const order='fcaebd'
 const line='R08_ghost:4',lap=9.3,flyAt=8.56,flyTime=7.46,vanish=flyAt+flyTime+.466
+// The two wordless takes have identical text in Toktok. Keep the solo
+// separate from the chorus, including on a seek directly into the street.
+const solo='R08_ghost:1',singAt=3.74,soloAfter=.186
+const takes={
+  ghost_kid:[6.08,'002345556777765532211100011234456899999886665232046424788999996655430000002357787889999987653322100000'],
+  ghost_all:[4.342,'0036667666698975565674333755443656643045788799799987777568545548233210000']
+}
+function sing(o,key,time){
+  const [length,env]=takes[key]
+  if(time<0||time>=length)return
+  const n=time/.06,i=Math.floor(n)
+  o.oo=mix(+env[i]||0,+env[i+1]||0,n-i)/9
+  o.nod-=.135*o.oo
+  o.lean-=.07*o.oo
+}
 export function prepare(staging){
+  staging.pads[solo]={...staging.pads[solo],post:takes.ghost_kid[0]}
   // Allow the wordless punchline and flight to finish before the next voice.
   staging.pads[line]={...staging.pads[line],post:12.82+lap}
 }
@@ -17,13 +33,17 @@ export function score(D){
   const start=D.L(line).t0+lap
   const sound=(name,t,gain=.277,rate=1)=>{
     const key='effects/'+name+'.mp3'
-    const dur=({flutter:.55,giggle_bells:.9,vanish:.35,peekaboo:.6,sting:1,swoosh:.7})[name]
+    const dur=takes[name]?.[0]??({theremin_wobble:1.6,flutter:.55,giggle_bells:.9,vanish:.35,peekaboo:.6,sting:1,swoosh:.7})[name]
     D.plan.push({url:new URL('../'+key,import.meta.url).href,key,t:start+t,dur:dur/rate,rate,gain,bus:'SFX'})
   }
   footsteps(D)
   for(const cue of D.plan)if(cue.key.startsWith('sound/pat_')){
     cue.url=new URL('../effects/'+cue.key.split('/').pop(),import.meta.url).href
   }
+  sound('ghost_kid',D.L(solo).t1+soloAfter-start,.766)
+  sound('theremin_wobble',.48-lap,.19)
+  sound('ghost_all',singAt-lap,.838)
+  sound('theremin_wobble',.23,.393,.906)
   sound('flutter',3.041-lap,.168)
   sound('flutter',3.135,.203,1.17)
   sound('flutter',4.031,.213,1.318)
@@ -346,14 +366,18 @@ export function march(s){
     o.shade=1-ease(gone,.1,1)
     const girl=i===5,witch=i===0
     o.imitate=march
+    sing(o,'ghost_all',elapsed-singAt-.019*i)
     for(const d of sides){
       // Keep the ghost pose, but sweep each wrist against its own foot.
       const swing=-d*gait.q
-      const lift=witch?1.416:girl?1.399:1.322
-      const x=witch?.748:girl?.648:.609
-      const y=lift+.033*bob+.063*swing-.334*loose+.114*high
+      const lift=witch?1.416:girl?1.399:m.shoulderY+.583*(m.upper+m.fore)
+      const x=witch?.748:girl?.648:m.shoulder+.671*(m.upper+m.fore)
+      const up=lift+.033*bob+.063*swing-.334*loose+.114*high
       const z=(witch?.235:girl?.179:.181)+.119*swing+.056*loose
-      const room=Math.sqrt(Math.max(0,(m.upper+m.fore+.022)**2-(y-m.shoulderY)**2-(z-m.shoulderZ)**2))
+      const span=(m.upper+m.fore)*(girl||witch?1.018:.981)
+      const maxUp=Math.sqrt(Math.max(0,span**2-(z-m.shoulderZ)**2))
+      const y=Math.min(up,m.shoulderY+maxUp*.901)
+      const room=Math.sqrt(Math.max(0,maxUp**2-(y-m.shoulderY)**2))
       arm(o,d,Math.min(x-.031*bob,m.shoulder+room),y,z,march,'open')
     }
     o.nod-=.071*march
@@ -457,6 +481,15 @@ export function sample(s,cast){
       o.shut=arc(bite)
     }
     const side=i===1||i===5?-1:1
+    const call=t-s.until(1)-soloAfter
+    const listen=pulse(call,-.205,takes.ghost_kid[0]+.27,.092)
+    if(i&&listen>0){
+      const dx=cast[0].x-o.x
+      o.look=mix(o.look,Math.sign(dx),listen)
+      o.focus+=.23*listen*Math.sign(dx)
+      o.tilt+=.132*listen*sin(call*3.095-i*.653)
+      o.joy=Math.max(o.joy,listen*ease(call,1.13+i*.28,2.67+i*.28))
+    }
     if(i)arm(o,side,.433-.333*bite,1.191+.193*bite,.342,catchIt*(1-u),'hold')
     jump(o,clamp((t-start-.391)/.906),.214)
     const play=pulse(t,start+.954,start+1.928,.292)
@@ -468,6 +501,12 @@ export function sample(s,cast){
       o.joy=beat(1,.488,.937)
       arm(o,-1,.092,1.288,.381,beat(1,.067,.387),'point')
       wave(o,1,over(1,.574,.994))
+      sing(o,'ghost_kid',call)
+      if(listen>0){
+        for(const d of sides)arm(o,d,.432+.092*sin(call*3.21+d),1.284+.14*(o.oo||0)+.123*d*sin(call*3.14),.271,listen,'open')
+        o.tilt+=.213*sin(call*3.14)*listen
+        o.joy*=1-listen
+      }
       o.yaw-=.449*beat(1,.059,.676)
     }
     if(i>=2){

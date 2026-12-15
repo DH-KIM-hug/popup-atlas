@@ -1,14 +1,13 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales25'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales25'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales25'
-import {folds} from '../tide.js?v=tales25'
-import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales25'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales25'
-import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales25'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales25'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales25'
-import {foreground} from '../stage.js?v=tales25'
-import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales25'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales26'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales26'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales26'
+import {folds} from '../tide.js?v=tales26'
+import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales26'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales26'
+import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales26'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales26'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales26'
+import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales26'
 
 // Eleven pages, one continuous current from the palace and back to the sky.
 // The sea and the prows share their height with the puppets, so a break in
@@ -428,7 +427,7 @@ function beach(s){
   surf(s,'shoreline',V(-2.116,-.012,-.733),1.835,'#52b9bd')
   surf(s,'east',V(3.142,-.011,-1.126),1.698,'#64c2c3')
   const sun=s.use('spring sunrise',g=>disk(g,0,0,0,.389,.378,'#ffcb51'))
-  inFrame(sun,-2.167,1.728+1.754*over(3,-.774,.52),-1.995)
+  inFrame(sun,-.857,1.728+1.754*over(3,-.774,.52),-1.995)
   gulls(s,over(3,-.217,1.627),.878)
   dim(s,.176*(1-over(3,-.617,.437)),'#693445')
 }
@@ -591,7 +590,11 @@ function steps(s){
     const c=swim(s,'c',x,.203+.634*arrive,z,1,1.016,.704*(1-arrive)+.062)
     c.curl=1.011+.869*arrive
     if(arrive<.682){
-      foreground(s,'sea steps',[[.013,.612],[.078,.655],[.137,.707],[.176,.764],[.252,.735],[.252,.698],[.419,.687],[.421,1],[.014,1]],-.177)
+      const ledge=s.use('lowest step',g=>{
+        block(g,0,0,0,3.219,.266,.266,'#ddae8a')
+        block(g,0,.237,.026,3.39,.084,.398,cream)
+      })
+      inFrame(ledge,-3.443,.013,.239,1)
       ring(s,'stone quay',V(x,.441,z),progress(1,2.62,-.041),.662,foam)
     }
     c.nod+=.201*beat(2,-.02,.317)-.221*sip
@@ -655,7 +658,7 @@ function garden(s){
   const walk=over(2,-.502,.997)
   const a=s.actor('k',-5.051,-1.808,1.149)
   const d=s.actor('d',-3.462,-1.978,1.193)
-  // The pond is the central oval in the plate. Cross behind it first
+  // Cross behind the pond in the coastal garden first
   // and walk to the lawn beside it before turning on the grass.
   go(a,2.267,-.786,walk,.892)
   go(d,3.551,-.751,walk,-.824)
@@ -914,8 +917,8 @@ function dawn(s){
   swell(s,'rosy dawn',.503,1.492,'#376284',.828)
   tide(s,'dawn',1.433,'#326385','#83aec1')
   splash(s,'release',V(-3.092,.596,1.925),progress(9,1.435,2.53),1.014)
-  const sunrise=s.sight(.5,.491,-2.507)
-  foreground(s,'horizon',[[.298,.491],[.696,.491],[.696,.694],[.298,.694]],-2.353)
+  const sunrise=V(0,1.18,-4.772)
+  swell(s,'sunline',sunrise.y-.018,-4.685,'#517998',.413)
   const sun=s.use('dawn disk',g=>{
     disk(g,0,0,0,.764,.764,'#ffe08e')
     disk(g,0,0,.022,.606,.606,'#fff5c3')
