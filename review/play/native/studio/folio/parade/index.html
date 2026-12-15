@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#191632">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23352342'/%3E%3Cpath fill='%23fff1cf' d='M6 27V14a10 10 0 0 1 20 0v13l-5-3-5 3-5-3Z'/%3E%3Cpath d='M12 13v2m8-2v2m-6 3q2 2 4 0' stroke-linecap='round' stroke-width='2' stroke='%23422443' fill='none'/%3E%3C/svg%3E">
+<title>몰래 온 일곱 번째 친구 · 사탕 마녀의 핼러윈</title>
+<link rel="stylesheet" href="night.css?v=tales22">
+</head>
+<body>
+<main>
+  <header>
+    <a href="../?v=tales22" class="back">‹ 그림동화 책장</a>
+    <a href="../play.html?v=tales22&amp;book=witch_candy&amp;chapter=9&amp;line=4" class="book">동화에서 이 장면 보기 <span aria-hidden="true">↗</span></a>
+  </header>
+  <div class="title">
+    <div>
+      <p>사탕 마녀의 핼러윈 <span>·</span> 9장</p>
+      <h1>몰래 온 일곱 번째 친구</h1>
+    </div>
+    <svg viewBox="0 0 174 90" aria-hidden="true">
+      <g fill="#ffd183">
+        <path d="M13 36Q13 47 3 48Q13 48 13 60Q14 48 23 48Q14 47 13 36M50 8Q49 18 41 19Q49 20 50 29Q51 20 59 19Q51 18 50 8M73 65L77 72L85 73L79 79L80 87L73 83L66 87L67 79L61 73L69 72Z"/>
+        <circle cx="7" cy="22" r="2"/><circle cx="47" cy="66" r="2"/>
+        <path d="M161 4L164 13L173 15L164 19L163 27L159 19L151 17L159 13Z"/>
+      </g>
+      <g transform="rotate(13 113 44)">
+        <path fill="#d9bee7" d="M82 52Q63 37 75 34L90 44Q87 19 103 14Q137 3 139 44Q153 25 157 37Q159 49 139 58Q138 70 147 76L138 79L127 76L116 84L105 77L94 83L84 77L74 79Z"/>
+        <path fill="#fff3d9" d="M83 48Q65 31 74 29Q79 27 87 39Q87 14 104 9Q135 2 139 38Q152 22 156 31Q159 43 139 54Q140 62 148 71Q144 78 128 70L117 78L105 71L94 78L85 71Q74 76 71 71Q80 61 83 48Z"/>
+        <g fill="#422443"><ellipse cx="102" cy="33" rx="3" ry="4"/><ellipse cx="122" cy="33" rx="3" ry="4"/><path d="M105 42Q112 46 119 42Q113 56 105 42"/></g>
+        <g fill="#efa495"><ellipse cx="97" cy="42" rx="5" ry="4"/><ellipse cx="128" cy="42" rx="5" ry="4"/></g>
+      </g>
+    </svg>
+  </div>
+  <section aria-label="팝업 원작과 새 종이 무대">
+    <figure>
+      <figcaption><span>팝업 원작</span><small>기존 녹화본</small></figcaption>
+      <video id="old" muted playsinline preload="metadata" width="768" height="576" poster="popup.jpg?v=tales22" src="popup.mp4?v=tales22" aria-label="기존 팝업의 유령 행진"></video>
+    </figure>
+    <figure>
+      <figcaption><span>새 종이 무대</span><small>대사와 효과음</small></figcaption>
+      <video id="paper" playsinline preload="metadata" width="1280" height="720" poster="paper.jpg?v=tales22" src="paper.mp4?v=tales22" aria-label="새 종이 동화의 유령 행진"></video>
+    </figure>
+  </section>
+  <div class="controls">
+    <button id="run" type="button" aria-controls="old paper"><span>함께 재생</span></button>
+    <input type="range" aria-label="두 영상 함께 탐색" id="time" min="0" max="27" value="0" step="0.01">
+    <output for="time" aria-live="off">0:00 / 0:27</output>
+    <button id="mute" type="button" aria-label="소리 끄기" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="1.8" stroke-linecap="round" stroke="currentColor" fill="none">
+        <path d="M3 9H7L12 5V19L7 15H3Z" stroke-linejoin="round" fill="currentColor"/>
+        <path class="waves" d="M15 9Q18 12 15 15M18 6Q24 12 18 18"/><path class="cross" d="M16 9L22 15M16 15L22 9"/>
+      </svg>
+    </button>
+  </div>
+  <nav aria-label="유령 장면 찾아보기">
+    <button data-to="0">처음</button>
+    <button data-to="2.64">살금살금</button>
+    <button data-to="11.9">숨바꼭질</button>
+    <button data-to="14.51">깜짝!</button>
+    <button data-to="17.88">달밤 비행</button>
+    <button data-to="24.58">별이 되어 뿅!</button>
+  </nav>
+  <p id="notice" role="status" hidden></p>
+  <footer><a href="../compare/?v=tales22#witch_candy/9">다른 장면 비교하기</a>
+  <a href="paper.mp4?v=tales22">새 영상만 크게 보기 ↗</a></footer>
+</main>
+<script type="module" src="watch.js?v=tales22"></script>
+</body>
+</html>

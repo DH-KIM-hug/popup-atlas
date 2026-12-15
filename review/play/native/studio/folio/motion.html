@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#f7efda">
 <title>움직이는 장면 · 종이 그림동화</title>
 <style>
-@font-face{font-family:Story;src:url('../../../fonts/PretendardVariable.woff2');font-display:swap}
+@font-face{font-family:Story;font-weight:100 900;src:url('../../../fonts/PretendardVariable.woff2');font-display:swap}
 *{box-sizing:border-box}body{margin:0;background:#f7efda;color:#422b23;font:550 16px/1.42 Story,sans-serif;word-break:keep-all}
 main{width:min(1000px,94%,calc(144vh - 113px));margin:auto;padding:23px 0 40px}
 header,nav,footer,.controls{display:flex;align-items:center;gap:12px}
@@ -26,7 +26,7 @@ section div[hidden]{display:none}
 output{min-width:4.2rem;font-size:.84em;font-variant-numeric:tabular-nums;text-align:right}
 input{flex:1;min-width:62px;accent-color:#783557}
 footer{justify-content:space-between;margin-top:12px;padding-top:16px;border-top:1px dashed #bb9b78}
-footer a{background:#205e50;padding:.71em 1.11em;color:white;border-radius:23px}
+footer #original{background:#6e3657}footer a{background:#205e50;padding:.71em 1.11em;color:white;border-radius:23px}
 #spoken{min-height:2.6em;font-size:1.095em;font-weight:700;display:grid;align-items:center;padding:3px 4px;text-align:center}
 @media(max-width:660px){body{font-size:14px}main{padding-top:15px}.controls{gap:6px}button,nav a{padding:.49em .81em}select{max-width:60%}footer{gap:5px;flex-wrap:wrap}footer a{font-size:13px}#spoken{min-height:4.2em}}
 @media(max-height:485px) and (orientation:landscape){main{width:75%;padding-top:8px}header{padding:0;border:0}h1{font-size:18px}nav{font-size:12px}}
@@ -61,13 +61,13 @@ header{padding-bottom:6px}footer{margin-top:6px;padding-top:8px}.controls{margin
   footer a{font-size:12px;padding:.67em .62em}
 }
 </style></head><body><main>
-<header><a href="./?v=tales21">‹ 그림동화 책장</a><select aria-label="동화 고르기"></select></header>
+<header><a href="./?v=tales22">‹ 그림동화 책장</a><select aria-label="동화 고르기"></select></header>
 <h1 id="title"></h1>
 <nav aria-label="장면 고르기"></nav>
 <section><iframe title="종이 동화 무대" tabindex="-1"></iframe><div id="status" role="status">종이 무대를 펼치고 있어요</div></section>
 <div class="controls"><button id="pause">멈춤</button><input type="range" min="0" step=".01" value="0" aria-label="장면 탐색"><output></output><button id="again">처음부터</button></div>
 <div id="spoken"></div>
-<footer><span>소리 없이 반복해요</span><a id="play">이 장면부터 소리 켜고 보기 ›</a></footer>
+<footer><span id="muted">소리 없이 반복해요</span><a id="original" hidden href="parade/?v=tales22">팝업 원작과 함께 보기</a><a id="play">이 장면부터 소리 켜고 보기 ›</a></footer>
 </main>
-<script type="module" src="./motion.js?v=tales21"></script>
+<script type="module" src="./motion.js?v=tales22"></script>
 </body></html>

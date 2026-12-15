@@ -2,8 +2,8 @@
 // The fire, lid, liquid and swirl turn on separate hinges. The spoon's axis
 // is calculated between an actual wrist and a moving point inside the rim.
 import {paperKit} from '../../../cast/paper.js'
-import {T,V,group,patch,disk,trim,soft,oval,petal,cut,sides,ink,ivory,wood,red,gold,sky,fern,rose,inks,pi,sin,cos,mix,ease} from '../paper.js?v=tales21'
-import {inFrame,axis,arc,wrist} from '../stage.js?v=tales21'
+import {T,V,group,patch,disk,trim,soft,oval,petal,cut,sides,ink,ivory,wood,red,gold,sky,fern,rose,inks,pi,sin,cos,mix,ease} from '../paper.js?v=tales22'
+import {inFrame,axis,arc,wrist} from '../stage.js?v=tales22'
 const orange='#f79520',peel='#e6620d',aubergine='#38263d',honey='#ffd54a'
 const stars=(n,r)=>Array.from({length:n*2},(_,j)=>[sin(j*pi/n)*r*(j%2?.416:1),cos(j*pi/n)*r*(j%2?.416:1)])
 const colors=[red,'#ffcd11','#349ee0',orange,'#9e57bd','#302039']

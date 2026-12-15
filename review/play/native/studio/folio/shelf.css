@@ -1,4 +1,4 @@
-@font-face{font-family:Story;src:url('../../../fonts/PretendardVariable.woff2');font-display:swap}
+@font-face{font-family:Story;font-weight:100 900;src:url('../../../fonts/PretendardVariable.woff2');font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;min-height:100dvh;background:#f5e9cc;color:#462a1c;font:630 17px Story,sans-serif;background-image:radial-gradient(#824f2721 .8px,transparent .85px);background-size:6px 6px}
 header,main{width:min(1300px,92%);margin:auto}

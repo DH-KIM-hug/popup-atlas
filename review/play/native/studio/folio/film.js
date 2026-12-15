@@ -1,9 +1,9 @@
 // The lens belongs to a double spread. Beats within it are played by the
 // actors and the set, so a glance or a gesture never moves the camera.
-import {stage} from './stage.js?v=tales21'
-import {books} from './books.js?v=tales21'
-import {press} from './printshop.js?v=tales21'
-import {pi,sin,cos,ease,rise} from './paper.js?v=tales21'
+import {stage} from './stage.js?v=tales22'
+import {books} from './books.js?v=tales22'
+import {press} from './printshop.js?v=tales22'
+import {pi,sin,cos,ease,rise} from './paper.js?v=tales22'
 
 export function makeFilm(H,tl,id,sheets,play){
   const book=books[id],actors={},props={}

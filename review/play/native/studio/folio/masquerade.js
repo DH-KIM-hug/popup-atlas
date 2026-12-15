@@ -4,7 +4,7 @@ import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
 import {outfit} from '../../cast/paper-outfit.js?v=fern2'
-import {V,group,cut,disk,patch,trim,soft,oval,pi,sin,cos,mix,ease,shade,sides} from './paper.js?v=tales21'
+import {V,group,cut,disk,patch,trim,soft,oval,pi,sin,cos,mix,ease,shade,sides} from './paper.js?v=tales22'
 const cream='#fff0cb',sugar='#ffe0b8',rose='#f99683',lemon='#ffcc49',licorice='#291929',felt='#66357b',velvet='#482257',grape='#552865',caramel='#f79323',mint='#59cbbd',aqua='#339d99',cocoa='#5d331e'
 const star=(r,x=0,y=0)=>Array.from({length:10},(_,j)=>[sin(j*pi/5)*r*(j%2?.53:1)+x,cos(j*pi/5)*r*(j%2?.53:1)+y])
 const clamp=w=>Math.max(0,Math.min(1,w))
@@ -230,11 +230,42 @@ function outsideSkirt(rig,o,unit,radius,height,front){
   }
   return {hands,weights}
 }
+// On a bend the next footprint has a different position and toe angle
+// from the hip above it. Keep the shoe on the same point of the road for
+// its entire supporting step, including the change of scale at the bend.
+function paradeFeet(rig,o){
+  const {place,d,total}=o.walk
+  if(!place||d>=total-.0001||d<=0)return
+  const m=rig.measure,unit=o.size*o.scale
+  const c=cos(o.yaw),s=sin(o.yaw)
+  const L=m.thigh+m.shin-.0003
+  let hip=m.hip
+  for(const l of rig.limbs){
+    const spot=place(d+l.stride*o.size)
+    const side=l.s*m.stance*spot.scale*o.size
+    const dx=spot.x+side*cos(spot.yaw)-o.x
+    const dz=spot.z-side*sin(spot.yaw)-o.z
+    l.toe=spot.yaw-o.yaw
+    l.support.x=(c*dx-s*dz)/unit
+    l.support.z=(s*dx+c*dz)/unit
+    const r2=(l.support.x-l.s*m.stance)**2+l.support.z**2
+    hip=Math.min(hip,l.leg.base.position.y,l.support.y+Math.sqrt(Math.max(0,L*L-r2)))
+  }
+  rig.body.parent.position.y=hip
+  for(const l of rig.limbs){
+    l.leg.base.position.y=hip
+    l.legError=l.leg.aim(l.support,0)
+    l.leg.end.rotateY(l.toe+l.s*.054).rotateX(l.pitch)
+  }
+}
+
+export const stepOf=name=>name==='kid'?.332:name==='witch'?.368:.288
+
 export function sorceress(H,{name,size}){
   const kid=name==='kid',c=kid?felt:grape
   const rig=paperBody(H.scene,name,size,{
     shoulder:kid?.248:.296,shoulderY:1.101,shoulderZ:.079,
-    upper:kid?.277:.302,fore:kid?.268:.304,step:kid?.332:.368,
+    upper:kid?.277:.302,fore:kid?.268:.304,step:stepOf(name),
     swing:.158,footRoll:.486,stance:kid?.128:.147
   })
   const {body,root,neck,limbs}=rig
@@ -268,6 +299,7 @@ export function sorceress(H,{name,size}){
       })
     }
     const {turn,sway}=rig.pose(goals)
+    paradeFeet(rig,o)
     // When the strawberry rolls, draw both ankles up in front of
     // the fruit with the same knee solver used for the march.
     if(kid&&o.change){
@@ -424,7 +456,7 @@ export function paradeGuest(H,{name,size}){
   const bunny=name==='rabbit',cat=name==='cat',fox=name==='fox',bear=name==='bear'
   const c=bunny?butter:bear?'#cf9051':fox?tangerine:orange
   const rig=paperBody(H.scene,name,size,{hip:.443,stance:.156,ankle:.089,thigh:.183,shin:.178,
-    shoulder:bear?.351:.279,shoulderY:1.024,shoulderZ:bear?.112:.073,upper:.269,fore:.256,step:.288,swing:.242,footRoll:.414})
+    shoulder:bear?.351:.279,shoulderY:1.024,shoulderZ:bear?.112:.073,upper:.269,fore:.256,step:stepOf(name),swing:.242,footRoll:.414})
   const {body,root,limbs}=rig,K=paperKit(H,{T:.021,ppu:162})
   const wrap=(p,n,col,rows)=>K.tube(n,rows.map(([y,w,d])=>[y,w,d,.77*Math.min(w,d)]),{parent:p,tint:col,capBottom:true,capTop:true})
   const h=group(body,0,1.453,.042),ears=animalHead(h,wrap,name,c)
@@ -469,6 +501,7 @@ export function paradeGuest(H,{name,size}){
     const {sway,turn}=rig.pose({x,y,z,yaw,lean:lean+.323*(o.crawl||0),down:o.down+.218*seated,roll:tilt,
       dist:walk.d/unit,distance:walk.total/unit,heading:walk.dir,hands,weights,
       worldHands:o.worldHands,twist:o.twist||0})
+    paradeFeet(rig,o)
     h.rotation.set(-.061+o.nod+.06*o.level,-.41*sin(turn)+.189*look+o.focus,
       .061*sway+.031*sin(t*2+phase)+.095*o.sad,'YXZ')
     tail.rotation.set(.049+.226*sway,.209+.231*cos(3.017*t+phase),

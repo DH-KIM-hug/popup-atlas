@@ -1,33 +1,36 @@
 // wc_ghost and the v6 parade in game/stories/witch_candy/fx.gd.
 // The reader sees the seventh marcher a few beats before the six friends do.
+import {books} from '../books.js?v=tales22'
+import {stepOf} from '../masquerade.js?v=tales22'
 import {gaitAt} from '../../../cast/rig.js'
 import {paperKit} from '../../../cast/paper.js'
-import {T,V,group,disk,patch,soft,ivory,rose,gold,sides,mix,sin,cos,ease,pi} from '../paper.js?v=tales21'
-import {clamp,arc,pulse,go,arm,both,wave,jump,peek,startle,head,mouth,wrist,inFrame} from '../stage.js?v=tales21'
-import {sweet,light} from './sweets.js?v=tales21'
-const line='R08_ghost:4',flyAt=8.56,flyTime=7.46,vanish=flyAt+flyTime+.466
+import {T,V,group,disk,patch,soft,ivory,rose,gold,sides,mix,sin,cos,ease,pi} from '../paper.js?v=tales22'
+import {clamp,arc,pulse,arm,both,wave,jump,startle,mouth,wrist,inFrame} from '../stage.js?v=tales22'
+import {sweet,light} from './sweets.js?v=tales22'
+const order='fcaebd'
+const line='R08_ghost:4',lap=9.3,flyAt=8.56,flyTime=7.46,vanish=flyAt+flyTime+.466
 export function prepare(staging){
   // Allow the wordless punchline and flight to finish before the next voice.
-  staging.pads[line]={...staging.pads[line],post:12.82}
+  staging.pads[line]={...staging.pads[line],post:12.82+lap}
 }
 export function score(D){
-  const start=D.L(line).t0
+  const start=D.L(line).t0+lap
   const sound=(name,t,gain=.277,rate=1)=>{
     const key='effects/'+name+'.mp3'
     const dur=({flutter:.55,giggle_bells:.9,vanish:.35,peekaboo:.6,sting:1,swoosh:.7})[name]
     D.plan.push({url:new URL('../'+key,import.meta.url).href,key,t:start+t,dur:dur/rate,rate,gain,bus:'SFX'})
   }
-  for(let j=0;j<11;j++)D.sound('paper.pat',start+j*.474,{gain_db:-11+j*.207,rate:1.038-(j%2)*.183})
+  footsteps(D)
   for(const cue of D.plan)if(cue.key.startsWith('sound/pat_')){
     cue.url=new URL('../effects/'+cue.key.split('/').pop(),import.meta.url).href
   }
-  sound('flutter',1.317,.168)
+  sound('flutter',3.041-lap,.168)
   sound('flutter',3.135,.203,1.17)
   sound('flutter',4.031,.213,1.318)
   sound('sting',6.07,.305)
   sound('giggle_bells',7.176,.392)
   sound('peekaboo',7.667,.249)
-  for(const [t,rate] of [[0,.91],[1.61,1.17],[3.363,.847],[5.17,1.18],[6.45,.93]])sound('swoosh',flyAt+t,.237,rate)
+  for(const [t,rate] of [[0,.91],[1.315,1.17],[2.668,.89],[4.011,1.057],[5.282,1.18],[6.587,.93]])sound('swoosh',flyAt+t,.237,rate)
   sound('peekaboo',flyAt+flyTime-.199,.333,1.145)
   sound('vanish',vanish+.076,.417)
 }
@@ -86,9 +89,10 @@ function visitor(s,pos,swivel,scale,spin,emotion,velocity,clock){
     // Swing the two paper tabs up in front of the eyes as the line
     // lands. One opens a little earlier, on the first giggle.
     const d=sides[i],cover=pulse(clock,7.072+.041*i,7.326+.154*i,.264)
-    const imitate=pulse(clock,1.918,3.674,.263)
+    const imitate=pulse(clock,-5.314,3.674,.263)
     const wave=.103+.291*cos(t*5.693+i*.482)+.163*emotion
-    const up=wave+.122*imitate*sin(6.191*clock+d*.446)
+    const echo=pulse(clock+lap,5.806,6.604,.29)+pulse(clock+lap,10.076,10.749,.293)
+    const up=wave+.136*imitate*sin(6.191*clock+d*.446)-.721*echo
     m.position.z=.082+.251*ease(cover,.09,.555)
     m.rotation.z=d*mix(up,1.596,cover)
     m.rotation.y=d*mix(.271*sin(t*5.717)+.376*emotion,-.106,cover)
@@ -103,7 +107,7 @@ function visitor(s,pos,swivel,scale,spin,emotion,velocity,clock){
   laugh.scale.y=1+.217*cos(t*10.311)
   glow.intensity=scale*(.385+.131*sin(3*t))
 }
-// The street and all four loops are in the same three-dimensional coordinate
+// The street and all three loops are in the same three-dimensional coordinate
 // system. In particular the visitor goes behind the post, then in front of it.
 function flight(s,start){
   const set=s.world.root.userData.street
@@ -181,13 +185,102 @@ function vanishingStars(s,p,u){
     m.scale.setScalar(.977*Math.pow(sin(pi*u),.626))
   })
 }
+// Leave the shop with the children between the window and the reader.
+// Their file bends towards us at the web. The return has two staggered
+// ranks so everyone, even the small cat, can see the surprise.
+const finish=[[-2.179,.383],[-.861,.751],[.238,.227],[1.278,.717],[2.324,.31],[3.39,.766]]
+const roadEnd=5.252
+function lane(i){
+  const [end,z]=finish[i],tail=i===0
+  const near=tail?.689:i===1?1.044:1.328
+  const a=[3.611,2.463,1.496,.567,-.36,-1.277][i]
+  const nodes=[[a,-.733],[-1.855,-.862],[-2.793,-.774],[-3.364,-.48],
+    [-3.598,tail?-.101:.031],[-3.438,tail?.279:.667],[-2.849,near-.027]]
+  if(!tail)nodes.push([-2.183,near+.007])
+  if(i>2)nodes.push([-.949,near-.019])
+  if(i>3)nodes.push([.221,near-.027])
+  if(i>4)nodes.push([1.314,near-.103])
+  nodes.push([end,z])
+  const curve=new T.CatmullRomCurve3(nodes.map(([x,z])=>V(x,0,z)))
+  // The far lane follows the scale of the little cottages. Integrate
+  // the length in local puppet units: changing perspective cannot change
+  // the number of steps or make the shoes skate at the bend.
+  const samples=[]
+  let length=0
+  for(let j=0;j<=420;j++){
+    const u=j/420,pos=curve.getPoint(u),v=curve.getTangent(u)
+    const scale=.742+.258*ease(u,2.528/(nodes.length-1),6.453/(nodes.length-1))
+    const yaw=1.469*Math.tanh(1.022*Math.atan2(v.x,v.z))
+    const prev=samples[j-1]
+    if(j)length+=pos.distanceTo(prev.pos)*2/(scale+prev.scale)
+    samples.push({length,pos,scale,yaw,dir:Math.atan2(v.x,v.z)})
+  }
+  function place(dist){
+    let lo=0,hi=samples.length-1
+    while(hi-lo>1){
+      const m=(lo+hi)>>1
+      if(samples[m].length<dist)lo=m
+      else hi=m
+    }
+    const l=samples[lo],r=samples[hi]
+    const f=clamp((dist-l.length)/(r.length-l.length))
+    // Open the final two steps towards the audience, always keeping
+    // a forward component in each leg's own coordinate system.
+    const dir=mix(l.dir,r.dir,f)
+    const yaw=Math.max(dir-1.019,mix(l.yaw,r.yaw,f)*(1-.621*ease(dist,length-1.048,length)))
+    return {x:mix(l.pos.x,r.pos.x,f),z:mix(l.pos.z,r.pos.z,f),scale:mix(l.scale,r.scale,f),yaw,dir}
+  }
+  return {length,place}
+}
+const routes=finish.map((_,i)=>lane(i))
+function progressAt(i,t){
+  const end=roadEnd-.063*(i-2)
+  const run=clamp((t+lap+.317)/(lap+end+.317))
+  const k=.091
+  const u=(run>1-k?1-k*.5-(1-run)**2/(2*k):run)/(1-k*.5)
+  // The leader rounds the corner first and takes a few quicker steps.
+  // The gap closes again as the parade comes to a soft stop.
+  const lead=[0,.004,.033,.071,.103,.137][i]
+  return u+lead*arc(u)**2
+}
+function lineUp(i,t){
+  const {length,place}=routes[i]
+  const dist=length*progressAt(i,t)
+  const here=place(dist)
+  return {...here,walk:{d:dist,total:length,dir:here.dir,place}}
+}
+
+// Score the actual landing points from the same path and step count as
+// gaitAt. Pick out the red shoes and, in the gaps, the witch's heavier
+// steps. Playing six complete footfall tracks would obscure the flutter.
+function footsteps(D){
+  const contacts=[]
+  for(const i of [5,0]){
+    const {size,name}=books.witch_candy.cast[order[i]]
+    const count=Math.round(routes[i].length/(stepOf(name)*size))
+    for(let j=0;j<count;j++){
+      const strike=(j+.5)/count
+      let a=0,b=lap+roadEnd+.2
+      for(let k=0;k<18;k++){
+        const t=(a+b)/2
+        if(progressAt(i,t-lap)<strike)a=t
+        else b=t
+      }
+      if(b<.015||contacts.some(c=>Math.abs(c-b)<.143))continue
+      contacts.push(b)
+      const scale=lineUp(i,b-lap).scale
+      const rate=(i===5?1.09:.888)+.052*cos(j*2.871)
+      D.sound('paper.pat',D.L(line).t0+b,{gain_db:(i===5?-9.1:-12.6)-14*(1-scale),rate})
+    }
+  }
+}
+
 export function march(s){
-  const t=s.t-s.at(4)
-  const walk=clamp((t+.399)/5.951)*.613+.387*ease(t,-2.931,5.707)
-  const x0=-3.946,tail=mix(x0,-2.179,walk)
-  const tip=pulse(t,3.408,3.799,.407)
+  const elapsed=s.t-s.at(4),t=elapsed-lap
+  const tail=lineUp(0,t)
+  const peek=ease(t,2.379,3.312)*(1-ease(t,3.797,4.259))
   const duck=pulse(t,4.206,4.926,.387)
-  const appear=ease(t,1.308,2.049)
+  const appear=ease(elapsed,3.016,3.754)
   const show=ease(t,5.047,5.556)
   const tease=pulse(t,7.233,8.187,.273)
   const bob=sin(2*pi*t/1.014)
@@ -210,29 +303,45 @@ export function march(s){
     trail(s,route,u,travel)
     vanishingStars(s,p,clamp((t-vanish-.139)/.888))
   }else{
-    const out=mix(.191,1.197,appear),raise=.97+.092*bob+.116*sin(5*t)
-    const depth=-.961*(1-walk)
-    const sneaking=V(tail-out+.08*sin(t*6),raise,-.013+depth)
-    sneaking.lerp(V(tail+1.146,2.268+.089*sin(7*t),-.098+depth),tip)
-    sneaking.lerp(V(tail+.059,.632,-.284+depth),duck)
+    // For several steps the child watching already knows. The visitor
+    // flutters into the empty space behind the witch and copies her sway.
+    // It floats a little higher to round the bend, passes the lamp,
+    // and finally ventures into the gap between the last two hats.
+    const lift=pulse(t,-2.496,2.543,1.083)
+    const x=tail.x+mix(.136,1.169,appear)+.219*lift
+    const rise=.092*bob+.109*sin(5*t)
+    const height=1.135+rise+.657*lift+.449*ease(t,.141,2.711)
+    const sneaking=V(x+.061*sin(t*6),height,tail.z-.424)
+    sneaking.lerp(V(tail.x+1.146,2.268+.089*sin(7*t),tail.z-.482),peek)
+    sneaking.lerp(V(tail.x+.059,.632,tail.z-.771),duck)
+    scale*=mix(.661,1,ease(t,.555,3.238))
+    smile+=.946*pulse(elapsed,5.951,6.575,.336)+.788*pulse(elapsed,10.311,10.734,.171)
     p=sneaking.lerp(takeoff.clone(),show)
     p.y+=(.091*sin(t*5.016)*pulse(t,5.757,8.178,.366)+.248*tease*(1+cos(t*10.499)))
-    yaw=.239+.181*cos(t*4.715)*(1-ease(t,8.168,flyAt))
-    spin=(-.149*bob+.366*tease*sin(t*12.837)-.236*tip)*(1-ease(t,8.194,flyAt))
+    yaw=.239+.181*cos(t*4.715)*(1-ease(t,8.168,flyAt))-.349*pulse(t,-5.674,1.812,.522)
+    spin=(-.149*bob+.366*tease*sin(t*12.837)-.236*peek)*(1-ease(t,8.194,flyAt))
   }
   if(travel>0)s.world.root.userData.street.userData.wake(p,1-ease(u,.931,.998))
   visitor(s,p,yaw,scale,spin,smile,velocity,t)
   // The rabbit nearly spots it. The witch holds the last pose a little
   // longer than the rest, then the whole line looks back in a ripple.
-  const places=[-2.179,-.861,.238,1.278,2.324,3.39]
-  const cast=[...'fcaebd'].map((ch,i)=>{
-    const x=places[i],z=[.383,.751,.227,.717,.31,.766][i]
-    const o=s.actor(ch,x+x0-places[0],z-1.063,1.062)
-    go(o,x,z,walk,.692)
+  const cast=[...order].map((ch,i)=>{
+    const r=i?lineUp(i,t):tail
+    const o=s.actor(ch,r.x,r.z,r.yaw)
+    o.walk=r.walk
+    o.scale=r.scale
+    o.groundScale=1
+    o.look=sin(r.dir)
     const m=o.obj.rig.measure
     const gait=gaitAt(o.walk.d/o.size,o.walk.total/o.size||m.step,{L:m.thigh+m.shin,step:m.step,lift:m.swing})
     const bob=sin(t*6.191-i*.377),march=1-ease(t,5.013,5.741)
-    o.yaw=mix(o.yaw,1.1+.062*bob,march)
+    // Each pair of arms briefly droops, then opens with the laugh.
+    // The same phrase travels from Dahyun to the witch to the visitor.
+    const mimic=elapsed-(5-i)*.276
+    const loose=pulse(mimic,3.125,3.489,.357)+pulse(mimic,7.215,7.599,.445)
+    const high=pulse(mimic,4.09,4.674,.249)+pulse(mimic,8.246,8.719,.321)
+    o.lean+=.067*march+.106*loose
+    o.nod+=.079*loose-.065*high
     o.tilt+=(.052*bob-.043*gait.q)*march
     o.shade=1-ease(gone,.1,1)
     const girl=i===5,witch=i===0
@@ -242,36 +351,44 @@ export function march(s){
       const swing=-d*gait.q
       const lift=witch?1.416:girl?1.399:1.322
       const x=witch?.748:girl?.648:.609
-      const y=lift+.033*bob+.063*swing
-      const z=(witch?.235:girl?.179:.181)+.119*swing
+      const y=lift+.033*bob+.063*swing-.334*loose+.114*high
+      const z=(witch?.235:girl?.179:.181)+.119*swing+.056*loose
       const room=Math.sqrt(Math.max(0,(m.upper+m.fore+.022)**2-(y-m.shoulderY)**2-(z-m.shoulderZ)**2))
       arm(o,d,Math.min(x-.031*bob,m.shoulder+room),y,z,march,'open')
     }
     o.nod-=.071*march
-    const glance=pulse(t,4.282,4.75,.279)*(ch==='e'?1:ch==='c'?.67:0)
+    const glance=pulse(t,4.282,4.75,.279)*(ch==='e'?1:ch==='c'?.53:0)
     // She listens over her shoulder without turning either sole against
     // the direction of the parade.
-    o.look=mix(o.look,-1,glance);o.yaw=mix(o.yaw,.419,glance)
+    o.look=mix(o.look,-1,glance)
     o.nod+=glance*.198
     o.surprise=Math.max(o.surprise,glance*.74)
     const turn=ease(t,5.39+.067*i,5.91+.067*i)
     const start=5.965+i*.072
-    o.yaw=mix(o.yaw,-.952,turn);o.look=mix(o.look,-1,turn)
+    // Hear it first, turn the shoulders, and swivel the feet in the
+    // air. Once the friends land only their necks and waists track it.
+    const hop=t-start
+    const pivot=ease(hop,.178,.705)
+    const skip=t-7.482-i*.071
+    const faceFront=ease(skip,.164,.65)
+    const home=-.063-.041*i
+    o.yaw=mix(mix(o.yaw,-.952,pivot),home,faceFront)
+    o.look=mix(o.look,-1,turn)
     const gasp=pulse(t,start+.202,start+.763,.267)
     jump(o,clamp((t-start)/.934),i===0?.289:.394)
     startle(o,gasp)
     const giggle=pulse(t,7.784+i*.069,8.51+i*.04,.253)
     o.tilt+=.115*sin(11*t-i*.349)*giggle
     // Each friend slips into a grin at a different beat of the imitation.
-    const grin=pulse(t,.648+.297*i,1.277+.297*i,.242)
+    const grin=pulse(elapsed,.237+.233*i,1.56+.233*i,.271)+pulse(elapsed,4.821-.257*i,6.093-.257*i,.294)
+      +pulse(t,.648+.297*i,1.277+.297*i,.242)
       +pulse(t,3.193+.167*i,3.737+.167*i,.187)
     o.joy=Math.max(giggle,grin*(1-glance)*.796)
-    jump(o,clamp((t-7.482-i*.071)/.839),i%2?.199:.267)
+    jump(o,clamp(skip/.839),i%2?.199:.267)
     if(travel>0){
       const track=ease(travel,0,.684)
       const target=Math.tanh((p.x-o.x)*1.201)
       o.look=mix(-1,target,track)
-      o.yaw=mix(o.yaw,.845*target,track)
       const height=clamp((p.y-o.size*1.453)/1.473)
       o.watch=height*track
       o.gaze=mix(-1,target,track)
@@ -292,8 +409,14 @@ export function march(s){
       }
       o.joy=Math.max(o.joy,gone)
     }
-    o.twist=(.15-.327*march)*sin(o.yaw)-.174*glance
-    o.focus=(.127+.078*march)*o.look-.242*glance
+    const shoulder=turn*(1-pivot)
+    const present=pulse(t,3.221,5.247,.655)*(1-glance)
+    o.twist=(.15-.059*march)*sin(o.yaw)-.677*glance-.594*shoulder-.234*present
+    o.focus=(.127+.074*march)*o.look-.217*glance-.106*shoulder-.147*present
+    if(faceFront){
+      o.twist+=faceFront*(.284*o.look-.47*home)
+      o.focus+=faceFront*.176*o.look
+    }
     return o
   })
   return cast
