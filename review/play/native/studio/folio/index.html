@@ -2,60 +2,47 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5e9cc">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#34211e">
 <link rel="icon" type="image/svg+xml" href="book.svg">
 <title>종이 그림동화 · 작은 종이 극장</title>
-<link rel="stylesheet" href="shelf.css?v=tales26">
+<link rel="stylesheet" href="shelf.css?v=stage1">
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.js","papercraft/":"../../kit/"}}</script>
 </head>
 <body>
-<header>
- <svg width="75" height="62" viewBox="0 0 75 62" aria-hidden="true">
-  <path fill="#ab4525" d="M6 31 38 42 69 31 72 50 38 61 3 50Z"/>
-  <path fill="#fff5dc" stroke="#663a26" stroke-width="2" d="M6 24 38 35 69 24 69 47 38 57 6 47Z"/>
-  <path fill="#41796a" d="M17 36 22 20 26 27 24 38 17 41ZM46 42 59 11 69 41Z"/>
-  <path fill="#d69037" d="M24 26 39 13 53 26V45L38 51 24 45Z"/>
-  <path fill="#e35836" d="M17 26 39 7 59 26 51 26 39 16 25 28Z"/>
-  <path stroke="#803022" stroke-width="2" fill="#fff1c6" d="M34 47V33Q38 28 42 33V47Z"/>
-  <circle cx="13" cy="13" r="7" fill="#efb637"/>
- </svg>
- <div><p>작은 종이 극장</p><h1>종이 그림동화</h1></div>
- <nav><a class="compare preview" href="./motion.html?v=tales26">움직이는 장면 ▷</a><a class="compare" href="./compare/?v=tales26">변경 전후 ›</a></nav>
-</header>
-<main>
- <form role="search"><label for="q">책장에서 찾기</label><input id="q" type="search" placeholder="동화 제목 검색" autocomplete="off"><output id="count" for="q" aria-live="polite"></output></form>
+<div id="desk">
+ <header>
+  <h1><svg viewBox="0 0 40 35" aria-hidden="true"><path d="M2 11L20 17 38 11V28L20 34 2 28Z M20 17V34M6 7L20 12 34 7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 0L22 4 27 5 23 8 24 12 20 10 16 12 17 8 13 5 18 4Z" fill="currentColor"/></svg>종이 그림동화</h1>
+  <button id="all" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h4v16H2zM9 3h4v17H9zM15 6l4-1 3 14-4 1z"/></svg>전체 책장</button>
+ </header>
+ <main>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <p id="loading" role="status">책을 꺼내고 있어요</p>
+  <nav aria-label="동화 고르기">
+   <button id="prev" class="arrow" aria-label="이전 동화"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+   <div id="titles" aria-live="polite" aria-atomic="true"><h2 id="name"></h2><span id="count"></span></div>
+   <button id="next" class="arrow" aria-label="다음 동화"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+  </nav>
+  <footer><button id="open" class="gold" disabled>책 펼치기</button><button id="play" class="gold" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" stroke="none" d="M4 2L18 10 4 18Z"/></svg>이야기 시작</button><button id="shut" hidden>책 덮기</button></footer>
+ </main>
+</div>
+<dialog id="library" aria-labelledby="library-title">
+ <div class="bar">
+  <div><h2 id="library-title">전체 책장</h2><button id="close" aria-label="책장 닫기">닫기</button></div>
+  <form role="search">
+   <input id="q" type="search" placeholder="동화 제목 검색" autocomplete="off" aria-label="동화 제목 검색">
+   <output for="q" aria-live="polite"></output>
+  </form>
+  <div class="extras"><a id="motion" href="./motion.html?v=tales26">움직이는 장면</a><a id="compare" href="./compare/?v=tales26">변경 전후</a></div>
+ </div>
  <div id="shelf"></div>
-</main>
-<script type="module">
-import {catalog} from './catalog.js?v=tales26'
-const shelf=document.querySelector('#shelf'),q=document.querySelector('#q')
-const cards=catalog.map(([id,title,ink,n])=>{
- const link=document.createElement('a'),photo=document.createElement('img'),name=document.createElement('strong'),detail=document.createElement('span')
- link.href='play.html?v=tales26&book='+id
- link.style.setProperty('--ink',ink)
- photo.src='covers/'+id+'.jpg?v=tales26'
- photo.alt=''
- photo.loading='lazy'
- name.textContent=title
- detail.textContent=n+'장'
- link.append(photo,name,detail)
- shelf.append(link)
- return link
-})
-function filter(){
- const query=q.value.replaceAll(/\s/g,'')
- let count=0
- cards.forEach((link,i)=>{
-   const [id,name]=catalog[i]
-   const titles=id==='red_car'?[name,'이현이의 빨간 자동차']:[name]
-   link.hidden=!titles.some(title=>title.replaceAll(/\s/g,'').includes(query))
-   if(!link.hidden)count++
- })
- document.querySelector('output').textContent=count+'편'
-}
-q.value=sessionStorage.getItem('folioQuery')||''
-q.addEventListener('input',()=>{sessionStorage.setItem('folioQuery',q.value);filter()})
-filter()
-</script>
+ <p id="empty" hidden>다른 제목으로 찾아보세요.</p>
+</dialog>
+<dialog id="reader" aria-label="동화 재생">
+ <p role="status">이야기를 펼치고 있어요</p>
+ <button id="cancel">‹ 책장</button>
+</dialog>
+<noscript>동화책을 열려면 자바스크립트를 켜 주세요.</noscript>
+<script type="module" src="shelf.js?v=stage1"></script>
 </body>
 </html>
