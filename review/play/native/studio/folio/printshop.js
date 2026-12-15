@@ -1,12 +1,12 @@
 import {paperMaterial} from 'papercraft/lib/paperkit-3d.js'
-import {T,group,pi,sin,cos,rise} from './paper.js?v=tales18'
-import {lightCue} from './lighting.js?v=tales18'
-import {candyStage} from './halloween.js?v=tales18'
-import {plates} from './plates.js?v=tales18'
+import {T,group,pi,sin,cos,rise} from './paper.js?v=tales19'
+import {lightCue} from './lighting.js?v=tales19'
+import {candyStage} from './halloween.js?v=tales19'
+import {plates} from './plates.js?v=tales19'
 
 export async function dies(id){
   if(id==='witch_candy')return null
-  const r=await fetch(new URL('dies/'+id+'.bin?v=tales18',import.meta.url))
+  const r=await fetch(new URL('dies/'+id+'.bin?v=tales19',import.meta.url))
   if(!r.ok)throw Error(id+' die '+r.status)
   const bytes=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   const view=new DataView(bytes),sheets={}
@@ -293,7 +293,10 @@ export function press(H,id,sheets){
     // Keep the top of each building and the source horizon in the frame.
     // The extra walking space comes out of the floor, not the whole room.
     const apron=foot>.9?foot:Math.min(foot,.709),pivot=Math.min(.39,apron*.7)
-    const height=y=>foldPage(y,foot,apron,pivot)
+    // The shortcut is the lower leaf of a two-storey scene. Its sunset
+    // stays on that leaf and the upper meadow receives its own sky.
+    const split=cue[1]==='rh_bg_shortcut_lb'
+    const height=y=>split?.481+.519*y:foldPage(y,foot,apron,pivot)
     crease=foot===apron?null:{rows:[pivot,apron],stock:y=>foldPage(y,apron,foot,pivot)}
     for(const m of [stock,...cuts]){
       if(m.geometry===empty)continue

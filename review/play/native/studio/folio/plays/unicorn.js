@@ -1,15 +1,15 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales18'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales18'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales18'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales18'
-import {folds} from '../tide.js?v=tales18'
-import {foreground} from '../stage.js?v=tales18'
-import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales18'
-import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales18'
-import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales18'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales18'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales19'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales19'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales19'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales19'
+import {folds} from '../tide.js?v=tales19'
+import {foreground} from '../stage.js?v=tales19'
+import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales19'
+import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales19'
+import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales19'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales19'
 
-import {spectrum} from '../prism.js?v=tales18'
+import {spectrum} from '../prism.js?v=tales19'
 
 export default function play(s){
   const scene=[null,hill,clouds,home,brambles,antlers,waterfall,snack,road,footfall,friend,gift,bed][s.page]

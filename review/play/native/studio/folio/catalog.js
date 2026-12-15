@@ -1,5 +1,11 @@
 export const catalog=[
  [
+  "red_hood",
+  "빨간 모자",
+  "#bb352b",
+  11
+ ],
+ [
   "red_car",
   "나의 빨간 자동차",
   "#b04229",

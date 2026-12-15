@@ -1,6 +1,6 @@
 // Insets, wings of the stage and movable landmarks. Keep the horizon clear
 // above the action and place the dark foreground outside the walking lane.
-import {group,soft,petal,board,block,oval,rect,disk,sides,seed,put,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,pine,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales18'
+import {group,soft,petal,board,block,oval,rect,disk,sides,seed,put,mix,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,pine,sky,inks,shade,has,patch,trim,leaf} from './paper.js?v=tales19'
 function blossom(p,x,y,z,c,r){
   patch(p,x,y,z,petal(5,0,0,r,r,.137),c,(o)=>{o(gold,0,0,r*.34);o(ivory,-r*.106,r*.111,r*.091)})
 }
