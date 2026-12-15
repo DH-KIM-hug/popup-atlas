@@ -1,5 +1,5 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales17'
-import {folds} from './tide.js?v=tales17'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales18'
+import {folds} from './tide.js?v=tales18'
 import {gaitAt} from '../../cast/rig.js'
 
 // A section of folded tubing with two socket ends. Its local +Y runs

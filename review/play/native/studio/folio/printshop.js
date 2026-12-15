@@ -1,12 +1,12 @@
 import {paperMaterial} from 'papercraft/lib/paperkit-3d.js'
-import {T,group,pi,sin,cos,rise} from './paper.js?v=tales17'
-import {lightCue} from './lighting.js?v=tales17'
-import {candyStage} from './halloween.js?v=tales17'
-import {plates} from './plates.js?v=tales17'
+import {T,group,pi,sin,cos,rise} from './paper.js?v=tales18'
+import {lightCue} from './lighting.js?v=tales18'
+import {candyStage} from './halloween.js?v=tales18'
+import {plates} from './plates.js?v=tales18'
 
 export async function dies(id){
   if(id==='witch_candy')return null
-  const r=await fetch(new URL('dies/'+id+'.bin?v=tales17',import.meta.url))
+  const r=await fetch(new URL('dies/'+id+'.bin?v=tales18',import.meta.url))
   if(!r.ok)throw Error(id+' die '+r.status)
   const bytes=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   const view=new DataView(bytes),sheets={}
@@ -64,9 +64,15 @@ function card(bin,loops,height,W,H){
     }
   }
 }
-// In the two goodnight spreads, the faces, blanket and sleeping puppy
+// In the goodnight spreads the faces, blanket and sleeping companions
 // have their own cut edges. These measurements are in the original elevation.
 const sleeping={
+  rc_bed_wide:[
+    [[105,170],[200,128],[353,127],[386,235],[124,266]],
+    [[134,177],[151,139],[183,115],[235,106],[274,136],[302,172],[273,212],[236,237],[188,238],[149,224]],
+    [[58,383],[76,294],[129,259],[219,251],[333,239],[386,225],[447,252],[478,310],[275,377]],
+    [[180,253],[210,235],[257,226],[279,201],[312,198],[354,218],[340,268],[275,263]]
+  ],
   cf4_bed_wide:[
     [[81,323],[96,241],[122,176],[166,144],[223,153],[269,212],[280,294],[258,327],[103,361]],
     [[246,211],[262,151],[303,116],[366,112],[408,150],[423,231],[450,299],[268,311]],
@@ -347,7 +353,11 @@ export function press(H,id,sheets){
     }
     const reg=camera.position.y+camera.position.z*1000
     if(registration!==reg){layout(camera,cue);registration=reg}
-    const elapsed=line?t-at(line)+.18:age
+    // Identical consecutive plates form a continuous shot. The paper
+    // must stay open across a chapter break, including a backward seek.
+    const last=idx?cues[idx-1].at(-1):null
+    const samePage=!line&&last?.[1]===key&&last[2]===mode
+    const elapsed=samePage?1.1:line?t-at(line)+.18:age
     cuts.forEach((m,i)=>{
       if(!m.visible)return
       m.rotation.x=poster||i>=3?0:.052*(rise(elapsed-(2-i)*.065)-1)

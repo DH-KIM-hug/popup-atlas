@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales17'
-import {folds} from './tide.js?v=tales17'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales18'
+import {folds} from './tide.js?v=tales18'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales17'
+import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales18'
 
 
 // Three silhouettes for the same child. The hatchling has a dark bill,

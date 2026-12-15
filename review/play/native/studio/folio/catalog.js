@@ -1,5 +1,11 @@
 export const catalog=[
  [
+  "red_car",
+  "나의 빨간 자동차",
+  "#b04229",
+  11
+ ],
+ [
   "three_pigs",
   "아기 돼지 삼형제",
   "#365f54",

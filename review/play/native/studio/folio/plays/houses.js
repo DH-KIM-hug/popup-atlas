@@ -1,7 +1,7 @@
 // tp2_straw_s1 through tp2_brick_s3. No picture of the finished house is
 // substituted. The same pins drive the construction and the collapse.
-import {pi,group,sin,cos,board,block,patch,trim,disk,soft,ink,wood,ivory,red,sky,inks,gold,sides,ease,mix,shade} from '../paper.js?v=tales17'
-import {inFrame,clamp,arc,floor} from '../stage.js?v=tales17'
+import {pi,group,sin,cos,board,block,patch,trim,disk,soft,ink,wood,ivory,red,sky,inks,gold,sides,ease,mix,shade} from '../paper.js?v=tales18'
+import {inFrame,clamp,arc,floor} from '../stage.js?v=tales18'
 const wheat='#edb33f',oak='#c1884f',tile='#9d472b',sun='#ffdb71'
 const planks=(w,h)=>(o,a,r,l)=>{
   for(let j=0;j<4;j++){

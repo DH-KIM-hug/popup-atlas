@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales17'
-import {folds} from './tide.js?v=tales17'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales18'
+import {folds} from './tide.js?v=tales18'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales17'
+import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales18'
 // Two weather puppets. The cloud has three separate trailing papers.
 // Both can unfold one arm from the edge of their silhouette.
 const salt='#fff8e9',dawn='#ffe06a',ray='#ffc61f',blue='#8db1d9'

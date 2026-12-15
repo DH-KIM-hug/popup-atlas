@@ -1,6 +1,6 @@
 // Blocking that depends on a particular line in the recorded Korean text.
 // Dates and seconds never travel from one book to another.
-import {mix,sin,cos,pi,has} from './paper.js?v=tales17'
+import {mix,sin,cos,pi,has} from './paper.js?v=tales18'
 export function playPart(c){
   const {id,page,i,n,name,o,step,during,fit,move,t,at,until,scene,g,actor}=c
   const first=i===0,last=i===n-1

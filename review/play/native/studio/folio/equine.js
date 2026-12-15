@@ -1,6 +1,6 @@
 // The small brown riding horse, the Bremen donkey, the reindeer, and the
 // rainbow pony have different silhouettes but their weight falls on four hooves.
-import {T,V,pi,sin,cos,mix,group,soft,patch,trim,disk,petal,ink,wood,rose,ivory,red,navy,sky,gold,shade,sides} from './paper.js?v=tales17'
+import {T,V,pi,sin,cos,mix,group,soft,patch,trim,disk,petal,ink,wood,rose,ivory,red,navy,sky,gold,shade,sides} from './paper.js?v=tales18'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
 const spectrum=['#d95859','#f18c35','#ffd45a','#59af68','#5976c7','#784490']
