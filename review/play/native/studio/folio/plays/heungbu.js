@@ -458,9 +458,13 @@ function split(s,left,right,u,weight,rough=false){
   })
   inFrame(tool,...p.toArray(),weight,.067*sin(cycle))
   if(weight>.001){
-    grasp(left,1,p.clone().add(V(-.643,.224,0)),weight)
-    grasp(right,-1,p.clone().add(V(.643,.227,0)),weight)
-    if(rough)grasp(left,-1,p.clone().add(V(-.712,.157,-.058)),weight)
+    // Each hand rides its own tilted handle. Nolbu pumps his free arm
+    // with the stroke instead of crossing the sleeve through his chest.
+    for(const d of sides){
+      const grip=tool.localToWorld(V(d*.637,.206,0))
+      grasp(d<0?left:right,-d,grip,weight)
+    }
+    if(rough)arm(left,-1,.462,.695+.096*cos(cycle),.312,weight,'hold')
     sprinkle(s,'chips',p.x,p.y,p.z+.121,(u*4)%1,wheat,6,.15,.314,.226)
   }
 }
@@ -542,8 +546,8 @@ function openThree(s,b,f,bad=false){
 function gifts(s){
   const {over,beat,t}=s
   fruitTree(s)
-  const b=s.actor('b',-.911,.406,1.061)
-  const f=s.actor('f',1.258,.387,-1.042)
+  const b=s.actor('b',-.911,.508,1.061)
+  const f=s.actor('f',1.258,.566,-1.042)
   const watch=beat(1)+beat(2)
   for(const o of [b,f]){
     lookUp(o,watch)
@@ -639,8 +643,8 @@ function soiled(s,c,u){
 }
 function trouble(s){
   const {t,beat,over}=s
-  const c=s.actor('c',-.897,.372,.687)
-  const d=s.actor('d',1.241,.412,-.884)
+  const c=s.actor('c',-.897,.461,.687)
+  const d=s.actor('d',1.241,.547,-.884)
   const scoop=over(1,-.093,.6)
   bend(c,arc(scoop))
   arm(c,1,.337,.557,.456,arc(scoop))

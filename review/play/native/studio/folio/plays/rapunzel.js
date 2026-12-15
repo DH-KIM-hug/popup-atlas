@@ -187,7 +187,8 @@ function princess(s,lean=.167,move=0){
   e.hideFeet=true
   e.joy=.387
   e.look=-1
-  for(const d of sides)grasp(e,d,V(e.x+d*.241,S+.112,.567))
+  // Brace on the inner edge of the deep sill before taking the braid.
+  for(const d of sides)grasp(e,d,V(e.x+d*.241,S+.112,.423))
   return e
 }
 function tress(s,u,swing=0){
@@ -208,15 +209,18 @@ function lower(s,e,amount,swing,leading=1){
   const pos=knots[0]
   if(e){
     const twist=sin(19*amount)*arc(amount)
-    const left=V(X-.368,S+.106,.611).lerp(V(X+.106,S+.253+.099*twist,.537),leading)
+    const left=V(X-.311,S+.111,.405).lerp(V(X+.034,S+.298+.065*twist,.408),leading)
     grasp(e,-1,left)
-    grasp(e,1,V(X+.39,S+.225-.072*twist,.578),leading)
+    grasp(e,1,V(X+.39,S+.246-.069*twist,.472),leading)
     e.lean+=.062*twist
   }
   s.after(()=>{
     const loop=e?head(e,.339,-.137,.018):V(postX+.111,S+.381,.518)
     const points=[loop,V(mix(loop.x,X+.508,.46),mix(loop.y,S+.226,.68),.461),V(X+.454,S+.242,.753)]
-    if(!e){
+    if(e&&leading>0){
+      points[1].lerp(wrist(e,-1),leading)
+      points[2].lerp(wrist(e,1),leading)
+    }else if(!e){
       points[1].x=loop.x-.293
       points[1].y+=.066
       braid(s,'end of cut hair',[loop,V(loop.x+.108,S+.167,.732),V(loop.x+.057,S-.25,.73)],.868,true)
@@ -235,9 +239,10 @@ function climb(s,o,point,u,w,entry=0){
   const at=point(base+.914)
   const yaw=2.026+.052*sin(pi*n)
   const toward=ease(entry,0,.481),into=ease(entry,.341,1)
-  const x=mix(at.x-.326,X-.31,toward),z=mix(at.z+.159,.12,into)
+  // Lean onto the sill before lifting the hips over it.
+  const x=mix(at.x-.326,X-.31,toward),z=mix(at.z+.159-.184*toward,.12,into)
   o.x=mix(o.x,x,w);o.z=mix(o.z,z,w)
-  o.y=mix(o.y,base+.501*toward+.215*arc(entry)-.089*into,w)
+  o.y=mix(o.y,base+.321*toward+.169*arc(entry)+.091*into,w)
   o.yaw=mix(o.yaw,yaw+1.173*toward,w)
   o.look=1-2*into
   o.nod-=w*(.116-.438*toward)

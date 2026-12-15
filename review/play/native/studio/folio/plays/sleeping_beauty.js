@@ -680,7 +680,7 @@ function wagon(s){
   const load=step(7,1.131,2.603)
   const deliver=step(7,1.033,3.747)
   for(const i of [0,-1])wheel(s,'collected '+i,V(x+.882*i,y+.003,z+.033*i),.643,.461*i+sin(9.184*t)*jostle,i*.269,.036*i+jostle*sin(t*13.606+2.3*i))
-  const h=V(x+1.504,y+.142,z+.237)
+  const h=V(x+1.354,y+.142,z+.237)
   const front=V(x-1.368,y+.146,z+.456)
   const reach=step(7,.661,1.727)*(1-step(7,.737,4.317))
 
@@ -691,18 +691,19 @@ function wagon(s){
   q.down+=.347*bend
   q.focus-=.178*reach
   const loose=V(2.316,floor,1.022)
-  const raised=loose.clone().lerp(V(1.943,.937,1.06),load)
+  const raised=loose.clone().lerp(V(1.73,.866,1.06),load)
   const base=V(x+.876,y+.017,z+.151)
   raised.lerp(base,deliver)
   raised.y+=.191*arc(deliver)
   // Follow the spindle right up to the wagon instead of reaching from
   // a fixed mark a full arm's length outside the cart.
-  q.x=mix(q.x,raised.x+.47,reach)
+  q.x=mix(q.x,raised.x+.638,reach)
   q.z=mix(q.z,raised.z-.331,reach)
   q.down+=.122*bend
+  const bar=h.clone().add(V(.398,.066,.082))
   for(const dir of sides){
-    const grip=h.clone().add(V(dir*.083,.056,.081+dir*.179))
-    grip.lerp(raised.clone().add(V(.223*dir,.368,.066+dir*.153)),reach)
+    const grip=bar.clone().add(V(0,0,dir*.168))
+    grip.lerp(raised.clone().add(V(.229+.178*dir,.336,.063+dir*.094)),reach)
     grasp(q,dir,grip)
   }
   s.after(()=>{
@@ -711,7 +712,8 @@ function wagon(s){
   arm(r,1,.411,.891,.031,1,'hold')
   s.after(()=>{
     cord(s,'towbar',front,wrist(r,1),.081,walnut)
-    cord(s,'side handle',h,wrist(q,-1).lerp(h.clone().add(V(.197,0,.036)),reach),.069,walnut)
+    cord(s,'side handle',h,bar,.069,walnut)
+    cord(s,'push bar',bar.clone().add(V(0,0,-.219)),bar.clone().add(V(0,0,.219)),.069,walnut)
   })
   const unresolved=step(8,.968,2.486)
   if(unresolved>0){
