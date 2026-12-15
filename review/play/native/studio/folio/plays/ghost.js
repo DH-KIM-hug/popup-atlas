@@ -2,9 +2,9 @@
 // The reader sees the seventh marcher a few beats before the six friends do.
 import {gaitAt} from '../../../cast/rig.js'
 import {paperKit} from '../../../cast/paper.js'
-import {T,V,group,disk,patch,soft,ivory,rose,gold,sides,mix,sin,cos,ease,pi} from '../paper.js?v=tales20'
-import {clamp,arc,pulse,go,arm,both,wave,jump,peek,startle,head,mouth,wrist,inFrame} from '../stage.js?v=tales20'
-import {sweet,light} from './sweets.js?v=tales20'
+import {T,V,group,disk,patch,soft,ivory,rose,gold,sides,mix,sin,cos,ease,pi} from '../paper.js?v=tales21'
+import {clamp,arc,pulse,go,arm,both,wave,jump,peek,startle,head,mouth,wrist,inFrame} from '../stage.js?v=tales21'
+import {sweet,light} from './sweets.js?v=tales21'
 const line='R08_ghost:4',flyAt=8.56,flyTime=7.46,vanish=flyAt+flyTime+.466
 export function prepare(staging){
   // Allow the wordless punchline and flight to finish before the next voice.
@@ -72,7 +72,7 @@ function makeVisitor(H,g){
   glow.position.set(0,-.028,.432);g.add(glow)
   return {folds,arms,eyes,round,laugh,glow}
 }
-function visitor(s,pos,swivel,scale,spin,emotion,velocity){
+function visitor(s,pos,swivel,scale,spin,emotion,velocity,clock){
   if(scale<.005)return
   const g=s.use('seventh marcher',g=>makeVisitor(s.H,g))
   const {folds,arms,eyes,round,laugh,glow}=g.userData.parts,t=s.t
@@ -83,8 +83,16 @@ function visitor(s,pos,swivel,scale,spin,emotion,velocity){
     m.rotation.x=.124*sin(t*8.297-.924*i)
   })
   arms.forEach((m,i)=>{
-    m.rotation.z=sides[i]*(.103+.291*cos(t*5.693+i*.482)+.163*emotion)
-    m.rotation.y=sides[i]*(.271*sin(t*5.717)+.376*emotion)
+    // Swing the two paper tabs up in front of the eyes as the line
+    // lands. One opens a little earlier, on the first giggle.
+    const d=sides[i],cover=pulse(clock,7.072+.041*i,7.326+.154*i,.264)
+    const imitate=pulse(clock,1.918,3.674,.263)
+    const wave=.103+.291*cos(t*5.693+i*.482)+.163*emotion
+    const up=wave+.122*imitate*sin(6.191*clock+d*.446)
+    m.position.z=.082+.251*ease(cover,.09,.555)
+    m.rotation.z=d*mix(up,1.596,cover)
+    m.rotation.y=d*mix(.271*sin(t*5.717)+.376*emotion,-.106,cover)
+    m.rotation.x=.131*arc(cover)
   })
   const smile=emotion>.362
   eyes.forEach(({dot,smile:m})=>{
@@ -213,7 +221,7 @@ export function march(s){
     spin=(-.149*bob+.366*tease*sin(t*12.837)-.236*tip)*(1-ease(t,8.194,flyAt))
   }
   if(travel>0)s.world.root.userData.street.userData.wake(p,1-ease(u,.931,.998))
-  visitor(s,p,yaw,scale,spin,smile,velocity)
+  visitor(s,p,yaw,scale,spin,smile,velocity,t)
   // The rabbit nearly spots it. The witch holds the last pose a little
   // longer than the rest, then the whole line looks back in a ripple.
   const places=[-2.179,-.861,.238,1.278,2.324,3.39]
@@ -241,7 +249,9 @@ export function march(s){
     }
     o.nod-=.071*march
     const glance=pulse(t,4.282,4.75,.279)*(ch==='e'?1:ch==='c'?.67:0)
-    o.look=mix(o.look,-1,glance);o.yaw=mix(o.yaw,-.735,glance)
+    // She listens over her shoulder without turning either sole against
+    // the direction of the parade.
+    o.look=mix(o.look,-1,glance);o.yaw=mix(o.yaw,.419,glance)
     o.nod+=glance*.198
     o.surprise=Math.max(o.surprise,glance*.74)
     const turn=ease(t,5.39+.067*i,5.91+.067*i)
@@ -282,8 +292,8 @@ export function march(s){
       }
       o.joy=Math.max(o.joy,gone)
     }
-    o.twist=(.15-.327*march)*sin(o.yaw)
-    o.focus=(.127+.078*march)*o.look
+    o.twist=(.15-.327*march)*sin(o.yaw)-.174*glance
+    o.focus=(.127+.078*march)*o.look-.242*glance
     return o
   })
   return cast

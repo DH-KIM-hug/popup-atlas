@@ -1,9 +1,9 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales20'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales20'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales20'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales20'
-import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales20'
-import {sack,loaf,coin,berry,shrub} from './market.js?v=tales20'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales21'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales21'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales21'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales21'
+import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales21'
+import {sack,loaf,coin,berry,shrub} from './market.js?v=tales21'
 
 // d c b g are the four successive voices. The last entry in each chord
 // comes from the mouth of the standing singer, even when it is on a perch.
@@ -426,4 +426,5 @@ function dark(s){
 }
 const pages=[null,mill,dog,s=>village(s,false),s=>village(s,true),s=>chorus(s),forest,tower,feast,window,dark,s=>chorus(s,true)]
 export default function play(s){pages[s.page](s)}
+play.high=p=>p===7||p===9
 play.width=p=>[0,10.844,10.412,10.326,11.381,10.232,11.093,10.977,9.09,10.171,10.643,10.635][p]

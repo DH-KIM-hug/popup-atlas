@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales20'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales20'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales20'
-import {weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales20'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales21'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame,foreground,recess} from '../stage.js?v=tales21'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales21'
+import {weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales21'
 
 const workers='abef'
 function wheat(s,key,p,tilt=0,k=1,single=false){
@@ -209,9 +209,57 @@ function fall(s){
     o.coat=put;o.joy+=put
   }
 }
+// Keep the three runs on the same folded snowbank. The opening in
+// ag_lb_snow_dusk is only 6% of the page. The last step takes an ant down
+// behind the lip, leaving a trail all the way up to the lamp.
+function homeward(s,o,i){
+  const time=s.t-s.at(5)-.436*(2-i)+.126
+  if(time<=0)return
+  const u=ease(time,0,3.306)
+  const start=V(o.x,floor,o.z),end=s.sight(.654+.005*(i-1),.328,-2.554)
+  const path=v=>{
+    const p=start.clone().lerp(end,v)
+    p.x+=.219*sin(2*pi*v)*sin(pi*v)+.176*arc(v)
+    return p
+  }
+  const distance=start.distanceTo(end)
+  const a=path(u),dir=path(u+.002).sub(path(u-.002))
+  const step=ease(time,2.613,3.376)
+  const turn=ease(time,0,.582)
+  o.yaw=mix(o.yaw,Math.atan2(dir.x,dir.z),turn)
+  o.look=1
+  o.walk={dir:o.yaw,d:distance*u,total:distance}
+  o.lean+=.131*arc(u);o.nod-=.115*arc(u)
+  o.scale=1-.874*u
+  o.x=a.x;o.z=a.z;o.y=a.y+.179*arc(step)-.352*step
+  o.absent=step===1
+  const steps=s.use('tracks to cellar '+i,g=>{
+    const first=disk(g,0,0,0,.051,.028,'#a49fc1',(o,a,r,l)=>l('#eae8f5',.015,[-.049,-.014],[-.016,-.028],[.039,-.016]))
+    first.castShadow=false
+    for(let j=1;j<15;j++)g.add(first.clone())
+  })
+  steps.children.forEach((m,j)=>{
+    const v=(j+.31)/16,side=j%2?1:-1,k=1-.785*v
+    m.visible=v<u
+    if(!m.visible)return
+    m.position.copy(path(v))
+    m.position.x+=side*.089*k
+    m.position.y+=.039
+    m.rotation.z=-.751+side*.342
+    m.scale.setScalar(k*ease(u,v,v+.042))
+  })
+}
 function snow(s){
   const {actor,t,over,beat,progress}=s
   weather(s,'snow',1,null,-1.73,89)
+  foreground(s,'crest',[[.604,.342],[.624,.317],[.635,.32],[.65,.319],[.663,.324],[.68,.32],[.697,.313],[.706,.351],[.702,.416],[.603,.405]],-2.398)
+  const lamp=s.sight(.654,.314,-2.872)
+  const glow=s.use('light from pantry',g=>{
+    disk(g,0,0,0,.31,.067,'#ffac42',(o)=>o('#ffed97',0,-.029,.267,.08)).castShadow=false
+  })
+  const pulse=progress(5,2.094,2.271)
+  inFrame(glow,...lamp.toArray(),(.601+.552*pulse+.109*sin(t*4.183)*pulse))
+  halo(s,'all home',lamp,progress(5,1.071,3.742),'#ffdd81',8,.396)
   for(let i=0;i<3;i++){
     const o=actor(workers[i],(i-1)*2.016,.157+i*.277,.331-i*.345)
     const cold=beat(1)+beat(2)+beat(3)
@@ -225,20 +273,38 @@ function snow(s){
     hug(o,beat(3,.326,.872))
     both(o,.363,1.417,.076,arc(on))
     o.joy=on
-    const run=over(5,-.041+.092*(2-i),.844+.105*(2-i))
-    go(o,3.18,-1.682,run,1.487)
-    o.scale=1-.894*run;o.y+=.808*run
-    jump(o,over(5,.482+.078*(2-i),.835+.057*(2-i)),.296)
-    o.absent=run>.971
+    homeward(s,o,i)
   }
 }
 function doorway(s){
   const {actor,t,beat,over,progress}=s
   const pivot=s.sight(.208,.597,-1.193)
   const open=over(4,.031,.746)
+  const close=ease(t,s.until(14)-.046,s.sc.tOut-.123)
+  const knocks=[0,1,2].map(j=>arc(progress(2,.402,2.176+j*.483))**2)
+  const tap=Math.max(...knocks)
   const g=s.use('cellar door',g=>{
     const shape=soft([[-.683,0],[-.683,1.123],[-.608,1.593],[-.353,1.836],[.031,1.941],[.354,1.849],[.604,1.628],[.697,1.131],[.689,0]],1)
-    patch(g,.692,0,0,shape,'#ffb44b',o=>o('#ffe6a0',.008,.767,.584,.723))
+    // The shelves in the warm opening continue on the following page.
+    const room=group(g)
+    patch(room,.692,0,0,shape,'#9e4b26',(o,a,r,l)=>{
+      o('#df702d',.014,.982,.616,1.04)
+      o('#f9ac3b',.015,1.123,.456,1.077)
+      o('#ffe298',.019,1.603,.293,.994)
+      r('#fbac41',-.71,0,1.42,.361)
+      for(const d of sides){
+        const x=d*.521
+        o('#662d23',x,.664,.299,.317)
+        for(let i=0;i<3;i++)for(let j=0;j<3-i;j++){
+          const p=x+.138*(j+i*.5-1)
+          o(d<0?'#feca44':'#b95c1b',p,.491+.134*i,.082,.087)
+          o(d<0?'#ffe58b':'#8c401b',p,.523+.134*i,.072,.029)
+        }
+        l('#ffb645',.036,[x-.272,.401],[x+.267,.401])
+      }
+      for(let j=-2;j<=2;j++)l('#da7b32',.016,[j*.346,.02],[j*.209,.356])
+    })
+    for(let j=0;j<2;j++)block(g,.713,.003-.034*j,.055+.146*j,1.623+.152*j,.052,.259,j?'#ceb9b2':'#ebdbbd')
     const door=group(g,0,0,.043)
     patch(door,.686,0,0,shape,'#a45e30',(o,a,r,l)=>{
       for(let i=-3;i<=3;i++)l('#743b29',.026,[.217*i,0],[.217*i,1.931])
@@ -248,25 +314,47 @@ function doorway(s){
       for(const x of [.057,.464])disk(door,x,j,.062,.036,.034,inks.ash)
     }
     disk(door,1.182,.809,.042,.076,.081,gold)
-    return {door}
+    return {door,room}
   })
   inFrame(g,pivot.x,.089,-1.217,1.117)
-  g.userData.parts.door.rotation.y=-2.389*open
+  const boards=s.use('pantry floor',g=>{
+    for(let j=0;j<4;j++){
+      block(g,-.094*j,-.064,-.318-.536*j,1.652+.069*j,.118,.529,j%2?'#e2954b':'#edac4a')
+    }
+  })
+  inFrame(boards,pivot.x+.756,.094,-1.174)
+  recess(s,g,g.userData.parts.room,2.248)
+  foreground(s,'left of pantry',[[.033,.288],[.244,.288],[.243,.373],[.218,.421],[.207,.486],[.213,.686],[.202,.719],[.04,.724]],-1.188)
+  foreground(s,'right of pantry',[[.315,.287],[.598,.299],[.598,.747],[.347,.747],[.342,.49],[.331,.416],[.315,.386]],-1.188)
+  g.userData.parts.door.rotation.y=-2.389*open*(1-.962*close)-.019*tap
+  const flakes=s.use('snow on the lintel',g=>{
+    for(let j=0;j<7;j++)disk(g,0,0,.013*j,.069,.043,'#fffcf1')
+  })
+  const fall=progress(2,.762,3.269)
+  inFrame(flakes,pivot.x+.776,2.227,-1.089)
+  flakes.children.forEach((m,j)=>{
+    const u=ease(fall,.031*j,.81+.026*j)
+    m.position.set((j-3)*(.114+.096*u),.041-.013*(j-3)**2-2.061*u*u,.418*u)
+    m.rotation.z=11*u+j
+    m.scale.setScalar(1-ease(u,.78,1))
+  })
   weather(s,'snow',.734,(x,y,z)=>x<-1.633&&y<2.669&&z<0,-.883,61)
-  const x=pivot.x+.912
+  const x=pivot.x+.807
   const hop=actor('d',3.155,.542,-.918)
-  const ant=actor('a',x,-.979,.618)
-  const kid=actor('c',x,-.893,.849)
+  const ant=actor('a',x-1.948,-2.251,1.358)
+  const kid=actor('c',x-1.836,-2.151,1.308)
   hop.sad=1-over(12,.222,.846)
   hop.tilt+=.037*sin(t*24.616)*hop.sad
   both(hop,.087,.722,.401,beat(1))
   bend(hop,.861*beat(1,.283,.821))
-  go(hop,x+1.096,-.415,over(2,-.179,.556),-1.121)
-  for(let j=0;j<3;j++){
-    const knock=arc(progress(2,.471,2.147+j*.483))
-    grasp(hop,-1,V(x+.227,1.214,-1.054),knock)
-    hop.lean+=.221*knock
-  }
+  go(hop,x+.725,-.744,over(2,-.179,.409),-1.251)
+  const raise=pulse(t,s.at(2)+2.04,s.at(2)+3.616,.331)
+  grasp(hop,-1,V(x+.21-.136*tap,.89+.039*tap,-.816-.266*tap),raise)
+  hop.focus+=.126*raise
+  hop.lean-=.128*raise
+  hop.lean+=.044*tap;hop.nod+=.191*tap
+  hop.tilt-=.028*raise
+  for(let j=0;j<3;j++)halo(s,'rap '+j,V(x+.056,.939,-1.013),progress(2,.375,2.303+j*.483),ivory,6,.226)
   go(hop,.574,.551,over(4,-.086,.699),-.947)
   lookUp(hop,.518*beat(3))
   both(hop,.216,.892,.437,beat(3),'open')
@@ -274,9 +362,12 @@ function doorway(s){
   music(s,'short tune',V(hop.x,1.594,.224),beat(6))
   hop.nod+=.331*beat(9);bend(hop,.846*beat(9))
   hop.cry=beat(9,.23,.951)
-  ant.absent=open<.323
+  ant.absent=open<.049
   ant.warm=1;ant.coat=1
-  go(ant,-1.741,.236,open,.757)
+  const emerge=ease(open,.519,1)
+  go(ant,x,-1.877,ease(open,.049,.519),.46)
+  go(ant,-1.741,.236,emerge,.757)
+  ant.scale=.809+.191*emerge
   arm(ant,-1,.387,1.142,.328,arc(open))
   peek(ant,beat(5))
   pat(ant,1,over(5,.12,.969))
@@ -285,7 +376,8 @@ function doorway(s){
   ant.angry=beat(8)
   kid.absent=t<s.at(10)-.313
   kid.warm=1
-  go(kid,-.927,.953,over(10,-.057,.572),.721)
+  go(kid,x,-1.798,over(10,-.067,.18),.621)
+  go(kid,-.927,.953,over(10,.18,.572),.721)
   kid.sad=beat(10)
   lookUp(kid,beat(10)+beat(11))
   arm(kid,-1,.467,1.346,.127,beat(11,.051,.737),'open')
@@ -297,9 +389,16 @@ function doorway(s){
   hop.joy=over(13,.369,.892)
   jump(hop,progress(14,1.049,.068),.361)
   for(const [i,o] of [ant,kid,hop].entries()){
-    const u=over(14,.237+i*.129,.866+.147*i)
-    go(o,x,-1.081,u,-2.228)
-    o.scale=1-.427*u;o.absent=o.absent||u>.979
+    const start=s.at(14)+.243+i*.813
+    const arrive=ease(t,start,start+1.071)
+    const through=ease(t,start+1.071,start+1.819)
+    const inside=ease(t,start+1.819,start+2.614)
+    go(o,x,-.757,arrive,-2.944)
+    go(o,x-.094,-1.956,through,2.544)
+    go(o,x+2.516,-2.417,inside,1.609)
+    o.y+=.084*arc(through)+.022*arc(arrive)
+    o.scale=(o.scale??1)*(1-.218*arrive-.155*through)
+    o.absent=o.absent||inside===1
   }
 }
 function guests(s,i,x,y,z,light=0,dance=0){
@@ -478,4 +577,5 @@ function spring(s){
 }
 const acts=[null,summer,harvest,leafStage,rain,fall,snow,doorway,cellar,cellar,spring]
 export default function play(s){acts[s.page](s)}
+play.openings={ag_bg_door:[.189,.372,.691]}
 play.width=p=>[0,10.733,9.764,9.633,10.451,10.617,9.931,9.901,9.932,9.932,10.44][p]

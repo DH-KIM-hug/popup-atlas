@@ -1,12 +1,12 @@
 import {paperMaterial} from 'papercraft/lib/paperkit-3d.js'
-import {T,group,pi,sin,cos,rise} from './paper.js?v=tales20'
-import {lightCue} from './lighting.js?v=tales20'
-import {candyStage} from './halloween.js?v=tales20'
-import {plates} from './plates.js?v=tales20'
+import {T,group,pi,sin,cos,rise,ease} from './paper.js?v=tales21'
+import {lightCue} from './lighting.js?v=tales21'
+import {candyStage} from './halloween.js?v=tales21'
+import {plates} from './plates.js?v=tales21'
 
 export async function dies(id){
   if(id==='witch_candy')return null
-  const r=await fetch(new URL('dies/'+id+'.bin?v=tales20',import.meta.url))
+  const r=await fetch(new URL('dies/'+id+'.bin?v=tales21',import.meta.url))
   if(!r.ok)throw Error(id+' die '+r.status)
   const bytes=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   const view=new DataView(bytes),sheets={}
@@ -260,7 +260,7 @@ function relief({uv,tone,indices,levels}){
   return geo
 }
 
-export function press(H,id,sheets){
+export function press(H,id,sheets,openings){
   for(const m of H.scene.children){
     if(m.geometry?.type==='PlaneGeometry'&&m.geometry.parameters.width>=58)m.visible=false
   }
@@ -296,6 +296,7 @@ export function press(H,id,sheets){
     // The shortcut is the lower leaf of a two-storey scene. Its sunset
     // stays on that leaf and the upper meadow receives its own sky.
     const split=cue[1]==='rh_bg_shortcut_lb'
+    const opening=openings?.[cue[1]]
     const height=y=>split?.481+.519*y:foldPage(y,foot,apron,pivot)
     crease=foot===apron?null:{rows:[pivot,apron],stock:y=>foldPage(y,apron,foot,pivot)}
     for(const m of [stock,...cuts]){
@@ -307,7 +308,10 @@ export function press(H,id,sheets){
         const rayY=h*fwd-tilt,rayZ=-fwd-h*tilt
         const wall=(base-p.z)/rayZ
         const floor=foot<.9&&rayY<0?(.063-p.y)/rayY:Infinity
-        const d=Math.min(wall,floor)-(levels?.[i]||0)
+        // Cut the printed floor back behind a working doorway. Otherwise
+        // raised fragments of the painted door can slice through its room.
+        const well=opening?ease(u,opening[0]-.04,opening[0])*(1-ease(u,opening[1],opening[1]+.04))*(1-ease(y,opening[2],opening[2]+.049)):0
+        const d=Math.min(wall,floor+well*4.2)-(levels?.[i]||0)
         position.setXYZ(i,(2*u-1)*focus*16/9*d,p.y+d*rayY-.063,p.z+d*rayZ-base)
       }
       m.position.set(0,.063,base)

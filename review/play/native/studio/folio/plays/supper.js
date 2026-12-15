@@ -1,10 +1,10 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales20'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales20'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales20'
-import {folds} from '../tide.js?v=tales20'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales20'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales20'
-import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales20'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales21'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales21'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales21'
+import {folds} from '../tide.js?v=tales21'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales21'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales21'
+import {lettering,ride,lowTable,seat,cot,lie,sweep,book} from './household.js?v=tales21'
 
 
 const apricot='#ff9226',brass='#cf8f2d',glass='#a8ebc9'
@@ -151,7 +151,7 @@ export function butterfly(s,p,scale,drink=0){
       trim(g,d*.083,.353,.028,.031,.221,ink,d*-.49)
       disk(g,d*.142,.449,.042,.047,.043,ink)
     }
-    for(let j=0;j<4;j++)disk(g,0,-.184+j*.089,.086,.077,inks.cocoa)
+    for(let j=0;j<4;j++)disk(g,0,-.184+j*.089,.086,.077,.068,inks.cocoa)
     disk(g,0,.154,.146,.135,.129,inks.cocoa,(o,a,r,l)=>{
       for(const d of sides){
         o(ink,d*.047,.015,.016,.022)

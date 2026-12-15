@@ -35,8 +35,33 @@ main{width:min(1000px,92%,max(730px,calc(177.77vh - 586px)));padding-block:12px}
 h1{font-size:28px;margin:.26em 0}nav{margin-bottom:10px;font-size:14px}nav a{padding:.36em .63em}
 header{padding-bottom:6px}footer{margin-top:6px;padding-top:8px}.controls{margin:11px 0 5px}
 }
+@media(max-width:660px) and (orientation:portrait){
+  nav{max-height:min(24dvh,182px);overflow:auto;overscroll-behavior:contain;padding:2px 0}
+  nav a{font-size:.96em}
+  #spoken{min-height:3.65em}
+  button{white-space:nowrap}
+  .controls{gap:4px}input{min-width:34px}output{min-width:4.1em}
+}
+@media(max-height:520px) and (orientation:landscape){
+  body{font-size:13px}
+  main{margin:auto;height:100vh;height:100dvh;max-width:1050px;width:98%;display:grid;
+    grid-template-columns:minmax(0,1fr) clamp(172px,27vw,260px);grid-template-rows:auto 1fr auto auto;
+    grid-template-areas:"stage top" "stage tabs" "bar end" "line end";
+    gap:6px 14px;padding:7px 0;align-items:center}
+  h1{display:none}
+  header{grid-area:top;display:grid;gap:5px;padding:0;border:0}
+  select{max-width:100%;min-width:0;width:100%}
+  nav{grid-area:tabs;display:flex;align-content:flex-start;align-self:stretch;min-height:0;overflow:auto;overscroll-behavior:contain;font-size:13px;gap:5px;margin:0;padding:2px}
+  nav a{padding:.46em .67em}
+  section{grid-area:stage;height:auto;justify-self:center;max-height:100%;max-width:100%;width:min(100%,calc(177.778dvh - 181px))}
+  .controls{grid-area:bar;margin:0;gap:7px}
+  button{white-space:nowrap}
+  footer{grid-area:end;margin:0;padding:0;display:grid;border:0;gap:5px;text-align:center}
+  #spoken{grid-area:line;min-height:2.9em;font-size:13px;line-height:1.32}
+  footer a{font-size:12px;padding:.67em .62em}
+}
 </style></head><body><main>
-<header><a href="./?v=tales20">‹ 그림동화 책장</a><select aria-label="동화 고르기"></select></header>
+<header><a href="./?v=tales21">‹ 그림동화 책장</a><select aria-label="동화 고르기"></select></header>
 <h1 id="title"></h1>
 <nav aria-label="장면 고르기"></nav>
 <section><iframe title="종이 동화 무대" tabindex="-1"></iframe><div id="status" role="status">종이 무대를 펼치고 있어요</div></section>
@@ -44,5 +69,5 @@ header{padding-bottom:6px}footer{margin-top:6px;padding-top:8px}.controls{margin
 <div id="spoken"></div>
 <footer><span>소리 없이 반복해요</span><a id="play">이 장면부터 소리 켜고 보기 ›</a></footer>
 </main>
-<script type="module" src="./motion.js?v=tales20"></script>
+<script type="module" src="./motion.js?v=tales21"></script>
 </body></html>

@@ -1,14 +1,14 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales20'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales20'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales20'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales20'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales20'
-import {folds} from '../tide.js?v=tales20'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales20'
-import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales20'
-import {foley} from './foley.js?v=tales20'
-import {T} from '../paper.js?v=tales20'
-import {bentStrip} from '../marionette.js?v=tales20'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales21'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales21'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales21'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales21'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales21'
+import {folds} from '../tide.js?v=tales21'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales21'
+import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales21'
+import {foley} from './foley.js?v=tales21'
+import {T} from '../paper.js?v=tales21'
+import {bentStrip} from '../marionette.js?v=tales21'
 
 // One window. The sill, the wall bracket, the turn of the plait and both
 // climbing routes are laid out in the same coordinates on all five visits.
@@ -23,6 +23,7 @@ export default function play(s){
     o.twist=(o.twist||0)+.198*sin(o.yaw)
   }
 }
+play.high=p=>[3,4,6,7,9].includes(p)
 play.width=page=>[0,8.89,9.312,11.276,11.276,8.573,11.276,11.276,8.958,11.276,10.238][page]
 function person(s,ch,x,z,yaw,k=1,y=floor){
   const o=s.actor(ch,x,z,yaw,y)

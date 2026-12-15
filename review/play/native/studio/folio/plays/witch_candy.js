@@ -1,10 +1,10 @@
 // 사탕 마녀의 핼러윈. The cat sits, covers its nose, stretches forward
 // and eventually gets up to join the parade.
-import {prepare,score,march,sample} from './ghost.js?v=tales20'
-import {T,V,group,disk,patch,trim,block,soft,petal,inks,ink,ivory,red,gold,wood,sky,sides,mix,sin,cos,ease,pi} from '../paper.js?v=tales20'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,wave,jump,peek,hug,startle,head,mouth,wrist,inFrame} from '../stage.js?v=tales20'
-import {changes} from './candy-costumes.js?v=tales20'
-import {sweet,cauldron,gourd,component,light,batWings,burst,stir} from './sweets.js?v=tales20'
+import {prepare,score,march,sample} from './ghost.js?v=tales21'
+import {T,V,group,disk,patch,trim,block,soft,petal,inks,ink,ivory,red,gold,wood,sky,sides,mix,sin,cos,ease,pi} from '../paper.js?v=tales21'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,wave,jump,peek,hug,startle,head,mouth,wrist,inFrame} from '../stage.js?v=tales21'
+import {changes} from './candy-costumes.js?v=tales21'
+import {sweet,cauldron,gourd,component,light,batWings,burst,stir} from './sweets.js?v=tales21'
 
 function invitation(s){
   const {actor,at,until,plate,step,over,beat,t,now,use,after,world}=s
@@ -303,6 +303,7 @@ candy.rehearse=({scenes})=>[
   scenes[6].tFirst,
   scenes[8].lines[3].t0+10
 ]
+candy.airborne=p=>p===7
 candy.width=page=>page===9?9.985:page===1||page===10||page===5?10.061:page===7?9.782:8.793
 
 function lantern(s){

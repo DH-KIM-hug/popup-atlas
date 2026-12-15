@@ -1,8 +1,8 @@
-import {dies} from './printshop.js?v=tales20'
-import {readings,routeVoices} from './voices.js?v=tales20'
-import {boot} from './paper.js?v=tales20'
+import {dies} from './printshop.js?v=tales21'
+import {readings,routeVoices} from './voices.js?v=tales21'
+import {boot} from './paper.js?v=tales21'
 import {createDirector} from '../../lib/director.js?v=fold3'
-import {makeFilm} from './film.js?v=tales20'
+import {makeFilm} from './film.js?v=tales21'
 const el=id=>document.getElementById(id)
 function report(error){
   el('load').textContent='이야기를 불러오지 못했어요. 다시 열어 주세요.'
@@ -11,11 +11,12 @@ function report(error){
 }
 addEventListener('unhandledrejection',event=>report(event.reason))
 addEventListener('error',event=>report(event.message))
-const id=new URLSearchParams(location.search).get('book')
-if(!Object.hasOwn((await import('./books.js?v=tales20')).books,id))throw Error('동화를 찾을 수 없어요')
+const query=new URLSearchParams(location.search)
+const id=query.get('book')
+if(!Object.hasOwn((await import('./books.js?v=tales21')).books,id))throw Error('동화를 찾을 수 없어요')
 const sheets=dies(id)
 const base=new URL('../../tales/'+id+'/script.json',import.meta.url)
-const edition=id==='red_hood'?new URL('./scripts/red_hood.json?v=tales20',import.meta.url):base
+const edition=id==='red_hood'?new URL('./scripts/red_hood.json?v=tales21',import.meta.url):base
 const source=await (await fetch(edition)).json()
 const packed=await readings(source)
 const cues=[]
@@ -31,20 +32,19 @@ for(const scene of source.scenes){
   }
 }
 el('title').textContent=source.title;document.title=source.title+' · 종이 극장'
-const scripts=['witch_candy','goldilocks','three_pigs','wolf_goats','sunmoon','ant_grasshopper','beauty_beast','bremen','byeoljubu','cinderella','elves_shoemaker','fox_crane','frog','frog_prince','gingerbread','hansel','heungbu','kkultteok','kongjwi','lion_mouse','little_mermaid','magic_jar','magpie','night_before','nutcracker','patjuk','princess_pea','rabbit','rapunzel','red_hen','sleeping_beauty','snow_white','sun_wind','turnip','ugly_duckling','unicorn','red_car','red_hood']
-const play=scripts.includes(id)?(await import('./plays/'+id+'.js?v=tales20')).default:null
-play?.prepare?.(staging,source)
+const {default:play}=await import('./plays/'+id+'.js?v=tales21')
+play.prepare?.(staging,source)
 const director=createDirector({base,staging,script:source})
 const H=boot()
 document.querySelector('canvas').replaceWith(H.renderer.domElement)
 H.renderer.domElement.setAttribute('aria-label',source.title+' 종이 그림동화')
-el('back').onclick=e=>{e.stopImmediatePropagation();location.href='./'}
+el('back').onclick=e=>{e.stopImmediatePropagation();location.href='./?v=tales21'}
 const D=await director
 for(const {id,v,delta} of cues){
   if(!D.timeline.byId[id])continue
   D.plan.push({url:new URL(v.clip,base).href,key:v.clip,t:D.timeline.byId[id].t0+delta,dur:v.dur,gain:.8,bus:'SFX'})
 }
-play?.score?.(D)
+play.score?.(D)
 if(!D.capture){
   // The review director redirects ordinary sound URLs to the production
   // shelf. Keep these edition-specific effects with their own performance.
@@ -65,6 +65,25 @@ let time=0,paused=false,seeking=false,poster=true,coverAt=0
 const bar=el('progress'),pause=el('pause'),duration=D.timeline.duration
 const stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 bar.max=duration
+// A link from the comparison opens on that spread. Use the director's
+// measured dialogue clock so a replacement recording keeps the same link.
+const chapter=D.timeline.scenes[Number(query.get('chapter'))-1]
+const line=chapter?.lines[Number(query.get('line'))-1]
+const offset=Number(query.get('t'))
+const requested=Number.isFinite(offset)&&offset>0&&offset<duration?offset
+  :line?Math.max(chapter.tIn,line.t0-.173):chapter?.tIn??0
+const spread=!D.capture&&requested>0&&D.timeline.scenes.find(s=>s.tOut>requested)
+if(spread){
+  const start=el('start')
+  start.querySelector('.go').textContent='이 장면부터 재생'
+  el('chapter').textContent=(spread.index+1)+'장 · '+spread.card
+  // Only chapter links need a custom offset. The director handles ?t,
+  // pause and replay, including a full replay from the first chapter.
+  if(offset!==requested)start.addEventListener('click',e=>{
+    e.stopImmediatePropagation()
+    if(!window.__tale.playing)window.__tale.play(requested)
+  })
+}
 D.attach(H,{update(t){
   time=t;poster=document.body.classList.contains('idle')&&!paused&&!seeking
   if(!seeking)bar.value=t
@@ -78,7 +97,9 @@ H.setCameraController((t,dt,ctx)=>{
   }
   if(D.capture)window.folio.frame=at=>film.render(at,D.speakingAll(at),undefined,ctx)
   const show=poster&&!D.capture&&document.body.classList.contains('idle')
-  film.render(t,D.speakingAll(t),show?coverAt:undefined,ctx)
+  if(show&&spread){
+    film.render(Math.min(spread.tOut-.001,requested+.357),[],undefined,ctx)
+  }else film.render(t,D.speakingAll(t),show?coverAt:undefined,ctx)
 })
 H.start()
 // All moving folds and joints are analytic. Large seeks can sample the final pose directly.
@@ -113,7 +134,7 @@ window.addEventListener('keydown',e=>{
     else pause.click()
   }
 })
-if(!D.capture){
+if(!D.capture&&!spread){
   let last=null
   function idle(now){
     if(!poster)return

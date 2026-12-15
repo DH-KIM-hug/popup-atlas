@@ -1,20 +1,21 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales20'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales20'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales20'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales20'
-import {folds} from '../tide.js?v=tales20'
-import {foreground} from '../stage.js?v=tales20'
-import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales20'
-import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales20'
-import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales20'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales20'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales21'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales21'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales21'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales21'
+import {folds} from '../tide.js?v=tales21'
+import {foreground} from '../stage.js?v=tales21'
+import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales21'
+import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales21'
+import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales21'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales21'
 
-import {spectrum} from '../prism.js?v=tales20'
+import {spectrum} from '../prism.js?v=tales21'
 
 export default function play(s){
   const scene=[null,hill,clouds,home,brambles,antlers,waterfall,snack,road,footfall,friend,gift,bed][s.page]
   scene(s)
 }
+play.airborne=p=>p===11
 play.width=n=>[0,10.6,10.46,10.46,10.42,10.42,10.84,10.84,10.681,10.139,10.139,10.477,9.8][n]
 function hill(s){
   const {t,now,at,span,beat,over,after}=s

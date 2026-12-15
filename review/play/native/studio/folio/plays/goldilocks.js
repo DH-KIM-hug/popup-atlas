@@ -1,8 +1,8 @@
 // 골디락스와 곰 세 마리. First the child discovers things in threes.
 // After her nap the family discovers the consequences in the same order.
-import {V,pi,sin,cos,sides,cut,group,board,block,patch,trim,disk,petal,oval,soft,leaf,ink,ivory,wood,red,fern,sky,gold,inks,mix,ease} from '../paper.js?v=tales20'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales20'
-import {table,bowl,spoon,chair,chairs,bed} from './furniture.js?v=tales20'
+import {V,pi,sin,cos,sides,cut,group,board,block,patch,trim,disk,petal,oval,soft,leaf,ink,ivory,wood,red,fern,sky,gold,inks,mix,ease} from '../paper.js?v=tales21'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame,recess,foreground} from '../stage.js?v=tales21'
+import {table,bowl,spoon,chair,chairs,bed} from './furniture.js?v=tales21'
 const bears='bda',places=[-1.727,0,1.727],radii=[1.187,.984,.777]
 function kitchen(s){
   const {actor,t,page,step,progress,at,beat,over}=s
@@ -42,25 +42,43 @@ function kitchen(s){
       return o
     }
     if(page===2){
-      const show=step(2,.614,.647+i*.583)
-  
-      steam=show*(1-.682*over(3,.219,.917))
-      fill=show
-      const breath=beat(3,-.07,.771,.316)
-      const breathe=t-at(3)-i*.135
-      blow=breath*(.18+.82*Math.pow(.5+.5*cos(breathe*4.18),2))
-      o.lean+=.146*breath+.131*blow
-      o.nod+=breath*(.114+.065*blow)
-      o.down+=.037*blow
+      // Dad, Mum, Cub, then once more in the same order. Each breath
+      // moves only that bowl's wisps, and the last little curl dies away
+      // after the family has gone for its walk.
+      const puff=(count,offset)=>progress(3,.88,.032+.894*(i+3*count)+offset)
+      const cool=puff(0,.086)+puff(1,.086)
+      const breath=beat(3,-.036,.943,.421)
+      blow=arc(puff(0,0))**1.6+arc(puff(1,0))**1.6
+      steam=(1-.321*cool)*(1-step(6,1.51,4.242))
+      o.lean+=.12*breath+.211*blow
+      o.nod+=.114*breath+.134*blow
+      o.down+=.056*blow
       o.shut=blow
       o.open=blow>.352
-      both(o,.314,.873,.381,breath)
-      if(i===1)arm(o,1,.411,.936,.411,beat(2,.025,.621))
+      both(o,.347,.841+.123*blow,.388,breath)
+      const simmer=beat(2,-.36,.599,.587)
+      if(i===1){
+        o.lean+=.135*simmer
+        o.nod+=.184*simmer
+        o.tilt+=.054*sin(t*5.36)*simmer
+        o.joy=.582*simmer
+      }else{
+        o.focus+=(1-i)*.317*simmer
+        o.tilt+=(i-1)*.075*simmer
+        if(i===2)jump(o,over(1,.459,.701),.143)
+      }
       const shock=beat(2,.829,1.001)
       startle(o,shock);peek(o,beat(4,.061,.521))
       if(i===0)arm(o,1,.691,1.138,.207,beat(5,.184,.942),'point')
       else o.look-=.746*beat(5)
-      go(o,row[i]+6.218,-.228,step(6,5.483,-.276+(2-i)*.296),1.462)
+      const leave=step(6,5.674,-.14+(2-i)*.322)
+      go(o,row[i]+6.218,-.228,leave,1.462)
+      const checkBack=arc(ease(leave,.32,.667))
+      o.focus-=(i===0?.381:.61)*checkBack
+      if(i===2){
+        o.joy=checkBack
+        wave(o,-1,ease(leave,.271,.659))
+      }
     }
     if(home){
       fill=[.648,.687,0][i]
@@ -89,6 +107,10 @@ function kitchen(s){
       if(i===3)wave(o,1,over(6,.151,.881))
     }
     const p=bowl(s,i,row[i]+.234,size,fill,steam,blow)
+    if(page===2&&i===1){
+      const stir=beat(2,-.36,.599,.587)
+      if(stir>0)s.after(()=>spoon(s,o,i,p,0,1,false,stir))
+    }
     if(last)bite(s,o,i,p,5,0,1,2)
     return o
   })
@@ -193,40 +215,77 @@ function doorway(s){
   const u=step(6,1.491,-.171)
   const frame=use('pine door',g=>{
     const arch=[[-.643,0],[.643,0],...Array.from({length:29},(_,i)=>[.643*cos(i*pi/28),1.28+.643*sin(i*pi/28)])]
-    patch(g,0,0,0,arch,'#57382e').scale.set(1.07,1.055,1)
-    patch(g,0,0,.036,arch,'#f1bc69',(o,a,r)=>{
-      r('#98623e',-.67,0,1.34,.321)
-      r('#602f20',-.67,.571,1.34,.071)
-      for(let j=-1;j<=1;j++)o(ivory,.377*j,.749,.131,.105)
+    const room=group(g)
+    patch(room,0,0,0,arch,'#57382e').scale.set(1.07,1.055,1)
+    patch(room,0,0,.036,arch,'#efbd76',(o,a,r,l)=>{
+      for(let j=0;j<10;j++)l('#dc974e',.013,[-.67,j*.207],[.67,j*.207])
+      r('#8b4a2c',-.67,0,1.34,.567)
+      for(let j=-1;j<=1;j++){
+        const x=.389*j
+        r('#af6637',x-.146,.109,.294,.38)
+        o(gold,x,.358,.033,.024)
+        o(ivory,x,.83,.151,.139)
+        o(['#ac3023','#5894a1','#86a552'][j+1],x,.83,.11,.095)
+        o(ivory,x,.83,.096,.082)
+      }
+      for(const y of [.591,1.19]){
+        r('#5b2c21',-.67,y,1.34,.094)
+        r('#a85c37',-.67,y+.043,1.34,.043)
+      }
+      for(let j=0;j<4;j++){
+        const x=-.372+j*.243
+        r(j%2?'#aa372c':'#ebe19f',x-.081,1.275,.162,.168)
+        o('#905334',x,1.456,.087,.032)
+      }
+      for(const d of sides)o('#5b803b',d*.536,1.17,.105,.164)
     })
-    const hinge=group(g,.644,0,.088)
-    patch(hinge,-.643,0,0,arch,'#754128',(o,a,r,l)=>{
+    for(let j=0;j<4;j++)block(g,0,-.059,-.283-.566*j,1.531,.058,.569,j%2?'#bb7a4e':'#cf8d52')
+    const hinge=group(g,-.643,0,.088)
+    patch(hinge,.643,0,0,arch,'#754128',(o,a,r,l)=>{
       for(let j=-2;j<=2;j++)r('#502513',j*.228-.013,0,.018,2)
       for(const y of [.231,1.317])l('#9d6236',.071,[-.633,y],[.633,y])
     })
-    disk(hinge,-.195,.821,.069,.068,.071,gold)
+    disk(hinge,1.093,.821,.069,.068,.071,gold)
     block(g,0,-.108,.135,1.541,.109,.433,'#a89b8c')
-    return hinge
+    return {hinge,room}
   })
   inFrame(frame,0,.178,-1.137)
   frame.scale.y=1.219
+  const {hinge,room}=frame.userData.parts
+  recess(s,frame,room,2.313)
+  foreground(s,'log cabin jamb',[[.512,.265],[.77,.265],[.77,.733],[.555,.733],[.556,.452],[.548,.393],[.528,.346],[.512,.329]],-1.13)
   const kid=actor('c',-3.178,.291,1.404)
-  go(kid,-.943,-.474,over(1,-.12,.978),1.579)
+  go(kid,-.907,-.581,over(1,-.12,.978),1.579)
   kid.nod-=.249*beat(2)
   let tap=0
   for(const a of [.019,.366,1.254,1.621])tap+=pulse(t,at(3)+a,at(3)+a+.032,.121)
   const knock=beat(3,-.016,.677)
   kid.yaw+=.197*knock
-  grasp(kid,-1,V(-.549,1.073+.054*tap,-.748-.296*tap),knock)
-  kid.lean+=.153*tap
+  grasp(kid,1,V(-.553+.094*tap,.928+.036*tap,-.793-.173*tap),knock)
+  kid.lean+=.067*tap
   const call=beat(4,.017,.981)
   both(kid,.241,1.356,.241,call)
   kid.tilt+=.205*beat(5,.161,.779)
   kid.yaw-=.421*beat(5,.042,.967)
-  frame.userData.parts.rotation.y=1.397*u+.021*tap
-  const inDoor=over(6,.327,1.039)
-  go(kid,-.073,-1.349,inDoor,3.119)
-  kid.y+=.132*ease(inDoor,0,.401);kid.absent=kid.z< -1.13
+  // The knob is on the right in the drawing. Swing the free edge inward
+  // on the left post and let her stop to listen before stepping over the sill.
+  hinge.rotation.y=1.473*u+.026*tap+.032*sin(15*u)*arc(u)-.157*step(6,1.399,4.856)
+  const listen=beat(6,.214,.482)
+  kid.nod+=.102*listen;kid.tilt-=.132*listen
+  kid.lean+=.183*listen
+  kid.focus+=.123*listen
+  const approach=step(6,1.792,1.286)
+  const cross=step(6,1.649,3.092)
+  const inside=step(6,1.41,4.741)
+  go(kid,.047,-.757,approach,1.758)
+  go(kid,.096,-2.008,cross,2.296)
+  go(kid,1.664,-2.194,inside,1.413)
+  kid.y+=.098*ease(approach,.498,1)+.084*arc(ease(approach,.426,1))-.023*cross
+  kid.yaw-=.473*arc(approach)
+  kid.focus-=.287*arc(approach)
+  kid.lean+=.087*arc(cross)
+  arm(kid,-1,.352,1.021,.182,listen,'open')
+  kid.absent=inside===1
 }
 
 export default function goldilocks(s){
@@ -242,6 +301,7 @@ export default function goldilocks(s){
     case 10:return repair(s)
   }
 }
+goldilocks.openings={gl_bg_door_v2:[.413,.586,.702]}
 goldilocks.width=page=>[3,4,8].includes(page)?10.333:[6,7,9,10].includes(page)?8.694:7.578
 
 function tryChairs(s){

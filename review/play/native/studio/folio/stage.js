@@ -1,9 +1,9 @@
 // A play is evaluated from the audio clock, including during a reverse seek.
 // A director blocks the actors first. Only then can the props follow the actual
 // pins in the hands or the mouth. All positions below are in the book's units.
-import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=tales20'
-import {makeActor} from './animals.js?v=tales20'
-import {prop} from './props.js?v=tales20'
+import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=tales21'
+import {makeActor} from './animals.js?v=tales21'
+import {prop} from './props.js?v=tales21'
 export const floor=.078
 export const clamp=u=>Math.max(0,Math.min(1,u))
 export const pulse=(t,a,b,r=.32)=>ease(t,a-r,a)*(1-ease(t,b,b+r))
@@ -147,7 +147,12 @@ export function stage(H,b,actors,props){
       // stride length would ask the footfall solver for infinitely many steps.
       if((o.scale??1)<.06){
         o.walk={d:0,total:0,dir:o.yaw}
-        if(o.scale<.003)o.absent=true
+        if(o.scale<.003){
+          // Hidden actors still solve their pose and attachment points. Keep
+          // the inverse world transform defined even before a cutout unfolds.
+          o.absent=true
+          o.scale=.003
+        }
       }
       obj.root.scale.setScalar(o.size*(o.scale??1))
       if(o.speaking&&!o.sleep){
@@ -166,6 +171,16 @@ export function stage(H,b,actors,props){
     for(const callback of queue)callback()
     return bodies
   }
+}
+
+// Set a printed room farther behind its working door, keeping the outline
+// registered to the opening from this page's fixed seat. Leave real space
+// between the panel and jamb for a puppet to walk through and turn aside.
+export function recess(s,door,room,depth){
+  const eye=door.worldToLocal(s.H.camera.position.clone())
+  const k=depth/(s.H.camera.position.z-door.position.z)
+  room.position.copy(eye).multiplyScalar(-k)
+  room.scale.setScalar(1+k)
 }
 
 // A nearer cut from a printed set. The vertices lie on the same rays as

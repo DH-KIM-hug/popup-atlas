@@ -1,11 +1,11 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales20'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales20'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales20'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales20'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales20'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales20'
-import {folds} from '../tide.js?v=tales20'
-import {foreground} from '../stage.js?v=tales20'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales21'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales21'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales21'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales21'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales21'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales21'
+import {folds} from '../tide.js?v=tales21'
+import {foreground} from '../stage.js?v=tales21'
 
 
 const milk='#fff2d4',spruce='#235132',ruby='#c62c24',blue='#366eba',amber='#ffad14'
@@ -13,6 +13,7 @@ const sockDyes=[ruby,spruce,blue,amber],toys=[blue,'#ee8ca6','#90b648','#ffb914'
 const team='defghijk',calls=[.696,1.996,3.355,3.977,.671,1.841,3.18,3.717]
 const pages=[null,hush,dream,thump,shutters,arrive,rollCall,rooftop,drop,portrait,deliver,rise,farewell]
 export default function play(s){pages[s.page](s)}
+play.airborne=p=>[5,6,7,12].includes(p)
 play.width=p=>[0,8.67,8.82,8.93,8.93,10.19,10.19,10.19,10.89,7.77,7.77,10.89,10.13][p]
 // Sync to the two recorded lines. There is a pause after Dancer and
 // another after Cupid, before the two short names at the end of each call.

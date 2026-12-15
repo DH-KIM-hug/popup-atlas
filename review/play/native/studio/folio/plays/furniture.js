@@ -1,8 +1,8 @@
 // The kitchen and the living room share physical objects across entrances.
 // The little chair is taken apart along the four joints in gl_chair_small_*.
 import {paperKit} from '../../../cast/paper.js'
-import {V,group,patch,disk,trim,board,block,soft,oval,petal,sides,inks,ink,wood,ivory,red,gold,sky,rose,fern,pi,sin,cos,mix,ease} from '../paper.js?v=tales20'
-import {go,floor,arc,clamp,inFrame,wrist,mouth,axis} from '../stage.js?v=tales20'
+import {V,group,patch,disk,trim,board,block,soft,oval,petal,sides,inks,ink,wood,ivory,red,gold,sky,rose,fern,pi,sin,cos,mix,ease} from '../paper.js?v=tales21'
+import {go,floor,arc,clamp,inFrame,wrist,mouth,axis,grasp} from '../stage.js?v=tales21'
 const caramel='#c88748',walnut='#74412a',oak='#e49f48'
 export function table(s,width=5.41){
   const g=s.use('breakfast '+width,g=>{
@@ -56,31 +56,72 @@ export function bowl(s,i,x,size,fill,steam,blow=0,ice=0){
   meal.scale.setScalar(.43+.569*fill)
   meal.position.y=.031+.307*fill
   cubes.visible=ice>.057;cubes.scale.setScalar(ice)
-  for(const [i,m] of steamers.entries()){
-    const w=(t*.588+i*.311)%1
-    m.visible=steam>.01&&w>.03&&w<.974
-    m.position.y=.339+.266*w
-    m.position.x=.078+.107*(i-1)+.049*sin(t*4+i)+.171*w*blow
-    m.rotation.set(0,.243*cos(3*t+i),.154*sin(2.61*t+i)-.981*blow)
-    m.scale.set(steam*(.659+.279*sin(pi*w)),steam*(.268+.326*sin(pi*w)),1)
+  // Wisps drift toward the two rims as the bears blow, leaving their
+  // mouths visible even from the lowest chair.
+  for(const [j,m] of steamers.entries()){
+    const w=(t*.589+j*.345+i*.127)%1
+    const side=j===2?-1:1
+    const strength=steam*(j===2?.42:j===0?.781:1)
+    const air=blow*(.718+.161*j)
+    m.visible=strength>.01&&w>.014&&w<.99
+    m.position.y=.353+.175*w*(1-.419*air)*strength
+    m.position.x=side*((j===0?.147:.282)+.089*w+.148*air)+.041*sin(t*4+j)
+    m.position.z=.035+.193*air
+    m.rotation.set(.739*air,.243*cos(3*t+j),.154*sin(2.61*t+j)-.988*air*side)
+    m.scale.set(strength*(.684+.398*sin(pi*w)),strength*(.136+.494*sin(pi*w))*arc(w),1)
   }
-  return V(x,.662+size*(.047+.308*fill),.529)
+  const surface=V(x,.662+size*(.047+.308*fill),.529)
+  if(s.page!==11||fill>.012)spoon(s,null,i,surface)
+  return surface
 }
-// A spoon follows a moving grip. A serving stays on the spoon from the
-// instant it leaves the surface until the bowl of the spoon reaches the lips.
-export function spoon(s,o,i,food,u,side=1,cold=false){
-  const grip=wrist(o,side),lip=mouth(o),lift=ease(u,.251,.619)*(1-ease(u,.785,1))
-  const p=food.clone().lerp(lip,lift)
-  p.y+=.098*arc(lift)
-  p.z+=.079*arc(lift)
-  const stem=s.use('spoon handle '+i,g=>trim(g,0,.5,0,.045,1,'#906040'))
+
+// Each spoon is first laid in its bowl. While stirring, its centre travels
+// in an ellipse in the meal. Lifting it uses the actual moving mouth and
+// rotates the handle into the palm without changing the length of the wood.
+export function spoon(s,o,i,food,u=0,side=1,cold=false,stir=0){
+  const lift=ease(u,.251,.619)*(1-ease(u,.785,.974))
+  const take=stir||ease(u,.014,.217)*(1-ease(u,.883,1))
+  const p=food.clone()
+  const angle=s.t*5.36
+  p.x-=.064
+  p.x+=.151*stir*cos(angle)
+  p.z+=.071*stir*sin(angle)
+  if(lift&&o){
+    p.lerp(mouth(o).add(V(.017*side,-.028,.05)),lift)
+    p.y+=.142*arc(lift)
+    p.z+=.055*arc(lift)
+  }
+  const offset=V(.133*side,.168+Math.max(0,.945-food.y)*.512,-.299)
+  offset.x-=.05*stir*cos(angle)
+  offset.lerp(V(.331*side,-.102,-.065),lift).setLength(.369)
+  if(o&&take>0){
+    const target=p.clone().add(offset)
+    const {arm}=o.obj.rig.limbs[side<0?0:1]
+    const shoulder=arm.base.getWorldPosition(V())
+    const reach=o.obj.root.scale.x*(arm.upper+arm.lower-.007)
+    // Keep the handle inside the arm's sphere of reach. Rotate about
+    // the bowl of the spoon when little paws cannot span the full table.
+    const direction=shoulder.clone().sub(p),d=direction.length(),len=offset.length()
+    direction.normalize()
+    const c=d>1e-6?Math.min(1,Math.max(-1,(d*d+len*len-reach*reach)/(2*d*len))):-1
+    const dot=offset.dot(direction)
+    if(dot<c*len){
+      offset.addScaledVector(direction,-dot).setLength(len*Math.sqrt(1-c*c))
+      offset.addScaledVector(direction,len*c)
+      target.copy(p).add(offset)
+    }
+    grasp(o,side,target,take)
+    o.obj.pose(s.now,o)
+  }
+  const stem=s.use('spoon handle '+i,g=>trim(g,0,.226,0,.036,.452,'#956038'))
   const scoop=s.use('spoon '+i,g=>{
-    disk(g,0,0,0,.142,.062,walnut)
-    const oats=disk(g,0,.049,.017,.114,.057,'#ffe591')
-    const cube=block(g,0,.029,0,.115,.108,.091,sky)
+    disk(g,0,0,0,.094,.044,walnut,o=>o('#c88849',.004,.012,.069,.027))
+    const oats=disk(g,0,.039,.017,.082,.045,'#ffe591')
+    const cube=block(g,0,.029,0,.097,.093,.084,sky)
     return {oats,cube}
   })
-  axis(stem,grip.clone().lerp(p,-.204),p)
+  stem.position.copy(p)
+  stem.quaternion.setFromUnitVectors(V(0,1,0),offset.normalize())
   inFrame(scoop,...p.toArray())
   const {oats,cube}=scoop.userData.parts
   oats.visible=!cold&&u>.18&&u<.647
