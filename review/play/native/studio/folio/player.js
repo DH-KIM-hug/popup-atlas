@@ -33,7 +33,8 @@ for(const scene of source.scenes){
   }
 }
 el('title').textContent=source.title;document.title=source.title+' · 종이 극장'
-const {default:play}=await import('./plays/'+id+'.js?v=tales29')
+const playVersion=id==='three_pigs'?'reeds1':'tales29'
+const {default:play}=await import('./plays/'+id+'.js?v='+playVersion)
 play.prepare?.(staging,source)
 const director=createDirector({base,staging,script:source})
 const H=boot()

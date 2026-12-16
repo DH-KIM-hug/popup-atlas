@@ -2,6 +2,7 @@ import {V,pi,sin,cos,sides,group,cut,patch,trim,disk,block,board,oval,rect,petal
 import {recess,foreground,floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales29'
 import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales29'
 import {bundle,house} from './houses.js?v=tales29'
+import {score} from './pig_music.js?v=reeds1'
 const band=['flute','fiddle','drum'],pink='bcd'
 function storybook(s,o,w,read){
   if(!w)return
@@ -573,3 +574,4 @@ export default function pigs(s){
   }
 }
 pigs.width=page=>[0,10.65,9.269,9.634,9.634,10.65,10.761,10.761,9.512,11.558,10.172,11.492][page]
+pigs.score=score
