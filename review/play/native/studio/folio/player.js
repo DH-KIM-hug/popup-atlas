@@ -3,7 +3,7 @@ import {dies} from './printshop.js?v=tales29'
 import {readings,routeVoices} from './voices.js?v=tales29'
 import {boot} from './paper.js?v=tales29'
 import {createDirector} from '../../lib/director.js?v=fold3'
-import {makeFilm} from './film.js?v=tales29'
+import {makeFilm} from './film.js?v=trail1'
 const el=id=>document.getElementById(id)
 function report(error){
   el('load').textContent='이야기를 불러오지 못했어요. 다시 열어 주세요.'
@@ -61,7 +61,10 @@ if(!D.capture){
   for(const cue of D.plan)if(effects.has(cue.url))cue.url=await effects.get(cue.url)
 }
 await prints
-const film=makeFilm(H,D.timeline,id,await sheets,play)
+// The optional village performance uses this same sound clock and cast.
+const road=id==='three_pigs'&&query.get('view')==='popup'
+  ?await import('./road/index.js?v=trail1'):null
+const film=makeFilm(H,D.timeline,id,await sheets,play,road?.village)
 if(D.capture)window.folio={H,film,D}
 let time=0,paused=false,seeking=false,poster=true,coverAt=0
 const bar=el('progress'),pause=el('pause'),duration=D.timeline.duration
@@ -153,6 +156,17 @@ if(!D.capture&&!spread){
   }
   requestAnimationFrame(idle)
 }
+if(road&&!D.capture)road.controls(D.timeline,{
+  jump(t){
+    bar.value=t
+    bar.oninput()
+    bar.onchange()
+  },
+  view(active){
+    film.select(active)
+    clock.step(0)
+  }
+})
 const ready=D.ready()
 // Draw folded sets while the voice recordings load. This only changes the
 // frame shown behind the loading card. Neither clock advances during it.

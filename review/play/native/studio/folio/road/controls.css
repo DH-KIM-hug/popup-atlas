@@ -1,0 +1,25 @@
+nav.road{justify-content:flex-start;gap:8px;font-weight:690;font-size:clamp(12px,1.93vmin,17px)}
+.road .views,.road select,.road #back{background:#35221df2;color:#fff6d6;border-radius:30px;border:1px solid #f3e5bd6b;box-shadow:0 2px 5px #1b0c0e26}
+.road .views{display:flex;white-space:nowrap;margin-inline-start:auto;padding:3px}
+.road .views button{padding:.48em .94em;min-height:31px;background:none}
+.road button:focus-visible,.road select:focus-visible{outline:3px solid #fff5d5;outline-offset:2px}
+.road .views button:hover{background:#70422e}
+.road .views button[aria-pressed=true]{background:#ffe9b6;color:#522a20;box-shadow:inset 0 -2px #dcac62}
+.road select{pointer-events:auto;width:7.35em;font:inherit;padding:.5em .64em;min-height:37px;cursor:pointer}
+.road #back{min-height:37px}
+.road select option{background:#35221d;color:#fff4c7}
+body:has(.road) #tab{top:calc(3% + 44px)}
+body:has(.road) #title{margin-top:max(12vh,68px)}
+body:has(.road):not(.capture) #cap{line-height:1.36;font-size:clamp(14px,3.01vmin,27px);opacity:.97}
+@media(max-width:620px),(max-height:430px){
+  nav.road{padding:6px max(6px,env(safe-area-inset-right)) 6px max(6px,env(safe-area-inset-left));gap:5px;font-size:12px}
+  .road #back{padding:.4em .72em}
+  .road select{width:6.8em;padding-inline:.48em}
+  .road .views button{padding:.36em .73em}
+  body:has(.road) #tab{display:none}
+  body:has(.road) #title{margin-top:17vh}
+}
+@media(max-width:359px){.road .views button{padding-inline:.48em}.road #back{padding-inline:.46em}}
+@media(max-height:450px) and (orientation:landscape){
+  body:has(.road) #cap{bottom:40px;max-width:95%}
+}

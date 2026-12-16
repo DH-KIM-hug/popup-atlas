@@ -413,7 +413,7 @@ export function bindPassages(H,tl,id,play,world,land,actors,props,draw){
     }
     const materials=new Map((land.materials||[]).map(m=>[m,cloneMaterial(m)]))
     const levels=new Map((land.levels||[]).map(m=>[m,{...keep(m),mat:m.material}]))
-    return {materials,levels,frameWidth:land.scenery?.scale.x,camera:camera.clone(),eye:camera.position.clone(),aim:lens.target.clone(),reference:data.reference,width:data.span,
+    return {materials,levels,light:data.liveOutdoor?data.foldLight:null,frameWidth:land.scenery?.scale.x,camera:camera.clone(),eye:camera.position.clone(),aim:lens.target.clone(),reference:data.reference,width:data.span,
       place:land.anchor.position.clone(),sky:scene.background.clone(),people,things,
       wing:spread?wing(H,world,materials):null}
   }
@@ -472,7 +472,7 @@ export function bindPassages(H,tl,id,play,world,land,actors,props,draw){
       move.water.set(m,{mat,L,R})
     }
     if(spread){
-      if(track.house)move.showRoom=brickInterior(move)
+      if(track.house)move.showRoom=(track.interior||brickInterior)(move)
       else if(track.opening)move.showRoom=unfoldRoom(move)
       else{
         const key=style+':'+winter(to.key)
@@ -512,12 +512,12 @@ export function bindPassages(H,tl,id,play,world,land,actors,props,draw){
     data.passage=null
     if(!event){
       const cast=draw(t,voices,poster,lens)
-      if(exiting)world.relight?.()
+      if(exiting&&!data.liveOutdoor)world.relight?.()
       return cast
     }
-    if(event.style==='bound'){
+    if(event.style==='bound'||event.continuous){
       const cast=draw(t,voices,poster,lens)
-      data.passage={index:event.j,style:event.style,at:event.t,start:event.start,end:event.end,u:ease(t,event.start,event.end),travel:0,actors:''}
+      data.passage={index:event.j,style:event.style,at:event.t,start:event.start,end:event.end,u:ease(t,event.start,event.end),travel:0,actors:event.castAcross||''}
       return cast
     }
     if(!active)active=rehearse(event,lens)
@@ -531,7 +531,11 @@ export function bindPassages(H,tl,id,play,world,land,actors,props,draw){
     const local=style==='travel'
     sky.copy(a.sky).lerp(b.sky,u)
     if(from.cue!==to.cue){
-      H.mixMood(lightCue(from.cue),lightCue(to.cue),u)
+      H.mixMood(a.light??lightCue(from.cue),b.light??lightCue(to.cue),u)
+    }
+    if(a.camera.fov!==b.camera.fov){
+      camera.fov=mix(a.camera.fov,b.camera.fov,u)
+      camera.updateProjectionMatrix()
     }
     camera.position.lerpVectors(a.eye,b.eye,u)
     camera.quaternion.slerpQuaternions(a.camera.quaternion,b.camera.quaternion,u)
@@ -681,5 +685,5 @@ export function bindPassages(H,tl,id,play,world,land,actors,props,draw){
     for(const [ch,o] of actual)if(!crossing.has(ch))crossing.set(ch,o)
     return [...crossing.values()]
   }
-  return {render,tracks}
+  return {render,tracks,resetPassage:()=>{if(active)close()}}
 }
