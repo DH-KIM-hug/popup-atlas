@@ -1,9 +1,9 @@
-import {forepaws,followWrist} from './paws.js?v=tales26'
-import {T,V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from './paper.js?v=tales26'
+import {forepaws,followWrist} from './paws.js?v=tales27'
+import {T,V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from './paper.js?v=tales27'
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {gaitAt} from '../../cast/rig.js'
 import {paperKit} from '../../cast/paper.js'
-import {expression} from './people.js?v=tales26'
+import {expression} from './people.js?v=tales27'
 const sea='#2a9698',deep='#165869',silk='#234673',cream='#ffefca',jet='#302b34',mandarin='#eb6330',orange='#f69827'
 
 export function folds(H,corner=.868){
@@ -353,4 +353,3 @@ function shrimp(H,spec){
   return {root,head:h,pose,height:size*1.761,brush}
 }
 export const court={king:dragon,jara:turtle,doctor:carp,octo:octopus,crab:guard,painter:shrimp}
-

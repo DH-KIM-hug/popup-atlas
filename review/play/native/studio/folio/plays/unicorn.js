@@ -1,15 +1,15 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales26'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales26'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales26'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales26'
-import {folds} from '../tide.js?v=tales26'
-import {foreground} from '../stage.js?v=tales26'
-import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales26'
-import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales26'
-import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales26'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales26'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales27'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales27'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales27'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales27'
+import {folds} from '../tide.js?v=tales27'
+import {foreground} from '../stage.js?v=tales27'
+import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales27'
+import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales27'
+import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales27'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales27'
 
-import {spectrum} from '../prism.js?v=tales26'
+import {spectrum} from '../prism.js?v=tales27'
 
 export default function play(s){
   const scene=[null,hill,clouds,home,brambles,antlers,waterfall,snack,road,footfall,friend,gift,bed][s.page]
@@ -1270,4 +1270,3 @@ function drifting(s){
   const g=s.use('cumulus',g=>cloud(g,milk))
   inFrame(g,...s.sight(.286+.063*sin(.186*t-1),.342,z-1).toArray(),.632)
 }
-

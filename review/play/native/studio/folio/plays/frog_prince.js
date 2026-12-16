@@ -1,13 +1,13 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales26'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales26'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales26'
-import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales26'
-import {foreground} from '../stage.js?v=tales26'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales26'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales26'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales26'
-import {folds} from '../tide.js?v=tales26'
-import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales26'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales27'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales27'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales27'
+import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales27'
+import {foreground} from '../stage.js?v=tales27'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales27'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales27'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales27'
+import {folds} from '../tide.js?v=tales27'
+import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales27'
 
 
 const marigold='#f6b624',apricot='#f1891d',creme='#feedd5',scarlet='#b83332'
@@ -586,4 +586,3 @@ function together(s){
 const pages=[null,courtyard,windup,sink,promise,retrieved,knocking,counsel,supper,bedroom,together]
 export default function play(s){pages[s.page](s)}
 play.width=i=>[0,10.398,10.046,10.046,10.046,10.046,9.422,9.422,8.317,9.662,10.398][i]
-

@@ -1,10 +1,10 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales26'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales26'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales26'
-import {foreground} from '../stage.js?v=tales26'
-import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales26'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales26'
-import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales26'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales27'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales27'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales27'
+import {foreground} from '../stage.js?v=tales27'
+import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales27'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales27'
+import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales27'
 
 
 const young='abc',pads=[0,1,4]
@@ -378,4 +378,3 @@ function goodnight(s){
 const pages=[null,sunrise,surprise,clues,home,larger,flight,contest,goodnight]
 export default function play(s){pages[s.page](s)}
 play.width=i=>[0,9.862,10.712,10.712,9.862,9.862,10.136,10.934,10.042][i]
-

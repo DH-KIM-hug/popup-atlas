@@ -1,6 +1,6 @@
 // Cut, score and join sheets before uploading each paper assembly.
 import {paperMaterial} from 'papercraft/lib/paperkit-3d.js'
-import {T,V,sin,cos,pi} from './paper.js?v=tales26'
+import {T,V,sin,cos,pi} from './paper.js?v=tales27'
 const sides=[-1,1],tau=pi*2
 const bark='#805033',umber='#64392a',cream='#ffebbd',ivory='#fff5da',red='#c74935',brass='#efae42',slate='#485664'
 const oval=(x,y,w,h=w,n=16)=>Array.from({length:n},(_,i)=>[x+w*cos(i*tau/n),y+h*sin(i*tau/n)])

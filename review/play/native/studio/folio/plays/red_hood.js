@@ -1,18 +1,18 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales26'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales26'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales26'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales26'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales26'
-import {sack,loaf,coin,berry,shrub} from './market.js?v=tales26'
-import {folds} from '../tide.js?v=tales26'
-import {foreground} from '../stage.js?v=tales26'
-import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales26'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales27'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales27'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales27'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales27'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales27'
+import {sack,loaf,coin,berry,shrub} from './market.js?v=tales27'
+import {folds} from '../tide.js?v=tales27'
+import {foreground} from '../stage.js?v=tales27'
+import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales27'
 
-import {spread,bedsteadAt,nearBed,farBed} from './bedside.js?v=tales26'
-import {cottage,doorX,doorY,doorZ} from './cottage.js?v=tales26'
-import {brush} from '../cottage-wolf.js?v=tales26'
-import {bloom,lobes,petalInk,carry,hamper,snack,stowed} from './basket.js?v=tales26'
-import {T,cut} from '../paper.js?v=tales26'
+import {spread,bedsteadAt,nearBed,farBed} from './bedside.js?v=tales27'
+import {cottage,doorX,doorY,doorZ} from './cottage.js?v=tales27'
+import {brush} from '../cottage-wolf.js?v=tales27'
+import {bloom,lobes,petalInk,carry,hamper,snack,stowed} from './basket.js?v=tales27'
+import {T,cut} from '../paper.js?v=tales27'
 
 export default function play(s){
   const scene=[null,errand,promise,trail,wolf,flowers,shortcut,visit,gulp,rescue,stones,tea][s.page]
@@ -59,6 +59,17 @@ function interleaf(s,edge){
   page.rotateY(.105*arc(u))
 }
 play.width=n=>[0,7.724,9.307,10.41,10.02,10.29,9.806,9.806,9.806,9.806,9.806,9.806][n]
+// The handle, its contents and the child's hand cross the same seam.
+play.cross=(m,cast,t,event,u)=>{
+  const o=cast.get('a')
+  if(!o||event.to.idx>5||event.to.idx<2)return
+  if(m.name==='willow basket'){
+    const a=wrist(o,event.to.idx===2?1:-1)
+    m.position.copy(a.lerp(wrist(o,-1),ease(u,.212,.78)))
+    o.basket=m
+  }
+  if(o.basket&&m.name.startsWith('snack '))m.position.copy(stowed(o.basket,Number(m.name.slice(-1))))
+}
 play.prepare=staging=>{
   Object.assign(staging.pads,{
     'R01_errand:3':{post:.765},'R01_errand:4':{post:.674},
@@ -1962,6 +1973,3 @@ function gratitude(s,girl,granny,hunter){
   const contact=V(-.581,1.685+.053*sway+.038*remember,.027+.033*settle)
   pinky(s,granny,girl,contact,lift,over(7,.418,.566),-1,true)
 }
-
-
-

@@ -1,10 +1,12 @@
-import {sides,tau,bark,umber,cream,ivory,red,brass,slate,oval,quad,roof,arch,sunburst,tint,stock,batch} from './cardstock.js?v=tales26'
+import {sides,tau,bark,umber,cream,ivory,red,brass,slate,oval,quad,roof,arch,sunburst,tint,stock,batch} from './cardstock.js?v=tales27'
 // One physical landscape per tale. Fold the banks, buildings, leaves and
 // their return edges into batches on the same fibrous stock as the cast.
-import {T,V,group,mix,ease,sin,cos,pi,seed,soft} from './paper.js?v=tales26'
-import {routes} from './routes.js?v=tales26'
+import {T,V,group,mix,ease,sin,cos,pi,seed,soft} from './paper.js?v=tales27'
+import {hedgerows,dress} from './gardens.js?v=tales27'
+import {plates} from './plates.js?v=tales27'
+import {routes} from './routes.js?v=tales27'
 const groves={
-  valley:['#92ad69','#a0b661','#547e46','#275e48','#f6b43d','#df7650'],
+  valley:['#839364','#a0b661','#547e46','#275e48','#f6b43d','#df7650'],
   pine:['#909952','#708633','#44794b','#214e44','#e57746','#ffcf52'],
   woods:['#899e5c','#98ad53','#4d7643','#1b5442','#e26551','#ffd676'],
   maple:['#c7a266','#eca338','#ce6630','#863e35','#b73d27','#f4b846'],
@@ -123,7 +125,12 @@ function windowpane(b,x,y,z,w,h,shutters=false){
   b.box(x-.025,y,z+.032,.05,h,cream)
   b.box(x-w/2,y+h*.52,z+.033,w,.041,cream)
   b.box(x-w*.62,y-.07,z+.084,w*1.24,.092,cream,.124)
-  if(shutters)for(const s of sides)b.box(x+s*w*.769-w*.151,y,z+.065,w*.302,h,'#46878a',.044)
+  if(shutters)for(const s of sides){
+    const X=x+s*w*.774
+    b.box(X-w*.157,y,z+.065,w*.314,h,'#347666',.044)
+    for(let j=1;j<5;j++)b.box(X-w*.136,y+h*j/5,z+.072,w*.272,.019,'#82bc97',.012)
+    for(const j of [.078,h-.076])b.dot(X,y+j,z+.086,.021,umber)
+  }
 }
 function house(b,x,z,k,kind,pal,r,angle=.083){
   const straw=kind==='straw',barn=kind==='barn',logs=kind==='cabin',tile=kind==='tile'
@@ -138,6 +145,16 @@ function house(b,x,z,k,kind,pal,r,angle=.083){
     for(const s of sides)b.box(s*1.519-.082,0,.146,.163,2.099,umber,.14)
     b.box(-1.648,0,.149,3.296,.773,'#ad623e',.213)
     b.box(-1.721,.753,.258,3.442,.129,brass,.31)
+    for(let i=-5;i<=5;i++){
+      b.box(i*.291-.132,.038,.166,.269,.692,i%2?'#8c4227':'#b8643c',.084)
+      b.dot(i*.291,.672,.181,.021,brass)
+    }
+    for(let j=0;j<4;j++)b.box(-1.446,.962+j*.227,-.534,2.892,.021,umber)
+    for(const side of sides)for(let j=0;j<3;j++)b.line(side*(1.456-.202*j),1.864,side*(1.456-.202*j),1.629-j*.118,-.164,.019,cream)
+    for(let j=-6;j<=6;j++){
+      const y=1.467+.371*(j/6)**2
+      b.sheet([[j*.219-.084,y],[j*.219+.083,y],[j*.219,y-.189]],-.077,j%2?brass:'#84b9a7',.017)
+    }
     for(let i=-5;i<=5;i++){
       const t=i*.344
       b.box(t-.172,1.915,.411,.344,.455,i%2?red:cream,.897)
@@ -185,6 +202,22 @@ function house(b,x,z,k,kind,pal,r,angle=.083){
     if(!barn&&!factory)for(let j=-1;j<=1;j++)flower(b,d*1.048+j*.186,.571,.171,.091,j?red:ivory)
     if(barn)b.line(-.318*d,.121,.318*d,1.137,.123,.049,cream)
   }
+  // Stone plinth, finial and the flower boxes sit proud of the wall.
+  for(let j=0;j<9;j++){
+    const X=-1.737+j*.389
+    if(j!==3&&j!==4&&j!==5)b.box(X,.009,.078,.361,.159,j%2?'#987259':'#bb9771',.109)
+  }
+  for(const d of sides){
+    if(!barn&&!factory){
+      b.box(d*1.048-.317,.342,.169,.634,.129,'#b04829',.197)
+      b.box(d*1.048-.353,.454,.184,.706,.053,'#f7bd76',.231)
+      for(let j=-2;j<=2;j++)b.line(d*1.048+j*.12,.482,d*1.048+j*.152,.559+.057*cos(j*2),.197,.038,'#416333')
+    }
+    b.box(.165*d-.076,.166,.113,.152,.036,umber)
+    b.box(.165*d-.076,1.026,.113,.152,.036,umber)
+    for(let j=0;j<4;j++)b.dot(d*(.123+j*.12),1.543-.056*j,.083,.065,'#47734d',.037)
+  }
+  b.box(-.517,.009,.263,1.034,.091,'#b59169',.362)
   const peak=tile||straw?.79:1.123
   b.sheet(roof(0,high-.02,width,peak),0,wall,depth)
   if(!straw&&!tile){
@@ -203,6 +236,16 @@ function house(b,x,z,k,kind,pal,r,angle=.083){
       const f=j/6
       spin(0,high+peak-.044*f,.261)
       b.line(d*run*f,-f*h,d*run*(f+.19),-(f+.19)*h,.028,.113,j%2?roofInk:tint(roofInk,1.16))
+    }
+    // Courses run all the way over both slopes. Their exposed lower
+    // edges stay visible when the camera comes around the bend.
+    for(let j=0;j<6;j++){
+      for(let l=0;l<7;l++){
+        const u=j/6,v=(j+1)/6,edge=.254-.318*l
+        spin(0,high+peak+.046,edge)
+        b.sheet([[d*run*u,-h*u],[d*run*v,-h*v+.024],[d*run*v,-h*v-.031],[d*run*u,-h*u-.035]],0,
+          snowy?'#f7efe5':tint(roofInk,.955+.179*sin(l*16.12+j*28.89)),.308)
+      }
     }
     spin(0,high+peak,.298)
     b.line(0,0,d*run,-h,.021,.096,snowy||sweet?ivory:tile?'#778689':straw?'#f5cc64':'#d47746')
@@ -284,7 +327,7 @@ function landscape(id,anchor,mat,story,season){
   const fir=winter?'snow':land==='plain'?'acacia':'fir'
   const kind=winter?'snow':season==='maple'?'maple':({hanok:'orange',rose:'pink',valley:'apple',orchard:'apple',maple:'maple',plain:'acacia',frost:'snow',winter:'fir'})[land]||'oak'
   const water=winter?'#98c9d5':land==='coast'?'#369aab':'#438990'
-  const sand=winter?'#d4d9e2':land==='hanok'?'#edcf9d':land==='lantern'?'#aa826f':'#dac18c'
+  const sand=winter?'#d4d9e2':land==='hanok'?'#edcf9d':land==='lantern'?'#aa826f':'#d6b989'
   const pos=i=>i*spacing
   const [g,,c]=pal
   b.plane(0,-.067,0,0,-pi/2)
@@ -408,7 +451,7 @@ function landscape(id,anchor,mat,story,season){
     for(const s of sides){
       const mass=upland||what==='fir'||what==='cabin'||what==='trail'
       const nTrees=id==='sun_wind'&&i<2?0:mass?2+(s===side?1:0):meadow||what==='field'||what==='reeds'?0:(s===side?1:0)
-      for(let j=0;j<nTrees;j++){
+      for(let j=0;j<(land==='plain'?nTrees:mass?1:0);j++){
         const X=x+s*(mass?2.93+rand()*1.231:2.617+.767*rand())
         const which=land==='maple'&&j!==0?'maple':mass||winter||land==='winter'?fir:land==='valley'&&i>0?i===3||i===2?'fir':'oak':kind
         tree(b,X,-3.319-j*1.647-.792*rand(),.746+rand()*(mass?.915:.496),which,pal,rand)
@@ -418,11 +461,11 @@ function landscape(id,anchor,mat,story,season){
         for(let j=-2;j<=2;j++)b.box(j*.521-.052,0,.061,.103,.816,'#a66b42',.103)
         for(const h of [.236,.514])b.box(-1.207,h,.08,2.414,.095,'#cf9154',.094)
       }
-      for(let j=0;j<10;j++){
+      for(let j=0;j<4;j++){
         const X=x+s*(2.915+rand()*1.076)
         plant(b,X,-1.44-rand()*3.626,.324+rand()*.579,pal,rand,j%2?'grass':what==='reeds'?'reeds':'leaf')
       }
-      for(let j=0;j<6;j++){
+      for(let j=0;j<2;j++){
         const X=x+s*(3.755+rand()*.55)
         plant(b,X,1.991+rand()*1.017,.389+rand()*.496,pal,rand,j%2?'grass':'leaf')
       }
@@ -456,6 +499,7 @@ function landscape(id,anchor,mat,story,season){
     }
     near.push(b.bind())
   }
+  hedgerows(id,anchor,mat,story,season,spacing,{winter,river,crossing,meadow,village,upland,color:g})
   return {near,hills}
 }
 // Make a return at either side of the opening and a real stage below it.
@@ -479,6 +523,25 @@ function returns(parent,mat,width,pal,inside,royal,snow,land){
     }
     b.plane(0,.024,0,0,-pi/2)
     b.box(-x,-width*.457,-.056,x*2,width*.457+4.4,'#945e39',.209)
+    // The bare return is visible as the room opens out from a window.
+    // A folded lip, brass pins and marquetry continue round its corners.
+    const edge=width*.457
+    const stain=royal?'#7c3d33':land==='hanok'||land==='maple'?'#83372c':'#714130'
+    const inlay=royal?'#ecc574':'#d2915b'
+    for(const inset of [.092,.252]){
+      b.box(-x+inset,-edge+inset,-.049,2*(x-inset),.036,inlay)
+      for(const d of sides)b.box(d*(x-inset)-.018,-edge+inset,-.049,.036,edge+4.351-inset,inlay)
+    }
+    for(let i=-6;i<=6;i++){
+      const cx=i*(x-.56)/6,cy=.172-edge
+      b.sheet([[cx-.114,cy],[cx,cy-.053],[cx+.114,cy],[cx,cy+.053]],-.042,inlay)
+      b.dot(cx,cy,-.038,.036,stain)
+      if(i<6)b.line(cx+.166,cy,cx+(x-.56)/6-.166,cy,-.043,.023,stain)
+    }
+    b.plane(0,.024,edge)
+    b.box(-x,-.262,.006,2*x,.207,stain,.061)
+    for(const h of [-.24,-.106])b.box(-x+.012,h,.013,2*x-.024,.022,inlay)
+    for(const d of sides)for(let i=0;i<3;i++)b.dot(d*(x-.153-i*.169),-.163,.02,.039,brass)
     b.plane(0,0,-4.571)
     b.box(-x,0,0,x*2,h+.412,frame,.13)
     b.box(-x-.13,h+.277,.062,x*2+.26,.213,moulding,.196)
@@ -529,7 +592,7 @@ function evening(H,parent){
   return result
 }
 const nocturnal=new Set(['moon','dark','glow','storm'])
-export function panorama(H,id,world){
+export function panorama(H,id,world,play){
   const story=routes[id],pal=groves[story.land],mat=stock(H)
   const anchor=group(H.scene),grounds=new Map()
   function ground(season){
@@ -543,6 +606,13 @@ export function panorama(H,id,world){
   }
   const west=id==='three_pigs'?evening(H,anchor):null
   const scenery=group(H.scene),edges=new Map()
+  // Each doorway and its jambs have one physical width, even when the
+  // next page changes the lens. Resolve it in story order, including
+  // when jumping directly to a later chapter.
+  const widths=new Map()
+  plates[id].forEach((page,i)=>{
+    for(const [,key] of page)if(!widths.has(key))widths.set(key,play.width(i+1))
+  })
   const sky={moon:'#263052',glow:'#392658',storm:'#41566a',dark:'#242743',rain:'#75929e',amber:'#f1ae76',dawn:'#edd1aa',sea:'#56899d',snow:'#ebecfa'}
   const {camera,scene}=H
   const royal=story.land==='rose'
@@ -556,12 +626,12 @@ export function panorama(H,id,world){
     const inside=mode==='inside',outside=mode==='outside',light=world.root.userData.light
     anchor.position.x=-spacing*i
     const night=nocturnal.has(light)
-    const sundown=west&&light==='amber'
+    const sundown=west&&(light==='amber'||light==='glow')
     if(west){
       west.visible=!!sundown
       west.position.x=spacing*4
     }
-    const approach=mobile.has(idx+1)&&plate===ctx.opening
+    const approach=idx===0&&mobile.has(1)&&plate===ctx.opening
     const travel=Math.min(idx===0?4.06:outside?3.16:2.17,sc.lines[0].t1-(idx?sc.tIn:0)-.07)
     const phase=poster||!approach?0:1-ease(age,.106,travel)
     const wide=outside?1:inside?.589:id==='witch_candy'?.098:.119
@@ -579,24 +649,31 @@ export function panorama(H,id,world){
     }
     anchor.position.y=outside?.035:-.094
     world.root.visible=!outside
-    const key=mode+width+light
+    const openingWidth=widths.get(plate)??width
+    scenery.scale.x=width/openingWidth
+    const key=plate+mode+light
     if(scenery.userData.key!==key){
       for(const child of scenery.children)child.visible=false
       if(!outside&&id!=='witch_candy'){
-        if(!edges.has(key))edges.set(key,returns(scenery,mat,width,pal,inside,royal,light==='snow',story.land))
+        if(!edges.has(key)){
+          const opening=group(scenery)
+          returns(opening,mat,openingWidth,pal,inside,royal,light==='snow',story.land)
+          dress(opening,mat,id,story.land,openingWidth,plate,inside,light==='snow')
+          edges.set(key,opening)
+        }
         edges.get(key).visible=true
       }
       scenery.userData.key=key
     }
     const backdrop=sky[light]||(story.land==='frost'?'#c6cdd7':'#c1d7da')
     scene.background.copy(backs.set(backdrop))
-    mat.color.set(sundown?'#ff9f90':night?'#8c93bf':light==='amber'?'#ffd59e':light==='dawn'?'#ffebd4':'#ffffff')
+    mat.color.set(sundown?'#ffbe98':night?'#8c93bf':light==='amber'?'#ffd59e':light==='dawn'?'#ffebd4':'#ffffff')
     mat.emissive.copy(lights.set(night?'#0d0c1c':'#080500'))
     if(add>0||outside){
       const across=id==='three_pigs'&&idx>=2&&idx<=6
       const w=outside?width*.036:0,dx=from*width*(add*(across?1.284:outside?.791:.486)+phase*(1-phase)*.075)
       camera.position.x=dx
-      camera.position.y+=(sundown?-width*.152:outside?-width*.058:0)+width*.789*add
+      camera.position.y+=(sundown?-width*.152:outside?width*(id==='three_pigs'?.026:-.037):0)+width*.789*add
       // Registered openings have no scenery outside the cut. Pass
       // just inside its margins until the threshold fills the frame.
       if(!inside&&!outside&&id!=='witch_candy'){
@@ -605,7 +682,7 @@ export function panorama(H,id,world){
         camera.position.z-=width*.18*add
       }else camera.position.z+=w+width*.398*add
       lens.target.x=dx*(across?.662:.472)
-      lens.target.y+=add*.224+(sundown?.159:0)
+      lens.target.y+=add*.224+(sundown?id==='three_pigs'?.402:.159:0)
       lens.target.z=-width*add*.167
       camera.lookAt(lens.target)
       camera.updateMatrixWorld()
@@ -617,6 +694,6 @@ export function panorama(H,id,world){
     world.root.userData.outside=outside
 
   }
-  return {move,anchor}
+  return {move,anchor,scenery,materials:[mat]}
 }
 export {tree,plant,groves,flower,ribbon}

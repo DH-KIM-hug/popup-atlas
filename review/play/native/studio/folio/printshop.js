@@ -1,13 +1,13 @@
 import {paperMaterial} from 'papercraft/lib/paperkit-3d.js'
-import {T,group,pi,sin,cos,rise,ease} from './paper.js?v=tales26'
-import {lightCue} from './lighting.js?v=tales26'
-import {candyStage} from './halloween.js?v=tales26'
-import {routes} from './routes.js?v=tales26'
-import {plates} from './plates.js?v=tales26'
+import {T,group,pi,sin,cos,rise,ease} from './paper.js?v=tales27'
+import {lightCue} from './lighting.js?v=tales27'
+import {candyStage} from './halloween.js?v=tales27'
+import {routes} from './routes.js?v=tales27'
+import {plates} from './plates.js?v=tales27'
 
 export async function dies(id){
   if(id==='witch_candy'||Object.values(routes[id].sets).every(([,mode])=>mode==='outside'))return null
-  const r=await fetch(new URL('dies/'+id+'.bin?v=tales26',import.meta.url))
+  const r=await fetch(new URL('dies/'+id+'.bin?v=tales27',import.meta.url))
   if(!r.ok)throw Error(id+' die '+r.status)
   const bytes=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   const view=new DataView(bytes),sheets={}
@@ -88,6 +88,15 @@ const sleeping={
   ]
 }
 function print(bytes,stock,cue){
+  const press=engrave(bytes,stock,cue)
+  for(;;){
+    const result=press.next()
+    if(result.done)return result.value
+  }
+}
+// A chronological reading can print ahead in small portions. Seeking
+// directly to a page drains exactly the same job synchronously.
+function* engrave(bytes,stock,cue){
   const [,key,light,foot,xLamp,yLamp]=cue
   let at=0
   const byte=()=>bytes[at++],word=()=>byte()+256*byte()
@@ -98,6 +107,7 @@ function print(bytes,stock,cue){
   g.scale(scale,scale);g.lineJoin='round'
   const layers=Array.from({length:3},()=>({uv:[],levels:[],tone:[],indices:[]}))
   for(let j=0;j<count;j++){
+    if(j%36===35)yield
     const red=byte(),green=byte(),blue=byte(),area=word()
     const cx=area>240?word():0,cy=area>240?word():0
     const sx=area>240?(byte()-128)/1024:0,sy=area>240?(byte()-128)/1024:0
@@ -345,6 +355,28 @@ export function press(H,id,sheets,openings){
     }
   }
   const cues=plates[id]
+  let pending
+  function prepare(cue,ms=Infinity){
+    const [,key,mode]=cue,label=key+'@'+mode
+    if(routes[id].sets[key][1]==='outside'||cache.has(label))return true
+    if(!pending||pending.label!==label)pending={label,job:engrave(sheets[key],H.paper.sheet,cue)}
+    const start=performance.now()
+    do{
+      const {done,value}=pending.job.next()
+      if(!done)continue
+      pending=null
+      const {map,layers}=value
+      cache.set(label,{map,geometry:layers.map(relief)})
+      if(cache.size>3){
+        const first=cache.keys().next().value,previous=cache.get(first)
+        previous.map.dispose()
+        previous.geometry.forEach(geo=>geo.dispose())
+        cache.delete(first)
+      }
+      return true
+    }while(performance.now()-start<ms)
+    return false
+  }
   function show({idx,t,at,age,poster,camera}){
     const cue=cues[idx].findLast(([n])=>!n||t>=at(n)-.18)
     const [line,key,mode]=cue
@@ -367,18 +399,9 @@ export function press(H,id,sheets,openings){
       root.name=key;root.userData.light=mode
       if(current?.[1]!==key||current[2]!==mode){
         const label=key+'@'+mode
-        let set=cache.get(label)
-        if(!set){
-          const {map,layers}=print(sheets[key],H.paper.sheet,cue)
-          set={map,geometry:layers.map(relief)}
-        }
+        prepare(cue)
+        const set=cache.get(label)
         cache.delete(label);cache.set(label,set)
-        if(cache.size>2){
-          const first=cache.keys().next().value,previous=cache.get(first)
-          previous.map.dispose()
-          previous.geometry.forEach(geo=>geo.dispose())
-          cache.delete(first)
-        }
         while(cuts.length<set.geometry.length)cuts.push(make(empty,true))
         for(const [i,m] of cuts.entries()){
           if(set.geometry[i])m.geometry=set.geometry[i]
@@ -426,5 +449,9 @@ export function press(H,id,sheets,openings){
     }
     return remnants.get(key)
   }
-  return {show,root,stock,cutMaterial,get onLand(){return routes[id].sets[root.name]?.[1]==='outside'},get crease(){return crease}}
+  function register(camera){
+    const reg=camera.position.y+camera.position.z*1000
+    if(reg!==registration){layout(camera,current);registration=reg}
+  }
+  return {prepare,register,relight:()=>H.mixMood(lightCue(current)),show,root,stock,cutMaterial,get onLand(){return routes[id].sets[root.name]?.[1]==='outside'},get crease(){return crease}}
 }

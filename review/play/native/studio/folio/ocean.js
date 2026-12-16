@@ -1,9 +1,10 @@
 // The lip of the water is an actual edge. The court, reef and shoreline
 // share coordinates on either side of it. No page-sized seascape is used.
-import {T,group,ease,sin,cos,pi,seed,soft} from './paper.js?v=tales26'
-import {sides,umber,ivory,brass,cream,oval,arch,roof,sunburst,tint,stock,batch} from './cardstock.js?v=tales26'
-import {tree,plant,groves,flower,ribbon} from './valley.js?v=tales26'
-import {routes} from './routes.js?v=tales26'
+import {T,group,ease,sin,cos,pi,seed,soft} from './paper.js?v=tales27'
+import {sides,umber,ivory,brass,cream,oval,arch,roof,sunburst,tint,stock,batch} from './cardstock.js?v=tales27'
+import {tree,plant,groves,flower,ribbon} from './valley.js?v=tales27'
+import {paperPlants} from './gardens.js?v=tales27'
+import {routes} from './routes.js?v=tales27'
 
 const gold='#f5b653',jade='#338a82',deep='#17566d',ink='#183751',seafoam='#bbe6dc'
 const sand='#efce96',red='#ba4c32',rose='#e86466',stone='#e0b68c',pearl='#ffe9c9'
@@ -208,18 +209,13 @@ function headland(b,r,king){
   for(let j=0;j<152;j++)b.dot(r()*8-2,r()*3-3.23,.04,.021+.073*r(),j%3?'#d9af78':cream,.016)
   if(king){
     b.sheet([[3.066,-7],[4.814,.987],[2.932,3.823],[5.782,7.944],[10.512,9.293],[35,9.771],[35,-7]],.042,'#a2b45c',.061)
-    ribbon(b,[[18.1,0],[17.264,-2.651],[21.222,-4.31],[24.529,-1.69],[27.261,0],[30.25,-1.23],[34.531,.24],[42.168,-1.681]],1.307,tide+.055,'#e1bd7c','#c99a59')
-    for(let i=0;i<15;i++){
-      const x=22.828+1.376*i+.672*r()
-      tree(b,x,-5.871-2.619*r(),.679+r()*.739,i%3===1?'fir':i%3?'maple':'orange',i%3===2?groves.maple:groves.hanok,r,tide)
-    }
-    for(const x of [21.737,24.424,30.887,31.645,38.66])tree(b,x,-3.857,.92+.327*r(),'maple',groves.maple,r,tide+.047)
+    ribbon(b,[[17.173,.333],[18.8,-.814],[21.085,-1.427],[24.529,-.44],[27.261,.079],[30.25,-.718],[34.531,.24],[42.168,-1.681]],1.307,tide+.055,'#e1bd7c','#c99a59')
     for(const x of [20.6,21.66,22.176,22.99]){
       b.plane(x,tide,-3.667,.103)
       b.sheet([[-.68,0],[-.457,1.173],[.219,1.23],[.661,.819],[.776,0]],0,'#92746b',1.118)
       b.sheet([[-.457,1.173],[.219,1.23],[-.047,.6],[-.68,0]],.013,'#bea389')
     }
-    for(let i=0;i<83;i++)plant(b,21.28+19.82*r(),-2.311-r()*2.518,.422+r()*.663,groves.hanok,r,i%3?'grass':'leaf',tide+.069)
+    for(let i=0;i<37;i++)plant(b,21.28+19.82*r(),-2.311-r()*2.518,.422+r()*.663,groves.hanok,r,i%3?'grass':'leaf',tide+.069)
   }else{
     for(let i=0;i<4;i++){
       b.plane(22,tide,-2.165)
@@ -312,6 +308,115 @@ function upperDeck(b,r){
     b.dot(x-.031,y-.359,.196,.079,cream,.13)
   }
 }
+// A single coast, from the landing rock to the palace promenade. Rows
+// of pine and persimmon mark the Korean path, clipped hedges the garden.
+function littoral(anchor,air,king){
+  const b=batch(anchor,air,'tide pools and the castle approach')
+  const border=paperPlants(anchor,'planting above the tideline')
+  const rand=seed(king?4215:9511)
+  const tree=(key,x,z,h,level=.069)=>border.add(key,x,tide+level,z,h,(rand()-.5)*.57,.935+rand()*.134)
+  if(king){
+    const canopy=['k2','a5','t16','k4','k3','a2','a1','k7','k0','a0','j21','k6','k1']
+    for(let i=0;i<19;i++){
+      const x=22.071+i*1.058+rand()*.708
+      tree(canopy[(i*7)%canopy.length],x,-4.761-rand()*2.947,2.268+rand()*1.533)
+    }
+    for(const [x,key] of [[21.949,'k0'],[23.8,'k4'],[25,'a5'],[29.4,'k1'],[31.5,'k7'],[33.8,'k4'],[38.6,'k3']])tree(key,x,-3.79,2.18+rand()*1.221)
+    for(let n=0;n<27;n++){
+      const x=20.073+rand()*19.7,z=-1.992-rand()*.927
+      if(x<23.71&&z< -1.8)continue
+      tree(['k11','j23','a27','a10','f16','b13','a9'][n%7],x,z,.397+rand()*.591)
+      for(let j=0;j<4;j++)tree(['d19','m8','a19','f18','d2'][Math.floor(rand()*5)],x+rand()*1.24-.62,z+.27+rand()*.51,.138+rand()*.298)
+    }
+    for(const x of [23.55,29.924,31.566,38.588])for(let j=0;j<8;j++)tree(['j23','m12','a27','a12','a22'][j%5],x+rand()*1.123,2.217+rand()*.913,.374+rand()*.511)
+    tree('s20',21.285,-2.721,.534)
+    tree('k12',22.27,-2.773,.711)
+  }else{
+    // Friezes, arched balcony, colonnade, stone quay and boat steps.
+    b.plane(21.696,tide,-10.857)
+    for(const i of [-1,0,1]){
+      const x=i*1.197,h=i?3.136:4.241
+      for(const s of sides){
+        b.box(x+s*.571-.05,1.331,.139,.098,h-1.3,'#e4ae7a',.109)
+        b.sheet(arch(x+s*.261,h-.88,.168,.599),.128,'#aa715e',.076)
+        b.sheet(arch(x+s*.261,h-.82,.113,.49),.146,'#394655')
+        b.box(x+s*.261-.019,h-.811,.164,.038,.432,pearl)
+        b.line(x+s*.882,h+.007,x,h+1.16,.169,.062,brass)
+      }
+      b.box(x-.703,h-.162,.153,1.406,.125,stone,.247)
+      for(let j=-4;j<=4;j++)b.box(x+.147*j-.037,h-.276,.159,.074,.149,cream,.131)
+      b.box(x-.647,h-.937,.203,1.294,.079,pearl,.219)
+    }
+    b.box(-2.068,1.19,.201,4.136,.286,stone,.451)
+    b.sheet(arch(0,1.287,.453,1.593),.233,brass,.209)
+    b.sheet(arch(0,1.287,.365,1.433),.261,'#614550')
+    for(let j=0;j<6;j++)b.box(-.42-j*.093,.53+j*.129,1.365-j*.169,.84+j*.186,.147,j%2?pearl:stone,.226)
+    for(let i=0;i<20;i++){
+      const x=16.653+i*.536
+      if(Math.abs(x-21.696)<1.196)continue
+      tree(i%2?'t15':'t3',x,-10.327,1.026+rand()*.62,.664)
+      tree(i%3?'b19':'b8',x,-9.818,.43+rand()*.366,.742)
+    }
+    for(const [x,key] of [[25.89,'r4'],[27.39,'r2'],[29.04,'r0'],[30.89,'t10'],[32.971,'r3'],[34.7,'t3']])tree(key,x,-4.87,2.913+rand()*1.266)
+    for(let j=0;j<29;j++){
+      const x=25+j*.408
+      tree(['r5','b8','b20','r6','r16','b9'][j%6],x,-3.192-rand()*.453,.543+rand()*.637)
+      tree(['d2','r23','d3','r25'][j%4],x,-2.862+rand()*.271,.335+rand()*.293)
+    }
+    for(const d of [-1,1]){
+      tree('b20',22+3.764*d,-2.157,1.507)
+      tree('v15',22+3.729*d,-1.884,.797)
+      for(let j=0;j<9;j++)tree(['m8','m14','d2','s6','d12'][j%5],22+3.943*d+rand()*.973-.688,2.371+rand()*.716,.243+.398*rand())
+    }
+    for(const x of [14.615,17.303,32.8]){
+      tree('s20',x,-.744,.46)
+      tree('m9',x-.37,-.721,.736)
+      tree('m8',x+.359,-.67,.578)
+    }
+  }
+  const centre=king?18:13
+  for(let j=0;j<36;j++){
+    const x=centre+rand()*8.3-1.614,z=2.039+rand()*2.168
+    b.plane(x,tide+.066,z,rand()*1.216,-1.553,rand()*.623+.56)
+    b.sheet(oval(0,0,.114,.083),.006,rand()>.48?'#ca875a':'#cea26f',.023)
+    if(j%3)continue
+    for(let k=-3;k<=3;k++){
+      const a=.366*k
+      b.line(0,0,.193*sin(a),.176*cos(a),.025,.046,k%2?stone:pearl)
+    }
+  }
+  b.bind()
+  return border.mount()
+}
+function reefGarden(b,king){
+  const r=seed(king?173:673)
+  for(const centre of (king?[-10.73,-3.55,4.89,12.016,18.962]:[-15.492,-8.628,-3.783,3.716,8.541,15.821,24.831])){
+    for(let j=0;j<6;j++){
+      const x=centre+r()*1.477-.736,z=2.514+r()*.936,h=.344+r()*.839
+      b.plane(x,.028,z,-.287+r()*.581,0,h)
+      b.sheet(oval(0,.086,.446,.193),0,j%2?'#27586c':'#187579',.081)
+      if(j%2===0){
+        for(let k=-2;k<=2;k++){
+          const dx=k*.165,y=.468+.147*cos(k+j*.413)+r()*.231
+          b.sheet(soft([[0,0],[dx-.185,y*.628],[dx+.064,y],[dx+.157,y*.36]],2),k*.014,['#157579','#329e87','#87c68d','#338694','#216874'][k+2],.022)
+          b.line(0,.046,dx,.687*y,.066,.019,'#92d7a3')
+        }
+      }else{
+        for(let k=-4;k<5;k++){
+          const a=.269*k
+          b.line(0,.116,.49*sin(a),.119+.49*cos(a),.056,.095,k%2?'#e78666':'#fcb48b')
+          b.dot(.49*sin(a),.119+.49*cos(a),.074,.057,pearl)
+        }
+        b.dot(0,.123,.136,.087,ivory)
+      }
+    }
+    for(let j=0;j<7;j++){
+      b.plane(centre-.977+r()*1.744,.031,1.685+r()*.539,r(),-pi*.5)
+      b.sheet(sunburst(0,0,.073+r()*.113),.012,j%2?'#c87962':'#f19959',.028)
+    }
+  }
+}
+
 export function ocean(H,id,world){
   const king=id==='byeoljubu',story=routes[id],r=seed(king?9385:9307)
   const anchor=group(H.scene),mat=stock(H),water=stock(H),air=stock(H)
@@ -324,6 +429,8 @@ export function ocean(H,id,world){
   build('coral roads',mat,b=>archipelago(b,r,king))
   build('the coast',air,b=>coast(b,r,king))
   const promontory=build('headland',air,b=>headland(b,r,king))
+  const canopy=littoral(anchor,air,king)
+  build('pearl beds',mat,b=>reefGarden(b,king))
   const shallows=build('lagoon',water,b=>{
     b.plane(0,tide-.081,0,0,-pi/2)
     b.box(-44,-12,0,111,16.879,'#337f9e',.074)
@@ -338,7 +445,7 @@ export function ocean(H,id,world){
       chamber(b)
     }else{
       pearlyCity(b,5.277,-6.296)
-      ribbon(b,[[-.54,3.144],[1.614,-1.744],[3.49,-2.83],[4.978,-5.107]],1.274,.039,'#ffdfad',pearl)
+      ribbon(b,[[-2.634,8.196],[-.54,3.144],[1.614,-1.744],[3.49,-2.83],[4.978,-5.107]],1.274,.039,'#ffdfad',pearl)
       stoneFan(b,-9.246,.047,-2.982,1.774,'#dfbab0')
       b.plane(-9.246,0,-2.429)
       b.sheet(arch(0,0,.551,1.235),.11,'#ceb197',.179)
@@ -426,7 +533,7 @@ export function ocean(H,id,world){
     const home=plate==='mer_bg5_palace',cave=plate==='mer_bg5_witch'
     const light=world.root.userData.light
     const night=light==='moon'||light==='glow',dusk=light==='amber',dawn=light==='dawn'
-    const launch=visits.has(idx+1)&&opening===plate&&!poster
+    const launch=idx===0&&visits.has(1)&&opening===plate&&!poster
     const span=Math.min(first?4.057:under?2.918:2.616,sc.lines[0].t1-(first?0:sc.tIn)-.21)
     const amount=launch?1-ease(age,.106,span):0
     const sign=previous?Math.sign(crossing[previous][0]-x)||1:1
@@ -438,7 +545,7 @@ export function ocean(H,id,world){
     Object.assign(world.root.userData,{address:story.sets[plate][0],arrival:amount,outside:true})
     anchor.position.set(-x,-y,0)
     palace.visible=under
-    shallows.visible=promontory.visible=!under
+    canopy.visible=shallows.visible=promontory.visible=!under
     if(topsail){
       topsail.visible=home&&first
       topsail.position.x=5.848-14.82*ease(age,.16,57)
@@ -481,5 +588,5 @@ export function ocean(H,id,world){
     lens.setFocus(...lens.target.toArray())
     lens.fitShadow(lens.lights,lens.target)
   }
-  return {move,anchor}
+  return {move,anchor,materials:[mat,water,air],tide,levels:[canopy,palace,shallows,promontory,topsail,front,foam,hull,deck,dark,...waves,shafts].filter(Boolean)}
 }

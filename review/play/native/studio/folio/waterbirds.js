@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales26'
-import {folds} from './tide.js?v=tales26'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales27'
+import {folds} from './tide.js?v=tales27'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,bentStrip,hinge,eyes,gait,align,finger} from './marionette.js?v=tales26'
+import {tube,bentStrip,hinge,eyes,gait,align,finger} from './marionette.js?v=tales27'
 
 const coal='#302832',white='#fff5d9',yellow='#fab51c',toes='#ea7422'
 function plumage(wing,d,tail,c,large){
@@ -167,4 +167,3 @@ export function waterbird(H,spec){
   }
   return {root,head:h,pose,rig:{limbs},tip,body,wings,height:(crane?2.472:tall?1.758:1.276)*size}
 }
-

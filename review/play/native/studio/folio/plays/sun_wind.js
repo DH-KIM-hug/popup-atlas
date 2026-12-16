@@ -1,14 +1,14 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales26'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales26'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales26'
-import {folds} from '../tide.js?v=tales26'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales26'
-import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales26'
-import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales26'
-import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales26'
-import {T} from '../paper.js?v=tales26'
-import {bentStrip} from '../marionette.js?v=tales26'
-import {foley} from './foley.js?v=tales26'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales27'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales27'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales27'
+import {folds} from '../tide.js?v=tales27'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales27'
+import {bubbles,shoal,kelp,surf,splash,rock} from './sea.js?v=tales27'
+import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales27'
+import {hops,lotus,ring,reed,skimmer} from './pond.js?v=tales27'
+import {T} from '../paper.js?v=tales27'
+import {bentStrip} from '../marionette.js?v=tales27'
+import {foley} from './foley.js?v=tales27'
 
 // The direction of the gust runs from the bent tree on the left to
 // the signpost. At the brook the breeze comes back much more softly.
@@ -1251,6 +1251,3 @@ function sweatDrops(s,m){
     inFrame(g,...p.toArray(),arc(v)*m.sweat*1.021,.346*d,m.yaw*.45)
   }
 }
-
-
-

@@ -1,7 +1,9 @@
+import {veneer} from '../gardens.js?v=tales27'
+import {plans} from '../woodcuts.js?v=tales27'
 // tp2_straw_s1 through tp2_brick_s3. No picture of the finished house is
 // substituted. The same pins drive the construction and the collapse.
-import {pi,group,sin,cos,board,block,patch,trim,disk,soft,ink,wood,ivory,red,sky,inks,gold,sides,ease,mix,shade} from '../paper.js?v=tales26'
-import {inFrame,clamp,arc,floor} from '../stage.js?v=tales26'
+import {pi,group,sin,cos,board,block,patch,trim,disk,soft,ink,wood,ivory,red,sky,inks,gold,sides,ease,mix,shade} from '../paper.js?v=tales27'
+import {inFrame,clamp,arc,floor} from '../stage.js?v=tales27'
 const wheat='#edb33f',oak='#c1884f',tile='#9d472b',sun='#ffdb71'
 const planks=(w,h)=>(o,a,r,l)=>{
   for(let j=0;j<4;j++){
@@ -32,99 +34,104 @@ export function entry(g,c,lock=false){
   disk(g,.289,.588,.051,.076,.076,gold)
 }
 function cottage(g,k){
-  const straw=!k,brick=k===2
-  const pins=[]
+  const {bands,px,key,door,wall_x,base_y,roof_y,window_boxes}=plans[k]
+  const width=[3.924,4.113,4.308][k],unit=width/px[0],X=v=>v*unit-width*.5,Y=v=>(base_y-v)*unit
+  const depth=1.549,high=Y(roof_y),pins=[]
   const panel=(x,y,z,start,kind='board')=>{
     const m=group(g,x,y,z)
+    if(k===2)m.userData.hinge=kind==='roof'?'roof':z>-.18?'front':'return'
     pins.push({m,x,y,z,start,kind})
     return m
   }
-  const w=2.737
-  for(const d of sides){
-    const frame=panel(1.348*d,0,0,.089+(d+1)*.088,'post')
-    block(frame,0,0,-.371,.119,1.947,.716,brick?tile:wood)
-  }
-  if(brick){
-    for(let j=0;j<10;j++){
-      const side=j%2,i=Math.floor(j/2)
-      const m=panel((side-.5)*w*.498,.372*i,.01,j*.075,'brick')
-      block(m,0,0,-.065,w*.49,.358,.188,i%2?'#c55436':'#bc4b33',(o,a,r,l)=>{
-        r('#ffd59d',-.711,.171,1.444,.024)
-        for(let k=-1;k<2;k++)for(let q=0;q<2;q++)r('#ffd59d',k*.586+(q===1?.237:-.083),q*.18,.023,.181)
-      })
+  const wall=wall_x.map(X),sill=.064
+  let hinge
+  for(const [i,[bottom,top,end]] of bands.entries()){
+    const roof=i===bands.length-1
+    const start=roof?.838:.061+.683*i/(bands.length-1)
+    const part=panel(0,Y(bottom),.017*i,start,roof?'roof':'board')
+    veneer(part,key+'_'+i,0,Y(end)-Y(bottom),0,width,(end-top)*unit)
+    // The narrow overlap is the return on the lower edge of the print.
+    const rim=veneer(part,key+'_'+i,0,Y(end)-Y(bottom)-.008,-.016,width,(end-top)*unit)
+    rim.material.color.setScalar(.431)
+    if(i===0){
+      const [x0,x1,top,base]=door,w=(x1-x0)*unit,h=(base-top)*unit
+      hinge=group(part,X(x0),0,.025)
+      veneer(hinge,key+'_door',w*.5,0,0,w+.017,h+.008)
+      for(const y of [h*.19,h*.741]){
+        trim(hinge,.076,y,.027,.149,.033,ink)
+        disk(hinge,.124,y,.046,.014,.014,gold)
+      }
+      disk(hinge,w*.817,h*.446,.053,.044,.044,gold)
+      block(part,X(x0)+w/2,0,-.339,w+.077,sill,1.186,'#925233')
+      for(const x of [x0,x1])block(part,X(x),0,-.07,.04,h*.716,.15,'#824531')
     }
-  }else for(let i=0;i<7;i++){
-    const m=panel(0,i*.268,.015,.094+i*.085)
-    block(m,0,0,-.062,w,.255,.172,straw&&i<3?wheat:i%2?oak:'#e4ab70',planks(w,.255))
-    if(straw)for(let z=-4;z<=4;z++)trim(m,z*.296,.119,.062,.024,.258,'#9c682e',.062)
-  }
-  const frame=panel(-.515,.016,.106,.477,'door')
-  for(const r of [1,.884]){
-    const arch=soft([[-.574,0],[-.577,1.174],[-.392,1.517],[0,1.68],[.451,1.514],[.558,1.077],[.568,0]],2)
-    patch(frame,0,0,r===1?0:.019,arch,r===1?'#fcd79f':ink).scale.set(r,r,1)
-  }
-  const hinge=group(frame,-.449,.051,.048)
-  entry(group(hinge,.449),brick?'#3875af':'#8e482a')
-  block(frame,0,0,.137,1.09,.091,.361,'#be9672')
-  const window=panel(.708,.961,.112,.573,'glass')
-  for(const v of [0,1]){
-    if(straw)disk(window,0,0,v*.024,.438-.075*v,.438-.075*v,v?'#5e9bbb':'#ffdc9a')
-    else trim(window,0,0,v*.024,.846-.174*v,.896-.185*v,v?'#7ab0c7':'#ffdfa3')
-  }
-  for(const d of [0,1])trim(window,0,0,.059,.065,.771,ivory,pi*.5*d)
-  const frameTop=panel(0,1.796,-.004,.673,'gable')
-  patch(frameTop,0,0,0,[[-1.387,0],[0,1.309],[1.387,0]],straw?'#c38337':brick?tile:wood)
-  for(const d of sides)trim(frameTop,d*.66,.593,.049,.083,1.911,oak,.838*d)
-  if(!straw){
-    const chimney=panel(.927,brick?2.417:2.265,-.121,.833,'chimney')
-    block(chimney,0,0,0,.414,.803,.443,brick?'#bb6b44':oak)
-    block(chimney,0,.803,0,.505,.094,.519,wood)
-  }
-  for(let i=0;i<4;i++){
-    const width=1.657-i*.337,h=.52,base=1.697+.325*i
-    const m=panel(0,base,.153-i*.026,.768+.041*i,'roof')
-    const tiles=[]
-    if(brick){
-      const run=width+.039,top=run-.336
-      patch(m,0,0,.053,[[-run,-.074],[run,-.074],[top,.363],[-top,.363]],i%2?'#644137':'#80513c',(o,a,r,l)=>{
-        l('#d68556',.024,[-run,.014],[run,.014])
-        for(let j=-4;j<=4;j++){
-          const x=.429*(j+.53*(i%2))
-          l('#482f2b',.012,[x,-.083],[x-.042,.389])
+    if(roof){
+      const top=k===2?2.916:k===1?2.681:2.843
+      const peak=k===1?.042:k===2?1.26:1.16
+      for(const side of sides){
+        const run=width/2-peak-.086,rise=top-high
+        const slope=group(part,side*(peak+run*.5),rise*.5,-depth*.5)
+        slope.rotation.z=-side*Math.atan2(rise,run)
+        for(let j=0;j<5;j++){
+          const h=depth/5+.035
+          const m=veneer(slope,key+'_roof',0,-h*.5,0,Math.hypot(run,rise)+.027,h)
+          m.rotation.x=-pi/2;m.position.y=0;m.position.z=depth*.5-.155-j*depth/5
         }
-      })
-      continue
+      }
+      if(k!==1){
+        const m=veneer(part,key+'_roof',0,0,0,peak*2,depth)
+        m.rotation.x=-pi/2;m.position.set(0,top-high,-depth*.5)
+      }
+      if(k===2){
+        const stack=group(part,1.235,0,-.293)
+        block(stack,0,.726,0,.617,.789,.498,'#a63523',(o,a,r,l)=>{
+          for(let i=0;i<4;i++)r('#ffd1a0',-.31,.191*i,.62,.024)
+        })
+        block(stack,0,1.509,0,.714,.081,.603,'#ffdb9f')
+        block(stack,0,1.581,0,.477,.022,.388,'#4b2721')
+      }
     }
-    const n=straw?14:7
-    for(let j=0;j<=n;j++)tiles.push([-width+2*width*j/n,0],[-width+width*(2*j+1)/n,-(straw?.086:.145)])
-    tiles.push([width,.014],[width-.455,h],[-width+.455,h])
-    patch(m,0,0,0,soft(tiles,1),straw?(i%2?sun:wheat):i%2?'#99543a':'#793f27',(o,a,r,l)=>{
-      for(let j=-n;j<=n;j++)l(straw?'#cc812d':'#592c23',.018,[j*width*2/n,.011],[j*(width-.421)*2/n,h])
-    })
   }
-  if(brick){
-    const cap=panel(0,3.016,.225,.921,'ridge')
-    patch(cap,0,0,0,[[-.313,-.024],[0,.252],[.313,-.024]],'#593a34')
-    block(cap,0,-.043,.017,.676,.067,.13,'#a86c51')
+  // Two printed returns, a rear wall, and an actual room behind the leaf.
+  for(const d of sides){
+    const side=panel(wall[d>0?1:0],0,-depth*.5,.197+(1+d)*.144,'post')
+    const paper=veneer(side,key+'_side',0,0,0,depth,high)
+    paper.rotation.y=d*pi*.5
   }
-  if(straw){
-    const knot=panel(0,3.129,.074,.948,'straw')
-    bundle(knot,0);knot.scale.setScalar(.692)
+  const back=panel(0,0,-depth,.531,'board')
+  veneer(back,key+'_back',0,-.028,0,width,px[1]*unit)
+  block(back,0,.017,.022,wall[1]-wall[0],high,.082,'#703a24')
+  for(const [x,y,X1,Y1] of window_boxes){
+    const w=(X1-x)*unit,h=(Y1-y)*unit,c=(X(x)+X(X1))*.5
+    const trimPane=panel(c,Y(Y1),-.061,.585,'glass')
+    block(trimPane,0,0,0,w+.029,h,.04,'#ffb342')
+    trim(trimPane,0,h*.5,.034,.047,h,ivory)
+    trim(trimPane,0,h*.5,.034,w,.038,ivory)
+    block(trimPane,0,-.095,.101,w+.158,.056,.17,'#ffc887')
   }
-  return {pins,hinge}
+  const threshold=group(g,.018,.061,.046)
+  threshold.name='brick house threshold'
+  return {pins,hinge,sill:threshold}
 }
-export function house(s,k,x,z,u=1,fall=0,scale=1,key='house'+k,swing=0,wobble=0){
+export function house(s,k,x,z,u=1.1,fall=0,scale=1,key='house'+k,swing=0,wobble=0){
   const g=s.use(key,p=>cottage(p,k))
   inFrame(g,x,floor,z,scale,wobble,-.126)
-  g.userData.parts.hinge.rotation.y=-1.337*swing
+  g.userData.parts.hinge.rotation.y=1.486*swing
   g.userData.parts.pins.forEach(({m,x,y,z,start,kind},i)=>{
     const up=ease(u,start,start+.135)
     const wind=clamp((fall-start*.22)/.78),a=arc(wind),r=sin(12.34*i)
     m.visible=up>.001
     const parts=kind==='roof'||kind==='straw'
-    m.rotation.set((1-up)*(kind==='post'?1.411:-.354)+wind*(parts?1.337:-1.194),wind*r*.874,
-      (1-up)*r*.24+wind*(r*2.02+(parts?.82:-.37)))
-    m.position.set(x-(1-up)*(1.141+x)+wind*(.855+1.271*r),mix(.228,y,up)+.263*arc(up)+wind*(.185-y)+a*(k===0?1.731:.721),z+wind*(.617+.38*cos(i))+.45*(1-up))
+    m.rotation.set((1-up)*(kind==='post'?1.411:-.354)+wind*(parts?1.592:-1.563),wind*r*.874,
+      (1-up)*r*.24+wind*(r*.457+(parts?.308:-.187)))
+    m.position.set(x-(1-up)*(1.141+x)+wind*(.855+1.271*r),mix(.228,y,up)+.263*arc(up)+wind*(.226-y)+a*(k===0?1.731:.721),z+wind*(.617+.38*cos(i))+.45*(1-up))
+    // The pitched roof carries its two slopes. Lay the fallen block
+    // behind the lane, clear of the wolf as he follows the pigs.
+    if(k<2){
+      const settle=ease(wind,.681,1)
+      m.position.z-=settle*(parts?1.457:.736)
+      if(parts)m.position.y-=settle*.713
+    }
     if(fall===1&&kind==='post')m.position.y=.157
     if(kind==='straw'&&wind===0)m.position.y=y
   })

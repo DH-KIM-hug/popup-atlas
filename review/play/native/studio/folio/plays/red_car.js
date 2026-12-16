@@ -1,15 +1,15 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales26'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales26'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales26'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales26'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales26'
-import {folds} from '../tide.js?v=tales26'
-import {foreground} from '../stage.js?v=tales26'
-import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales26'
-import {foley} from './foley.js?v=tales26'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales27'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales27'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales27'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales27'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales27'
+import {folds} from '../tide.js?v=tales27'
+import {foreground} from '../stage.js?v=tales27'
+import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales27'
+import {foley} from './foley.js?v=tales27'
 
-import {wheel,foldedEdge} from '../motoring.js?v=tales26'
-import {T,cut} from '../paper.js?v=tales26'
+import {wheel,foldedEdge} from '../motoring.js?v=tales27'
+import {T,cut} from '../paper.js?v=tales27'
 
 export default function play(s){
   const scene=[null,room,yard,gate,patrol,rescue,dolls,tracks,garage,tracks,meet,bed][s.page]
@@ -973,10 +973,17 @@ function link(s,truck,red,lower,raise){
     patch(hook,0,.04,.025,outline,'#babbb6',(o,a,r,l)=>l(ivory,.022,[.037,.169],[.016,.051],[.084,-.01]))
     return {links,hook}
   })
-  s.after(()=>{
+  s.after(()=>attach(anchor,truck,red,lower,s.t))
+}
+// Re-evaluate the chain from the two live axles on the slope as well
+// as on the level road. A cached hook transform would miss the hole.
+play.cross=(m,cast,t)=>{
+  if(m.name==='the silver hook and six links'&&cast.has('f')&&cast.has('b'))attach(m,cast.get('f'),cast.get('b'),1,t)
+}
+function attach(anchor,truck,red,lower,time){
     const a=truck.obj.spindle.getWorldPosition(V())
     const locked=red.obj.axleHole.getWorldPosition(V())
-    const hanging=a.clone().add(V(.091*sin(s.t*5.616),-.553,.021))
+    const hanging=a.clone().add(V(.091*sin(time*5.616),-.553,.021))
     const at=hanging.lerp(locked,lower)
     const {links,hook}=anchor.userData.parts
     place(hook,at,.856)
@@ -991,7 +998,7 @@ function link(s,truck,red,lower,raise){
       m.rotation.z=angle
       m.scale.set(1.073,1.058*d/(.097*n),1)
     })
-  })
+
 }
 function ramp(s){
   const g=s.use('mechanic ramp',g=>{

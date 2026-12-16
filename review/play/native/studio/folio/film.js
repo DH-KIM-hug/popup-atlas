@@ -1,18 +1,19 @@
 // Stage hands use the settled sight line even during a travelling shot.
 // The lens comes to rest before the conversation.
-import {ocean} from './ocean.js?v=tales26'
-import {panorama} from './valley.js?v=tales26'
-import {plates} from './plates.js?v=tales26'
-import {stage} from './stage.js?v=tales26'
-import {books} from './books.js?v=tales26'
-import {press} from './printshop.js?v=tales26'
-import {pi,sin,cos,ease,rise} from './paper.js?v=tales26'
+import {bindPassages} from './passages.js?v=tales27'
+import {ocean} from './ocean.js?v=tales27'
+import {panorama} from './valley.js?v=tales27'
+import {plates} from './plates.js?v=tales27'
+import {stage} from './stage.js?v=tales27'
+import {books} from './books.js?v=tales27'
+import {press} from './printshop.js?v=tales27'
+import {pi,sin,cos,ease,rise} from './paper.js?v=tales27'
 
 export function makeFilm(H,tl,id,sheets,play){
   const book=books[id],actors={},props={}
   const world=press(H,id,sheets,play.openings),direct=stage(H,book,actors,props)
   const sea=id==='little_mermaid'||id==='byeoljubu'
-  const land=sea?ocean(H,id,world):panorama(H,id,world)
+  const land=sea?ocean(H,id,world):panorama(H,id,world,play)
   if(book.chapters!==tl.scenes.length)throw Error(id+' page count')
   const {camera}=H
   const views=tl.scenes.map(({index})=>{
@@ -26,7 +27,7 @@ export function makeFilm(H,tl,id,sheets,play){
     return {width,middle,y:middle+dist*sin(pitch),z:dist*cos(pitch)}
   })
 
-  function render(t,voices,cover,lens){
+  function draw(t,voices,cover,lens){
     const poster=cover!==undefined,idle=cover||0
     if(poster){t=0;voices=[]}
     const sc=tl.scenes.find(s=>s.tOut>t)||tl.scenes.at(-1)
@@ -50,5 +51,46 @@ export function makeFilm(H,tl,id,sheets,play){
     land.move(ctx,lens)
     return cast
   }
-  return {render,actors,props,stage:world.root}
+  const {render,tracks}=bindPassages(H,tl,id,play,world,land,actors,props,draw)
+  // Work on the next scene between ordinary frames. Finish an individual
+  // paper object before yielding. The visible draw immediately afterwards
+  // restores the current light, poses, registration and lens.
+  const pause={},uploaded=new WeakSet()
+  let ready,queue=[]
+  function prepare(t,lens){
+    if(world.root.userData.passage||t<0||t>=tl.duration)return
+    const track=tracks.find(q=>q.end>t)
+    if(!track||t>=track.start-.231)return
+    const start=performance.now()
+    if(ready===track){
+      while(queue.length&&performance.now()-start<3.5){
+        const tex=queue.pop()
+        if(!uploaded.has(tex)){
+          H.renderer.initTexture(tex)
+          uploaded.add(tex)
+        }
+      }
+      return
+    }
+    if(world.prepare?.(track.to.cue,4.5)===false)return
+    let count=0
+    H.nextPiece=()=>{if(count++&&performance.now()-start>5.5)throw pause}
+    try{
+      draw(track.end,[],undefined,lens)
+      ready=track
+      const textures=new Set()
+      H.scene.traverseVisible(node=>{
+        if(!node.isMesh)return
+        for(const m of Array.isArray(node.material)?node.material:[node.material]){
+          if(m.map&&!uploaded.has(m.map))textures.add(m.map)
+        }
+      })
+      queue=[...textures]
+    }catch(error){
+      if(error!==pause)throw error
+    }finally{
+      H.nextPiece=undefined
+    }
+  }
+  return {render,tracks,actors,props,prepare,stage:world.root}
 }

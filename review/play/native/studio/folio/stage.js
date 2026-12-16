@@ -1,9 +1,9 @@
 // A play is evaluated from the audio clock, including during a reverse seek.
 // A director blocks the actors first. Only then can the props follow the actual
 // pins in the hands or the mouth. All positions below are in the book's units.
-import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=tales26'
-import {makeActor} from './animals.js?v=tales26'
-import {prop} from './props.js?v=tales26'
+import {T,V,pi,sin,cos,sides,group,ease,mix} from './paper.js?v=tales27'
+import {makeActor} from './animals.js?v=tales27'
+import {prop} from './props.js?v=tales27'
 export const floor=.078
 export const clamp=u=>Math.max(0,Math.min(1,u))
 export const pulse=(t,a,b,r=.32)=>ease(t,a-r,a)*(1-ease(t,b,b+r))
@@ -93,6 +93,7 @@ export function stage(H,b,actors,props){
     // An optional rehearsal hook can spot unrelated props sharing one name.
     H.inspectStock?.(key,make)
     if(!stock.has(key)){
+      H.nextPiece?.()
       const g=group(H.scene)
       g.name=key
       g.userData.parts=make(g)||{}
@@ -103,6 +104,7 @@ export function stage(H,b,actors,props){
     return g
   }
   const item=(name,x=0,y=floor,z=0,scale=1,tilt=0,yaw=0,key=name)=>{
+    if(!props[key])H.nextPiece?.()
     const {g}=props[key]??=prop(H,name)
     g.visible=true
     return inFrame(g,x,y,z,scale,tilt,yaw)
@@ -117,6 +119,7 @@ export function stage(H,b,actors,props){
     const cast={},queue=[],after=f=>queue.push(f)
     const actor=(ch,x,z=0,yaw=-Math.sign(x)*.413,y=floor)=>{
       const def=b.cast[ch],{name,size}=def
+      if(!actors[ch])H.nextPiece?.()
       const obj=actors[ch]??=makeActor(H,def)
       const phase=(ch.charCodeAt(0)-97)*1.693+.231
       const voice=voices.find(v=>v.who===name||v.who===aliases[name])

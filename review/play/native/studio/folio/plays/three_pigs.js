@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,cut,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales26'
-import {recess,foreground,floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales26'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales26'
-import {bundle,house} from './houses.js?v=tales26'
+import {V,pi,sin,cos,sides,group,cut,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales27'
+import {recess,foreground,floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales27'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales27'
+import {bundle,house} from './houses.js?v=tales27'
 const band=['flute','fiddle','drum'],pink='bcd'
 function storybook(s,o,w,read){
   if(!w)return
@@ -58,7 +58,7 @@ function family(s){
       bend(o,arc(progress(6,1.21,1.361)),.884)
       wave(o,-1,progress(6,1.681,1.152))
     }
-    go(o,3.412+i*1.35,.153+i*.344,ease(t,at(6)+2.612-.182*i,s.until(7)+.74-i*.098),1.397)
+    go(o,1.916+i*1.247,.153+i*.344,ease(t,at(6)+2.612-.182*i,s.until(7)+.74-i*.098),1.397)
   }
 }
 function materials(s,o,i,from,lift){
@@ -74,7 +74,7 @@ function materials(s,o,i,from,lift){
 function shop(s){
   for(let i=0;i<3;i++){
     const x=-1.982+i*1.984
-    const o=s.actor(pink[i],x-4.015,.019,1.031)
+    const o=s.actor(pink[i],x-3.229,.019,1.031)
     const enter=s.step(1,3.88,-.582-.251*i),lift=s.over(2,.057+.267*i,.273+.267*i)
     go(o,x,.374,enter,.102)
     if(enter<1){
@@ -170,7 +170,7 @@ function chase(s){
   house(s,k,1.526,-1.297,1,collapse,1,'house'+k,k?beat(1,.354,.871):0,wind*.093*sin(t*11.1))
   for(let j=0;j<=k;j++){
     const arriving=k===1&&j===0,x=k?1.061+j*1.029:1.651
-    const o=actor(pink[j],arriving?-4.743:x,.335+.102*j,arriving?1.251:-.499)
+    const o=actor(pink[j],arriving?-4.174:x,.335+.102*j,arriving?1.251:-.499)
     if(arriving)go(o,x,.335,over(1,-.071,.838),-.741)
     if(!k)concert(s,o,'flute',beat(1),1-over(2,0,.327))
     if(j)arm(o,-1,.604,1.114,.224,beat(1,.087,.916),'open')
@@ -182,7 +182,7 @@ function chase(s){
     both(o,.327,1.25,.443,afraid*(1-step(6,.359)),'hold')
     jump(o,progress(5,1.358,.284+.231*j),.537)
     o.shut+=beat(5,.148,.625)
-    go(o,5.513+j*1.33,.443+.194*j,over(6,-.069-.127*j,1.141-.107*j),1.563)
+    go(o,3.054+j*1.186,.443+.194*j,over(6,-.069-.127*j,1.141-.107*j),1.563)
   }
   const sand=s.use('splinters'+k,g=>{
     for(let i=0;i<24;i++)trim(g,0,0,0,k?.481:.385,k?.126:.039,k?inks.oat:i%2?gold:inks.yellow)
@@ -203,68 +203,32 @@ function chase(s){
   if(k)w.tilt+=.095*beat(5)*sin(t*7.62)
   w.yaw-=.461*over(5,.589,.971)
 }
-// The wood sits inside the brick arch. The painted door is covered by
-// the room at the back of the recess, even when the leaf opens fully.
+// The opening is cut out of the first course. Its sill and the actors
+// use the very same pivot as the brickwork constructed in chapter five.
 function brickDoor(s,open){
-  const z=-1.158
-  const p=s.sight(.564,.672,z),q=s.sight(.623,.394,z)
-  const w=q.x-p.x,h=q.y-p.y
-  const door=s.use('brick house threshold',g=>{
-    const arch=[[-w,0],[w,0],...Array.from({length:26},(_,i)=>[w*cos(i*pi/25),h-w+w*sin(i*pi/25)])]
-    const room=group(g)
-    patch(room,0,0,0,arch,'#70402a',(o,a,r,l)=>{
-      r('#d79b5a',-w,.297,w*2,h)
-      r('#a3602e',-w,.297,w*2,.119)
-      r('#60372a',-.39,.417,.659,.623)
-      r('#ffa938',-.349,.467,.584,.53)
-      r('#703724',-.088,.449,.038,.56)
-      r('#703724',-.391,.718,.684,.043)
-      for(const d of sides)o('#8d4224',d*.481,.624,.15,.42)
-    }).scale.set(1.066,1.088,1)
-    const hinge=group(g,w,0,.054)
-    hinge.scale.x=-1
-    patch(hinge,w,0,0,arch,'#88462a',(o,a,r,l)=>{
-      for(let j=-2;j<=2;j++)l('#5c301d',.019,[j*w*.35,0],[j*w*.35,h])
-      for(const y of [.249,.62*h]){
-        r('#542f23',-w,y,.321,.071)
-        for(const x of [-w+.087,-w+.25])o('#be8145',x,y+.035,.017)
-      }
-    })
-    disk(hinge,w*1.698,h*.414,.063,.075,.075,gold)
-    const panel=group(g,0,0,.009)
-    cut(panel,arch.map(([x,y])=>[x*1.146,(y+.076)*1.012-.03]),'#683a28',null,0,0,0,
-      {holes:[arch.map(([x,y])=>[x*.987,y+.062])],thickness:.106})
-    for(let j=0;j<5;j++)block(g,0,-.084,-.29-.512*j,2*w,.079,.532,'#a0643b')
-    return {room,hinge}
-  })
-  inFrame(door,...p.toArray())
-  const {room,hinge}=door.userData.parts
-  recess(s,door,room,2.562)
-  // Swing into the house to keep the approach on the left clear.
-  hinge.rotation.y=-open*1.494
-  foreground(s,'brickwork right',[[.565,.346],[.776,.346],[.776,.709],[.617,.709],[.618,.495],[.611,.442],[.591,.411],[.565,.394]],z)
-  foreground(s,'brickwork left',[[.44,.346],[.565,.346],[.565,.394],[.539,.409],[.517,.444],[.509,.497],[.509,.696],[.444,.696]],z)
-  foreground(s,'brick steps',[[.481,.673],[.633,.673],[.641,.716],[.478,.716]],z+.045)
-  return p
+  const houseRoot=house(s,2,1.526,-1.297,1,0,1,'house2',open)
+  const sill=houseRoot.userData.parts.sill
+  return sill.getWorldPosition(V())
 }
 function shelter(s){
   const {actor,t,plate,beat,over,progress,step}=s
   if(plate==='tp_bg_brick_outv2'){
     const open=over(3,-.058,.191),p=brickDoor(s,open)
     const d=actor('d',p.x+.092,p.z-1.062,.09,p.y)
-    d.scale=.841
+    d.scale=.791
     d.absent=open<.047
     go(d,p.x+.045,p.z+.373,over(3,.061,.21),.821)
     go(d,p.x+1.104,p.z+.705,over(3,.19,.322),-1.042)
     d.y=mix(p.y,floor,over(3,.136,.269))
     d.nod+=.153*open
     wave(d,-1,over(3,.282,.601))
-    const returnToDoor=over(3,.745,.876),follow=over(3,.856,1.012)
+    const returnToDoor=over(3,.677,.756),follow=over(3,.751,.881)
     go(d,p.x+.073,p.z+.272,returnToDoor,2.93)
     go(d,p.x,p.z-1.351,follow,pi)
     d.y=mix(d.y,p.y,returnToDoor)
+    d.absent||=follow>.948
     for(let i=0;i<2;i++){
-      const o=actor(pink[i],-5.416+i*1.503,.641-.174*i,1.458)
+      const o=actor(pink[i],-4.336+i*1.256,.641-.174*i,1.458)
       go(o,-2.158+i*1.147,o.z,over(1,.094-.102*i,.961-.128*i),.787)
       const huff=beat(2,-.288,1,.421)
       bend(o,huff*(.818+.201*cos(7.513*t+i)),.683)
@@ -276,7 +240,8 @@ function shelter(s){
       go(o,p.x+.051,p.z-1.048,cross,2.995)
       go(o,p.x-1.323,p.z-1.368,past,-1.517)
       o.y+=ease(near,.476,1)*(p.y-floor)+.062*arc(near)
-      o.scale=1-.172*ease(near,.227,.933)
+      o.scale=1-.256*ease(near,.227,.933)
+      o.down+=.097*ease(near,.518,.944)
       o.lean+=.179*arc(cross)
       o.absent=past===1
     }
@@ -344,6 +309,7 @@ function shelter(s){
 }
 function roof(s){
   const {actor,beat,step,t,over,progress}=s
+  house(s,2,1.526,-1.297)
   const w=actor('e',-5.984,.162,1.337)
   go(w,-1.522,-.047,over(1,-.239,1.118),1.342)
   w.angry=beat(2,.323,1)+beat(3,.43,.963)
@@ -362,11 +328,11 @@ function roof(s){
   lookUp(w,beat(6,.348,.999))
   const up=over(7,.022,.419)
   go(w,1.229,-1.161,up,1.269)
-  w.y+=2.56*up+.852*arc(up)
+  w.y+=2.977*up+1.127*arc(up)
   w.scale=1-.37*up
   w.fly=.426*arc(up)
   w.roll=.282*arc(up)
-  go(w,2.686,-1.162,over(7,.493,.887),1.002)
+  go(w,2.613,-1.162,over(7,.493,.887),1.002)
   w.nod+=.369*over(7,.756,1)
   w.lean+=.464*over(7,.836,1)
 }
@@ -407,32 +373,20 @@ function cauldron(s,x,boil,heat){
 function drop(s){
   const {t,step,actor,plate,beat,over,progress,at}=s
   if(plate==='tp_bg_sunset'){
-    const pop=over(8,-.043,.163),land=over(8,.362,.583),flight=over(8,-.013,.595)
-    // The last camera stays put. The rising plume turns into a landing
-    // behind the field and the wolf runs all the way to the next ridge.
-    const x=-2.861+4.627*flight
-    const w=actor('e',x,-.849,1.378,1.146+1.024*pop+.568*arc(flight)-2.092*land)
-    w.roll=(.394-.927*flight)*arc(flight)
-    w.fly=pop*(1-land);w.scale=.622-.132*land;w.surprise=1-land
+    const pop=over(8,.004,.182),land=over(8,.362,.583),flight=over(8,.017,.595)
+    // Come back out of the chimney on the completed third house.
+    // The audience sees the same lintel, tiles and open stack on landing.
+    house(s,2,1.526,-1.297)
+    const stack=2.784
+    const x=stack-5.016*flight
+    const w=actor('e',x,-1.709+2.246*flight,-1.378,2.469+.919*pop+.394*arc(flight)-3.31*land)
+    w.absent=pop<.067
+    w.roll=(-.394+.927*flight)*arc(flight)
+    w.fly=pop*(1-land);w.scale=.491+.136*land;w.surprise=1-land
     w.down+=.137*arc(land)
-    go(w,5.623,-1.009,over(8,.637,1.155),1.484)
-    const g=s.use('roof tiles',g=>{
-      for(let j=0;j<4;j++){
-        const wide=2.759-j*.473
-        patch(g,-3.263,.114+.306*j,.294-.081*j,[[-wide,0],[wide,0],[wide-.563,.412],[-wide+.539,.412]],j%2?'#8e4737':'#aa573c',(o,a,r,l)=>{
-          for(let n=-4;n<5;n++)l('#6c3028',.025,[n*.63,0],[n*.579,.41])
-        })
-      }
-      block(g,-2.936,1.221,.023,.969,.704,.623,inks.brick,(o,a,r,l)=>{
-        for(let i=0;i<4;i++){
-          r(inks.oat,-.484,i*.178,.97,.025)
-          r(inks.oat,i%2?.181:-.199,i*.178,.023,.178)
-        }
-      })
-      block(g,-2.936,1.925,.022,1.106,.157,.773,inks.cocoa)
-    })
-    sprinkle(s,'smoke',-2.879,2.159,-.171,over(8,-.021,.381),ivory,21,1.46,1.314)
-    sprinkle(s,'dust',1.734,.438,-.592,over(8,.51,.781),inks.oat,8,.561,.857,.107)
+    go(w,-5.623,.439,over(8,.637,1.155),-1.484)
+    sprinkle(s,'smoke',stack,3.452,-1.47,over(8,-.021,.381),ivory,21,1.046,.991)
+    sprinkle(s,'dust',-2.239,.438,.392,over(8,.51,.781),inks.oat,8,.561,.857,.107)
     return
   }
   const push=over(2,.044,.893),boil=step(3,1.53),heat=step(3,.609,-.634)*.437+.563*over(4,.147,.738)
@@ -481,9 +435,9 @@ function drop(s){
 function village(s){
   const {actor,over,t,beat,step}=s
   for(let i=0;i<3;i++){
-    const x=[-3.147,.153,3.343][i]
+    const x=[-3.147,.153,3.393][i]
     const grow=i===2?1.11:over(3,.011+i*.213,.663+i*.214)*1.121
-    house(s,2,x,-1.43,grow,0,.789,'village'+i,i===2?1-over(1,.116,.737):0)
+    house(s,2,x,-1.43,grow,0,.713,i===2?'house2':'village'+i,i===2?1-over(1,.116,.737):0)
     const plume=s.use('chimney puffs '+i,g=>{
       for(let i=0;i<5;i++)disk(g,0,0,0,.12,.117,ivory)
     })
@@ -492,8 +446,11 @@ function village(s){
       m.position.set(x+.718-.578*v,2.621+.994*v,-1.388)
       m.scale.setScalar(arc(v)*over(4,.068+i*.127,.571+i*.163)*(1+v*.75))
     })
-    const o=actor(pink[i],2.643+i*.333,-.873,-.829)
-    go(o,x+.059,.42-.173*i,over(1,.043+.154*i,.674+.153*i),.337-.392*i)
+    const o=actor(pink[i],3.393,-1.689,-.829)
+    const exit=over(1,-.123+.185*i,.151+.185*i)
+    o.scale=.528+.472*exit;o.absent=exit===0
+    go(o,3.366,-.737,exit,-.777)
+    go(o,x+.059,.42-.173*i,over(1,.124+.187*i,.664+.161*i),.337-.392*i)
     const plan=beat(2,.073,.884)
     arm(o,i? -1:1,.522,1.316,.299,plan,'point')
     if(i<2){
@@ -516,11 +473,11 @@ function village(s){
 export default function pigs(s){
   // During the crossing the house just left remains in the previous
   // clearing. Re-evaluate its state on a seek, including the wreckage.
-  if(s.page>=4&&s.page<=7){
-    const lot=s.page>=6?s.page-6:s.page-3
+  if(s.page>=4&&s.page<=9&&s.world.onLand){
+    const lot=Math.min(2,s.page>=6?s.page-6:s.page-3)
     for(let k=0;k<3;k++){
       if(k===lot||s.page<6&&k>lot)continue
-      house(s,k,1.526+(k-lot)*8.32,-1.297,1,Number(s.page===7&&k===0))
+      house(s,k,1.526+(k-lot)*8.32,-1.297,1,Number(s.page>=7&&k<lot))
     }
   }
   switch(s.page){
@@ -535,4 +492,3 @@ export default function pigs(s){
   }
 }
 pigs.width=page=>[0,10.65,9.269,9.634,9.634,10.65,10.761,10.761,9.512,11.558,10.172,11.492][page]
-pigs.openings={tp_bg_brick_outv2:[.509,.62,.695]}

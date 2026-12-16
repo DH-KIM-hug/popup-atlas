@@ -1,11 +1,11 @@
-import {forepaws,followWrist} from './paws.js?v=tales26'
+import {forepaws,followWrist} from './paws.js?v=tales27'
 // Each role is cast from its own v3w sheet. Two foxes can have different skeletons.
-import {formed} from './formed.js?v=tales26'
+import {formed} from './formed.js?v=tales27'
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {paperKit} from '../../cast/paper.js'
-import {V,group,disk,patch,trim,oval,soft,petal,inks,ink,wood,fern,rose,red,ivory,gold,shade,sides,sin,cos,has} from './paper.js?v=tales26'
-import {expression} from './people.js?v=tales26'
-import {pigment} from './markings.js?v=tales26'
+import {V,group,disk,patch,trim,oval,soft,petal,inks,ink,wood,fern,rose,red,ivory,gold,shade,sides,sin,cos,has} from './paper.js?v=tales27'
+import {expression} from './people.js?v=tales27'
+import {pigment} from './markings.js?v=tales27'
 export const upright=new Set([
   'beauty_beast.beast','goldilocks.dad','goldilocks.mom','goldilocks.baby',
   'three_pigs.mom','three_pigs.piga','three_pigs.pigb','three_pigs.pigc',

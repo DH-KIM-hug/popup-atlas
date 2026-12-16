@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales26'
-import {folds} from './tide.js?v=tales26'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales27'
+import {folds} from './tide.js?v=tales27'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,bentStrip,hinge,eyes,gait,align,finger} from './marionette.js?v=tales26'
+import {tube,bentStrip,hinge,eyes,gait,align,finger} from './marionette.js?v=tales27'
 
 const pine='#336844',pear='#acd042',wheat='#ffe8b8',pink='#ffa099'
 function toeFan(parent,r,c){
@@ -269,4 +269,3 @@ export function bull(H,spec){
   }
   return {root,head:h,body,pose,tips,tuft,legs,quad:true,muzzle:.476,height:spec.size*2.174}
 }
-

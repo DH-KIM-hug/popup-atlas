@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales26'
-import {folds} from './tide.js?v=tales26'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales27'
+import {folds} from './tide.js?v=tales27'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales26'
+import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales27'
 
 // Little faces in the star forest. All four feet have their own sole, two
 // tapered folds and a pin. The fawn's three thorns ride on its actual shank.
@@ -279,4 +279,3 @@ export function starHerd(H,spec){
   }
   return {root,head,tip,pose,rig:{limbs},hair,ears,tail,shin,mane,back,pivot,fur,brooch,muzzle,quad:true,height:size*(sh+span+(uni?.724:.421))}
 }
-

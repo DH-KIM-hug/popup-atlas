@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales26'
-import {folds} from './tide.js?v=tales26'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales27'
+import {folds} from './tide.js?v=tales27'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales26'
+import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales27'
 
 
 const moss='#2b643b',tangerine='#f4ad35',cream='#ffe1a1'
@@ -70,4 +70,3 @@ export function serpent(H,{name,size}){
   }
   return {root,head:h,pose,height:size*.958}
 }
-

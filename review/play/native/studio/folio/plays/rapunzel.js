@@ -1,14 +1,14 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales26'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales26'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales26'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales26'
-import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales26'
-import {folds} from '../tide.js?v=tales26'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales26'
-import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales26'
-import {foley} from './foley.js?v=tales26'
-import {T} from '../paper.js?v=tales26'
-import {bentStrip} from '../marionette.js?v=tales26'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales27'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales27'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales27'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales27'
+import {clockFace,chandelier,ribbon,gem,twirl,wand,sparks} from './ball.js?v=tales27'
+import {folds} from '../tide.js?v=tales27'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales27'
+import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales27'
+import {foley} from './foley.js?v=tales27'
+import {T} from '../paper.js?v=tales27'
+import {bentStrip} from '../marionette.js?v=tales27'
 
 // One window. The sill, the wall bracket, the turn of the plait and both
 // climbing routes are laid out in the same coordinates on all five visits.
@@ -17,6 +17,9 @@ const butter='#ffda5b',straw='#ebb32d',chestnut='#643723',twine='#ae2d2b',iron='
 const cuts=[null,craving,garden,promise,firstClimb,song,rider,evenings,shears,empty,home]
 export default function play(s){
   cuts[s.page](s)
+  // Its late sun shadow reaches the next clearing before the tower
+  // itself enters the frame. Keep it on the same lot during that scene.
+  if(s.plate==='rp_bg_field_v2')tower(s,1,-8.32)
   for(const o of Object.values(s.cast))if(o.obj.human&&!o.climbing){
     o.frown=o.angry>.441
     o.focus+=.334*sin(o.yaw)
@@ -62,7 +65,7 @@ function hook(p,x,y,z){
   patch(g,0,0,.064,soft([[-.066,.027],[-.04,-.145],[.177,-.146],[.272,-.041],[.25,.139],[.146,.152],[.167,-.011],[.078,-.074],[.018,-.074],[.032,.026]],1),'#4d4240')
   disk(g,.198,.113,.077,.057,.059,iron)
 }
-function tower(s,height=1){
+function tower(s,height=1,offset=0){
   if(height<=0)return
   const g=s.use('doorless keep',g=>{
     const fold=folds(s.H,1)
@@ -113,7 +116,7 @@ function tower(s,height=1){
     block(g,0,S+.035,.603,1.899,.043,.621,'#ae7044')
     hook(g,.936,S+.423,.455)
   })
-  inFrame(g,X,0,0)
+  inFrame(g,X+offset,0,0)
   g.scale.y=height
 }
 // Each crossing consists of three continuous, folded gold strips. Use a
@@ -1252,4 +1255,3 @@ play.score=D=>{
   for(const dt of [.446,1.891,3.117])fx(9,10,'step_grass',dt,.131,.926)
   fx(10,8,'rustle_1',.382,.119)
 }
-

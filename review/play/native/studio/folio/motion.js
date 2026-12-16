@@ -1,6 +1,6 @@
 // The silent reel is the same WebGL performance as the narrated book.
 // A clip is measured from the start of its first line to the end of its last.
-import {catalog} from './catalog.js?v=tales26'
+import {catalog} from './catalog.js?v=tales27'
 export const clips={
   witch_candy:[['솥에서 퐁퐁',4,4,6],['초대장',1,1,3],['가게 문 앞',1,4,5],['불씨를 톡',2,2,4],['달밤 비행',7,1,3],['몰래 따라온 유령',9,4,4,-.173],['여섯 변신',10,3,5],['손잡고 폴짝',10,7,9],['까만 사탕',8,4,5],['어? 내 입이!',9,1,3],['들켰다!',9,4,4,11.54,18.16],['달을 돌아 뿅!',9,4,4,17.81],['냄새에 코를 막고',3,1,2],['호박 등불',5,1,4]],
   goldilocks:[['후후, 뜨거워!',2,2,4],['숲의 나비',3,2,4],['똑똑, 똑똑!',4,3,6],['세 그릇',5,3,8],['의자 세 개',6,3,9],['이불 속',9,3,6],['함께 수리해요',10,5,8],['열린 문 안으로',4,6,6],['곰 세 식구',1,1,5,-1.4]],
@@ -44,7 +44,7 @@ export const clips={
 const $=q=>document.querySelector(q),menu=$('select'),box=$('iframe'),slider=$('input'),label=$('output')
 const titles=new Map(catalog.map(([key,name])=>[key,name]))
 for(const id of Object.keys(clips))menu.add(new Option(titles.get(id),id))
-let book,choice,clock,lines,elapsed=0,from,to,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,previous=0,serial=0
+let flow=false,book,choice,clock,lines,elapsed=0,from,to,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,previous=0,serial=0
 function seek(offset){
   if(!clock)return
   if(offset<elapsed){clock.restart();clock.step(from+offset)}
@@ -59,7 +59,7 @@ function seek(offset){
 function tick(now){
   if(clock&&!paused&&!document.hidden){
     const next=elapsed+Math.min(.1,Math.max(0,(now-previous)/1000))
-    seek(next>to-from?0:next)
+    if(flow&&next>=to-from){seek(to-from);pause(true)}else seek(next>to-from?0:next)
   }
   previous=now
   requestAnimationFrame(tick)
@@ -70,14 +70,20 @@ function pause(stop){
 async function open(){
   const [title,number]=location.hash.slice(1).split('/')
   const id=Object.hasOwn(clips,title)?title:'witch_candy'
+  flow=!number||/^flow[1-9][0-9]*$/.test(number)
+  $('#continuous').href='#'+id+'/flow1'
+  $('#short').href='#'+id+'/1'
+  $('#continuous').setAttribute('aria-current',String(flow))
+  $('#short').setAttribute('aria-current',String(!flow))
   choice=clips[id][Number(number)-1]?Number(number)-1:0
   const [name,chapter,start,stop,entry,finish]=clips[id][choice]
   const rev=++serial
   menu.value=id
-  const march=id==='witch_candy'&&chapter===9&&start===4
+  const march=!flow&&id==='witch_candy'&&chapter===9&&start===4
   $('#original').hidden=!march;$('#muted').hidden=march
   $('#title').textContent=titles.get(id)
-  $('nav').replaceChildren(...clips[id].map(([label],i)=>{
+  $('#muted').textContent=flow?'선택한 곳부터 끝까지 소리 없이 재생해요':'소리 없이 반복해요'
+  $('nav').replaceChildren(...(flow?[]:clips[id]).map(([label],i)=>{
     const a=document.createElement('a')
     a.textContent=label;a.href='#'+id+'/'+(i+1)
     a.setAttribute('aria-current',String(i===choice))
@@ -86,7 +92,7 @@ async function open(){
   // Keep a directly linked clip in view, including the last clip on
   // a phone in landscape. Scroll only the local menu, never the stage.
   const nav=$('nav'),active=nav.children[choice]
-  if(nav.scrollHeight>nav.clientHeight){
+  if(active&&nav.scrollHeight>nav.clientHeight){
     const y=active.getBoundingClientRect().top-nav.getBoundingClientRect().top
     nav.scrollTop+=y-(nav.clientHeight-active.offsetHeight)/2
   }
@@ -94,11 +100,11 @@ async function open(){
   status.textContent='종이 무대를 펼치고 있어요'
   status.hidden=false
   clock=null;$('#spoken').textContent=''
-  const url='play.html?v=tales26&book='+id
+  const url='play.html?v=tales27&book='+id
   $('#play').href=url
   if(book!==id){
     book=id
-    box.src=url+'&capture&cap=0'
+    box.src=url+'&capture&cap=0&preview'
   }
   const timeout=performance.now()+36000
   for(;;){
@@ -106,13 +112,33 @@ async function open(){
     const win=box.contentWindow,api=win?.__tale
     if(api?.ready&&api.tale===id){
       const tl=api.timeline,sc=tl.scenes[chapter-1]
-      lines=tl.lines.filter(l=>l.scene===sc.key)
-      from=Math.max(chapter===1?0:sc.tIn,lines[start-1].t0+(entry??-.318))
-      to=Math.min(sc.tOut,finish?lines[start-1].t0+finish:stop===lines.length?sc.tOut:lines[stop-1].t1+.771)
+      if(flow){
+        const tracks=win.folio.film.tracks
+        const index=Math.min(tracks.length,Number(number?.slice(4))||1)-1
+        const route=tracks[index]
+        nav.replaceChildren(...tracks.map((e,i)=>{
+          const a=document.createElement('a'),n=e.to.idx+1
+          a.textContent=e.to.n?n+'장 '+e.to.n+'번째 대사':(n-1)+'장 → '+n+'장'
+          a.href='#'+id+'/flow'+(i+1)
+          a.setAttribute('aria-current',String(index===i))
+          a.title=tl.scenes[n-1].card
+          return a
+        }))
+        const current=nav.children[index]
+        nav.scrollTop=current.offsetTop-nav.children[0].offsetTop
+        lines=tl.lines
+        from=Math.max(0,route.start-2.753)
+        to=tl.duration??tl.scenes.at(-1).tOut
+      }else{
+        lines=tl.lines.filter(l=>l.scene===sc.key)
+        from=Math.max(chapter===1?0:sc.tIn,lines[start-1].t0+(entry??-.318))
+        to=Math.min(sc.tOut,finish?lines[start-1].t0+finish:stop===lines.length?sc.tOut:lines[stop-1].t1+.771)
+      }
       slider.max=to-from;elapsed=Infinity
       $('#play').href=url+'&t='+from.toFixed(3)
       clock=win.__papercraft
       seek(0);previous=performance.now()
+      status.dataset.selection=location.hash
       status.hidden=true
       return
     }
@@ -123,9 +149,9 @@ async function open(){
     await new Promise(done=>setTimeout(done,36))
   }
 }
-menu.onchange=()=>location.hash=menu.value
+menu.onchange=()=>location.hash=menu.value+(flow?'/flow1':'/1')
 slider.oninput=()=>seek(+slider.value)
-$('#pause').onclick=()=>pause(!paused)
+$('#pause').onclick=()=>{if(paused&&elapsed>=to-from)seek(0);pause(!paused)}
 $('#again').onclick=()=>{seek(0);pause(false)}
 addEventListener('hashchange',open)
 pause(paused)

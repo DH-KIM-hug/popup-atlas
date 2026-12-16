@@ -1,5 +1,7 @@
 // A sun or a window in the drawing sets the side of the key. The same
 // scenery can change light at a line break (e.g. the ants' summer shower).
+import {routes} from './routes.js?v=tales27'
+const landscape=new Set(Object.entries(routes).flatMap(([id,s])=>['little_mermaid','byeoljubu'].includes(id)?[]:Object.keys(s.sets).filter(k=>s.sets[k][1]==='outside')))
 const lights={
   sun:  ['#fff1d8',2.92,'#f2f6ff',1.04,'#e9f3ff','#d7bd9a',1.01,'#674633'],
   snow: ['#fff2de',2.56,'#dbeaff',1.21,'#cfdfff','#edf2ff',1.06,'#485998'],
@@ -25,6 +27,20 @@ export function lightCue([,name,mode,,x=16,y=26]){
     exposure:1.01,saturation:.956,contrast:.936,tint:[1,1,1.014],
     shadowTint:nocturnal?'#453f89':leak,shadowLift:nocturnal?.054:.029,
     falloff:.026,edgeLine:.06
+  }
+  if(landscape.has(name))Object.assign(post,{maxBlur:8.4,focusBand:.431,ramp:.323,hazeAmount:nocturnal?.084:.197,hazeStart:2.41,hazeEnd:12.36,shadowLift:.02,contrast:1.058,exposure:.958,tint:[1,.98,.93]})
+  if(name.startsWith('mer_')||name.startsWith('bj_'))Object.assign(post,{maxBlur:7.5,focusBand:.494,ramp:.36,hazeAmount:.143,hazeStart:3.17,hazeEnd:13.46,haze:mode==='sea'?'#64b8c9':'#e5cc9d',contrast:1.027})
+  if(landscape.has(name)&&mode==='sun'){
+    // A low side light picks out the cut edges, especially where a
+    // porch or a tree meets the road. Let the unlit side keep its ink.
+    dir[0]=Math.sign(dir[0])*Math.max(.819,Math.abs(dir[0])*1.314)
+    dir[1]*=.769
+    dir[2]=.838
+    Object.assign(post,{contrast:1.071,saturation:.877,tint:[1,.987,.96],greenDesat:.075,falloff:.084,hazeAmount:.226,hazeStart:2.73,hazeEnd:11.68})
+    return {key:'#ffe1bb',ki:3.432,fill,fi:.695,sky,skyG,si:.517,leak:'#593a22',dir,post}
+  }
+  if(name==='tp_lb_hearth'||name==='tp_bg_brick_in'){
+    Object.assign(post,{contrast:1.073,falloff:.215,tint:[1,.972,.939],exposure:1.02})
   }
   return {key,ki,fill,fi,sky,skyG,si,leak,dir,post}
 }

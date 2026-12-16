@@ -1,10 +1,10 @@
-import {formed} from './formed.js?v=tales26'
+import {formed} from './formed.js?v=tales27'
 // Six hinged cut legs for the ants. The front pair can trade walking for
 // a shared load. The long folded hind knees and veined wings belong to Hop.
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {paperKit} from '../../cast/paper.js'
-import {V,pi,sin,cos,group,soft,patch,trim,disk,ivory,rose,red,fern,gold,ink,shade,sides} from './paper.js?v=tales26'
-import {expression} from './people.js?v=tales26'
+import {V,pi,sin,cos,group,soft,patch,trim,disk,ivory,rose,red,fern,gold,ink,shade,sides} from './paper.js?v=tales27'
+import {expression} from './people.js?v=tales27'
 export function insect(H,spec){
   const {name,size,kind}=spec,hop=kind==='hopper'
   const redAnt=name==='baby'?'#e6432a':'#c83825',shell=hop?'#a8c943':redAnt

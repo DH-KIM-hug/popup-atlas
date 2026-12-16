@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales26'
-import {folds} from './tide.js?v=tales26'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales27'
+import {folds} from './tide.js?v=tales27'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales26'
+import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales27'
 
 const biscuit='#d77a2c',crust='#a7461b',berry='#b72524',raisin='#623222',sugar='#fffae8',candy=['#d52c32','#5b9a3e','#e02825']
 function zig(parent,x,y,z,w,angle=0){
@@ -122,4 +122,3 @@ export function ginger(H,spec){
   }
   return {root,body,head:h,lips,expressions,buttons,feet,pose,rig:{limbs},height:1.727*spec.size,muzzle:.157}
 }
-

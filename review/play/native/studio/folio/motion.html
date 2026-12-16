@@ -11,6 +11,9 @@
 main{width:min(1000px,94%,calc(144vh - 113px));margin:auto;padding:23px 0 40px}
 header,nav,footer,.controls{display:flex;align-items:center;gap:12px}
 header{justify-content:space-between;border-bottom:1px dashed #bb9b78;padding-bottom:12px}
+#modes{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#modes a{padding:.36em .87em;border-radius:1em;color:#725844;background:#efdfc4;font-size:.92em}
+#modes a[aria-current=true]{background:#355a4c;color:#fffbed}
 h1{margin:.4em 0;font-weight:900;font-size:clamp(24px,4.2vw,37px);letter-spacing:-.045em}
 a,button,select{font:inherit;font-weight:720;color:inherit;cursor:pointer;text-decoration:none;outline-offset:4px}
 a:hover{text-decoration:underline}
@@ -36,6 +39,16 @@ main{width:min(1000px,92%,max(730px,calc(177.77vh - 586px)));padding-block:12px}
 h1{font-size:28px;margin:.26em 0}nav{margin-bottom:10px;font-size:14px}nav a{padding:.36em .63em}
 header{padding-bottom:6px}footer{margin-top:6px;padding-top:8px}.controls{margin:11px 0 5px}
 }
+@media(min-width:661px) and (min-height:521px){
+  main{width:min(1000px,94%,max(570px,calc((100dvh - 330px)*16/9)));padding-block:9px}
+  header{padding-bottom:4px}
+  h1{font-size:24px;margin:.16em 0}
+  nav{font-size:14px;max-height:73px;overflow:auto;overscroll-behavior:contain;gap:5px;margin:6px 0 9px;padding:1px 0}
+  nav a{padding:.36em .64em}
+  .controls{margin:9px 0 4px}
+  footer{margin-top:5px;padding-top:6px}
+  #spoken{min-height:2.45em;font-size:1em}
+}
 @media(max-width:660px) and (orientation:portrait){
   nav{max-height:min(24dvh,182px);overflow:auto;overscroll-behavior:contain;padding:2px 0}
   nav a{font-size:.96em}
@@ -50,7 +63,8 @@ header{padding-bottom:6px}footer{margin-top:6px;padding-top:8px}.controls{margin
     grid-template-areas:"stage top" "stage tabs" "bar end" "line end";
     gap:6px 14px;padding:7px 0;align-items:center}
   h1{display:none}
-  header{grid-area:top;display:grid;gap:5px;padding:0;border:0}
+  #modes{grid-area:top;align-self:end;margin-top:auto}
+  header{grid-area:top;align-self:start;margin-bottom:2.7em;display:grid;gap:5px;padding:0;border:0}
   select{max-width:100%;min-width:0;width:100%}
   nav{grid-area:tabs;display:flex;align-content:flex-start;align-self:stretch;min-height:0;overflow:auto;overscroll-behavior:contain;font-size:13px;gap:5px;margin:0;padding:2px}
   nav a{padding:.46em .67em}
@@ -62,13 +76,13 @@ header{padding-bottom:6px}footer{margin-top:6px;padding-top:8px}.controls{margin
   footer a{font-size:12px;padding:.67em .62em}
 }
 </style></head><body><main>
-<header><a href="./?v=tales26">‹ 그림동화 책장</a><select aria-label="동화 고르기"></select></header>
-<h1 id="title"></h1>
+<header><a href="./?v=stage2">‹ 그림동화 책장</a><select aria-label="동화 고르기"></select></header>
+<div id="modes"><h1 id="title"></h1><a id="continuous">이어서 보기</a><a id="short">동작 반복</a></div>
 <nav aria-label="장면 고르기"></nav>
 <section><iframe title="종이 동화 무대" tabindex="-1"></iframe><div id="status" role="status">종이 무대를 펼치고 있어요</div></section>
 <div class="controls"><button id="pause">멈춤</button><input type="range" min="0" step=".01" value="0" aria-label="장면 탐색"><output></output><button id="again">처음부터</button></div>
 <div id="spoken"></div>
-<footer><span id="muted">소리 없이 반복해요</span><a id="original" hidden href="parade/?v=tales26">팝업 원작과 함께 보기</a><a id="play">이 장면부터 소리 켜고 보기 ›</a></footer>
+<footer><span id="muted">소리 없이 반복해요</span><a id="original" hidden href="parade/?v=tales27">팝업 원작과 함께 보기</a><a id="play">이 장면부터 소리 켜고 보기 ›</a></footer>
 </main>
-<script type="module" src="./motion.js?v=tales26"></script>
+<script type="module" src="./motion.js?v=tales27"></script>
 </body></html>
