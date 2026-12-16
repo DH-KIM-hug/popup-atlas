@@ -4,7 +4,7 @@
 // Optional last entries offset the aim in fractions of the spread
 // (right and up) and set a fixed camera distance relative to that spread.
 // A locked zero is intentional for apertures, reflections and silhouettes.
-import {V,sin,cos,pi,mix} from './paper.js?v=tales28'
+import {V,sin,cos,pi,mix} from './paper.js?v=tales29'
 const views={
   // ant_grasshopper
   'ag_bg_summer_v2':[23,26],

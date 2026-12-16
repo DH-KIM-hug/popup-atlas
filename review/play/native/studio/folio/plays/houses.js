@@ -1,9 +1,9 @@
-import {veneer} from '../gardens.js?v=tales28'
-import {plans} from '../woodcuts.js?v=tales28'
+import {veneer} from '../gardens.js?v=tales29'
+import {plans} from '../woodcuts.js?v=tales29'
 // tp2_straw_s1 through tp2_brick_s3. No picture of the finished house is
 // substituted. The same pins drive the construction and the collapse.
-import {pi,group,sin,cos,board,block,patch,trim,disk,soft,ink,wood,ivory,red,sky,inks,gold,sides,ease,mix,shade} from '../paper.js?v=tales28'
-import {inFrame,clamp,arc,floor} from '../stage.js?v=tales28'
+import {T,pi,cut,group,sin,cos,board,block,patch,trim,disk,soft,ink,wood,ivory,red,sky,inks,gold,sides,ease,mix,shade} from '../paper.js?v=tales29'
+import {inFrame,clamp,arc,floor} from '../stage.js?v=tales29'
 const wheat='#edb33f',oak='#c1884f',tile='#9d472b',sun='#ffdb71'
 const planks=(w,h)=>(o,a,r,l)=>{
   for(let j=0;j<4;j++){
@@ -53,6 +53,90 @@ function thatch(slope,d,length,depth){
     m.rotation.set(-pi/2,0,d<0?pi:0)
   }
 }
+// Cut both the printed wall and its dark returned edge. A pane can
+// straddle two courses; cut each at the same elevation in house space.
+// The remaining strips keep their original registration on the atlas.
+function openings(mesh,y0,panes){
+  const geo=mesh.geometry,{position:p,uv}=geo.attributes
+  const x0=p.getX(0),x1=p.getX(1),bottom=y0+p.getY(2),top=y0+p.getY(0)
+  if(panes.every(({y,h})=>y-h>=top||y+h<=bottom))return
+  const [u,v,U,V]=[uv.getX(0),uv.getY(2),uv.getX(1),uv.getY(0)]
+  const vertices=[],tex=[],faces=[]
+  function strip(a,b,c,d){
+    if(a>=b||c>=d)return
+    const n=vertices.length/3
+    for(const [x,y] of [[a,c],[b,c],[b,d],[a,d]]){
+      vertices.push(x,y-y0,0)
+      tex.push(mix(u,U,(x-x0)/(x1-x0)),mix(v,V,(y-bottom)/(top-bottom)))
+    }
+    faces.push(n,n+1,n+2,n,n+2,n+3)
+  }
+  let edge=x0
+  for(const {x,y,w,h} of panes){
+    strip(edge,x-w,bottom,top)
+    strip(x-w,x+w,bottom,Math.min(top,y-h))
+    strip(x-w,x+w,Math.max(bottom,y+h),top)
+    edge=x+w
+  }
+  strip(edge,x1,bottom,top)
+  geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
+  geo.setAttribute('uv',new T.Float32BufferAttribute(tex,2))
+  geo.setIndex(faces)
+  geo.deleteAttribute('normal')
+  geo.computeVertexNormals()
+}
+function casement(part,k,pane){
+  const {x,y,w,h}=pane
+  const frame=group(part,x,y,.096)
+  const round=k===0,outer=round?'#d88d33':k===1?'#894127':'#935632'
+  const rim=round?'#ffebac':'#ffe2aa'
+  const casing=(dx,dy,z,b,a,c)=>trim(frame,dx,dy,z,b,a,c)
+  if(round){
+    const r=w+.032
+    const square=[[-r,-r],[r,-r],[r,r],[-r,r]]
+    const circle=(r,n=32)=>Array.from({length:n},(_,i)=>[r*cos(i*pi*2/n),r*sin(i*pi*2/n)])
+    const hoop=(pts,r,c,z)=>cut(frame,pts,c,null,0,0,z,{holes:[circle(r)],thickness:.044,pxPerUnit:124})
+    hoop(square,w-.011,'#f4b541',0)
+    hoop(circle(w+.067),w-.037,outer,.024)
+    hoop(circle(w+.047),w-.027,rim,.061)
+  }else{
+    for(const d of sides){
+      const shade=k===2?'#377e8c':'#b66731'
+      board(frame,d*(w+.103),-h,.036,.171,2*h,shade,(o,a,r,l)=>{
+        r(k===2?'#67bcc0':'#e49c58',-.068,-.01,.059,h*2)
+        for(const y of [.067,2*h-.122]){
+          r(k===2?'#3f92a6':'#e79558',-.087,y,.184,.059)
+          o('#622f1e',d*.043,y+.032,.022)
+        }
+      })
+      casing(d*(w+.035),0,.009,.105,2*h+.156,outer)
+      casing(d*(w+.007),0,.05,.066,2*h+.058,rim)
+      casing(0,d*(h+.018),.019,2*w+.161,.104,outer)
+      casing(0,d*h,.053,2*w+.095,.057,rim)
+    }
+  }
+  block(frame,0,-h-.092,.086,w*2+.197,.066,.244,round?'#d98736':'#ce8140')
+  const leaves=sides.map(d=>{
+    const hinge=group(frame,d*w,0,.105)
+    const half=group(hinge,-d*w*.5,0,0)
+    const outline=round?Array.from({length:24},(_,j)=>{
+      const a=pi*(j/23-.5)
+      return [d*(w*cos(a)-w*.5),h*sin(a)]
+    }):[[-w/2,-h],[w/2,-h],[w/2,h],[-w/2,h]]
+    patch(half,0,0,0,outline,'#eeae5e',(o,a,r,l)=>{
+      r('#fff3bb',-w*.49,-h*.93,w*.98,h*1.86)
+      r('#804328',-w*.46,-h*.886,w*.92,h*1.772)
+      r('#ec9c45',-w*.427,-h*.849,w*.856,h*1.593)
+      r('#ffd277',-w*.427,-h*.849,w*.856,.138)
+      for(const a of [-.201,.166])l('#fff2b47c',.042,[-.096,a-.078],[.049,a+.094])
+      r(rim,-w*.5,-.026,w,.052)
+      r(rim,-d*w*.481-.024,-h,.048,2*h)
+    })
+    return hinge
+  })
+  return {frame,leaves,...pane}
+}
+
 function cottage(g,k){
   const {bands,px,key,door,wall_x,base_y,roof_y,window_boxes}=plans[k]
   const width=[3.924,4.113,4.308][k],unit=width/px[0],X=v=>v*unit-width*.5,Y=v=>(base_y-v)*unit
@@ -64,25 +148,32 @@ function cottage(g,k){
     return m
   }
   const wall=wall_x.map(X),sill=.064
+  const panes=window_boxes.map(([x,,x1])=>{
+    return {x:(X(x)+X(x1))*.5,y:[.864,.941,.972][k],w:[.398,.397,.412][k],h:[.398,.39,.389][k]}
+  })
+  const middle=(X(door[0])+X(door[1]))*.5
   let hinge,roofPin
   for(const [i,[bottom,top,end]] of bands.entries()){
     const roof=i===bands.length-1
     const start=roof?.838:.061+.683*i/(bands.length-1)
     const part=panel(0,Y(bottom),.017*i,start,roof?'roof':'board')
-    veneer(part,key+'_'+i,0,Y(end)-Y(bottom),0,width,(end-top)*unit)
+    const face=veneer(part,key+'_'+i,0,Y(end)-Y(bottom),0,width,(end-top)*unit)
     // The narrow overlap is the return on the lower edge of the print.
     const rim=veneer(part,key+'_'+i,0,Y(end)-Y(bottom)-.008,-.016,width,(end-top)*unit)
+    for(const print of [face,rim])openings(print,Y(bottom)+print.position.y,panes)
     rim.material.color.setScalar(.431)
     if(i===0){
       const [x0,x1,top,base]=door,w=(x1-x0)*unit,h=(base-top)*unit
-      hinge=group(part,X(x0),0,.025)
+      hinge=group(part,X(k<2?x1:x0),0,.025)
+      hinge.scale.x=k<2?-1:1
       veneer(hinge,key+'_door',w*.5,0,0,w+.017,h+.008)
       for(const y of [h*.19,h*.741]){
         trim(hinge,.076,y,.027,.149,.033,ink)
         disk(hinge,.124,y,.046,.014,.014,gold)
       }
       disk(hinge,w*.817,h*.446,.053,.044,.044,gold)
-      block(part,X(x0)+w/2,0,-.339,w+.077,sill,1.186,'#925233')
+      block(part,middle,0,-.339,w+.077,sill,1.186,'#925233')
+      block(part,middle,-.006,.267,w+.117,.039,.221,'#cf8b49')
       for(const x of [x0,x1])block(part,X(x),0,-.07,.04,h*.716,.15,'#824531')
     }
     if(roof){
@@ -146,22 +237,23 @@ function cottage(g,k){
   veneer(back,key+'_back',0,-.028,0,width,lower,0,lower/rear)
   veneer(roofPin,key+'_back',0,0,-depth-.015,width,rear-lower,lower/rear,1)
   block(back,0,.017,.022,wall[1]-wall[0],high,.082,'#703a24')
-  for(const [x,y,X1,Y1] of window_boxes){
-    const w=(X1-x)*unit,h=(Y1-y)*unit,c=(X(x)+X(X1))*.5
-    const trimPane=panel(c,Y(Y1),-.061,.585,'glass')
-    block(trimPane,0,0,0,w+.029,h,.04,'#ffb342')
-    trim(trimPane,0,h*.5,.034,.047,h,ivory)
-    trim(trimPane,0,h*.5,.034,w,.038,ivory)
-    block(trimPane,0,-.095,.101,w+.158,.056,.17,'#ffc887')
-  }
-  const threshold=group(g,.018,.061,.046)
-  threshold.name='brick house threshold'
-  return {pins,hinge,sill:threshold}
+  const windows=panes.map(pane=>casement(panel(0,0,0,.585,'glass'),k,pane))
+  // Follow the centre of the opening on this print, including the
+  // half-step on the doorstep. The three drawings have different doors.
+  const threshold=group(g,middle,sill,0)
+  threshold.name=['straw','wood','brick'][k]+' house threshold'
+  return {pins,hinge,sill:threshold,middle,windows,width:(door[1]-door[0])*unit,height:(door[3]-door[2])*unit}
 }
-export function house(s,k,x,z,u=1.1,fall=0,scale=1,key='house'+k,swing=0,wobble=0){
+export function house(s,k,x,z,u=1.1,fall=0,scale=1,key='house'+k,swing=0,wobble=0,open=[]){
   const g=s.use(key,p=>cottage(p,k))
   inFrame(g,x,floor,z,scale,wobble,-.126)
-  g.userData.parts.hinge.rotation.y=1.486*swing
+  const {hinge,windows}=g.userData.parts
+  hinge.rotation.set(0,hinge.scale.x*1.558*swing,0)
+  // Reset every axis. Restoring a quaternion after a crossing can
+  // express a widely opened leaf as a half-turn on both other axes.
+  windows.forEach(({leaves},i)=>leaves.forEach((m,j)=>{
+    m.rotation.set(0,sides[j]*2.562*(open[i]||0),0)
+  }))
   g.userData.parts.pins.forEach(({m,x,y,z,start,kind},i)=>{
     const up=ease(u,start,start+.135)
     const wind=clamp((fall-start*.22)/.78),a=arc(wind),r=sin(12.34*i)

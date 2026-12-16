@@ -1,9 +1,9 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales28'
-import {folds} from './tide.js?v=tales28'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales29'
+import {folds} from './tide.js?v=tales29'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales28'
+import {tube,hinge,eyes,gait,align,finger} from './marionette.js?v=tales29'
 
-import {bentStrip} from './marionette.js?v=tales28'
+import {bentStrip} from './marionette.js?v=tales29'
 
 const cream='#fff7e2',toast='#f4af51',honey='#e59436',truffle='#38221d',blue='#1969b6'
 export function harness(body,fold){

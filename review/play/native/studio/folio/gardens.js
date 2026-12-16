@@ -2,15 +2,15 @@
 // along its own vertical grain. Keep the banks, the bends and the close
 // planting in separate depth ranges, with a clear lane for the cast.
 import {paperMaterial} from 'papercraft/lib/paperkit-3d.js'
-import {T,seed,cos,sin,pi} from './paper.js?v=tales28'
-import {prints} from './woodcuts.js?v=tales28'
-import {batch,tint} from './cardstock.js?v=tales28'
+import {T,seed,cos,sin,pi} from './paper.js?v=tales29'
+import {prints} from './woodcuts.js?v=tales29'
+import {batch,tint} from './cardstock.js?v=tales29'
 const sources={t:'forest_broadleaf',f:'forest_conifer',m:'meadow_field',b:'bushes_hedges',d:'small_decor',s:'stream_water',
   h:'village_houses',v:'village_props',p:'story_build_props',k:'korean_nature',j:'korean_village',a:'autumn',
   r:'spring_blossom',w:'winter_snow',c:'story_wc_decor',l:'story_hearth',g:'story_wg_room',u:'story_rp_room',e:'story_houses'}
 let map,stock
 export async function loadPrints(){
-  map=await new T.TextureLoader().loadAsync(new URL('./woodcuts.webp?v=tales28',import.meta.url).href)
+  map=await new T.TextureLoader().loadAsync(new URL('./woodcuts.webp?v=tales29',import.meta.url).href)
   map.colorSpace=T.SRGBColorSpace
   map.anisotropy=4
 }
@@ -131,10 +131,13 @@ export function hedgerows(id,anchor,mat,story,season,spacing,flags){
       drift(x,dz,range(1.132,1.577),range(.69,1.26),tint(grassColor,.925),.054)
       const nursery=side===sign?trail:close
       for(let j=0;j<4;j++){
+        // At sunset the right-hand plot carries a third cottage.
+        // Leave its doorway clear all the way back to the rear wall.
+        const border=pigs&&here==='brick'&&side===1
         const X=x+side*(.233-j*.49+r()*.307)
         if(pigs&&side===1&&X<3.167)continue
-        put(other(shrubs),X,dz+.359+r()*.4,range(.411,.994),range(-.41,.41),1,.088)
-        for(let n=0;n<3;n++)put(other(n?nursery:trail),X+range(-.323,.324),dz+range(.971,1.26),range(.154,.475),range(-.43,.41),1,.087)
+        put(other(shrubs),border?X+1.81:X,dz+.359+r()*.4,range(.411,.994),range(-.41,.41),1,.088)
+        for(let n=0;n<3;n++)put(other(n?nursery:trail),(border?X+1.81:X)+range(-.323,.324),dz+range(.971,1.26),range(.154,.475),range(-.43,.41),1,.087)
       }
       // Near flowers pass below the figures, rather than through their feet.
       const verge=range(2.764,3.361)

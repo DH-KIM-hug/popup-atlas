@@ -1,8 +1,8 @@
-import {formed} from './formed.js?v=tales28'
-import {wardrobe,finishDoll} from './tailoring.js?v=tales28'
+import {formed} from './formed.js?v=tales29'
+import {wardrobe,finishDoll} from './tailoring.js?v=tales29'
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {outfit,bellSkirt} from '../../cast/paper-outfit.js?v=fern2'
-import {V,group,cut,oval,rect,soft,disk,sides,mix,ease,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim} from './paper.js?v=tales28'
+import {V,group,cut,oval,rect,soft,disk,sides,mix,ease,sin,cos,pi,ink,wood,ivory,red,gold,rose,navy,fern,sky,inks,shade,has,patch,trim} from './paper.js?v=tales29'
 
 export function expression(head,z,w,y,kind,formed=false){
   const eyes=[],brows=[],tears=[],joy=[]

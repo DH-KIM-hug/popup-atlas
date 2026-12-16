@@ -51,7 +51,7 @@ footer{margin:calc(10px + 1.4em) 0 1.1em;flex-wrap:wrap}
 }
 </style>
 <main>
-<header><a id="shelf" href="../?v=stage3">‹ 종이 그림동화 책장</a><a id="older" href="../compare/?v=tales28">이전 무대 기록 ›</a></header>
+<header><a id="shelf" href="../?v=stage4">‹ 종이 그림동화 책장</a><a id="older" href="../compare/?v=tales29">이전 무대 기록 ›</a></header>
 <div class="line"><h1>같은 순간, 다른 시선</h1>
 <nav aria-label="동화 고르기"><button id="prev" aria-label="이전 동화">←</button>
 <select aria-label="동화 제목"></select><button id="next" aria-label="다음 동화">→</button></nav></div>
@@ -64,8 +64,8 @@ footer{margin:calc(10px + 1.4em) 0 1.1em;flex-wrap:wrap}
 <nav id="strip" aria-label="다른 장면"></nav>
 </main>
 <script type="module">
-import {catalog} from '../catalog.js?v=tales28'
-const all=await fetch('./shots.json?v=tales28').then(r=>r.json())
+import {catalog} from '../catalog.js?v=tales29'
+const all=await fetch('./shots.json?v=tales29').then(r=>r.json())
 const el=id=>document.getElementById(id),menu=document.querySelector('select')
 for(const [key,name] of catalog)menu.add(new Option(name,key))
 function render(){
@@ -84,11 +84,11 @@ function render(){
   for(const version of ['before','after']){
     const img=el(version)
     img.alt=title+' '+chapter+'장 '+clock+' '+(version==='before'?'이전 구도':where)
-    img.src='./'+id+'-'+n+'-'+version+'.webp?v=tales28'
+    img.src='./'+id+'-'+n+'-'+version+'.webp?v=tales29'
   }
-  el('play').href='../play.html?v=tales28&book='+id+'&t='+t
-  el('older').href='../compare/?v=tales28#'+id
-  el('shelf').href='../?v=stage3#'+id
+  el('play').href='../play.html?v=tales29&book='+id+'&t='+t
+  el('older').href='../compare/?v=tales29#'+id
+  el('shelf').href='../?v=stage4#'+id
   const strip=el('strip')
   strip.replaceChildren()
   if(scenes.length>1)scenes.forEach(({chapter},i)=>{
@@ -96,7 +96,7 @@ function render(){
     a.href='#'+id+'/'+(i+1)
     a.setAttribute('aria-current',String(n===i+1))
     a.setAttribute('aria-label',chapter+'장 비교')
-    pic.alt='';pic.src='./'+id+'-'+(i+1)+'-after.webp?v=tales28'
+    pic.alt='';pic.src='./'+id+'-'+(i+1)+'-after.webp?v=tales29'
     label.textContent=chapter+'장'
     a.append(pic,label);strip.append(a)
   })

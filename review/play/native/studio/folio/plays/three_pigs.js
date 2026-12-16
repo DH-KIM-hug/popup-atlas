@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,cut,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales28'
-import {recess,foreground,floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales28'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales28'
-import {bundle,house} from './houses.js?v=tales28'
+import {V,pi,sin,cos,sides,group,cut,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales29'
+import {recess,foreground,floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales29'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales29'
+import {bundle,house} from './houses.js?v=tales29'
 const band=['flute','fiddle','drum'],pink='bcd'
 function storybook(s,o,w,read){
   if(!w)return
@@ -157,8 +157,31 @@ function huff(s,w,n,count,begin=0,end=1,len=2.33){
   }
   return wind
 }
+// All waypoints are in the printed doorway's frame. The door jamb,
+// boots and sill keep their relationship even on the angled houses.
+function doorway(g){
+  const {sill,windows,middle}=g.userData.parts
+  const point=(x,z)=>sill.localToWorld(V(x,0,z))
+  const turn=g.rotation.y
+  function walk(o,x,z,u,yaw){
+    const p=point(x,z)
+    go(o,p.x,p.z,u,yaw)
+  }
+  function enter(o,approach,cross,scale=.703,depth=-.738){
+    walk(o,0,.531,approach,turn+pi)
+    walk(o,0,depth,cross,turn+pi)
+    const step=ease(approach,.827,1)
+    o.y=mix(floor,point(0,0).y,step)
+    o.scale=mix(1,scale,ease(approach,.042,.866))
+    o.down+=.131*step
+    o.lean+=.137*arc(cross)
+  }
+  const seat=i=>windows[i].x-middle+(i?.205:.151)
+  return {point,walk,enter,seat,turn}
+}
+
 function chase(s){
-  const {page,actor,t,now,over,beat,at,step,progress}=s
+  const {page,actor,t,over,beat,step,progress}=s
   const k=page-6,collapse=step(5,1.598,-.347)
   const w=actor('e',-6.393,-.301,1.506)
   go(w,-1.966,.012,over(2,-.119,.504),1.198)
@@ -166,28 +189,61 @@ function chase(s){
   w.nod+=.272*sin(t*7.07)*beat(2,0,.611)
   w.lean+=.194*beat(3,.526,.983)
   w.surprise=beat(5,.159,.691)
-  const wind=huff(s,w,4,1+k,k?-.011:.324,1,2.497)
-  house(s,k,1.526,-1.297,1,collapse,1,'house'+k,k?beat(1,.354,.871):0,wind*.093*sin(t*11.1))
+  const wind=huff(s,w,4,1+k,k?-.011:.324,1,2.91)
+  // The first brother runs in at the sound of footsteps. At the
+  // wooden house the second brother is already at the far window.
+  const open=k?over(1,-.012,.201):over(2,-.093,.006)
+  const approach=k?over(1,-.015,.428):over(2,-.024,.116)
+  const cross=k?over(1,.417,.663):over(2,.111,.246)
+  const close=k?over(1,.73,.942):over(2,.304,.407)
+  const settle=k?over(1,.666,1.007):over(2,.261,.436)
+  const shutters=k?over(1,.711,.947):over(2,.33,.44)
+  const home=house(s,k,1.526,-1.297,1,collapse,1,'house'+k,open-close,wind*.046*sin(t*11.1),[shutters,1])
+  const {point:spot,seat,walk,enter}=doorway(home)
   for(let j=0;j<=k;j++){
-    const arriving=k===1&&j===0,x=k?1.061+j*1.029:1.651
-    const o=actor(pink[j],arriving?-4.174:x,.335+.102*j,arriving?1.251:-.499)
-    if(arriving)go(o,x,.335,over(1,-.071,.838),-.741)
-    if(!k)concert(s,o,'flute',beat(1),1-over(2,0,.327))
-    if(j)arm(o,-1,.604,1.114,.224,beat(1,.087,.916),'open')
-    startle(o,beat(2,.278+.079*j,.776+.107*j))
+    const waiting=j===1,atWindow=waiting?1:settle
+    const start=spot(seat(j),-.321)
+    const o=actor(pink[j],waiting?start.x:k?-2.394:2.271,waiting?start.z:k?.317:-.122,waiting?-.794:k?1.4:-.535,waiting?start.y:floor)
+    if(!waiting){
+      if(!k)concert(s,o,'flute',beat(1),1-over(2,-.107,-.025))
+      else{
+        const glance=1-over(1,-.012,.188)
+        o.focus-=glance*.738
+        o.nod-=glance*.117
+      }
+      enter(o,approach,cross)
+      walk(o,seat(0),-.321,settle,-.569)
+      o.down-=.131*settle
+    }else{
+      o.scale=.703
+      arm(o,-1,.426,1.336,.27,beat(1,.139,.582),'open')
+      o.nod+=.113*arc(cross)
+    }
+    const brace=atWindow*(1-step(5,.441,-.358))
+    o.down+=brace*(k?.226:.277)
+    o.lean+=.105*brace;o.nod-=.194*brace
+    o.focus-=.147*atWindow
+    startle(o,.571*beat(2,.515+.068*j,.765+.052*j))
     no(o,over(3,.003+j*.048,.336+j*.067))
     const afraid=ease(t,s.span(3,.467),s.span(3,.791))
     o.sad=afraid
-    o.down+=.163*wind;o.tilt-=.133*wind;o.nod+=.167*wind
-    both(o,.327,1.25,.443,afraid*(1-step(6,.359)),'hold')
-    jump(o,progress(5,1.358,.284+.231*j),.537)
-    o.shut+=beat(5,.148,.625)
+    o.down+=.114*wind;o.tilt-=.112*wind;o.nod+=.129*wind
+    both(o,.232,1.056,.301,afraid*(1-step(5,.874)),'hold')
+    // The storm takes the wall first. Duck, then scramble off the
+    // exposed floor in separate lanes, keeping the two brothers in order.
+    const out=step(5,1.055,.284+.135*j)
+    const duck=step(5,.431,-.358)*(1-ease(out,0,.615))
+    o.down+=.258*duck;o.tilt+=.171*duck
+    o.shut+=beat(5,.031,.431)
+    const x=k?.885+1.383*j:1.273
+    go(o,x,.562+.147*j,out,-.474)
+    o.y=mix(o.y,floor,out)
+    o.scale=mix(o.scale,1,out)
+    jump(o,progress(5,1.088,.477+.135*j),.308)
+    startle(o,beat(5,.506,.746))
     const escape=over(6,-.069-.127*j,1.141-.107*j)
     go(o,3.054+j*1.186,.443+.194*j,escape,1.452)
-    // They check on the wolf over their shoulder while their feet
-    // keep heading downhill. The first brother looks back once more
-    // as he races into the clearing by the wooden house.
-    const glance=ease(escape,.012,.131)+(arriving?1-ease(over(1,-.071,.838),.72,.97):0)
+    const glance=ease(escape,.012,.131)
     o.focus-=glance*(.738+.147*arc(escape))
     o.nod-=glance*.117
   }
@@ -210,47 +266,39 @@ function chase(s){
   if(k)w.tilt+=.095*beat(5)*sin(t*7.62)
   w.yaw-=.461*over(5,.589,.971)
 }
-// The opening is cut out of the first course. Its sill and the actors
-// use the very same pivot as the brickwork constructed in chapter five.
-function brickDoor(s,open){
-  const houseRoot=house(s,2,1.526,-1.297,1,0,1,'house2',open)
-  const sill=houseRoot.userData.parts.sill
-  return sill.getWorldPosition(V())
-}
 function shelter(s){
   const {actor,t,plate,beat,over,progress,step}=s
   if(plate==='tp_bg_brick_outv2'){
-    const open=over(3,-.058,.191),p=brickDoor(s,open)
-    const d=actor('d',p.x+.092,p.z-1.062,.09,p.y)
-    d.scale=.791
-    d.absent=open<.047
-    go(d,p.x+.045,p.z+.373,over(3,.061,.21),.821)
-    go(d,p.x+1.104,p.z+.705,over(3,.19,.322),-1.042)
-    d.y=mix(p.y,floor,over(3,.136,.269))
-    d.nod+=.153*open
-    wave(d,-1,over(3,.282,.601))
-    const returnToDoor=over(3,.677,.756),follow=over(3,.751,.881)
-    go(d,p.x+.073,p.z+.272,returnToDoor,2.93)
-    go(d,p.x,p.z-1.351,follow,pi)
-    d.y=mix(d.y,p.y,returnToDoor)
-    d.absent||=follow>.948
+    const open=over(3,-.052,.119)
+    const g=house(s,2,1.526,-1.297,1,0,1,'house2',open)
+    const {point:spot,walk,enter,turn}=doorway(g)
+    // Only one brother can use the sill at a time. The youngest
+    // comes all the way out, then stands beyond the right jamb.
+    const p=spot(0,-1.084)
+    const d=actor('d',p.x,p.z,turn,p.y)
+    const greet=over(3,.239,.357),back=over(3,.672,.795)
+    walk(d,0,.56,over(3,.101,.246),turn+.659)
+    walk(d,1.133,.745,greet,-1.066)
+    wave(d,-1,over(3,.296,.631))
+    walk(d,0,.556,back,turn+pi)
+    const follow=over(3,.788,.932)
+    walk(d,0,-.725,follow,turn+pi)
+    walk(d,.674,-.516,over(3,.924,.974),-.7)
+    d.y=mix(p.y,floor,greet-back)
+    d.scale=.677+.176*(greet-back)
+    d.down=.148*(1-greet+back)
+    d.nod+=.099*open
     for(let i=0;i<2;i++){
       const o=actor(pink[i],-4.336+i*1.256,.641-.174*i,1.458)
       go(o,-2.158+i*1.147,o.z,over(1,.094-.102*i,.961-.128*i),.787)
       const huff=beat(2,-.288,1,.421)
       bend(o,huff*(.818+.201*cos(7.513*t+i)),.683)
       o.open=huff>.211
-      const start=.348-.239*i,near=over(3,start,start+.291)
-      const cross=over(3,start+.273,start+.441)
-      const past=over(3,start+.397,start+.607)
-      go(o,p.x,p.z+.46,near,2.986)
-      go(o,p.x+.051,p.z-1.048,cross,2.995)
-      go(o,p.x-1.323,p.z-1.368,past,-1.517)
-      o.y+=ease(near,.476,1)*(p.y-floor)+.062*arc(near)
-      o.scale=1-.256*ease(near,.227,.933)
-      o.down+=.097*ease(near,.518,.944)
-      o.lean+=.179*arc(cross)
-      o.absent=past===1
+      const near=i?over(3,.144,.397):over(3,.334,.612)
+      const cross=i?over(3,.391,.542):over(3,.608,.764)
+      enter(o,near,cross,.686,i?-.928:-1.169)
+      if(i)walk(o,1.336,-1.007,over(3,.539,.739),-.775)
+      else walk(o,-1.018,-1.159,over(3,.763,.91),.63)
     }
     return
   }
@@ -316,7 +364,21 @@ function shelter(s){
 }
 function roof(s){
   const {actor,beat,step,t,over,progress}=s
-  house(s,2,1.526,-1.297)
+  const reveal=over(2,.433,.663)-over(5,.027,.448)
+  const g=house(s,2,1.526,-1.297,1,0,1,'house2',0,0,[reveal,reveal])
+  // They answer the wolf without unbolting the front door.
+  if(reveal>0){
+    const {windows}=g.userData.parts
+    for(let j=0;j<2;j++){
+      const peek=over(2,.437+.062*j,.759+.043*j)-over(5,-.117,.372)
+      const p=g.localToWorld(V(windows[j].x-.115,.062,-.991+.659*peek))
+      const o=actor(pink[j],p.x,p.z,-.692,p.y)
+      o.scale=.716;o.down=.196;o.lean+=.085;o.nod-=.158
+      o.focus=-.278
+      no(o,over(3,.019+.109*j,.262+.107*j),1)
+      o.nod+=.133*beat(4,.02,.989)*sin(6.1*t+.844*j)
+    }
+  }
   const w=actor('e',-5.984,.162,1.337)
   go(w,-1.522,-.047,over(1,-.239,1.118),1.342)
   w.angry=beat(2,.323,1)+beat(3,.43,.963)
@@ -441,10 +503,12 @@ function drop(s){
 }
 function village(s){
   const {actor,over,t,beat,step}=s
+  const swing=over(1,-.002,.127)-over(1,.804,.972)
+  const {point:spot,walk,turn}=doorway(house(s,2,3.393,-1.43,1,0,.713,'house2',swing))
   for(let i=0;i<3;i++){
     const x=[-3.147,.153,3.393][i]
     const grow=i===2?1.11:over(3,.011+i*.213,.663+i*.214)*1.121
-    house(s,2,x,-1.43,grow,0,.713,i===2?'house2':'village'+i,i===2?1-over(1,.116,.737):0)
+    if(i<2)house(s,2,x,-1.43,grow,0,.713,'village'+i)
     const plume=s.use('chimney puffs '+i,g=>{
       for(let i=0;i<5;i++)disk(g,0,0,0,.12,.117,ivory)
     })
@@ -453,21 +517,31 @@ function village(s){
       m.position.set(x+.718-.578*v,2.621+.994*v,-1.388)
       m.scale.setScalar(arc(v)*over(4,.068+i*.127,.571+i*.163)*(1+v*.75))
     })
-    const o=actor(pink[i],3.393,-1.689,-.829)
-    const exit=over(1,-.123+.185*i,.151+.185*i)
-    o.scale=.528+.472*exit;o.absent=exit===0
-    go(o,3.366,-.737,exit,-.777)
-    go(o,x+.059,.42-.173*i,over(1,.124+.187*i,.664+.161*i),.337-.392*i)
+    const start=.061+.241*i,exit=over(1,start,start+.216)
+    const p=spot([0,1.043,-1.082][i],-1.113)
+    const o=actor(pink[i],p.x,p.z,turn,p.y)
+    if(i)walk(o,0,-1.113,over(1,start-.136,start),turn)
+    walk(o,0,.712,exit,turn-.357)
+    const clear=over(1,start+.204,.838+.111*i)
+    o.scale=.507+.336*clear
+    o.y=mix(p.y,floor,over(1,start+.204,start+.269))
+    o.down=.104*(1-clear)
+    go(o,x+.059,.42-.173*i,over(1,start+.204,.838+.111*i),.337-.392*i)
     const plan=beat(2,.073,.884)
+    o.scale+=.157*over(4,.109,.806)
     arm(o,i? -1:1,.522,1.316,.299,plan,'point')
     if(i<2){
       const v=grow*4%1
-      if(grow<1){
+      if(grow>0&&grow<1){
         bend(o,.714*arc(v));both(o,.27,.894+.24*sin(pi*v),.418,1,'hold')
         s.after(()=>{
           const g=s.use('two more walls'+i,g=>bundle(g,2))
           const p=between(o)
-          inFrame(g,...p.toArray(),.829*(1-ease(v,.79,1)),0,o.yaw)
+          const lay=ease(v,.592,1)
+          const reach=ease(v,0,.28)
+          p.lerp(V(x+.512,.327,-.476),1-reach)
+          p.lerp(V(x-.517,grow*1.325+.289,-1.345),lay)
+          inFrame(g,...p.toArray(),.803*ease(v,0,.198)*(1-ease(v,.84,1)),0,o.yaw)
         })
       }
     }else wave(o,-1,over(3,.13,.532))

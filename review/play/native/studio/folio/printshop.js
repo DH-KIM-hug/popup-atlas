@@ -1,13 +1,13 @@
 import {paperMaterial} from 'papercraft/lib/paperkit-3d.js'
-import {T,group,pi,sin,cos,rise,ease} from './paper.js?v=tales28'
-import {lightCue} from './lighting.js?v=tales28'
-import {candyStage} from './halloween.js?v=tales28'
-import {routes} from './routes.js?v=tales28'
-import {plates} from './plates.js?v=tales28'
+import {T,group,pi,sin,cos,rise,ease} from './paper.js?v=tales29'
+import {lightCue} from './lighting.js?v=tales29'
+import {candyStage} from './halloween.js?v=tales29'
+import {routes} from './routes.js?v=tales29'
+import {plates} from './plates.js?v=tales29'
 
 export async function dies(id){
   if(id==='witch_candy'||Object.values(routes[id].sets).every(([,mode])=>mode==='outside'))return null
-  const r=await fetch(new URL('dies/'+id+'.bin?v=tales28',import.meta.url))
+  const r=await fetch(new URL('dies/'+id+'.bin?v=tales29',import.meta.url))
   if(!r.ok)throw Error(id+' die '+r.status)
   const bytes=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   const view=new DataView(bytes),sheets={}

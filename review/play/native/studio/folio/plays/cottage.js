@@ -1,12 +1,12 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales28'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales28'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales28'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales28'
-import {folds} from '../tide.js?v=tales28'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales29'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales29'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales29'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales29'
+import {folds} from '../tide.js?v=tales29'
 
 
-import {T,cut} from '../paper.js?v=tales28'
-import {bloom,lobes} from './basket.js?v=tales28'
+import {T,cut} from '../paper.js?v=tales29'
+import {bloom,lobes} from './basket.js?v=tales29'
 // rh_bg_cottage_v2. The arched threshold remains in the same place on
 // both visits. The jambs and the dark floor continue all the way inside.
 const straw='#e6ae54',shadeStraw='#a66330',chocolate='#513124',walnut='#874725',sycamore='#b97641',milk='#ffedc7',sage='#859649'

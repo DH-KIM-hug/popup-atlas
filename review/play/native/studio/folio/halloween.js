@@ -1,11 +1,11 @@
 // Four independent stages, measured against wc_bg_street, wc_bg_shop_front,
 // wc_bg_kitchen and wc_bg_rooftops_lb. Local coordinates run up from the sill.
 // One drawing unit = 100 units on the 928 × 522 elevation.
-import {T,paint,group,block,disk,trim,rect,soft,petal,cut,seed,pi,sin,cos,sides,ease} from './paper.js?v=tales28'
-import {lightCue} from './lighting.js?v=tales28'
-import {plates} from './plates.js?v=tales28'
-import {board,patch,night,tile,lintel,brass,milk,clay,ink,plum,arch,glow} from './halloween-paper.js?v=tales28'
-import {street,curb} from './october.js?v=tales28'
+import {T,paint,group,block,disk,trim,rect,soft,petal,cut,seed,pi,sin,cos,sides,ease} from './paper.js?v=tales29'
+import {lightCue} from './lighting.js?v=tales29'
+import {plates} from './plates.js?v=tales29'
+import {board,patch,night,tile,lintel,brass,milk,clay,ink,plum,arch,glow} from './halloween-paper.js?v=tales29'
+import {street,curb} from './october.js?v=tales29'
 function stars(g,z,n=68){
   const random=seed(1625)
   const sky=board(g,4.64,-1.54,z,18.4,7.6,night,(o,a)=>{

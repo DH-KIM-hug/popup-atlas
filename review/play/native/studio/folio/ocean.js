@@ -1,10 +1,10 @@
 // The lip of the water is an actual edge. The court, reef and shoreline
 // share coordinates on either side of it. No page-sized seascape is used.
-import {T,group,ease,sin,cos,pi,seed,soft} from './paper.js?v=tales28'
-import {sides,umber,ivory,brass,cream,oval,arch,roof,sunburst,tint,stock,batch} from './cardstock.js?v=tales28'
-import {tree,plant,groves,flower,ribbon} from './valley.js?v=tales28'
-import {paperPlants} from './gardens.js?v=tales28'
-import {routes} from './routes.js?v=tales28'
+import {T,group,ease,sin,cos,pi,seed,soft} from './paper.js?v=tales29'
+import {sides,umber,ivory,brass,cream,oval,arch,roof,sunburst,tint,stock,batch} from './cardstock.js?v=tales29'
+import {tree,plant,groves,flower,ribbon} from './valley.js?v=tales29'
+import {paperPlants} from './gardens.js?v=tales29'
+import {routes} from './routes.js?v=tales29'
 
 const gold='#f5b653',jade='#338a82',deep='#17566d',ink='#183751',seafoam='#bbe6dc'
 const sand='#efce96',red='#ba4c32',rose='#e86466',stone='#e0b68c',pearl='#ffe9c9'

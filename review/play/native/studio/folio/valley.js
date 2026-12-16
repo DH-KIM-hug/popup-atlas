@@ -1,10 +1,10 @@
-import {sides,tau,bark,umber,cream,ivory,red,brass,slate,oval,quad,roof,arch,sunburst,tint,stock,batch} from './cardstock.js?v=tales28'
+import {sides,tau,bark,umber,cream,ivory,red,brass,slate,oval,quad,roof,arch,sunburst,tint,stock,batch} from './cardstock.js?v=tales29'
 // One physical landscape per tale. Fold the banks, buildings, leaves and
 // their return edges into batches on the same fibrous stock as the cast.
-import {T,V,group,mix,ease,sin,cos,pi,seed,soft} from './paper.js?v=tales28'
-import {hedgerows,dress} from './gardens.js?v=tales28'
-import {plates} from './plates.js?v=tales28'
-import {routes} from './routes.js?v=tales28'
+import {T,V,group,mix,ease,sin,cos,pi,seed,soft} from './paper.js?v=tales29'
+import {hedgerows,dress} from './gardens.js?v=tales29'
+import {plates} from './plates.js?v=tales29'
+import {routes} from './routes.js?v=tales29'
 const groves={
   valley:['#839364','#a0b661','#547e46','#275e48','#f6b43d','#df7650'],
   pine:['#909952','#708633','#44794b','#214e44','#e57746','#ffcf52'],
@@ -442,7 +442,7 @@ function landscape(id,anchor,mat,story,season){
       }
     }
     if(land==='valley'&&i===4){
-      for(let j=0;j<13;j++)plant(b,x+2.437+rand()*1.45,-2-rand()*1.268,.241+.582*rand(),groves.rose,rand)
+      for(let j=0;j<13;j++)plant(b,x+2.437+rand()*1.45,-3.43-rand()*1.268,.241+.582*rand(),groves.rose,rand)
       b.plane(x-2.38,.051,-2.141,-.417)
       for(let j=0;j<4;j++)for(let a=0;a<4-j;a++){
         b.box((a+.5*j)*.458,j*.177,.037*j,.435,.165,j%2?'#b0422e':'#d06a43',.337)
@@ -463,7 +463,7 @@ function landscape(id,anchor,mat,story,season){
       }
       for(let j=0;j<4;j++){
         const X=x+s*(2.915+rand()*1.076)
-        plant(b,X,-1.44-rand()*3.626,.324+rand()*.579,pal,rand,j%2?'grass':what==='reeds'?'reeds':'leaf')
+        plant(b,X,(pigLot&&i===4?-3.36:-1.44)-rand()*3.626,.324+rand()*.579,pal,rand,j%2?'grass':what==='reeds'?'reeds':'leaf')
       }
       for(let j=0;j<2;j++){
         const X=x+s*(3.755+rand()*.55)

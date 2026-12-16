@@ -18,16 +18,16 @@ footer{flex-wrap:wrap}#original{background:#61324e;margin-left:auto}
 @media(max-width:740px){#original{grid-column:1/-1;margin:0}}
 #scenes{margin:16px 0 0}#scenes a{display:inline-block;font-size:.88em;padding:.23em .81em;margin:3px .38em 0 0}#scenes [aria-current=true]{background:#5d3454;border-color:#5d3454;color:#fff6eb}</style></head>
 <body><main>
-<header><a href="../?v=stage3">‹ 종이 그림동화 책장</a><a id="views" href="../views/?v=tales28">최신 구도 비교 ›</a><span id="count"></span></header>
+<header><a href="../?v=stage4">‹ 종이 그림동화 책장</a><a id="views" href="../views/?v=tales29">최신 구도 비교 ›</a><span id="count"></span></header>
 <h1>같은 장면, 달라진 종이 무대</h1>
 <p>두 이전 판을 같은 대목에서 비교해 보세요. 최신판은 아래에서 재생할 수 있어요.</p>
 <nav><select aria-label="동화 고르기"></select><div><button id="prev">‹ 이전</button> <button id="next">다음 ›</button></div></nav>
 <div id="scenes" aria-label="장면 고르기" hidden></div>
 <section><figure><figcaption>초기 무대</figcaption><img id="before"></figure><figure><figcaption>이전 종이 무대</figcaption><img id="after"></figure></section>
-<footer><span id="chapter"></span><a id="original" href="../parade/?v=tales28" hidden>팝업 원작과 함께 재생</a><a id="motion" hidden>최신판 동작 보기</a><a id="play">이 장면 보기 ›</a></footer>
+<footer><span id="chapter"></span><a id="original" href="../parade/?v=tales29" hidden>팝업 원작과 함께 재생</a><a id="motion" hidden>최신판 동작 보기</a><a id="play">이 장면 보기 ›</a></footer>
 </main>
 <script type="module">
-import {shots} from './shots.js?v=tales28'
+import {shots} from './shots.js?v=tales29'
 const keys=Object.keys(shots),el=id=>document.getElementById(id),menu=document.querySelector('select')
 for(const key of keys)menu.add(new Option(shots[key][0],key))
 // Chapter, motion reel number and (optionally) the first spoken cue.
@@ -59,16 +59,16 @@ function render(){
    return tab
  }))
  menu.value=id
- el('views').href='../views/?v=tales28#'+id
+ el('views').href='../views/?v=tales29#'+id
  el('count').textContent=(menu.selectedIndex+1)+' / '+keys.length
  el('chapter').textContent=title+' · '+n+'장 '+card
  el('original').hidden=!(candy&&n===9)
  el('motion').hidden=false
- el('motion').href='../motion.html?v=tales28#'+id+(clip?'/'+clip:'')
- el('play').href='../play.html?v=tales28&book='+id+'&chapter='+n+(start?'&line='+start:'')
+ el('motion').href='../motion.html?v=tales29#'+id+(clip?'/'+clip:'')
+ el('play').href='../play.html?v=tales29&book='+id+'&chapter='+n+(start?'&line='+start:'')
  for(const side of ['before','after']){
    const img=el(side)
-   img.src=extra?'examples/'+(candy?'':id+'-')+n+'-'+side+'.jpg?v=tales28':(side==='before'?'before/':'../covers/')+id+'.jpg?v=tales28'
+   img.src=extra?'examples/'+(candy?'':id+'-')+n+'-'+side+'.jpg?v=tales29':(side==='before'?'before/':'../covers/')+id+'.jpg?v=tales29'
    img.alt=title+' '+card+' '+img.previousElementSibling.textContent
  }
 }

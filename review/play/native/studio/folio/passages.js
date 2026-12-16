@@ -1,14 +1,14 @@
 // One score for playback, a direct seek, and the frame inspector. The
 // boundaries come from the recorded lines, never from a frame counter.
 import {cloneMaterial} from 'papercraft/lib/paperkit-3d.js'
-import {T,V,mix,cos,sin,ease,pi} from './paper.js?v=tales28'
-import {alignGels} from './viewpoints.js?v=tales28'
-import {lightCue} from './lighting.js?v=tales28'
-import {plates} from './plates.js?v=tales28'
-import {routes} from './routes.js?v=tales28'
-import {go,arc} from './stage.js?v=tales28'
-import {batch,stock} from './cardstock.js?v=tales28'
-import {paperPlants} from './gardens.js?v=tales28'
+import {T,V,mix,cos,sin,ease,pi} from './paper.js?v=tales29'
+import {alignGels} from './viewpoints.js?v=tales29'
+import {lightCue} from './lighting.js?v=tales29'
+import {plates} from './plates.js?v=tales29'
+import {routes} from './routes.js?v=tales29'
+import {go,arc} from './stage.js?v=tales29'
+import {batch,stock} from './cardstock.js?v=tales29'
+import {paperPlants} from './gardens.js?v=tales29'
 
 // Sight lines on the exterior prints, measured at the window or the
 // doorway. The spot belongs to the building for both directions of travel.

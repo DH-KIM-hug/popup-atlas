@@ -1,5 +1,5 @@
 // The child's pocket, cuffs and finger poses retain the greeting from the car story.
-import {formed} from './formed.js?v=tales28'
+import {formed} from './formed.js?v=tales29'
 import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {outfit} from '../../cast/paper-outfit.js?v=fern2'
 import {V,pi,tau,sin,cos,mix,cut,soft,group,board,disk,rect,oval,navy,sky,gold,cream,rose,red,ruby,dark,wood,orange,paperWhite as white,sides} from '../paper-car/stock.js?v=toy1'

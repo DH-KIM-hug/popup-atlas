@@ -1,9 +1,9 @@
-import {loadPrints} from './gardens.js?v=tales28'
-import {dies} from './printshop.js?v=tales28'
-import {readings,routeVoices} from './voices.js?v=tales28'
-import {boot} from './paper.js?v=tales28'
+import {loadPrints} from './gardens.js?v=tales29'
+import {dies} from './printshop.js?v=tales29'
+import {readings,routeVoices} from './voices.js?v=tales29'
+import {boot} from './paper.js?v=tales29'
 import {createDirector} from '../../lib/director.js?v=fold3'
-import {makeFilm} from './film.js?v=tales28'
+import {makeFilm} from './film.js?v=tales29'
 const el=id=>document.getElementById(id)
 function report(error){
   el('load').textContent='이야기를 불러오지 못했어요. 다시 열어 주세요.'
@@ -14,10 +14,10 @@ addEventListener('unhandledrejection',event=>report(event.reason))
 addEventListener('error',event=>report(event.message))
 const query=new URLSearchParams(location.search)
 const id=query.get('book')
-if(!Object.hasOwn((await import('./books.js?v=tales28')).books,id))throw Error('동화를 찾을 수 없어요')
+if(!Object.hasOwn((await import('./books.js?v=tales29')).books,id))throw Error('동화를 찾을 수 없어요')
 const prints=loadPrints(),sheets=dies(id)
 const base=new URL('../../tales/'+id+'/script.json',import.meta.url)
-const edition=id==='red_hood'?new URL('./scripts/red_hood.json?v=tales28',import.meta.url):base
+const edition=id==='red_hood'?new URL('./scripts/red_hood.json?v=tales29',import.meta.url):base
 const source=await (await fetch(edition)).json()
 const packed=await readings(source)
 const cues=[]
@@ -33,13 +33,13 @@ for(const scene of source.scenes){
   }
 }
 el('title').textContent=source.title;document.title=source.title+' · 종이 극장'
-const {default:play}=await import('./plays/'+id+'.js?v=tales28')
+const {default:play}=await import('./plays/'+id+'.js?v=tales29')
 play.prepare?.(staging,source)
 const director=createDirector({base,staging,script:source})
 const H=boot()
 document.querySelector('canvas').replaceWith(H.renderer.domElement)
 H.renderer.domElement.setAttribute('aria-label',source.title+' 종이 그림동화')
-el('back').onclick=e=>{e.stopImmediatePropagation();location.href='./?v=stage3'}
+el('back').onclick=e=>{e.stopImmediatePropagation();location.href='./?v=stage4'}
 const D=await director
 for(const {id,v,delta} of cues){
   if(!D.timeline.byId[id])continue

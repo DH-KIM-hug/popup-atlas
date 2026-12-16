@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales28'
-import {folds} from './tide.js?v=tales28'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales29'
+import {folds} from './tide.js?v=tales29'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,bentStrip,hinge,eyes,gait,align,finger} from './marionette.js?v=tales28'
+import {tube,bentStrip,hinge,eyes,gait,align,finger} from './marionette.js?v=tales29'
 
 const pink='#f6a59f',snout='#e0786b',sable='#433339',sugar='#fff8ec',black='#413e47',leather='#804b2a'
 function curlTail(root,fold,pig){
