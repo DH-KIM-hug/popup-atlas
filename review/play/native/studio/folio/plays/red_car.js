@@ -117,7 +117,7 @@ function playthings(s,kid){
   arm(kid,-1,.445,.878,.249,show,'open')
   kid.look+=w*.413
 }
-function greeting(o,t,active=1){
+export function greeting(o,t,active=1){
   const a=t%7.697
   const lift=pulse(a,1.047,3.25,.729),bend=pulse(a,1.238,3.157,.554)
   const sweep=t=>.363*sin((t-1.186)*2*pi/.961)*pulse(t,1.254,2.88,.319)

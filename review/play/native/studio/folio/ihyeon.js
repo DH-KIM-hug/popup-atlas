@@ -4,8 +4,8 @@ import {paperBody} from '../../cast/paper-body.js?v=folio4'
 import {outfit} from '../../cast/paper-outfit.js?v=fern2'
 import {V,pi,tau,sin,cos,mix,cut,soft,group,board,disk,rect,oval,navy,sky,gold,cream,rose,red,ruby,dark,wood,orange,paperWhite as white,sides} from '../paper-car/stock.js?v=toy1'
 const hair='#352624',skin='#ffce98',shirt='#fbc03c',denim='#3066a2'
-export function boy(H){
-  const rig=paperBody(H.scene,'ihyeon'),{body,limbs,neck,root}=rig
+function original(H,rig){
+  const {body,limbs,neck}=rig
   const wrap=outfit(H,rig,{shortSleeve:true,sleeve:shirt,cuff:'#e29626',skin,hose:skin,leather:white,sole:'#bf7544',trim:cream})
   wrap(body,'neck',skin,[[1.1,.101,.075,.051],[1.356,.085,.061,.038]])
   wrap(body,'shorts',denim,[[.52,.206,.14,.067],[.69,.219,.146,.048]])
@@ -46,10 +46,8 @@ export function boy(H){
   const laugh=disk(head,0,-.204,.218,.073,.058,'#702630',(o)=>o(rose,0,-.039,.054,.026))
   const grin=cut(head,soft([[-.114,.048],[-.052,.027],[.044,.027],[.116,.048],[.084,-.031],[.028,-.07],[-.043,-.06],[-.087,-.029]],1),
     '#712d22',(o)=>o(rose,0,-.059,.083,.039),0,-.19,.217)
-  function pose(t,o,sp){
-    const {turn,sway}=rig.pose(o),sad=o.sad||0
-    const cycle=t%3.63,shut=Math.max(o.close||0,1-Math.abs(cycle-.157)/.127)
-    head.rotation.set((o.nod||0)+.027*cos(3*t),-.48*sin(turn)+(o.look||0),(o.tilt||0)+.036*sway+.024*sin(2*t),'YXZ')
+  function express(t,o,sp,shut){
+    const sad=o.sad||0
     for(const [i,e] of eyes.entries()){
       e.scale.y=1-.898*shut
       e.position.x=sides[i]*.15+.041*(o.look||0)
@@ -63,6 +61,18 @@ export function boy(H){
     grin.visible=!!(o.grin||o.joy)
     laugh.visible=!grin.visible&&(!!o.surprised||(sp?.who==='child'&&sp.open))
     smile.visible=!laugh.visible&&!grin.visible
+  }
+  return {head,eyes,express}
+}
+// Both editions use the same shoulder pins, wrist targets and greeting.
+export function boy(H,dress=original){
+  const rig=paperBody(H.scene,'ihyeon'),{limbs,root}=rig
+  const {head,eyes,express}=dress(H,rig)
+  function pose(t,o,sp){
+    const {turn,sway}=rig.pose(o)
+    const cycle=t%3.63,shut=Math.max(o.close||0,1-Math.abs(cycle-.157)/.127)
+    head.rotation.set((o.nod||0)+.027*cos(3*t),-.48*sin(turn)+(o.look||0),(o.tilt||0)+.036*sway+.024*sin(2*t),'YXZ')
+    express(t,o,sp,shut)
     for(const l of limbs){
       const i=l.i
       const kind=o.fingers?.[i]??(o.grips?.[i]?'hold':'rest')

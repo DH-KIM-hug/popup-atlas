@@ -311,7 +311,10 @@ function pocket(H,{name,size}){
 export function toys(H,spec){
   if(spec.kind==='car')return vehicle(H.scene,spec.name)
   if(spec.kind!=='child')return pocket(H,spec)
-  const kid=boy(H),{root,head,limbs}=kid
+  return directChild(boy(H))
+}
+export function directChild(kid){
+  const {root,head,limbs}=kid
   // Retain the locked-elbow greeting from the studio. World goals and
   // planted steps use the same skeleton when he reaches down to the floor.
   function pose(t,o){

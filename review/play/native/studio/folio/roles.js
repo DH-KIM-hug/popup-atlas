@@ -12,7 +12,7 @@ export const upright=new Set([
   'wolf_goats.mom','sunmoon.tiger','byeoljubu.squirrel',
   'byeoljubu.rabbit','rabbit.rabbit','turnip.mouse','cinderella.mouse','cinderella.driver','cinderella.footman'
 ])
-export function playerAnimal(H,spec){
+export function playerAnimal(H,spec,pigPattern){
   const {id,kind:k,name,size}=spec
   const bear=k==='bear',pig=k==='pig',goat=k==='goat',tiger=k==='tiger',bunny=k==='rabbit',mouse=k==='mouse'
   const c=tiger?'#f68c28':pig?'#fca49e':pigment(spec)
@@ -25,8 +25,12 @@ export function playerAnimal(H,spec){
   const radius=beast?.494:goat?.469:bear?.444:pig?.442:tiger?.459:.423
   const rig=paperBody(H.scene,name,size,{hip:.41,stance:.172,ankle:.093,thigh:.166,shin:.157,shoulder:beast?.364:.341,shoulderY:1.01,shoulderZ:.081,upper:length*.527,fore:length*.473,step:.253,swing:.196,footRoll:.39})
   const {body,limbs,root}=rig,K=paperKit(H,{T:.021,ppu:160})
-  const wrap=(p,n,col,rows)=>K.tube(n,rows.map(([y,w,d])=>[y,w,d,.77*Math.min(w,d)]),{parent:p,tint:col,capBottom:true,capTop:true})
+  const wrap=(p,n,col,rows)=>K.tube(n,rows.map(([y,w,d,x,z])=>[y,w,d,.77*Math.min(w,d),x,z]),{parent:p,tint:col,capBottom:true,capTop:true})
   const h=group(body,0,1.467,.047),ears=[]
+  if(pig&&pigPattern){
+    const {tail,face,muzzle}=pigPattern({rig,h,ears,wrap,name})
+    return perform({rig,h,tail,face,ears,radius,size,muzzle})
+  }
   const cream='#ffdfa8'
   wrap(body,'tummy',apron?cloth:c,[[.287,.219,.181],[.395,.382,.268],[.643,.427,.307],[.864,.389,.282],[1.053,.298,.207],[1.188,.183,.163]])
   if(apron){
@@ -256,6 +260,11 @@ export function playerAnimal(H,spec){
     trim(disguise,.067,.661,.438,.084,.426,'#ae394a',.197)
     trim(disguise,.094,.837,.421,.292,.083,'#ae394a',.154)
   }
+  return perform({rig,h,tail,face,ears,radius,size,disguise,tiger,beast,goat,bunny})
+}
+// New head patterns share every footfall, hand target and costume cue.
+function perform({rig,h,tail,face,ears,radius,size,disguise,tiger,beast,goat,bunny,muzzle}){
+  const {root,limbs,body}=rig
   function pose(t,o){
     const {walk}=o
     const hands=sides.map(s=>[s*(o.pull?.135:.481),.968+.122*o.surprise,o.pull?.553:.454])
@@ -302,5 +311,5 @@ export function playerAnimal(H,spec){
     ears.forEach((e,i)=>e.rotation.z=sides[i]*((goat?-.035:bunny?-.219:-.357)-.134*o.sad+.072*sin(t*3.2+o.phase+i)+.137*sway))
     face(t,o)
   }
-  return {rig,root,head:h,height:1.99*size,pose,quad:false}
+  return {rig,root,head:h,muzzle,height:1.99*size,pose,quad:false}
 }

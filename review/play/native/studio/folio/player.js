@@ -50,7 +50,7 @@ const director=createDirector({base,staging,script:source})
 const H=boot()
 document.querySelector('canvas').replaceWith(H.renderer.domElement)
 H.renderer.domElement.setAttribute('aria-label',source.title+' · '+appName)
-el('back').onclick=e=>{e.stopImmediatePropagation();location.href='./?v='+(popup?'journey1':'stage4')+'#'+id}
+el('back').onclick=e=>{e.stopImmediatePropagation();location.href='./?v='+(popup?'toktok1':'stage4')+'#'+id}
 const D=await director
 for(const {id,v,delta} of cues){
   if(!D.timeline.byId[id])continue
@@ -79,6 +79,10 @@ await prints
 const road=id==='three_pigs'&&popup
   ?await import('./road/index.js?v=journey1'):null
 const film=makeFilm(H,D.timeline,id,await sheets,play,road?.village,journey?.direction)
+if(query.get('cast')==='earth'&&(id==='red_car'||id==='three_pigs')){
+  const {fitCast}=await import('./atelier/figures.js?v=press1')
+  fitCast(H,id,film.actors)
+}
 if(D.capture)window.folio={H,film,D}
 let time=0,paused=false,seeking=false,poster=true,coverAt=0
 const bar=el('progress'),pause=el('pause'),duration=D.timeline.duration
