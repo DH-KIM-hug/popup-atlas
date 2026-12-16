@@ -192,7 +192,7 @@ function casting({lid,cover,board,rail,grove,foot},[id,title,,chapters],index,ph
     players,dispose(){for(const part of [fronts,back,sign,apron,sideset,company])discard(part)}
   }
 }
-export function theatre(canvas){
+export function theatre(canvas,basePad=96){
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'})
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
   const scene=new T.Scene(),cam=new T.PerspectiveCamera(31,1,.1,115)
@@ -220,6 +220,21 @@ export function theatre(canvas){
   resize()
   return {
     resize,
+    dispose(){
+      company?.dispose()
+      const used=new Set()
+      function release(item){
+        if(!item||used.has(item))return
+        used.add(item)
+        item.dispose?.()
+      }
+      scene.traverse(node=>{
+        release(node.geometry)
+        for(const m of [].concat(node.material||[])){release(m.map);release(m)}
+        release(node.shadow)
+      })
+      renderer.dispose()
+    },
     dress(book,index,photo,print){
       company?.dispose()
       company=casting(binding,book,index,photo,print)
@@ -254,7 +269,7 @@ export function theatre(canvas){
       wash.intensity=amount*13
       const pitch=mix(.996,.335,amount)+tilt
       const portrait=ease(1/aspect,.84,1.71)
-      const pad=1/(1-Math.min(.222,96/canvas.clientHeight))
+      const pad=1/(1-Math.min(.222,basePad/canvas.clientHeight))
       const turn=Math.abs(yaw)*.116+Math.abs(tilt)*.129
       const height=mix(Math.max(7.63*pad,(11.75-1.176*portrait)/aspect),Math.max(10.55*pad,(13.88-1.201*portrait)/aspect),amount)
         *(1+turn+Math.sin(Math.PI*amount)*.095)

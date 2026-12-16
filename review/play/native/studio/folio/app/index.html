@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#201b36">
+<title>작은 종이극장</title>
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="house.css?v=box1">
+<script type="importmap">{"imports":{"three":"../../../vendor/three.module.js","papercraft/":"../../../kit/"}}</script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-shelf" viewBox="0 0 32 32"><path d="M3 27h26M4 22V6h6v16ZM14 22V4h5v18ZM21 8l4-1 4 14-4 1Z"/><path d="M5 11h4M15 17h3"/></symbol>
+ <symbol id="i-gate" viewBox="0 0 32 32"><circle cx="12" cy="9" r="5"/><circle cx="24" cy="16" r="3.8"/><path d="M3 27v-4a9 9 0 0 1 15-6M17 27a7 7 0 0 1 14 0M7 27h6"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 32 32"><path d="M16 27C12 24 3 18 3 11a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 7-9 13-13 16Z"/></symbol>
+ <symbol id="i-tickets" viewBox="0 0 32 32"><path d="M3 19 2 7l20-4 1 4M7 11h22v16H7Z"/><circle cx="22" cy="16" r="1.5"/><path d="m8 24 6-6 5 5 4-3 5 5"/></symbol>
+ <symbol id="i-play" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M7 5q0-3 3-2l19 11q3 2 0 4L10 29q-3 1-3-2Z"/></symbol>
+ <symbol id="i-repeat" viewBox="0 0 32 32"><path d="M6 11a11 11 0 1 1 0 11M5 4v8h8"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 32 32"><path d="m11 5 11 11-11 11" stroke-width="4"/></symbol>
+ <symbol id="i-x" viewBox="0 0 32 32"><path d="m8 8 16 16M24 8 8 24" stroke-width="3"/></symbol>
+ <symbol id="i-find" viewBox="0 0 32 32"><circle cx="14" cy="14" r="9"/><path d="m21 21 7 7"/></symbol>
+ <symbol id="i-book" viewBox="0 0 32 32"><path d="M3 6q7-1 13 3 6-4 13-3v18q-7-1-13 3-6-4-13-3ZM16 9v18"/></symbol>
+</svg>
+<main id="home">
+ <canvas id="stage" aria-hidden="true"></canvas>
+ <img id="still" alt="" hidden>
+ <header>
+  <button id="library"><svg><use href="#i-shelf"/></svg>책장</button>
+  <h1><img src="mark.svg" alt="">작은 종이극장</h1>
+  <button id="parent" aria-label="보호자 설정, 1초 동안 길게 누르세요"><svg><use href="#i-gate"/></svg><span>보호자</span></button>
+ </header>
+ <section id="choice" aria-label="동화 고르기">
+  <button id="prev" aria-label="이전 동화"><svg><use href="#i-arrow"/></svg></button>
+  <button id="next" aria-label="다음 동화"><svg><use href="#i-arrow"/></svg></button>
+ </section>
+ <section id="counter" aria-label="공연 선택">
+  <div aria-live="polite" aria-atomic="true"><h2 id="name"></h2><p id="position"></p></div>
+  <div class="actions">
+   <button id="moments"><svg><use href="#i-tickets"/></svg>장면표</button>
+   <button class="ticket" id="watch"><svg><use href="#i-play"/></svg><span>이야기 시작</span></button>
+   <button id="love" aria-pressed="false"><svg><use href="#i-heart"/></svg><span>좋아요</span></button>
+  </div>
+  <button id="restart" aria-label="처음부터 보기" hidden><svg><use href="#i-repeat"/></svg>처음부터</button>
+ </section>
+ <div id="hint" role="status"></div>
+</main>
+<dialog id="shelf" aria-labelledby="shelfTitle">
+ <div class="strip">
+  <div class="head"><h2 id="shelfTitle">책장</h2><button class="close" aria-label="책장 닫기"><svg><use href="#i-x"/></svg></button></div>
+  <div id="filters"><div role="group" aria-label="모아 보기">
+   <button id="all" aria-pressed="true">모두</button>
+   <button id="likes" aria-pressed="false"><svg><use href="#i-heart"/></svg>좋아요</button>
+  </div>
+  <label><svg><use href="#i-find"/></svg><input type="search" id="search" autocomplete="off" placeholder="제목 찾기" aria-label="동화 제목 찾기"></label></div>
+ </div>
+ <div id="books"></div><p id="empty" role="status"></p>
+</dialog>
+<dialog id="tickets" aria-labelledby="ticketTitle">
+ <div class="head"><h2 id="ticketTitle">어떤 장면을 볼까요?</h2><button class="close" aria-label="장면표 닫기"><svg><use href="#i-x"/></svg></button></div>
+ <div id="scenes"></div>
+ <p>한 장면이 끝나면 멈춰요. 읽던 곳은 그대로예요.</p>
+</dialog>
+<dialog id="gate" aria-labelledby="gateTitle">
+ <div class="head"><h2 id="gateTitle">보호자 확인</h2><button class="close" aria-label="보호자 확인 닫기"><svg><use href="#i-x"/></svg></button></div>
+ <p>정답을 1.5초 동안 길게 눌러 주세요.</p>
+ <strong id="sum" aria-live="polite"></strong><div id="answers"></div>
+ <p id="try" role="status"></p>
+</dialog>
+<dialog id="options" aria-labelledby="optTitle">
+ <div class="head"><h2 id="optTitle">보호자 설정</h2><button class="close" aria-label="설정 닫기"><svg><use href="#i-x"/></svg></button></div>
+ <div id="prefs">
+  <label>자막<input type="checkbox" id="captions" role="switch"></label>
+  <label>배경 음악<input type="checkbox" id="music" role="switch"></label>
+  <label>효과음과 주변 소리<input type="checkbox" id="effects" role="switch"></label>
+  <label>책 펼침 동작 줄이기<input type="checkbox" id="reduce" role="switch"></label>
+ </div>
+ <p>설정은 다음 재생부터 적용됩니다. 낭독은 계속 들립니다.</p>
+ <p id="storage">읽던 위치와 좋아하는 책은 이 기기에만 저장됩니다.</p>
+</dialog>
+<dialog id="movie" aria-label="동화 공연">
+ <div id="load">
+  <img src="mark.svg" alt=""><strong id="status" role="status">무대를 준비하고 있어요</strong>
+  <button id="retry" class="ticket" hidden>다시 열기</button><button id="cancel">돌아가기</button>
+ </div>
+ <section id="outro" hidden>
+  <h2 id="endTitle"></h2>
+  <div>
+   <button class="ticket" id="again"><svg><use href="#i-repeat"/></svg>한 번 더</button>
+   <button id="keep"><svg><use href="#i-play"/></svg>이어서 보기</button>
+   <button id="more"><svg><use href="#i-tickets"/></svg>장면표</button>
+   <button id="return"><svg><use href="#i-book"/></svg>책으로</button>
+  </div>
+ </section>
+</dialog>
+<button id="splash" aria-label="작은 종이극장, 바로 열기">
+ <span class="crest"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+ <path d="M14 47 59 61 106 47 106 88 60 105 14 88Z" fill="#c74840"/>
+ <path d="M19 43Q41 41 60 56 81 41 101 43V82Q78 82 60 96 42 82 19 82Z" fill="#fff2cf"/>
+ <path d="M60 56Q81 41 101 43V82Q78 82 60 96Z" fill="#f8cc72"/>
+<g class="gable"> <path d="M32 63 43 52 54 63V81L43 77 32 76ZM70 64 80 54 90 64V76L80 77 70 81Z" fill="#962f39"/>
+ <path d="M41 66h5v7h-5zM78 66h5v7h-5z" fill="#fff2cf"/></g>
+<g class="spark"> <path d="m60 12 6 14 15 1-12 10 4 15-13-8-13 8 4-15-12-10 15-1Z" fill="#f8cc72"/> <path d="m27 22 3 6 6 3-6 2-3 7-2-7-6-2 6-3zM94 17l3 7 7 3-7 3-3 7-2-7-7-3 7-3z" fill="#fff2cf"/></g></svg></span>
+ <strong>작은 종이극장</strong>
+</button>
+<script type="module" src="house.js?v=box1"></script>
+</body>
+</html>

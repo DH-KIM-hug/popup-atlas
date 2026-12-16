@@ -1,7 +1,7 @@
 // Stage hands use the settled sight line even during a travelling shot.
 // The lens comes to rest before the conversation.
 import {frameSet} from './viewpoints.js?v=tales29'
-import {bindPassages} from './passages.js?v=journey1'
+import {bindPassages} from './passages.js?v=box1'
 import {ocean} from './ocean.js?v=tales29'
 import {panorama} from './valley.js?v=tales29'
 import {plates} from './plates.js?v=tales29'

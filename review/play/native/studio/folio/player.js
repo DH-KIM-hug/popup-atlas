@@ -3,17 +3,24 @@ import {dies} from './printshop.js?v=tales29'
 import {readings,routeVoices} from './voices.js?v=tales29'
 import {boot} from './paper.js?v=tales29'
 import {createDirector} from '../../lib/director.js?v=fold3'
-import {makeFilm} from './film.js?v=journey1'
+import {makeFilm} from './film.js?v=box1'
+import {prepareReader} from './sound_load.js?v=box1'
 const el=id=>document.getElementById(id)
 function report(error){
   el('load').textContent='이야기를 불러오지 못했어요. 다시 열어 주세요.'
   el('load').classList.remove('off')
   console.error(error)
+  if(inHouse&&parent.paperHouse.accepts(window,id))parent.paperHouse.error(el('load').textContent)
 }
 addEventListener('unhandledrejection',event=>report(event.reason))
 addEventListener('error',event=>report(event.message))
 const query=new URLSearchParams(location.search)
 const id=query.get('book')
+let inHouse=false
+if(query.has('house')&&query.has('embed')&&parent!==window){
+  try{inHouse=parent.location.origin===location.origin&&parent.paperHouse?.accepts(window,id)}catch{}
+}
+const seat=inHouse?(await import('./app/seat.js?v=box1')).seat(id):null
 if(!Object.hasOwn((await import('./books.js?v=tales29')).books,id))throw Error('동화를 찾을 수 없어요')
 const prints=loadPrints(),sheets=dies(id)
 const base=new URL('../../tales/'+id+'/script.json',import.meta.url)
@@ -50,6 +57,7 @@ for(const {id,v,delta} of cues){
 }
 play.score?.(D)
 journey?.score(D,id)
+seat?.mix(D)
 const labels=journey?.labels(D.timeline,id)
 if(!D.capture){
   // The review director redirects ordinary sound URLs to the production
@@ -98,6 +106,7 @@ D.attach(H,{update(t){
   time=t;poster=document.body.classList.contains('idle')&&!paused&&!seeking
   if(!seeking)bar.value=t
   el('clock').textContent=stamp(t)+' / '+stamp(duration)
+  seat?.update(t,paused||seeking)
 }})
 let rehearsal=null
 H.setCameraController((t,dt,ctx)=>{
@@ -162,7 +171,7 @@ if(!D.capture&&!spread){
   requestAnimationFrame(idle)
 }
 const performanceMenu=road||journey
-if(performanceMenu&&!D.capture)performanceMenu.controls(D.timeline,{
+if(!seat&&performanceMenu&&!D.capture)performanceMenu.controls(D.timeline,{
   jump(t){
     bar.value=t
     bar.oninput()
@@ -173,7 +182,7 @@ if(performanceMenu&&!D.capture)performanceMenu.controls(D.timeline,{
     clock.step(0)
   }
 },labels)
-const ready=D.ready()
+const ready=prepareReader(D)
 // Draw folded sets while the voice recordings load. This only changes the
 // frame shown behind the loading card. Neither clock advances during it.
 if(!D.capture&&play.rehearse){
@@ -185,3 +194,12 @@ if(!D.capture&&play.rehearse){
   clock.step(0)
 }
 await ready
+seat?.connect(D,{
+  pause(){if(!paused)hold()},
+  play(t){
+    paused=false;seeking=false;poster=false
+    pause.textContent='Ⅱ';pause.setAttribute('aria-label','일시 정지')
+    window.__tale.stop()
+    window.__tale.play(t)
+  }
+})

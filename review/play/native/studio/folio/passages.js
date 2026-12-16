@@ -354,6 +354,10 @@ function roomView(H,post,move){
         cam.zoom=1+.034*phase
         cam.position.x=state.eye.x+(shift>0?-1:1)*state.width*.014*phase
         cam.setViewOffset(w,h,-shift,0,w,h)
+        // A phone render target may be taller than the printed 16:9 film.
+        // setViewOffset overwrites the shot aspect with the target aspect.
+        cam.aspect=c.aspect
+        cam.updateProjectionMatrix()
         r.render(scene,cam)
         scene.remove(g)
       }
