@@ -3,8 +3,8 @@
 import * as T from 'three'
 import {hinge} from 'papercraft/lib/paperkit-3d.js'
 import {rng} from 'papercraft/lib/paperkit-2d.js'
-import * as press from './bindery.js?v=stage2'
-import {bill} from './bill.js?v=stage2'
+import * as press from './bindery.js?v=stage3'
+import {bill} from './bill.js?v=stage3'
 
 const half=Math.PI/2,sides=[-1,1]
 const ease=(v,a=0,b=1)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)}

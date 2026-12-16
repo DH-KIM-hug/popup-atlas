@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>같은 순간, 다른 시선 · 종이 그림동화</title>
+<link rel="icon" type="image/svg+xml" href="../book.svg">
+<style>
+@font-face{font-family:Story;font-weight:100 900;font-display:swap;src:url('../../../../fonts/PretendardVariable.woff2')}
+*{box-sizing:border-box}
+body{margin:0;color:#382b21;background:#f6f0e5;font:540 16px/1.5 Story,sans-serif;word-break:keep-all}
+main{max-width:1550px;margin:auto;padding:0 clamp(14px,4vw,60px) 30px}
+header,nav,footer,.line,figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{color:#6f5942;padding:1.15rem 0;border-bottom:1px solid #d2c6b3;font-size:.94em}
+header a:first-child{font-weight:780;color:#305b4b}
+h1{font-size:clamp(24px,3vw,44px);margin:0;font-weight:820;letter-spacing:-.049em;line-height:1.2}
+a,button,select{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+a:hover{text-decoration:underline;text-underline-offset:.2em}
+button,select{background:#fffaf0;border:1px solid #cbbda6;border-radius:.5em;height:2.7em}
+select{font-weight:710;max-width:60vw;padding:0 .55em}
+button{width:2.7em}
+button:hover{background:#ece4d5}
+nav{justify-content:flex-start}
+.line{margin:clamp(18px,3vw,40px) 0 1.3em;flex-wrap:wrap}
+section{display:grid;grid-template-columns:1fr 1fr;background:#fffdf5;box-shadow:0 3px #e6dbc5,0 6px #fffcf1,0 9px 0 #33594b,1px 12px 18px #6633172b;border-radius:5px}
+figure{margin:0;padding:clamp(9px,1.35vw,20px);min-width:0}
+figure:first-child{background:linear-gradient(270deg,#75502c25,transparent 5%)}
+figure+figure{background:linear-gradient(90deg,#75502c20,transparent 5%);border-left:1px solid #b9a78a}
+figcaption{padding:.1em .15em .65em;font-weight:740;font-size:1.05rem;color:#755439}
+figure+figure figcaption{color:#28644e}
+img{width:100%;display:block;aspect-ratio:16/9;background:#e6dece}
+small{font-size:.83rem;font-weight:570;color:#766650;font-variant-numeric:tabular-nums}
+footer{margin:calc(10px + 1.4em) 0 1.1em;flex-wrap:wrap}
+#play{display:inline-flex;align-items:center;background:#204e41;color:#fff9e8;padding:.72em 1.3em;border-radius:3em;gap:.65em;font-weight:720}
+#play svg{width:.81em}
+#place{font-size:1.21em;font-weight:750;display:block;letter-spacing:-.024em}
+#strip{display:flex;gap:9px;flex-wrap:wrap}
+#strip a{display:block;position:relative;min-width:0;width:min(136px,calc((100% - 54px)/7));padding:3px;border-radius:4px;border:2px solid transparent}
+#strip a[aria-current=true]{border-color:#25594a;background:#fff}
+#strip span{position:absolute;left:5px;bottom:5px;background:#342416c9;color:white;font-size:13px;padding:0 .5em}
+#strip a:hover{border-color:#967850}
+@media(max-width:720px){
+ body{font-size:14px}header{padding:.85em 0}.line{margin:.9em 0;gap:.7em}nav{gap:6px}button,select{height:2.5em}
+ figcaption{font-size:1em;padding:0 0 .37em}small{font-size:.85em}
+ footer{margin:1.6em 0 .81em}#place{font-size:1.09em}#play{padding:.66em 1.05em}
+ #strip{gap:3px}#strip a{width:calc((100% - 18px)/7);padding:1px}#strip span{display:none}
+}
+@media(max-aspect-ratio:5/6){
+ section{grid-template-columns:1fr}figure:first-child{background:linear-gradient(0deg,#75502c1c,transparent 5%)}
+ figure+figure{border:0;border-top:1px solid #bcab8d;background:linear-gradient(180deg,#75502c1b,transparent 5%)}
+ .line h1{font-size:1.32rem}.line{gap:6px}#strip{padding-bottom:1em}
+}
+</style>
+<main>
+<header><a id="shelf" href="../?v=stage3">‹ 종이 그림동화 책장</a><a id="older" href="../compare/?v=tales28">이전 무대 기록 ›</a></header>
+<div class="line"><h1>같은 순간, 다른 시선</h1>
+<nav aria-label="동화 고르기"><button id="prev" aria-label="이전 동화">←</button>
+<select aria-label="동화 제목"></select><button id="next" aria-label="다음 동화">→</button></nav></div>
+<section aria-label="같은 시각의 두 구도">
+<figure><figcaption>이전 구도 <small id="stamp"></small></figcaption><img id="before" alt="이전 구도"></figure>
+<figure><figcaption>새 구도 <small id="direction"></small></figcaption><img id="after" alt="새 구도"></figure>
+</section>
+<footer><div aria-live="polite"><strong id="place"></strong><small id="counter"></small></div>
+<a id="play"><svg viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M1 1Q1 0 2 1L15 8Q16 9 15 10L2 17Q1 18 1 17Z"/></svg>여기서 듣기</a></footer>
+<nav id="strip" aria-label="다른 장면"></nav>
+</main>
+<script type="module">
+import {catalog} from '../catalog.js?v=tales28'
+const all=await fetch('./shots.json?v=tales28').then(r=>r.json())
+const el=id=>document.getElementById(id),menu=document.querySelector('select')
+for(const [key,name] of catalog)menu.add(new Option(name,key))
+function render(){
+  const [key,num]=location.hash.slice(1).split('/')
+  const id=Object.hasOwn(all,key)?key:'three_pigs'
+  menu.value=id
+  const scenes=all[id],n=Number.isInteger(+num)&&num>=1&&num<=scenes.length?+num:1
+  const {chapter,bearing,t}=scenes[n-1],title=menu.selectedOptions[0].text
+  const clock=Math.floor(t/60)+'분 '+String(Math.floor(t%60)).padStart(2,'0')+'초'
+  const where=bearing?(bearing>0?'오른쪽':'왼쪽')+'에서 본 무대':'정면을 유지한 무대'
+  document.title=title+' · 같은 순간, 다른 시선'
+  el('stamp').textContent=chapter+'장 · '+clock
+  el('direction').textContent=where
+  el('place').textContent=title
+  el('counter').textContent=(menu.selectedIndex+1)+' / '+catalog.length+'편'+(scenes.length>1?'　·　'+n+' / '+scenes.length+'장면':'')
+  for(const version of ['before','after']){
+    const img=el(version)
+    img.alt=title+' '+chapter+'장 '+clock+' '+(version==='before'?'이전 구도':where)
+    img.src='./'+id+'-'+n+'-'+version+'.webp?v=tales28'
+  }
+  el('play').href='../play.html?v=tales28&book='+id+'&t='+t
+  el('older').href='../compare/?v=tales28#'+id
+  el('shelf').href='../?v=stage3#'+id
+  const strip=el('strip')
+  strip.replaceChildren()
+  if(scenes.length>1)scenes.forEach(({chapter},i)=>{
+    const a=document.createElement('a'),pic=new Image(),label=document.createElement('span')
+    a.href='#'+id+'/'+(i+1)
+    a.setAttribute('aria-current',String(n===i+1))
+    a.setAttribute('aria-label',chapter+'장 비교')
+    pic.alt='';pic.src='./'+id+'-'+(i+1)+'-after.webp?v=tales28'
+    label.textContent=chapter+'장'
+    a.append(pic,label);strip.append(a)
+  })
+}
+function turn(d){location.hash=catalog[(menu.selectedIndex+d+catalog.length)%catalog.length][0]}
+el('prev').onclick=()=>turn(-1)
+el('next').onclick=()=>turn(1)
+menu.onchange=()=>location.hash=menu.value
+addEventListener('keydown',e=>{
+  if(e.target===menu||e.altKey||e.metaKey||e.ctrlKey)return
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft')turn(e.key==='ArrowRight'?1:-1)
+})
+addEventListener('hashchange',render)
+render()
+</script>
+</html>

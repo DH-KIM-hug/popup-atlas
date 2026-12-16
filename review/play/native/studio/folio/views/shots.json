@@ -1,0 +1,638 @@
+{
+ "red_hood": [
+  {
+   "key": "rh_bg_trail",
+   "mode": "outside",
+   "chapter": 3,
+   "line": 1,
+   "t": 69.674,
+   "bearing": -24,
+   "pitch": 23,
+   "index": 3
+  },
+  {
+   "key": "rh_bg_flowers",
+   "mode": "outside",
+   "chapter": 5,
+   "line": 1,
+   "t": 133,
+   "bearing": 25,
+   "pitch": 32,
+   "index": 5
+  },
+  {
+   "key": "rh_bg_room_v3",
+   "mode": "inside",
+   "chapter": 8,
+   "line": 2,
+   "t": 250.967,
+   "bearing": 0,
+   "pitch": 15.81,
+   "index": 13
+  }
+ ],
+ "red_car": [
+  {
+   "key": "rc_bg_yard_v2",
+   "mode": "outside",
+   "chapter": 2,
+   "line": 1,
+   "t": 50,
+   "bearing": -19,
+   "pitch": 23,
+   "index": 2
+  },
+  {
+   "key": "rc_bg_road_a_v3",
+   "mode": "paper",
+   "chapter": 4,
+   "line": 1,
+   "t": 153,
+   "bearing": -12,
+   "pitch": 15.81,
+   "index": 5
+  }
+ ],
+ "three_pigs": [
+  {
+   "key": "tp_bg_meadow_v2",
+   "mode": "outside",
+   "chapter": 1,
+   "line": 1,
+   "t": 6,
+   "bearing": 26,
+   "pitch": 31,
+   "index": 1
+  },
+  {
+   "key": "tp_bg_strawlot_v2",
+   "mode": "outside",
+   "chapter": 3,
+   "line": 1,
+   "t": 75,
+   "bearing": 27,
+   "pitch": 29,
+   "index": 3
+  },
+  {
+   "key": "tp_bg_woodlot_v2",
+   "mode": "outside",
+   "chapter": 4,
+   "line": 1,
+   "t": 98,
+   "bearing": 32,
+   "pitch": 34,
+   "index": 4
+  },
+  {
+   "key": "tp_bg_strawlot_v2",
+   "mode": "outside",
+   "chapter": 6,
+   "line": 1,
+   "t": 166,
+   "bearing": -21,
+   "pitch": 20,
+   "index": 6
+  },
+  {
+   "key": "tp_bg_woodlot_v2",
+   "mode": "outside",
+   "chapter": 7,
+   "line": 1,
+   "t": 205,
+   "bearing": -24,
+   "pitch": 22,
+   "index": 7
+  },
+  {
+   "key": "tp_bg_brick_in",
+   "mode": "inside",
+   "chapter": 8,
+   "line": 4,
+   "t": 242,
+   "bearing": 10,
+   "pitch": 15.81,
+   "index": 9
+  },
+  {
+   "key": "tp_lb_brick_dusk_glow",
+   "mode": "outside",
+   "chapter": 9,
+   "line": 1,
+   "t": 287,
+   "bearing": 14,
+   "pitch": 8,
+   "index": 10
+  }
+ ],
+ "frog_prince": [
+  {
+   "key": "fp_bg_yard_v2",
+   "mode": "outside",
+   "chapter": 1,
+   "line": 1,
+   "t": 12.793,
+   "bearing": 19,
+   "pitch": 24,
+   "index": 1
+  }
+ ],
+ "turnip": [
+  {
+   "key": "tn_bg_feast_v2",
+   "mode": "outside",
+   "chapter": 10,
+   "line": 1,
+   "t": 287.258,
+   "bearing": -18,
+   "pitch": 21,
+   "index": 18
+  }
+ ],
+ "rabbit": [
+  {
+   "key": "rab_bg_hill_v2",
+   "mode": "outside",
+   "chapter": 5,
+   "line": 1,
+   "t": 161.514,
+   "bearing": -24,
+   "pitch": 28,
+   "index": 6
+  }
+ ],
+ "bremen": [
+  {
+   "key": "br2_bg_walk",
+   "mode": "outside",
+   "chapter": 6,
+   "line": 1,
+   "t": 161.042,
+   "bearing": -24,
+   "pitch": 19,
+   "index": 6
+  }
+ ],
+ "snow_white": [
+  {
+   "key": "sw_bg_forest_v2",
+   "mode": "outside",
+   "chapter": 2,
+   "line": 1,
+   "t": 73.391,
+   "bearing": -21,
+   "pitch": 22,
+   "index": 2
+  }
+ ],
+ "lion_mouse": [
+  {
+   "key": "lm_bg_savanna_v2",
+   "mode": "outside",
+   "chapter": 1,
+   "line": 1,
+   "t": 14.067,
+   "bearing": 22,
+   "pitch": 23,
+   "index": 1
+  }
+ ],
+ "cinderella": [
+  {
+   "key": "cd2_bg_garden_v2",
+   "mode": "outside",
+   "chapter": 4,
+   "line": 1,
+   "t": 107.893,
+   "bearing": -21,
+   "pitch": 20,
+   "index": 4
+  }
+ ],
+ "ant_grasshopper": [
+  {
+   "key": "ag_bg_summer_v2",
+   "mode": "outside",
+   "chapter": 1,
+   "line": 1,
+   "t": 11.219,
+   "bearing": 23,
+   "pitch": 26,
+   "index": 1
+  }
+ ],
+ "goldilocks": [
+  {
+   "key": "gl_bg_kitchen_v2",
+   "mode": "inside",
+   "chapter": 1,
+   "line": 1,
+   "t": 11,
+   "bearing": -11,
+   "pitch": 15.81,
+   "index": 1
+  },
+  {
+   "key": "gl_lb_forest_dawn",
+   "mode": "outside",
+   "chapter": 3,
+   "line": 1,
+   "t": 65.617,
+   "bearing": -24,
+   "pitch": 23,
+   "index": 3
+  },
+  {
+   "key": "gl_bg_kitchen_v2",
+   "mode": "inside",
+   "chapter": 5,
+   "line": 1,
+   "t": 121,
+   "bearing": 13,
+   "pitch": 19,
+   "index": 5
+  }
+ ],
+ "elves_shoemaker": [
+  {
+   "key": "es_bg_shop_day",
+   "mode": "inside",
+   "chapter": 3,
+   "line": 1,
+   "t": 76.836,
+   "bearing": 17,
+   "pitch": 18,
+   "index": 3
+  }
+ ],
+ "kkultteok": [
+  {
+   "key": "cf4_bg_01_road",
+   "mode": "outside",
+   "chapter": 1,
+   "line": 1,
+   "t": 14,
+   "bearing": -22,
+   "pitch": 24,
+   "index": 1
+  }
+ ],
+ "wolf_goats": [
+  {
+   "key": "wg_bg_tree",
+   "mode": "outside",
+   "chapter": 7,
+   "line": 1,
+   "t": 266.45,
+   "bearing": -18,
+   "pitch": 21,
+   "index": 12
+  }
+ ],
+ "rapunzel": [
+  {
+   "key": "rp_bg_field_v2",
+   "mode": "outside",
+   "chapter": 8,
+   "line": 7,
+   "t": 345.266,
+   "bearing": -19,
+   "pitch": 23,
+   "index": 11
+  }
+ ],
+ "beauty_beast": [
+  {
+   "key": "bb_bg_cottage_front",
+   "mode": "outside",
+   "chapter": 2,
+   "line": 1,
+   "t": 53.642,
+   "bearing": 22,
+   "pitch": 21,
+   "index": 2
+  }
+ ],
+ "ugly_duckling": [
+  {
+   "key": "ud_bg_yard_v2",
+   "mode": "outside",
+   "chapter": 3,
+   "line": 1,
+   "t": 91.485,
+   "bearing": 24,
+   "pitch": 25,
+   "index": 3
+  }
+ ],
+ "byeoljubu": [
+  {
+   "key": "bj_bg_hall",
+   "mode": "outside",
+   "chapter": 2,
+   "line": 1,
+   "t": 47,
+   "bearing": -14,
+   "pitch": 12,
+   "index": 2
+  },
+  {
+   "key": "bj_bg_shore_day",
+   "mode": "outside",
+   "chapter": 3,
+   "line": 1,
+   "t": 94,
+   "bearing": 24,
+   "pitch": 27,
+   "index": 3
+  },
+  {
+   "key": "bj_bg_dive",
+   "mode": "outside",
+   "chapter": 6,
+   "line": 4,
+   "t": 193,
+   "bearing": 13,
+   "pitch": 17,
+   "index": 8
+  },
+  {
+   "key": "bj_bg_shore_morning",
+   "mode": "outside",
+   "chapter": 10,
+   "line": 1,
+   "t": 298,
+   "bearing": -21,
+   "pitch": 21,
+   "index": 12
+  }
+ ],
+ "red_hen": [
+  {
+   "key": "hen_bg_yard",
+   "mode": "outside",
+   "chapter": 1,
+   "line": 1,
+   "t": 16.171,
+   "bearing": 21,
+   "pitch": 24,
+   "index": 1
+  }
+ ],
+ "witch_candy": [
+  {
+   "key": "wc_bg_street",
+   "mode": "paper",
+   "chapter": 1,
+   "line": 1,
+   "t": 6,
+   "bearing": -15,
+   "pitch": 14,
+   "index": 1
+  },
+  {
+   "key": "wc_bg_kitchen",
+   "mode": "inside",
+   "chapter": 2,
+   "line": 1,
+   "t": 53,
+   "bearing": 14,
+   "pitch": 18,
+   "index": 3
+  },
+  {
+   "key": "wc_bg_street",
+   "mode": "paper",
+   "chapter": 9,
+   "line": 4,
+   "t": 209,
+   "bearing": 0,
+   "pitch": 15.81,
+   "index": 11
+  }
+ ],
+ "fox_crane": [
+  {
+   "key": "fc_bg_forest_v2",
+   "mode": "outside",
+   "chapter": 1,
+   "line": 1,
+   "t": 13.505,
+   "bearing": 21,
+   "pitch": 24,
+   "index": 1
+  }
+ ],
+ "princess_pea": [
+  {
+   "key": "pp_bg_yard_day_v2",
+   "mode": "outside",
+   "chapter": 9,
+   "line": 1,
+   "t": 260.145,
+   "bearing": 21,
+   "pitch": 23,
+   "index": 9
+  }
+ ],
+ "magic_jar": [
+  {
+   "key": "mj_bg_field",
+   "mode": "outside",
+   "chapter": 1,
+   "line": 1,
+   "t": 15.62,
+   "bearing": 25,
+   "pitch": 25,
+   "index": 1
+  }
+ ],
+ "unicorn": [
+  {
+   "key": "uc_bg2_hill",
+   "mode": "outside",
+   "chapter": 1,
+   "line": 1,
+   "t": 17.423,
+   "bearing": -20,
+   "pitch": 20,
+   "index": 1
+  }
+ ],
+ "magpie": [
+  {
+   "key": "mg2_bg_path_v2",
+   "mode": "outside",
+   "chapter": 1,
+   "line": 1,
+   "t": 15.359,
+   "bearing": -19,
+   "pitch": 23,
+   "index": 1
+  }
+ ],
+ "little_mermaid": [
+  {
+   "key": "mer_bg5_palace",
+   "mode": "outside",
+   "chapter": 1,
+   "line": 1,
+   "t": 24.891,
+   "bearing": -18,
+   "pitch": 13,
+   "index": 1
+  },
+  {
+   "key": "mer_bg2_beach",
+   "mode": "outside",
+   "chapter": 4,
+   "line": 1,
+   "t": 138,
+   "bearing": -23,
+   "pitch": 20,
+   "index": 4
+  },
+  {
+   "key": "mer_bg5_garden",
+   "mode": "outside",
+   "chapter": 8,
+   "line": 1,
+   "t": 322.668,
+   "bearing": 23,
+   "pitch": 21,
+   "index": 8
+  }
+ ],
+ "sleeping_beauty": [
+  {
+   "key": "sb_bg_outside_v2",
+   "mode": "outside",
+   "chapter": 5,
+   "line": 7,
+   "t": 164.417,
+   "bearing": 21,
+   "pitch": 19,
+   "index": 6
+  }
+ ],
+ "gingerbread": [
+  {
+   "key": "gb_bg_field",
+   "mode": "outside",
+   "chapter": 6,
+   "line": 1,
+   "t": 154.546,
+   "bearing": -23,
+   "pitch": 23,
+   "index": 6
+  }
+ ],
+ "kongjwi": [
+  {
+   "key": "kj_bg_field_v2",
+   "mode": "outside",
+   "chapter": 2,
+   "line": 1,
+   "t": 45.283,
+   "bearing": 23,
+   "pitch": 23,
+   "index": 2
+  }
+ ],
+ "night_before": [
+  {
+   "key": "nb_bg_living",
+   "mode": "inside",
+   "chapter": 1,
+   "line": 1,
+   "t": 12.079,
+   "bearing": -17,
+   "pitch": 20,
+   "index": 1
+  }
+ ],
+ "patjuk": [
+  {
+   "key": "scene_a_field",
+   "mode": "outside",
+   "chapter": 1,
+   "line": 1,
+   "t": 10.318,
+   "bearing": 23,
+   "pitch": 26,
+   "index": 1
+  }
+ ],
+ "sunmoon": [
+  {
+   "key": "sm_lb_sorghum2",
+   "mode": "outside",
+   "chapter": 10,
+   "line": 1,
+   "t": 430.125,
+   "bearing": 19,
+   "pitch": 23,
+   "index": 14
+  }
+ ],
+ "sun_wind": [
+  {
+   "key": "sw_bg_high_v2",
+   "mode": "outside",
+   "chapter": 2,
+   "line": 1,
+   "t": 47.004,
+   "bearing": 21,
+   "pitch": 21,
+   "index": 2
+  }
+ ],
+ "hansel": [
+  {
+   "key": "hg_bg_ground",
+   "mode": "outside",
+   "chapter": 6,
+   "line": 1,
+   "t": 193.06,
+   "bearing": 24,
+   "pitch": 31,
+   "index": 11
+  }
+ ],
+ "nutcracker": [
+  {
+   "key": "nc_bg_sweets",
+   "mode": "outside",
+   "chapter": 10,
+   "line": 1,
+   "t": 148.101,
+   "bearing": -21,
+   "pitch": 23,
+   "index": 11
+  }
+ ],
+ "frog": [
+  {
+   "key": "frog_bg_meadow_v2",
+   "mode": "outside",
+   "chapter": 2,
+   "line": 1,
+   "t": 41.657,
+   "bearing": 19,
+   "pitch": 26,
+   "index": 2
+  }
+ ],
+ "heungbu": [
+  {
+   "key": "hb_bg_sky_autumn",
+   "mode": "outside",
+   "chapter": 4,
+   "line": 1,
+   "t": 118.751,
+   "bearing": 22,
+   "pitch": 19,
+   "index": 5
+  }
+ ]
+}

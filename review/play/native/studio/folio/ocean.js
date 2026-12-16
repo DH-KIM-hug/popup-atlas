@@ -1,10 +1,10 @@
 // The lip of the water is an actual edge. The court, reef and shoreline
 // share coordinates on either side of it. No page-sized seascape is used.
-import {T,group,ease,sin,cos,pi,seed,soft} from './paper.js?v=tales27'
-import {sides,umber,ivory,brass,cream,oval,arch,roof,sunburst,tint,stock,batch} from './cardstock.js?v=tales27'
-import {tree,plant,groves,flower,ribbon} from './valley.js?v=tales27'
-import {paperPlants} from './gardens.js?v=tales27'
-import {routes} from './routes.js?v=tales27'
+import {T,group,ease,sin,cos,pi,seed,soft} from './paper.js?v=tales28'
+import {sides,umber,ivory,brass,cream,oval,arch,roof,sunburst,tint,stock,batch} from './cardstock.js?v=tales28'
+import {tree,plant,groves,flower,ribbon} from './valley.js?v=tales28'
+import {paperPlants} from './gardens.js?v=tales28'
+import {routes} from './routes.js?v=tales28'
 
 const gold='#f5b653',jade='#338a82',deep='#17566d',ink='#183751',seafoam='#bbe6dc'
 const sand='#efce96',red='#ba4c32',rose='#e86466',stone='#e0b68c',pearl='#ffe9c9'
@@ -210,6 +210,17 @@ function headland(b,r,king){
   if(king){
     b.sheet([[3.066,-7],[4.814,.987],[2.932,3.823],[5.782,7.944],[10.512,9.293],[35,9.771],[35,-7]],.042,'#a2b45c',.061)
     ribbon(b,[[17.173,.333],[18.8,-.814],[21.085,-1.427],[24.529,-.44],[27.261,.079],[30.25,-.718],[34.531,.24],[42.168,-1.681]],1.307,tide+.055,'#e1bd7c','#c99a59')
+    // A fan of windblown sand breaks up the end of the path. Tracks
+    // run towards the inlet, beyond the last edge of the ochre sheet.
+    b.plane(17.173,tide+.058,.333,0,-pi/2)
+    b.sheet(oval(0,0,.699,.656,25),0,'#e1bd7c',.032)
+    for(let i=0;i<8;i++){
+      for(const d of sides){
+        const x=-.113*i+.128*d,y=-.078*i-.153*d
+        b.sheet(oval(x,y,.069,.041,11),.011,'#c89351',.016)
+        b.dot(x-.05,y-.036,.013,.024,'#ffe6ac')
+      }
+    }
     for(const x of [20.6,21.66,22.176,22.99]){
       b.plane(x,tide,-3.667,.103)
       b.sheet([[-.68,0],[-.457,1.173],[.219,1.23],[.661,.819],[.776,0]],0,'#92746b',1.118)
@@ -441,7 +452,7 @@ export function ocean(H,id,world){
       for(const x of [-4.42,3.996])coral(b,x,.056,-3.311,1.733,rose,r)
       for(let i=0;i<4;i++)pavilion(b,-9+5.25*i,-8.462,.855,i%2?deep:jade)
       pavilion(b,10.24,-5.878,.918,deep)
-      ribbon(b,[[18,1],[15.052,-1.644],[12.478,-2.121],[10.742,-4.62]],1.302,.054,'#d2c492',ivory)
+      ribbon(b,[[22.983,8.468],[18,1],[15.052,-1.644],[12.478,-2.121],[10.742,-4.62]],1.302,.054,'#d2c492',ivory)
       chamber(b)
     }else{
       pearlyCity(b,5.277,-6.296)

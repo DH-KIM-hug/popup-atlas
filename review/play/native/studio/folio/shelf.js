@@ -1,4 +1,4 @@
-import {catalog} from './catalog.js?v=tales27'
+import {catalog} from './catalog.js?v=tales28'
 const el=id=>document.getElementById(id)
 const library=el('library'),reader=el('reader'),canvas=el('gl'),q=el('q')
 const count=catalog.length
@@ -16,10 +16,10 @@ let index=Math.max(0,initial),stage,ready=false,serial=0,plain=false
 let curtainCall=0,open=0,want=0,yaw=0,tilt=0,shift=0,request=0,last=0,drag=null
 const cards=catalog.map(([id,title,ink,n],i)=>{
   const card=document.createElement('a')
-  card.href='play.html?v=tales27&book='+id
+  card.href='play.html?v=tales28&book='+id
   card.style.setProperty('--ink',ink)
   const img=new Image()
-  img.alt='';img.loading='lazy';img.src='covers/'+id+'.jpg?v=tales27'
+  img.alt='';img.loading='lazy';img.src='covers/'+id+'.jpg?v=tales28'
   const text=document.createElement('strong')
   text.textContent=title
   card.append(img,text)
@@ -114,17 +114,17 @@ async function choose(i,direction=0){
   document.title=title+' · 종이 그림동화'
   remember('folioBook',id)
   cards.forEach((c,i)=>c.setAttribute('aria-current',String(i===index)))
-  el('motion').href='./motion.html?v=tales27#'+id+'/flow1'
-  el('compare').href='./compare/?v=tales27#'+id
+  el('motion').href='./motion.html?v=tales28#'+id+'/flow1'
+  el('compare').href='./views/?v=tales28#'+id
   el('open').setAttribute('aria-label',title+' 책 펼치기')
   el('play').setAttribute('aria-label',title+' 이야기 시작')
   focusControls()
   const hint=setTimeout(()=>{if(current===serial&&!ready)el('loading').hidden=false},430)
   const photo=new Image(),players=new Image()
-  photo.src='covers/'+id+'.jpg?v=tales27'
-  players.src='players/'+id+'.webp?v=stage2'
+  photo.src='covers/'+id+'.jpg?v=tales28'
+  players.src='players/'+id+'.webp?v=stage3'
   try{
-    const [{theatre}]=await Promise.all([import('./theatre.js?v=stage2'),photo.decode(),players.decode()])
+    const [{theatre}]=await Promise.all([import('./theatre.js?v=stage3'),photo.decode(),players.decode()])
     if(current!==serial)return
     stage??=theatre(canvas)
     stage.dress(book,index,photo,players)
@@ -214,7 +214,7 @@ el('play').onclick=()=>{
   const frame=film=document.createElement('iframe')
   frame.title=title
   frame.allow='autoplay; fullscreen'
-  frame.src='play.html?v=tales27&book='+id+'&embed'
+  frame.src='play.html?v=tales28&book='+id+'&embed'
   frame.onload=()=>{
     if(film!==frame)return
     const child=frame.contentWindow

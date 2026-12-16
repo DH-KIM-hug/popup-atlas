@@ -1,6 +1,6 @@
 // A single printed sheet, pressed over a rounded die. The unmarked
 // return folds in behind the ears. UV coordinates stay in paper units.
-import {T,cut} from './paper.js?v=tales27'
+import {T,cut} from './paper.js?v=tales28'
 export function formed(parent,outline,tint,paint,depth=.25,back=tint){
   const pts=outline.slice()
   if(T.ShapeUtils.isClockWise(pts.map(([x,y])=>new T.Vector2(x,y))))pts.reverse()

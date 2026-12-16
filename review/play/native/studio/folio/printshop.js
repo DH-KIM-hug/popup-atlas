@@ -1,13 +1,13 @@
 import {paperMaterial} from 'papercraft/lib/paperkit-3d.js'
-import {T,group,pi,sin,cos,rise,ease} from './paper.js?v=tales27'
-import {lightCue} from './lighting.js?v=tales27'
-import {candyStage} from './halloween.js?v=tales27'
-import {routes} from './routes.js?v=tales27'
-import {plates} from './plates.js?v=tales27'
+import {T,group,pi,sin,cos,rise,ease} from './paper.js?v=tales28'
+import {lightCue} from './lighting.js?v=tales28'
+import {candyStage} from './halloween.js?v=tales28'
+import {routes} from './routes.js?v=tales28'
+import {plates} from './plates.js?v=tales28'
 
 export async function dies(id){
   if(id==='witch_candy'||Object.values(routes[id].sets).every(([,mode])=>mode==='outside'))return null
-  const r=await fetch(new URL('dies/'+id+'.bin?v=tales27',import.meta.url))
+  const r=await fetch(new URL('dies/'+id+'.bin?v=tales28',import.meta.url))
   if(!r.ok)throw Error(id+' die '+r.status)
   const bytes=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   const view=new DataView(bytes),sheets={}
@@ -306,7 +306,17 @@ export function press(H,id,sheets,openings){
     root.add(obj)
     return obj
   }
-  const stock=make(new T.PlaneGeometry(1,1,32,96),false)
+  // Keep all the cut lines on the original 32 × 96 grid. Beyond this
+  // trimmed area the paper continues round the corners and underfoot.
+  const sheet=new T.PlaneGeometry(1,1,48,128)
+  const ink=sheet.attributes.uv,layoutUV=ink.clone()
+  const margin=t=>t<0?-t*.38:t>1?1-(t-1)*.38:t
+  for(let i=0;i<ink.count;i++){
+    const u=(i%49-8)/32,v=(Math.floor(i/49)-16)/96
+    layoutUV.setXY(i,u,1-v)
+    ink.setXY(i,margin(u),1-margin(v))
+  }
+  const stock=make(sheet,false)
   const cuts=[]
   const empty=new T.BufferGeometry()
   let current,registration=''
@@ -335,7 +345,8 @@ export function press(H,id,sheets,openings){
     crease=foot===apron?null:{rows:[pivot,apron],stock:y=>foldPage(y,apron,foot,pivot)}
     for(const m of [stock,...cuts]){
       if(m.geometry===empty)continue
-      const {position,uv}=m.geometry.attributes
+      const {position}=m.geometry.attributes
+      const uv=m===stock?layoutUV:m.geometry.attributes.uv
       const levels=m.geometry.userData.levels
       for(let i=0;i<position.count;i++){
         const x=uv.getX(i),v=1-uv.getY(i)

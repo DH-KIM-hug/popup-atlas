@@ -1,11 +1,11 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales27'
-import {foreground,floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales27'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales27'
-import {folds} from '../tide.js?v=tales27'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales28'
+import {foreground,floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales28'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales28'
+import {folds} from '../tide.js?v=tales28'
 
 
-import {T,cut} from '../paper.js?v=tales27'
-import {lobes} from './basket.js?v=tales27'
+import {T,cut} from '../paper.js?v=tales28'
+import {lobes} from './basket.js?v=tales28'
 
 // The daybed has two elevations in the book. Both have a fitted sheet,
 // a round finial on each post and a separate quilt with a movable binding.

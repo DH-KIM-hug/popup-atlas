@@ -1,13 +1,14 @@
 // Stage hands use the settled sight line even during a travelling shot.
 // The lens comes to rest before the conversation.
-import {bindPassages} from './passages.js?v=tales27'
-import {ocean} from './ocean.js?v=tales27'
-import {panorama} from './valley.js?v=tales27'
-import {plates} from './plates.js?v=tales27'
-import {stage} from './stage.js?v=tales27'
-import {books} from './books.js?v=tales27'
-import {press} from './printshop.js?v=tales27'
-import {pi,sin,cos,ease,rise} from './paper.js?v=tales27'
+import {frameSet} from './viewpoints.js?v=tales28'
+import {bindPassages} from './passages.js?v=tales28'
+import {ocean} from './ocean.js?v=tales28'
+import {panorama} from './valley.js?v=tales28'
+import {plates} from './plates.js?v=tales28'
+import {stage} from './stage.js?v=tales28'
+import {books} from './books.js?v=tales28'
+import {press} from './printshop.js?v=tales28'
+import {pi,sin,cos,ease,rise} from './paper.js?v=tales28'
 
 export function makeFilm(H,tl,id,sheets,play){
   const book=books[id],actors={},props={}
@@ -24,7 +25,7 @@ export function makeFilm(H,tl,id,sheets,play){
     const middle=high?2.09:play.airborne?.(page)?1.82:width*.168
     const pitch=sea?.144:high?.174:.276
     const dist=width/(2*Math.tan(14*pi/180)*(16/9))
-    return {width,middle,y:middle+dist*sin(pitch),z:dist*cos(pitch)}
+    return {width,middle,pitch,y:middle+dist*sin(pitch),z:dist*cos(pitch)}
   })
 
   function draw(t,voices,cover,lens){
@@ -49,6 +50,7 @@ export function makeFilm(H,tl,id,sheets,play){
     const ctx={idx,t,sc,step,during,fit,at,until,plate,poster,idle,voices,age,duration,width,turn,world,opening:plates[id][idx][0][1],previous:plates[id][idx-1]?.at(-1)?.[1]}
     const cast=direct(play,ctx)
     land.move(ctx,lens)
+    frameSet(H,ctx,lens,views[idx],id)
     return cast
   }
   const {render,tracks}=bindPassages(H,tl,id,play,world,land,actors,props,draw)

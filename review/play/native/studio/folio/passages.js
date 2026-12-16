@@ -1,13 +1,14 @@
 // One score for playback, a direct seek, and the frame inspector. The
 // boundaries come from the recorded lines, never from a frame counter.
 import {cloneMaterial} from 'papercraft/lib/paperkit-3d.js'
-import {T,V,mix,cos,sin,ease,pi} from './paper.js?v=tales27'
-import {lightCue} from './lighting.js?v=tales27'
-import {plates} from './plates.js?v=tales27'
-import {routes} from './routes.js?v=tales27'
-import {go,arc} from './stage.js?v=tales27'
-import {batch,stock} from './cardstock.js?v=tales27'
-import {paperPlants} from './gardens.js?v=tales27'
+import {T,V,mix,cos,sin,ease,pi} from './paper.js?v=tales28'
+import {alignGels} from './viewpoints.js?v=tales28'
+import {lightCue} from './lighting.js?v=tales28'
+import {plates} from './plates.js?v=tales28'
+import {routes} from './routes.js?v=tales28'
+import {go,arc} from './stage.js?v=tales28'
+import {batch,stock} from './cardstock.js?v=tales28'
+import {paperPlants} from './gardens.js?v=tales28'
 
 // Sight lines on the exterior prints, measured at the window or the
 // doorway. The spot belongs to the building for both directions of travel.
@@ -412,7 +413,7 @@ export function bindPassages(H,tl,id,play,world,land,actors,props,draw){
     }
     const materials=new Map((land.materials||[]).map(m=>[m,cloneMaterial(m)]))
     const levels=new Map((land.levels||[]).map(m=>[m,{...keep(m),mat:m.material}]))
-    return {materials,levels,frameWidth:land.scenery?.scale.x,camera:camera.clone(),eye:camera.position.clone(),aim:lens.target.clone(),width:camera.position.z*.92,
+    return {materials,levels,frameWidth:land.scenery?.scale.x,camera:camera.clone(),eye:camera.position.clone(),aim:lens.target.clone(),reference:data.reference,width:data.span,
       place:land.anchor.position.clone(),sky:scene.background.clone(),people,things,
       wing:spread?wing(H,world,materials):null}
   }
@@ -535,6 +536,13 @@ export function bindPassages(H,tl,id,play,world,land,actors,props,draw){
     camera.position.lerpVectors(a.eye,b.eye,u)
     camera.quaternion.slerpQuaternions(a.camera.quaternion,b.camera.quaternion,u)
     lens.target.lerpVectors(a.aim,b.aim,u)
+    if(!spread){
+      // Follow the arc around the action. A straight chord between
+      // opposing seats would push the lens into the actors halfway.
+      const radius=mix(a.eye.distanceTo(a.aim),b.eye.distanceTo(b.aim),u)
+      camera.position.set(0,0,radius).applyQuaternion(camera.quaternion).add(lens.target)
+      camera.lookAt(lens.target)
+    }
     if(local){
       land.anchor.position.lerpVectors(a.place,b.place,u)
       const out=Math.min(1.62,Math.abs(travel)/8.32)
@@ -567,7 +575,8 @@ export function bindPassages(H,tl,id,play,world,land,actors,props,draw){
     }else if(!spread&&!data.outside&&world.register){
       // Keep the actual floor and the wall at their world heights. Only
       // the registration of the print depends on the intermediate lens.
-      world.register(camera)
+      const l=a.reference,r=b.reference
+      world.register({fov:28,position:{y:mix(l.y,r.y,u),z:mix(l.z,r.z,u)},rotation:{x:-mix(l.pitch,r.pitch,u)}})
       if(land.scenery){
         adjust(land.scenery)
         land.scenery.scale.x=mix(a.frameWidth,b.frameWidth,u)
@@ -589,6 +598,7 @@ export function bindPassages(H,tl,id,play,world,land,actors,props,draw){
       }
     }
     camera.updateMatrixWorld()
+    if(!spread)alignGels(H)
     lens.setFocus(...lens.target.toArray())
     lens.fitShadow(lens.lights,lens.target)
     front.length=0

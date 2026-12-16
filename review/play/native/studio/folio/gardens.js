@@ -2,15 +2,15 @@
 // along its own vertical grain. Keep the banks, the bends and the close
 // planting in separate depth ranges, with a clear lane for the cast.
 import {paperMaterial} from 'papercraft/lib/paperkit-3d.js'
-import {T,seed,cos,sin,pi} from './paper.js?v=tales27'
-import {prints} from './woodcuts.js?v=tales27'
-import {batch,tint} from './cardstock.js?v=tales27'
+import {T,seed,cos,sin,pi} from './paper.js?v=tales28'
+import {prints} from './woodcuts.js?v=tales28'
+import {batch,tint} from './cardstock.js?v=tales28'
 const sources={t:'forest_broadleaf',f:'forest_conifer',m:'meadow_field',b:'bushes_hedges',d:'small_decor',s:'stream_water',
   h:'village_houses',v:'village_props',p:'story_build_props',k:'korean_nature',j:'korean_village',a:'autumn',
   r:'spring_blossom',w:'winter_snow',c:'story_wc_decor',l:'story_hearth',g:'story_wg_room',u:'story_rp_room',e:'story_houses'}
 let map,stock
 export async function loadPrints(){
-  map=await new T.TextureLoader().loadAsync(new URL('./woodcuts.webp?v=tales27',import.meta.url).href)
+  map=await new T.TextureLoader().loadAsync(new URL('./woodcuts.webp?v=tales28',import.meta.url).href)
   map.colorSpace=T.SRGBColorSpace
   map.anisotropy=4
 }
@@ -168,11 +168,11 @@ export function hedgerows(id,anchor,mat,story,season,spacing,flags){
 
 // A separate hinge gets a separate piece of print. All of the pieces
 // share one sampler so revealing the next course needs no image fetch.
-export function veneer(parent,key,x,y,z,w,h){
+export function veneer(parent,key,x,y,z,w,h,from=0,to=1){
   const [u,v,a,b]=prints[key],{width:W,height:H}=map.image
   const geo=new T.PlaneGeometry(w,h)
   const uv=geo.attributes.uv
-  for(let j=0;j<4;j++)uv.setXY(j,(u+.2+(a-.4)*uv.getX(j))/W,1-(v+.2+(b-.4)*(1-uv.getY(j)))/H)
+  for(let j=0;j<4;j++)uv.setXY(j,(u+.2+(a-.4)*uv.getX(j))/W,1-(v+.2+(b-.4)*(1-from-(to-from)*uv.getY(j)))/H)
   if(!stock)paperPlants(parent,'')
   const material=paperMaterial({map,side:T.DoubleSide,alphaTest:.39})
   const part=new T.Mesh(geo,material)

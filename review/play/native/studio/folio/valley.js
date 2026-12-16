@@ -1,10 +1,10 @@
-import {sides,tau,bark,umber,cream,ivory,red,brass,slate,oval,quad,roof,arch,sunburst,tint,stock,batch} from './cardstock.js?v=tales27'
+import {sides,tau,bark,umber,cream,ivory,red,brass,slate,oval,quad,roof,arch,sunburst,tint,stock,batch} from './cardstock.js?v=tales28'
 // One physical landscape per tale. Fold the banks, buildings, leaves and
 // their return edges into batches on the same fibrous stock as the cast.
-import {T,V,group,mix,ease,sin,cos,pi,seed,soft} from './paper.js?v=tales27'
-import {hedgerows,dress} from './gardens.js?v=tales27'
-import {plates} from './plates.js?v=tales27'
-import {routes} from './routes.js?v=tales27'
+import {T,V,group,mix,ease,sin,cos,pi,seed,soft} from './paper.js?v=tales28'
+import {hedgerows,dress} from './gardens.js?v=tales28'
+import {plates} from './plates.js?v=tales28'
+import {routes} from './routes.js?v=tales28'
 const groves={
   valley:['#839364','#a0b661','#547e46','#275e48','#f6b43d','#df7650'],
   pine:['#909952','#708633','#44794b','#214e44','#e57746','#ffcf52'],
@@ -517,6 +517,21 @@ function returns(parent,mat,width,pal,inside,royal,snow,land){
       for(let i=0;i<5;i++)b.box((d<0?.06:-4.21)+i*.857,.498,.07,.742,h-.876,royal?'#ba6347':'#c08c61',.062)
       b.box(d<0?0:-4.27,.12,.16,4.27,.183,umber,.214)
       b.box(d<0?0:-4.27,h-.158,.165,4.27,.157,moulding,.234)
+      // The front post is the hinge of a second, splayed wall.
+      // Its panel faces inwards and the dado continues past the corner.
+      const span=width*.29,step=span/3
+      b.plane(d*(x-1.398),.038,-.127,-d*1.185)
+      const start=d<0?-span:0
+      b.box(start,0,0,span,h+.24,frame,.136)
+      for(let j=0;j<3;j++){
+        const u=start+step*j+.048,w=step-.096
+        b.box(u,.464,.062,w,h-.552,royal?'#b65742':'#bc7e50',.036)
+        for(const y of [.486,h-.18])b.box(u+.027,y,.082,w-.054,.022,moulding)
+        for(const side of [.027,w-.048])b.box(u+side,.489,.082,.021,h-.663,moulding)
+        b.sheet([[u+w*.5-.063,.75],[u+w*.5,.859],[u+w*.5+.063,.75],[u+w*.5,.641]],.087,moulding)
+      }
+      for(const y of [.092,.356,h-.059])b.box(start,y,.083,span,.076,moulding,.049)
+      b.box(start,0,.098,span,.098,umber,.107)
       b.plane(d*(x-1.398),0,-.127)
       b.box(-.199,.026,0,.396,h,frame,.337)
       for(const y of [.094,.288,h-.318,h-.142])b.box(-.264,y,.043,.526,.092,moulding,.44)

@@ -1,9 +1,9 @@
-import {veneer} from '../gardens.js?v=tales27'
-import {plans} from '../woodcuts.js?v=tales27'
+import {veneer} from '../gardens.js?v=tales28'
+import {plans} from '../woodcuts.js?v=tales28'
 // tp2_straw_s1 through tp2_brick_s3. No picture of the finished house is
 // substituted. The same pins drive the construction and the collapse.
-import {pi,group,sin,cos,board,block,patch,trim,disk,soft,ink,wood,ivory,red,sky,inks,gold,sides,ease,mix,shade} from '../paper.js?v=tales27'
-import {inFrame,clamp,arc,floor} from '../stage.js?v=tales27'
+import {pi,group,sin,cos,board,block,patch,trim,disk,soft,ink,wood,ivory,red,sky,inks,gold,sides,ease,mix,shade} from '../paper.js?v=tales28'
+import {inFrame,clamp,arc,floor} from '../stage.js?v=tales28'
 const wheat='#edb33f',oak='#c1884f',tile='#9d472b',sun='#ffdb71'
 const planks=(w,h)=>(o,a,r,l)=>{
   for(let j=0;j<4;j++){
@@ -33,6 +33,26 @@ export function entry(g,c,lock=false){
   })
   disk(g,.289,.588,.051,.076,.076,gold)
 }
+// Overlapping courses are pinned to the same folding gable as the
+// printed face. In a reverse view the bundles must cover the ridge.
+function thatch(slope,d,length,depth){
+  for(let j=0;j<3;j++){
+    const outline=[[-.361,-depth/2],[-.361,depth/2]]
+    for(let l=0;l<15;l++){
+      const y=depth/2-l*depth/15
+      outline.push([.279,y],[.382+.049*cos(l*1.51+j),y-.041],[.321,y-.103])
+    }
+    const k=(1-j)*length/3
+    const m=patch(slope,d*k,.036+(2-j)*.048,0,outline,[sun,'#f6c14a','#ffe286'][j],(o,a,r,l)=>{
+      for(let n=0;n<33;n++){
+        const y=n*depth/33-depth/2
+        l(n%3?'#e7a341':'#fff0a0',.013,[-.33,y],[.279+sin(n*2.4)*.048,y+.027])
+      }
+      r('#b87526',-.238,-depth/2,.033,depth)
+    })
+    m.rotation.set(-pi/2,0,d<0?pi:0)
+  }
+}
 function cottage(g,k){
   const {bands,px,key,door,wall_x,base_y,roof_y,window_boxes}=plans[k]
   const width=[3.924,4.113,4.308][k],unit=width/px[0],X=v=>v*unit-width*.5,Y=v=>(base_y-v)*unit
@@ -44,7 +64,7 @@ function cottage(g,k){
     return m
   }
   const wall=wall_x.map(X),sill=.064
-  let hinge
+  let hinge,roofPin
   for(const [i,[bottom,top,end]] of bands.entries()){
     const roof=i===bands.length-1
     const start=roof?.838:.061+.683*i/(bands.length-1)
@@ -66,12 +86,23 @@ function cottage(g,k){
       for(const x of [x0,x1])block(part,X(x),0,-.07,.04,h*.716,.15,'#824531')
     }
     if(roof){
+      roofPin=part
       const top=k===2?2.916:k===1?2.681:2.843
-      const peak=k===1?.042:k===2?1.26:1.16
+      const peak=k===1?.042:k===2?1.26:.702
+      const rise=top-high,edge=width/2-.086
+      // The outline of the straw print is deeply scalloped. Close
+      // both gables just inside the eaves, clear of the hinged door.
+      if(k===0){
+        for(const dz of [-.037,-depth+.004]){
+          patch(part,0,0,dz,[[-edge,-.017],[-peak,rise],[peak,rise],[edge,-.017]],'#d6962d',
+            (o,a,r,l)=>{for(let i=-23;i<=23;i++)l('#f3bf44',.039,[i*.079,0],[i*.031,rise])})
+        }
+      }
       for(const side of sides){
-        const run=width/2-peak-.086,rise=top-high
+        const run=edge-peak
         const slope=group(part,side*(peak+run*.5),rise*.5,-depth*.5)
         slope.rotation.z=-side*Math.atan2(rise,run)
+        if(k===0)thatch(slope,side,Math.hypot(run,rise),depth+.049)
         for(let j=0;j<5;j++){
           const h=depth/5+.035
           const m=veneer(slope,key+'_roof',0,-h*.5,0,Math.hypot(run,rise)+.027,h)
@@ -81,6 +112,16 @@ function cottage(g,k){
       if(k!==1){
         const m=veneer(part,key+'_roof',0,0,0,peak*2,depth)
         m.rotation.x=-pi/2;m.position.set(0,top-high,-depth*.5)
+      }
+      if(k===0){
+        const cap=board(part,0,rise+.097,.042,2*peak+.024,depth+.074,'#f8d26d',(o,a,r,l)=>{
+          for(let n=-16;n<=16;n++)l(n%4?'#df9d30':'#fff29a',.014,[n*.042,0],[n*.042+.038,depth+.1])
+          for(let j=0;j<4;j++)r('#ba762b',-.72,.117+j*.454,1.44,.045)
+        })
+        cap.rotation.x=-pi/2
+        for(const z of [.019,-depth])trim(part,0,rise+.059,z,1.47,.091,sun)
+      }else if(k===1){
+        block(part,0,rise-.043,-depth/2,.149,.081,depth+.091,'#874428')
       }
       if(k===2){
         const stack=group(part,1.235,0,-.293)
@@ -99,7 +140,11 @@ function cottage(g,k){
     paper.rotation.y=d*pi*.5
   }
   const back=panel(0,0,-depth,.531,'board')
-  veneer(back,key+'_back',0,-.028,0,width,px[1]*unit)
+  // The print on the back includes the roof. Split at the actual
+  // eaves so that the back half rises and falls with the rafters.
+  const rear=px[1]*unit,lower=high+.028
+  veneer(back,key+'_back',0,-.028,0,width,lower,0,lower/rear)
+  veneer(roofPin,key+'_back',0,0,-depth-.015,width,rear-lower,lower/rear,1)
   block(back,0,.017,.022,wall[1]-wall[0],high,.082,'#703a24')
   for(const [x,y,X1,Y1] of window_boxes){
     const w=(X1-x)*unit,h=(Y1-y)*unit,c=(X(x)+X(X1))*.5

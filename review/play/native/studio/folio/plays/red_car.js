@@ -1,15 +1,15 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales27'
-import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales27'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales27'
-import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales27'
-import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales27'
-import {folds} from '../tide.js?v=tales27'
-import {foreground} from '../stage.js?v=tales27'
-import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales27'
-import {foley} from './foley.js?v=tales27'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales28'
+import {floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales28'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales28'
+import {dim,weather,flutter,music,cord,steam,flame,cloud,stoneware,stars,holdTogether,halo} from './craft.js?v=tales28'
+import {lettering,ride,lowTable,seat,sitDown,cot,lie,sweep,book} from './household.js?v=tales28'
+import {folds} from '../tide.js?v=tales28'
+import {foreground} from '../stage.js?v=tales28'
+import {flower,strawberry,strawberryBed} from './flowerbed.js?v=tales28'
+import {foley} from './foley.js?v=tales28'
 
-import {wheel,foldedEdge} from '../motoring.js?v=tales27'
-import {T,cut} from '../paper.js?v=tales27'
+import {wheel,foldedEdge} from '../motoring.js?v=tales28'
+import {T,cut} from '../paper.js?v=tales28'
 
 export default function play(s){
   const scene=[null,room,yard,gate,patrol,rescue,dolls,tracks,garage,tracks,meet,bed][s.page]

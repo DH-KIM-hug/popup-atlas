@@ -1,7 +1,7 @@
 // A forepaw hangs from its actual shoulder, clear of the curve of the
 // animal's flank. Resolve the unguided part of the gesture before IK.
 import {gaitAt} from '../../cast/rig.js'
-import {V,mix} from './paper.js?v=tales27'
+import {V,mix} from './paper.js?v=tales28'
 
 export function forepaws(rig,o,size,radius,front,gesture=o.hands,strength=o.weights){
   const m=rig.measure,w=o.walk

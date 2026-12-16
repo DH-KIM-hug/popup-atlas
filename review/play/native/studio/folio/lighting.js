@@ -1,6 +1,6 @@
 // A sun or a window in the drawing sets the side of the key. The same
 // scenery can change light at a line break (e.g. the ants' summer shower).
-import {routes} from './routes.js?v=tales27'
+import {routes} from './routes.js?v=tales28'
 const landscape=new Set(Object.entries(routes).flatMap(([id,s])=>['little_mermaid','byeoljubu'].includes(id)?[]:Object.keys(s.sets).filter(k=>s.sets[k][1]==='outside')))
 const lights={
   sun:  ['#fff1d8',2.92,'#f2f6ff',1.04,'#e9f3ff','#d7bd9a',1.01,'#674633'],

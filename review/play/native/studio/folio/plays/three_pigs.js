@@ -1,7 +1,7 @@
-import {V,pi,sin,cos,sides,group,cut,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales27'
-import {recess,foreground,floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales27'
-import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales27'
-import {bundle,house} from './houses.js?v=tales27'
+import {V,pi,sin,cos,sides,group,cut,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade} from '../paper.js?v=tales28'
+import {recess,foreground,floor,clamp,arc,pulse,go,arm,both,grasp,jump,wave,hug,peek,startle,head,wrist,mouth,axis,inFrame} from '../stage.js?v=tales28'
+import {pin,between,bend,scan,no,point,pat,lookUp,sprinkle,breath,concert} from './playthings.js?v=tales28'
+import {bundle,house} from './houses.js?v=tales28'
 const band=['flute','fiddle','drum'],pink='bcd'
 function storybook(s,o,w,read){
   if(!w)return
@@ -182,7 +182,14 @@ function chase(s){
     both(o,.327,1.25,.443,afraid*(1-step(6,.359)),'hold')
     jump(o,progress(5,1.358,.284+.231*j),.537)
     o.shut+=beat(5,.148,.625)
-    go(o,3.054+j*1.186,.443+.194*j,over(6,-.069-.127*j,1.141-.107*j),1.563)
+    const escape=over(6,-.069-.127*j,1.141-.107*j)
+    go(o,3.054+j*1.186,.443+.194*j,escape,1.452)
+    // They check on the wolf over their shoulder while their feet
+    // keep heading downhill. The first brother looks back once more
+    // as he races into the clearing by the wooden house.
+    const glance=ease(escape,.012,.131)+(arriving?1-ease(over(1,-.071,.838),.72,.97):0)
+    o.focus-=glance*(.738+.147*arc(escape))
+    o.nod-=glance*.117
   }
   const sand=s.use('splinters'+k,g=>{
     for(let i=0;i<24;i++)trim(g,0,0,0,k?.481:.385,k?.126:.039,k?inks.oat:i%2?gold:inks.yellow)

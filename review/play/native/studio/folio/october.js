@@ -1,7 +1,7 @@
 // wc_bg_street, wc_cut_parade. Seven folded layers from the last light
 // on the hills down to the maple leaves on the near edge of the road.
-import {T,V,cut,group,trim,disk,soft,seed,pi,sin,cos,sides,ease,mix} from './paper.js?v=tales27'
-import {board,patch,lintel,brass,milk,clay,ink,plum,arch,glow} from './halloween-paper.js?v=tales27'
+import {T,V,cut,group,trim,disk,soft,seed,pi,sin,cos,sides,ease,mix} from './paper.js?v=tales28'
+import {board,patch,lintel,brass,milk,clay,ink,plum,arch,glow} from './halloween-paper.js?v=tales28'
 const barley='#edbf8b',smoke='#34304a',pine='#23364a',grape='#673867',honey='#ffb332'
 const paperWhite=new T.Color('#fff')
 const star=(x,y,r)=>Array.from({length:10},(_,i)=>{
@@ -30,12 +30,14 @@ function wash(P,x,y,r,c){
 function nightfall(g){
   const sky=layer(g,-2.541)
   const rand=seed(711)
-  const canopy=board(sky,4.64,-.448,0,10.8,4.649,'#1c284e',(o,a,r,l,P)=>{
+  const canopy=board(sky,4.64,-.448,0,14.6,5.65,'#1c284e',(o,a,r,l,P)=>{
     P.draw(c=>{
       const h=c.createLinearGradient(0,1.94,0,4.57)
       for(const [u,tint] of [[0,'#e08257'],[.226,'#594274'],[.463,'#263865'],[1,'#142147']])h.addColorStop(u,tint)
-      c.fillStyle=h;c.fillRect(-5.4,0,10.8,4.65)
+      c.fillStyle=h;c.fillRect(-7.3,0,14.6,5.65)
     })
+    const edge=seed(731)
+    for(let j=0;j<43;j++)o('#e5cb8e',(j%2?-1:1)*(4.65+edge()*2.47),2.139+edge()*2.75,.007+edge()*.008)
     for(let j=0;j<76;j++){
       const x=rand()*9.31-4.644,y=2.395+rand()*1.726
       if((x-3.472)**2+(y-3.304)**2<.456)continue
@@ -125,6 +127,16 @@ function masonry(a,b,w,h,tint){
 }
 function cottages(g){
   const row=layer(g,-.702),lights=[]
+  // Close the outer lanes on either side of the bakery with fruit trees.
+  for(const d of sides){
+    const x=4.64+d*5.51
+    bushes(row,x,.016,.074,2.109,1.07,'#4e3851')
+    for(let i=0;i<3;i++){
+      const stem=x+d*(i-1)*.577,h=1.442+i*.448
+      board(row,stem,0,.102,.106,h,'#522f31')
+      for(let j=0;j<3;j++)bushes(row,stem,h-.651+j*.269,.137+j*.027,1.148-j*.274,.53,['#993c24','#bd4725','#db6d23'][j])
+    }
+  }
   const slate=['#643a67','#59335e','#562f5d','#724175','#512e57']
   const ochre=['#fac883','#ffdd9f','#f5b076','#ffe398','#ffd4a0']
   for(let i=0;i<5;i++){

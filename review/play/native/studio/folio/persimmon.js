@@ -1,8 +1,8 @@
-import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales27'
-import {folds} from './tide.js?v=tales27'
+import {V,pi,sin,cos,sides,group,patch,trim,disk,block,board,oval,rect,petal,soft,leaf,ink,ivory,wood,red,rose,fern,sky,gold,navy,inks,mix,ease,shade,has} from './paper.js?v=tales28'
+import {folds} from './tide.js?v=tales28'
 import {paperKit} from '../../cast/paper.js'
 import {gaitAt} from '../../cast/rig.js'
-import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales27'
+import {tube,hinge,eyes,gait,bentStrip,align,finger} from './marionette.js?v=tales28'
 
 const fur='#ff8b22',peach='#ffe0a2',coffee='#532920',cheek='#f78564',clay='#8a4423'
 function stripe(g,x,y,z,w,h,c=coffee){

@@ -1,14 +1,14 @@
 // Four independent stages, measured against wc_bg_street, wc_bg_shop_front,
 // wc_bg_kitchen and wc_bg_rooftops_lb. Local coordinates run up from the sill.
 // One drawing unit = 100 units on the 928 × 522 elevation.
-import {T,paint,group,block,disk,trim,rect,soft,petal,cut,seed,pi,sin,cos,sides,ease} from './paper.js?v=tales27'
-import {lightCue} from './lighting.js?v=tales27'
-import {plates} from './plates.js?v=tales27'
-import {board,patch,night,tile,lintel,brass,milk,clay,ink,plum,arch,glow} from './halloween-paper.js?v=tales27'
-import {street,curb} from './october.js?v=tales27'
+import {T,paint,group,block,disk,trim,rect,soft,petal,cut,seed,pi,sin,cos,sides,ease} from './paper.js?v=tales28'
+import {lightCue} from './lighting.js?v=tales28'
+import {plates} from './plates.js?v=tales28'
+import {board,patch,night,tile,lintel,brass,milk,clay,ink,plum,arch,glow} from './halloween-paper.js?v=tales28'
+import {street,curb} from './october.js?v=tales28'
 function stars(g,z,n=68){
   const random=seed(1625)
-  const sky=board(g,4.64,-1.54,z,13.85,6.51,night,(o,a)=>{
+  const sky=board(g,4.64,-1.54,z,18.4,7.6,night,(o,a)=>{
     // The punched stars share one sheet. Print the relief once for the
     // whole sky, preserving the original positions, sizes and paper edge.
     const cuts=new Path2D()
@@ -167,10 +167,26 @@ function shop(g){
   }
 }
 function kitchen(g){
-  board(g,4.64,-.22,-.54,11,4.69,'#4b4482',(o,a,r)=>{
-    r('#492b34',-5.5,0,11,.466)
-    for(const y of [3.221,3.476])r('#deb990',-5.5,y,11,.147)
+  board(g,4.64,-.22,-.54,13.6,5.49,'#4b4482',(o,a,r)=>{
+    r('#492b34',-6.8,0,13.6,.466)
+    for(const y of [3.221,3.476])r('#deb990',-6.8,y,13.6,.147)
   })
+  // Fold the pantry round the jar shelves. Let the stripe turn the
+  // corner and catch the light on the brass stars sewn to the lining.
+  for(const d of sides){
+    const fold=group(g,4.64+d*4.999,-.208,-.516)
+    fold.rotation.y=-d*1.213
+    board(fold,1.637*d,0,0,3.28,5.25,'#45396f',(o,a,r)=>{
+      r('#492b34',-1.65,0,3.3,.461)
+      for(const y of [.43,3.214,3.469])r('#dcad79',-1.65,y,3.3,.142)
+      for(let i=0;i<5;i++)for(let j=0;j<5;j++){
+        const x=(i-2)*.628+(j%2)*.183,y=.886+.49*j
+        a((i+j)%3?'#a76d9e':'#ffce78',petal(4,x,y,.065,.092,.271))
+        o('#f1b374',x+.236,y+.128,.018)
+      }
+    })
+    block(fold,0,.04,.059,.085,5.19,.085,lintel)
+  }
   disk(g,1.149,2.945,-.461,.924,.919,lintel)
   glow(disk(g,1.149,2.945,-.401,.798,.794,'#162852',(o,a)=>{
     o(milk,-.334,.286,.281);o('#162852',-.193,.352,.264)
