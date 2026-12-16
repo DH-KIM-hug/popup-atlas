@@ -5,6 +5,7 @@ import {boot} from './paper.js?v=tales29'
 import {createDirector} from '../../lib/director.js?v=fold3'
 import {makeFilm} from './film.js?v=box1'
 import {prepareReader} from './sound_load.js?v=box1'
+const appName=document.title
 const el=id=>document.getElementById(id)
 function report(error){
   el('load').textContent='이야기를 불러오지 못했어요. 다시 열어 주세요.'
@@ -39,7 +40,7 @@ for(const scene of source.scenes){
     voices.forEach((v,i)=>cues.push({id:line.id,v,delta:i*.9-pre+.05}))
   }
 }
-el('title').textContent=source.title;document.title=source.title+' · 종이 극장'
+el('title').textContent=source.title;document.title=source.title+' · '+appName
 const popup=query.get('view')==='popup'
 const journey=popup&&id!=='three_pigs'?await import('./journey/index.js?v=journey1'):null
 const playVersion=id==='three_pigs'?'reeds1':'tales29'
@@ -48,7 +49,7 @@ play.prepare?.(staging,source)
 const director=createDirector({base,staging,script:source})
 const H=boot()
 document.querySelector('canvas').replaceWith(H.renderer.domElement)
-H.renderer.domElement.setAttribute('aria-label',source.title+' 종이 그림동화')
+H.renderer.domElement.setAttribute('aria-label',source.title+' · '+appName)
 el('back').onclick=e=>{e.stopImmediatePropagation();location.href='./?v='+(popup?'journey1':'stage4')+'#'+id}
 const D=await director
 for(const {id,v,delta} of cues){

@@ -3,7 +3,7 @@
 import * as T from 'three'
 import {hinge} from 'papercraft/lib/paperkit-3d.js'
 import {rng} from 'papercraft/lib/paperkit-2d.js'
-import * as press from './bindery.js?v=stage4'
+import * as press from './bindery.js?v=toktok1'
 import {bill} from './bill.js?v=stage4'
 
 const half=Math.PI/2,sides=[-1,1]

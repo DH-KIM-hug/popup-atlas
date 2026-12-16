@@ -1,4 +1,5 @@
 import {catalog} from './catalog.js?v=tales29'
+const appName=document.title
 const el=id=>document.getElementById(id)
 const library=el('library'),reader=el('reader'),canvas=el('gl'),q=el('q')
 const count=catalog.length
@@ -11,7 +12,7 @@ function remember(k,v){
 }
 const indexFor=id=>catalog.findIndex(b=>b[0]===id)
 const url=new URL(location.href)
-const player=url.searchParams.get('v')==='stage4'?'play.html?v=tales29&book=':'play.html?v=journey1&view=popup&book='
+const player=url.searchParams.get('v')==='stage4'?'play.html?v=tales29&book=':'play.html?v=toktok1&view=popup&book='
 const initial=indexFor(url.searchParams.get('book')||location.hash.slice(1)||remember('folioBook'))
 let index=Math.max(0,initial),stage,ready=false,serial=0,plain=false
 let curtainCall=0,open=0,want=0,yaw=0,tilt=0,shift=0,request=0,last=0,drag=null
@@ -112,7 +113,7 @@ async function choose(i,direction=0){
   ready=false;drag=null;curtainCall=want=open=tilt=yaw=shift=0
   el('name').textContent=title
   el('count').textContent=(index+1)+' / '+count
-  document.title=title+' · 종이 그림동화'
+  document.title=title+' · '+appName
   remember('folioBook',id)
   cards.forEach((c,i)=>c.setAttribute('aria-current',String(i===index)))
   el('motion').href='./motion.html?v=tales29#'+id+'/flow1'
@@ -125,7 +126,7 @@ async function choose(i,direction=0){
   photo.src='covers/'+id+'.jpg?v=tales29'
   players.src='players/'+id+'.webp?v=stage4'
   try{
-    const [{theatre}]=await Promise.all([import('./theatre.js?v=stage4'),photo.decode(),players.decode()])
+    const [{theatre}]=await Promise.all([import('./theatre.js?v=toktok1'),photo.decode(),players.decode()])
     if(current!==serial)return
     stage??=theatre(canvas)
     stage.dress(book,index,photo,players)

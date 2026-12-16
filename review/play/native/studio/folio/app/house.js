@@ -1,6 +1,7 @@
 import {catalog} from '../catalog.js?v=tales29'
 import {programs} from './tickets.js?v=box1'
 
+const appName=document.title
 const el=k=>document.getElementById(k)
 const stage=el('stage'),shelf=el('shelf'),tickets=el('tickets'),movie=el('movie')
 const limit=(v,a,b)=>Math.min(b,Math.max(a,v))
@@ -97,7 +98,7 @@ function describe(){
   el('love').setAttribute('aria-pressed',liked)
   el('love').setAttribute('aria-label',title+' 좋아요')
   el('moments').setAttribute('aria-label',title+' 장면표')
-  document.title=title+' · 작은 종이극장'
+  document.title=title+' · '+appName
 }
 async function choose(n,initial=false){
   current=(n+catalog.length)%catalog.length
@@ -113,7 +114,7 @@ async function choose(n,initial=false){
   cover.src='../covers/'+id+'.jpg?v=tales29'
   print.src='../players/'+id+'.webp?v=stage4'
   try{
-    const [{theatre}]=await Promise.all([import('../theatre.js?v=box1'),cover.decode(),print.decode()])
+    const [{theatre}]=await Promise.all([import('../theatre.js?v=toktok1'),cover.decode(),print.decode()])
     if(stamp!==serial)return
     desk??=theatre(stage,136)
     desk.dress(book,i,cover,print)
@@ -355,7 +356,7 @@ function watch(part=null,start=0){
   }catch{error('소리를 준비하지 못했어요.');return}
   const f=frame=document.createElement('iframe')
   f.title=catalog[current][1];f.allow='autoplay; fullscreen'
-  f.src='../play.html?v=box1&house&embed&view=popup&book='+selected()+'&t='+at+'&cap='+(prefs.captions?1:0)
+  f.src='../play.html?v=toktok1&house&embed&view=popup&book='+selected()+'&t='+at+'&cap='+(prefs.captions?1:0)
   f.inert=true
   f.onload=()=>{
     if(frame!==f||control)return

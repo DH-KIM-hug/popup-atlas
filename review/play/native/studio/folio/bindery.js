@@ -1,6 +1,7 @@
 // Printed faces for the theatre. Coordinates are hundredths of a stage unit.
 import {paperSheet,rng} from 'papercraft/lib/paperkit-2d.js'
 
+const imprint='톡톡팝업동화'
 const dark='#191632',silk='#ba1831',gold='#f5ca71',pale='#fff2bf',red='#782038'
 const tau=Math.PI*2
 export function sheet(w,h,draw,scale=1.8){
@@ -49,11 +50,11 @@ function star(g,x,y,r,c,k=5){
 function foil(g,h=620){
   return band(g,0,0,h*.862,h,'#ffc668','#fff0af','#d69d40','#fff8cc','#e9aa44','#ffe990','#fff8c8')
 }
-function lettering(g,text,x,y,size,colour,width=800,style='serif'){
+function lettering(g,text,x,y,size,colour,width=800,style='serif',tracking=style==='serif'?.057:.028){
   const family=style==='serif'?'"AppleMyungjo","NanumMyeongjo","Batang","Noto Serif KR",serif':'Story,"Apple SD Gothic Neo",sans-serif'
   g.save()
   g.textAlign='center';g.textBaseline='middle';g.font='800 '+size+'px '+family
-  if('letterSpacing'in g)g.letterSpacing=(style==='serif'?.057:.028)*size+'px'
+  if('letterSpacing'in g)g.letterSpacing=tracking*size+'px'
   g.fillStyle=colour;g.fillText(text,x,y,width)
   g.restore()
 }
@@ -143,7 +144,7 @@ export function cloth(g,w,h){
     for(let i=0;i<5;i++)star(g,cx,187+i*62,[9,18,7,15,10][i],metallic,i%2?5:4)
   }
   box(g,301,13,258,35,16,'#fff0c6',gold,2)
-  lettering(g,'종 이 그 림 동 화',430,32,19,'#833222',230)
+  lettering(g,imprint,430,32,20,'#833222',230,'serif',.28)
   const outer='M122 453V229C122 120 201 61 430 61S738 120 738 229V453Z'
   path(g,outer,'#361020',metallic,9)
   for(let i=0;i<25;i++){
@@ -293,7 +294,7 @@ export function leaf(g,w,h){
     arcwork(g,x,22,s,1,76)
   }
   for(let i=-2;i<=2;i++)star(g,430+42*i,338,13-Math.abs(i)*1.7,m)
-  lettering(g,'작 은  종 이  극 장',430,422,51,m,585)
+  lettering(g,imprint,430,422,56,m,585,'serif',.23)
   for(const x of [241,619])box(g,x-120,517,240,2,0,m)
   star(g,430,517,24,m,4)
   for(const x of [385,475])dot(g,x,517,4,gold)
