@@ -11,12 +11,13 @@ function remember(k,v){
 }
 const indexFor=id=>catalog.findIndex(b=>b[0]===id)
 const url=new URL(location.href)
+const player=url.searchParams.get('v')==='stage4'?'play.html?v=tales29&book=':'play.html?v=journey1&view=popup&book='
 const initial=indexFor(url.searchParams.get('book')||location.hash.slice(1)||remember('folioBook'))
 let index=Math.max(0,initial),stage,ready=false,serial=0,plain=false
 let curtainCall=0,open=0,want=0,yaw=0,tilt=0,shift=0,request=0,last=0,drag=null
 const cards=catalog.map(([id,title,ink,n],i)=>{
   const card=document.createElement('a')
-  card.href='play.html?v=tales29&book='+id
+  card.href=player+id
   card.style.setProperty('--ink',ink)
   const img=new Image()
   img.alt='';img.loading='lazy';img.src='covers/'+id+'.jpg?v=tales29'
@@ -214,7 +215,7 @@ el('play').onclick=()=>{
   const frame=film=document.createElement('iframe')
   frame.title=title
   frame.allow='autoplay; fullscreen'
-  frame.src='play.html?v=tales29&book='+id+'&embed'
+  frame.src=player+id+'&embed'
   frame.onload=()=>{
     if(film!==frame)return
     const child=frame.contentWindow

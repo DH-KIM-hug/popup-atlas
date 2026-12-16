@@ -1,7 +1,7 @@
 // Stage hands use the settled sight line even during a travelling shot.
 // The lens comes to rest before the conversation.
 import {frameSet} from './viewpoints.js?v=tales29'
-import {bindPassages} from './passages.js?v=trail1'
+import {bindPassages} from './passages.js?v=journey1'
 import {ocean} from './ocean.js?v=tales29'
 import {panorama} from './valley.js?v=tales29'
 import {plates} from './plates.js?v=tales29'
@@ -10,14 +10,15 @@ import {books} from './books.js?v=tales29'
 import {press} from './printshop.js?v=tales29'
 import {pi,sin,cos,ease,rise} from './paper.js?v=tales29'
 
-export function makeFilm(H,tl,id,sheets,play,performanceOf){
+export function makeFilm(H,tl,id,sheets,play,performanceOf,journeyOf){
   const book=books[id],actors={},props={}
   const world=press(H,id,sheets,play.openings),direct=stage(H,book,actors,props)
   const sea=id==='little_mermaid'||id==='byeoljubu'
   const land=sea?ocean(H,id,world):panorama(H,id,world,play)
   if(book.chapters!==tl.scenes.length)throw Error(id+' page count')
   const tour=performanceOf?.(H,tl,play)
-  let alternate=!!tour
+  const journey=journeyOf?.(H,tl,id)
+  let alternate=!!(tour||journey)
   const {camera}=H
   const views=tl.scenes.map(({index})=>{
     const page=index+1
@@ -50,7 +51,7 @@ export function makeFilm(H,tl,id,sheets,play,performanceOf){
     const plate=world.show({idx,t,at:play.cueSet?i=>play.cueSet(idx+1,i,at):at,age,poster,camera})
     lens.fitShadow(lens.lights,lens.target)
     const ctx={idx,t,sc,step,during,fit,at,until,plate,poster,idle,voices,age,duration,width,turn,world,opening:plates[id][idx][0][1],previous:plates[id][idx-1]?.at(-1)?.[1]}
-    const outdoor=alternate&&world.onLand
+    const outdoor=!!tour&&alternate&&world.onLand
     world.root.userData.liveOutdoor=outdoor
     const cast=direct(outdoor?tour.play:play,ctx)
     if(outdoor){
@@ -60,7 +61,8 @@ export function makeFilm(H,tl,id,sheets,play,performanceOf){
       if(tour)tour.hide()
       land.move(ctx,lens)
       frameSet(H,ctx,lens,views[idx],id)
-      if(alternate)tour.room(ctx,lens)
+      if(alternate&&tour)tour.room(ctx,lens)
+      if(alternate&&journey)journey.frame(ctx,lens,cast)
     }
     return cast
   }
@@ -106,7 +108,7 @@ export function makeFilm(H,tl,id,sheets,play,performanceOf){
     }
   }
   function select(enabled){
-    if(!tour)return
+    if(!tour&&!journey)return
     if(!enabled)world.relight()
     resetPassage()
     ready=null;queue=[]
@@ -114,11 +116,15 @@ export function makeFilm(H,tl,id,sheets,play,performanceOf){
     // The road performance keeps a single set and has live blocking
     // through the chapter boundary. Only the interiors need a fold.
     for(const move of tracks){
+      if(journey){
+        move.journey=enabled?journey:null
+        continue
+      }
       move.continuous=enabled&&move.style==='travel'
       move.interior=enabled?tour.interior:null
       move.castAcross=enabled?tour.crossing[move.j]||'':''
     }
   }
-  if(tour)select(true)
+  if(alternate)select(true)
   return {render,tracks,actors,props,prepare,stage:world.root,select}
 }

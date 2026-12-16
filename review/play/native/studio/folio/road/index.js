@@ -41,4 +41,4 @@ export function village(H,tl,play){
     hide(){land.visible=false}
   }
 }
-export {controls} from './controls.js?v=trail1'
+export {controls} from './controls.js?v=journey1'

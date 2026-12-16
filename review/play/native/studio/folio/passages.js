@@ -86,7 +86,7 @@ function reset(m,f){
 const extras=['lean','tilt','look','nod','roll','reach','down','shut','sleep','joy','sad','cry','angry','surprise','fly','pull','puff','rear','focus','level','haunch','pant','drive','clock','frontArc','pitch','stand','tail','swim','blink','slope','lower','spring','lift','squat','crouch']
 const stationary=o=>o.portrait||o.sleep>.6||o.resting||o.seated||o.lie||o.sit>.5
 const visible=o=>o&&!o.absent&&(o.scale??1)>.009
-function blendBody(left,right,u,t,travel,air,voice){
+function blendBody(left,right,u,t,travel,air,voice,bend=0){
   const o={...(u<.5?left:right)}
   const a=left.scale??1,b=right.scale??1
   for(const k of extras){
@@ -104,6 +104,16 @@ function blendBody(left,right,u,t,travel,air,voice){
     o.x=left.x;o.z=left.z;o.yaw=left.yaw
     go(o,x,right.z,u,right.yaw,left.yaw)
     o.x-=travel*u
+    if(bend){
+      // A shallow curve with horizontal tangents at the two endpoints.
+      // Face the local tangent of the path and keep the soles in step.
+      const offset=arc(u),dz=right.z-left.z,dx=x-left.x
+      const tangent=8*bend*offset*(1-2*u)
+      const turn=Math.atan2(dx,dz+tangent)-Math.atan2(dx,dz)
+      o.z+=bend*offset*offset
+      o.yaw+=turn
+      o.walk.dir+=turn
+    }
     // Begin and land from the very same phase if a run spans the joint.
     const quiet=Math.min(ease(u,0,.113),1-ease(u,.887,1))
     if(left.walk.total||right.walk.total){
@@ -555,11 +565,14 @@ export function bindPassages(H,tl,id,play,world,land,actors,props,draw){
       // sight line settles before speech. No repeated chapter fly-in.
       // Rise above the bend on the long way home. From up here the
       // stream, bridge and the two neighbouring lots stay in view.
-      const valley=id==='three_pigs',sea=submerged(id)
-      camera.position.y+=delta*(sea?.491:valley?3.844:1.621)
-      camera.position.z+=delta*(valley?2.24:1.762)
-      camera.position.x+=delta*(valley?-2.051:-.913)*Math.sign(travel)
-      lens.target.z-=delta*(valley?1.428:.63)
+      if(event.journey)event.journey.cross(active,lens,u,delta)
+      else{
+        const valley=id==='three_pigs',sea=submerged(id)
+        camera.position.y+=delta*(sea?.491:valley?3.844:1.621)
+        camera.position.z+=delta*(valley?2.24:1.762)
+        camera.position.x+=delta*(valley?-2.051:-.913)*Math.sign(travel)
+        lens.target.z-=delta*(valley?1.428:.63)
+      }
       camera.lookAt(lens.target)
       for(const [m,left] of a.materials){
         const right=b.materials.get(m)
@@ -608,8 +621,10 @@ export function bindPassages(H,tl,id,play,world,land,actors,props,draw){
     front.length=0
     const actual=new Map(cast.map(o=>[o.ch,o]))
     const crossing=new Map()
+    const bend=local&&event.journey&&!loose.length&&!active.joints.length&&Math.abs(travel)>3
+      ?Math.sign(travel)*Math.min(.39,.031*Math.abs(travel)):0
     for(const {ch,left,right,root} of companions){
-      const o=blendBody(left,right,u,t,travel,submerged(id)||left.fly>.17||right.fly>.17,actual.get(ch))
+      const o=blendBody(left,right,u,t,travel,submerged(id)||left.fly>.17||right.fly>.17,actual.get(ch),bend)
       animate(o,t)
       crossing.set(ch,o)
       front.push(root)

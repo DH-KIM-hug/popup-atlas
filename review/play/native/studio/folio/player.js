@@ -3,7 +3,7 @@ import {dies} from './printshop.js?v=tales29'
 import {readings,routeVoices} from './voices.js?v=tales29'
 import {boot} from './paper.js?v=tales29'
 import {createDirector} from '../../lib/director.js?v=fold3'
-import {makeFilm} from './film.js?v=trail1'
+import {makeFilm} from './film.js?v=journey1'
 const el=id=>document.getElementById(id)
 function report(error){
   el('load').textContent='이야기를 불러오지 못했어요. 다시 열어 주세요.'
@@ -33,6 +33,8 @@ for(const scene of source.scenes){
   }
 }
 el('title').textContent=source.title;document.title=source.title+' · 종이 극장'
+const popup=query.get('view')==='popup'
+const journey=popup&&id!=='three_pigs'?await import('./journey/index.js?v=journey1'):null
 const playVersion=id==='three_pigs'?'reeds1':'tales29'
 const {default:play}=await import('./plays/'+id+'.js?v='+playVersion)
 play.prepare?.(staging,source)
@@ -40,13 +42,15 @@ const director=createDirector({base,staging,script:source})
 const H=boot()
 document.querySelector('canvas').replaceWith(H.renderer.domElement)
 H.renderer.domElement.setAttribute('aria-label',source.title+' 종이 그림동화')
-el('back').onclick=e=>{e.stopImmediatePropagation();location.href='./?v=stage4'}
+el('back').onclick=e=>{e.stopImmediatePropagation();location.href='./?v='+(popup?'journey1':'stage4')+'#'+id}
 const D=await director
 for(const {id,v,delta} of cues){
   if(!D.timeline.byId[id])continue
   D.plan.push({url:new URL(v.clip,base).href,key:v.clip,t:D.timeline.byId[id].t0+delta,dur:v.dur,gain:.8,bus:'SFX'})
 }
 play.score?.(D)
+journey?.score(D,id)
+const labels=journey?.labels(D.timeline,id)
 if(!D.capture){
   // The review director redirects ordinary sound URLs to the production
   // shelf. Keep these edition-specific effects with their own performance.
@@ -63,9 +67,9 @@ if(!D.capture){
 }
 await prints
 // The optional village performance uses this same sound clock and cast.
-const road=id==='three_pigs'&&query.get('view')==='popup'
-  ?await import('./road/index.js?v=trail1'):null
-const film=makeFilm(H,D.timeline,id,await sheets,play,road?.village)
+const road=id==='three_pigs'&&popup
+  ?await import('./road/index.js?v=journey1'):null
+const film=makeFilm(H,D.timeline,id,await sheets,play,road?.village,journey?.direction)
 if(D.capture)window.folio={H,film,D}
 let time=0,paused=false,seeking=false,poster=true,coverAt=0
 const bar=el('progress'),pause=el('pause'),duration=D.timeline.duration
@@ -157,7 +161,8 @@ if(!D.capture&&!spread){
   }
   requestAnimationFrame(idle)
 }
-if(road&&!D.capture)road.controls(D.timeline,{
+const performanceMenu=road||journey
+if(performanceMenu&&!D.capture)performanceMenu.controls(D.timeline,{
   jump(t){
     bar.value=t
     bar.oninput()
@@ -167,7 +172,7 @@ if(road&&!D.capture)road.controls(D.timeline,{
     film.select(active)
     clock.step(0)
   }
-})
+},labels)
 const ready=D.ready()
 // Draw folded sets while the voice recordings load. This only changes the
 // frame shown behind the loading card. Neither clock advances during it.
