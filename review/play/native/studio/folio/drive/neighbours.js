@@ -1,6 +1,6 @@
 import {pi,cos,sin,group} from '../paper.js?v=tales29'
 import {batch,roof,ivory,cream,bark,red,brass,umber,slate,arch,tint,sunburst} from '../cardstock.js?v=tales29'
-import {level,park,clinic,castle} from './map.js?v=drive1'
+import {level,park,clinic,castle} from './map.js?v=drive2'
 const blue='#3276aa',clay='#ca6544',teal='#3e9186',rose='#e58d8a',pink='#ce5b76'
 const palette=[brass,teal,red,blue,pink,'#9bb442','#936899']
 function clock(b,x,y,z){

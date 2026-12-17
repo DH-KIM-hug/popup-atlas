@@ -3,7 +3,7 @@ import {dies} from './printshop.js?v=tales29'
 import {readings,routeVoices} from './voices.js?v=tales29'
 import {boot} from './paper.js?v=tales29'
 import {createDirector} from '../../lib/director.js?v=fold3'
-import {makeFilm} from './film.js?v=drive1'
+import {makeFilm} from './film.js?v=drive2'
 import {prepareReader} from './sound_load.js?v=box1'
 const appName=document.title
 const el=id=>document.getElementById(id)
@@ -43,8 +43,8 @@ for(const scene of source.scenes){
 el('title').textContent=source.title;document.title=source.title+' · '+appName
 const popup=query.get('view')==='popup'
 const journey=popup&&id!=='three_pigs'?await import('./journey/index.js?v=journey1'):null
-const drive=popup&&id==='red_car'?await import('./drive/index.js?v=drive1'):null
-const playVersion=id==='red_car'?'drive1':id==='three_pigs'?'reeds1':'tales29'
+const drive=popup&&id==='red_car'?await import('./drive/index.js?v=drive2'):null
+const playVersion=id==='red_car'?'drive2':id==='three_pigs'?'reeds1':'tales29'
 const {default:play}=await import('./plays/'+id+'.js?v='+playVersion)
 play.prepare?.(staging,source)
 const director=createDirector({base,staging,script:source})

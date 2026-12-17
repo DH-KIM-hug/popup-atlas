@@ -2,11 +2,11 @@ import {T,V,ease,sin,cos,pi,mix} from '../paper.js?v=tales29'
 import {floor,pulse,inFrame} from '../stage.js?v=tales29'
 import {lightCue} from '../lighting.js?v=tales29'
 import {blackboard,playthings,yardSet,blockArch,castle as castleSet,crayonVillage,plushVillage,
-  clinicDoor,littleTrain,sandpit,flags} from '../plays/red_car.js?v=drive1'
-import {cues,seat,stations,room,gate,castle,fire,clinic,park,home,human,level,roadZ} from './map.js?v=drive1'
-import {act} from './actors.js?v=drive1'
-import {returnHome,nightSet} from './evening.js?v=drive1'
-import {town} from './town.js?v=drive1'
+  clinicDoor,littleTrain,sandpit,flags} from '../plays/red_car.js?v=drive2'
+import {cues,seat,stations,room,gate,castle,fire,clinic,park,home,human,level,roadZ} from './map.js?v=drive2'
+import {act} from './actors.js?v=drive2'
+import {returnHome,nightSet} from './evening.js?v=drive2'
+import {town} from './town.js?v=drive2'
 
 // Props on a neighbouring spread can be in shot before its first line.
 // Give them their own dialogue clock and express their pins in the current
@@ -76,7 +76,7 @@ export function motorway(H,tl,play){
   return {
     draw(ctx,lens,direct){
       const {idx,t,world}=ctx
-      const unit=idx>=9?human:mix(human,1,ease(t,c.at(3,1),c.at(3,4)))
+      const unit=idx>=9?human:mix(human,1,ease(t,c.at(3,1),c.at(3,4,-.38)))
       const origin=stations[idx]
       const [x,y,z,width,pitch,yaw]=seat(c,t)
       const span=width*unit

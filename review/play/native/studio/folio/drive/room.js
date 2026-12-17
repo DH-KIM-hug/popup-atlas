@@ -3,7 +3,7 @@
 // the other is turned over for the journey home.
 import {group,pi,sin,cos,seed,ease} from '../paper.js?v=tales29'
 import {batch,oval,ivory,cream,bark,red,brass,umber,slate,tint,sunburst} from '../cardstock.js?v=tales29'
-import {room,home,human} from './map.js?v=drive1'
+import {room,home,human} from './map.js?v=drive2'
 const pine='#b37341',denim='#386d98',berry='#cf5260',jade='#388e80',white='#fff9e9'
 const jackets=[denim,brass,berry,jade,'#b47aa5','#a8bd62',red]
 function shelf(b,x,z,night){

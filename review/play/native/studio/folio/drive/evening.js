@@ -1,8 +1,8 @@
 import {V,mix,ease,sin} from '../paper.js?v=tales29'
 import {floor,wrist,arm,arc,go,pulse} from '../stage.js?v=tales29'
-import {putCar,shines} from '../plays/red_car.js?v=drive1'
+import {putCar,shines} from '../plays/red_car.js?v=drive2'
 import {cot} from '../plays/household.js?v=tales29'
-import {K,human,home,park,roadZ,level,tilt} from './map.js?v=drive1'
+import {K,human,home,park,roadZ,level,tilt} from './map.js?v=drive2'
 
 export function returnHome(s,c,play){
   const {t,origin}=s,start=c.at(10,6,-.503),stop=c.at(11,1,2.134)

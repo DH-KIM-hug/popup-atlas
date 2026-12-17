@@ -356,7 +356,7 @@ function watch(part=null,start=0){
   }catch{error('소리를 준비하지 못했어요.');return}
   const f=frame=document.createElement('iframe')
   f.title=catalog[current][1];f.allow='autoplay; fullscreen'
-  f.src='../play.html?v=drive1&house&embed&view=popup&book='+selected()+'&t='+at+'&cap='+(prefs.captions?1:0)
+  f.src='../play.html?v=drive2&house&embed&view=popup&book='+selected()+'&t='+at+'&cap='+(prefs.captions?1:0)
   f.inert=true
   f.onload=()=>{
     if(frame!==f||control)return

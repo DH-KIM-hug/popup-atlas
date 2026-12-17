@@ -2,8 +2,8 @@
 // a page turn samples the very same walk, wheel angle or tow connection.
 import {V,pi,ease,mix,sin,cos} from '../paper.js?v=tales29'
 import {floor,clamp,arm,pulse,arc} from '../stage.js?v=tales29'
-import {drive,held,putCar,glide,pop,shines,goldWings} from '../plays/red_car.js?v=drive1'
-import {K,human,room,castle,fire,clinic,hill,park,tilt,level,roadZ} from './map.js?v=drive1'
+import {drive,held,putCar,glide,pop,shines,goldWings} from '../plays/red_car.js?v=drive2'
+import {K,human,room,castle,fire,clinic,hill,park,tilt,level,roadZ} from './map.js?v=drive2'
 
 function firstWalk(s,c){
   const {a:kid,b:car}=s.cast,{t}=s
@@ -79,11 +79,11 @@ function patrol(s,c){
   const closer=glide(t,c.at(4,7,-.098),c.end(4,7),0,2.399)
   const rx=t<c.off?c.through(t)+closer:c.pairs(t,1)
   onRoad(s,b,rx,mix(roadZ,1.287,behind)-.171*move,-.061*behind)
-  const approach=glide(t,c.at(4,2,-3.814),c.at(4,2,1.427),-6.615,-1.213)
+  const approach=glide(t,c.at(4,2,-5.721),c.at(4,2,1.427),-6.615,-1.213)
   const rush=glide(t,c.end(4,4,-.118),c.at(4,6,-.118),0,2.797)
   const px=t<c.off?castle+approach+rush:c.pairs(t)
   const merge=ease(t,c.off+.821,c.off+4.09)
-  const enter=ease(t,c.at(4,2,-4.851),c.at(4,2,-1.14))
+  const enter=ease(t,c.at(4,2,-6.451),c.at(4,2,-2.041))
   onRoad(s,cop,px,.056+.981*merge-2.418*(1-enter),-1.276*(1-enter)-.102*arc(merge))
   // The two thieves come from behind the watchtower, out of the lane.
   for(const [i,a] of [g,h].entries()){
@@ -108,7 +108,8 @@ function hospital(s,c){
   // start only once there is space to join the tail. The red car and
   // then the police car overtake on separate stretches of the long road.
   const wait=c.at(6,4,-.498)
-  const amb=glide(t,c.at(6,1,-.821),wait,-22.489,1.568)
+  const amb=glide(t,c.at(6,1,-.821),c.at(6,3),-20.683,.584)
+    +glide(t,c.at(6,3),wait,0,.984)
   const pass=ease(t,c.at(7,2,-1.627),c.at(7,2,4.279))
   const next=ease(t,c.at(7,2,4.544),c.at(7,3,1.582))
   const rest=ease(t,c.at(7,3,1.731),c.at(7,3,4.271))
@@ -139,7 +140,10 @@ function convoy(s,c){
       o.frontArc=o.drive
     }
     if(s.page===8){
-      const x=glide(t,c.at(8,6,-.353),c.at(8,8,2.886),hill+13.82,c.truckX)
+      // Stop within earshot before speaking, then inch backwards until
+      // the silver hook hangs directly above the red car's towing eye.
+      const x=glide(t,c.at(8,6,-.353),c.at(8,7,-.151),hill+13.82,hill+5.762)
+        +glide(t,c.at(8,8,-.148),c.at(8,8,2.886),0,c.truckX-hill-5.762)
       onRoad(s,cast.f,x,roadZ,0,0)
     }
   }else{

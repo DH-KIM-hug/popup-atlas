@@ -2,9 +2,9 @@ import {group,pi,sin,cos,seed} from '../paper.js?v=tales29'
 import {stock,batch,oval,brass,cream,ivory,umber,bark} from '../cardstock.js?v=tales29'
 import {paperPlants} from '../gardens.js?v=tales29'
 import {floor} from '../stage.js?v=tales29'
-import {level,park} from './map.js?v=drive1'
-import {nursery} from './room.js?v=drive1'
-import {neighbours} from './neighbours.js?v=drive1'
+import {level,park} from './map.js?v=drive2'
+import {nursery} from './room.js?v=drive2'
+import {neighbours} from './neighbours.js?v=drive2'
 
 function ribbon(b){
   // Each scored strip has its own grade. Give the road a stitched edge

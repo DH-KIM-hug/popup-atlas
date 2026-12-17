@@ -1,7 +1,7 @@
 // The road is measured in toy-car units. A child sees exactly the same
 // length of ribbon on the other side of the gate as the little car does.
 import {mix,ease} from '../paper.js?v=tales29'
-import {glide} from '../plays/red_car.js?v=drive1'
+import {glide} from '../plays/red_car.js?v=drive2'
 export const K=.841, human=.267/K
 export const room=-26,gate=10,castle=25,fire=41,clinic=57,hill=107,park=169,home=195
 export const stations=[room,0,0,castle,fire,clinic,clinic,hill,hill,park,home]
@@ -57,17 +57,17 @@ export function seat(c,t){
   const child=(a,b,X,x,y,z,w,el,az)=>frame(a,b,x,y,z,w,el,az,human,X)
   child(0,0,room,-.17,1.07,.11,6.94,.24,-.127)
   child(at(1,5,4.38),at(2,1,2.7),0,-.25,1.14,.04,8.23,.268,.117)
-  child(at(2,3),at(2,4,2.84),0,-.4,1.18,.24,7.17,.243,.046)
+  child(at(2,3,-2.971),at(2,3,-.09),0,-.4,1.18,.24,7.17,.243,.046)
   child(at(2,5,-1),at(2,6),0,.473,1.146,.201,7.727,.223,-.046)
-  child(at(2,9,3.7),at(3,2,1.246),0,.048,.41,.766,3.441,.319,-.143)
+  child(end(2,9,.09),at(3,2,1.246),0,.048,.41,.766,3.441,.319,-.143)
   frame(at(3,2,2.1),end(3,3),through(t)+2.021,1.109,3.778,9.596,.253,.146)
-  frame(at(3,4,-2),at(3,5),7.929,1.207,1.528,8.64,.24,.313)
+  frame(at(3,4,-2.461),at(3,4,-.014),6.733,1.237,2.443,10.389,.231,.244)
   frame(exit-1,exit+2,through(t)+1.542,1.253,.634,9.963,.216,.133)
   frame(at(4,1,-2),at(4,1,2.4),castle-.51,1.355,.14,11.873,.259,-.166)
-  frame(at(4,7,-.673),at(4,8),castle+.114,.987,.312,8.314,.205,.143)
-  frame(off-.7,off+2.19,pairs(t)+.05,1.136,.36,9.021,.236,.231)
+  frame(at(4,7,-3.473),at(4,7,-.043),castle-.397,1.065,.312,9.592,.205,.143)
+  frame(off-.087,off+2.19,pairs(t)+.05,1.136,.36,9.021,.236,.231)
   frame(at(5,1,-.124),at(5,2,-3.96),fire,1.497,.02,12.622,.264,-.093)
-  frame(at(5,4,-1),at(5,5),fire+.072,1.519,-.025,12.886,.175,-.144)
+  frame(at(5,4,-3.161),at(5,4,-.102),fire+.072,1.519,-.025,12.886,.175,-.144)
   frame(away-.851,away+1.431,departFire(t,1)+.71,1.162,.459,10.782,.242,.281)
   frame(at(6,1),at(6,2,-.43),clinic,1.456,.168,12.561,.29,.12)
   frame(at(6,3),at(6,4),clinic+.156,1.341,.31,13.461,.268,-.111)
@@ -82,9 +82,9 @@ export function seat(c,t){
   frame(at(9,2),at(9,3),tow(t)-3.997,1.349,.525,13.581,.285,.321)
   frame(at(9,4,-2),at(9,4,3.6),tow(t)-4.089,1.308,.531,14.367,.209,-.223)
   child(at(9,5,1.414),arrive,park,.024,1.041,.157,7.644,.265,-.075)
-  child(at(10,3),at(10,4),park,.179,.947,.336,5.964,.255,.076)
+  child(at(10,4,-.649),at(10,4,2.287),park,.179,.947,.336,6.537,.255,.076)
   child(at(10,6,-.503),at(11,1,2.134),home,-.112,1.031,.106,6.05,.272,-.078)
-  child(at(11,2),at(11,3,1.52),home,-.02,1.018,.093,5.246,.295,-.139)
+  child(at(11,2),at(11,3,-.081),home,-.02,1.018,.093,5.246,.295,-.139)
   p[1]+=level(p[0])
   return p
 }
