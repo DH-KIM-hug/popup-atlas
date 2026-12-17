@@ -129,8 +129,8 @@ export function greeting(o,t,active=1){
 function room(s){
   const {now,t,at,until,beat,span,over,poster}=s
   const kid=s.actor('a',-1.076,.214,.362)
-  const car=drive(s,'b',-.719,.808,.288,0,-.115)
-  blackboard(s);playthings(s,kid)
+  const car=drive(s,'b',-.719,.808,s.motorway?.267:.288,0,-.115)
+  if(!s.motorway){blackboard(s);playthings(s,kid)}
   const intro=poster?1:1-ease(t,3.88,5.949)
   const show=over(3,.094,.521)-over(3,.624,.833)
   const release=ease(t,25.693,27.261)
@@ -262,7 +262,7 @@ function yard(s){
     red.sad=.789*ease(t,drop+.196,drop+.927)
     red.look=.987
   }
-  yardSet(s,t-drop-.422)
+  if(!s.motorway)yardSet(s,t-drop-.422)
   const approach=ease(t,at(2),at(3)+.574),first=ease(t,lift,land)
   const away=ease(t,dash-.372,arrive-.813),gone=ease(t,at(6)-.105,at(7)-.461)
   if(gone<1)goldWings(s,V(-.633-.624*approach+.99*first+3.481*away+2.23*gone+.206*sin(2.039*t),
@@ -358,7 +358,7 @@ function yardSet(s,dt){
       disk(g,.273+.093*d,.416,0,.027,.029,grass)
     }
   })
-  inFrame(snail,3.42+.163*sin(s.t*.317),floor,.604,.878)
+  inFrame(snail,3.42+.163*sin(s.t*.317),floor,s.motorway?-1.34:.604,s.motorway?.64:.878)
 }
 function gate(s){
   if(s.plate==='rc_bg_yard_v2'){
@@ -429,6 +429,7 @@ function blockArch(s,open){
   })
   inFrame(g,1.612,floor,-.151,.922,0,-.957)
   g.userData.parts.forEach((m,i)=>m.rotation.y=-sides[i]*1.692*open)
+  return g
 }
 function buttons(s){
   const g=s.use('four hole button posies',g=>{
@@ -489,6 +490,10 @@ function patrol(s){
   pop(red,t,at(2)+.197,.093)
   pop(red,t,at(7)+.651,.163)
   pop(red,t,at(8)+.118,.181)
+  if(!s.motorway)castle(s)
+  thieves(s)
+}
+function castle(s){
   const tower=s.use('bricks at the foot of the castle',g=>{
     for(let j=0;j<6;j++){
       const b=brick(g,0,j*.326,0,[blue,sun,teal,lilac,grass,milk][j])
@@ -497,12 +502,15 @@ function patrol(s){
     trim(g,0,2.267,0,.047,.758,wood)
     patch(g,0,2.558,0,[[0,.078],[.408,.024],[.294,-.071],[.394,-.216],[0,-.157]],teal)
   })
-  inFrame(tower,-5.251,floor,-1.027,1.074,0,.391)
+  inFrame(tower,s.motorway?-4.367:-5.251,floor,s.motorway?-2.717:-1.027,1.074,0,.391)
   const pile=s.use('a pocket of bricks',g=>{
     for(let j=0;j<3;j++)brick(g,(j-1)*.642,0,0,[sun,blue,teal][j])
     brick(g,.314,.314,0,coral)
   })
-  inFrame(pile,4.963,floor,1.396,.863,0,-.415)
+  inFrame(pile,4.963,floor,s.motorway?-2.258:1.396,.863,0,-.415)
+}
+function thieves(s){
+  const {t,sc,at,beat}=s
   for(const [i,ch] of ['g','h'].entries()){
     const look=pulse(t,at(2)+1.419+i*.396,at(3)+1.663,.57)
     const freeze=at(6)+i*.422-.056
@@ -571,7 +579,7 @@ function crayonVillage(s){
       a.rotation.z=j===0?.257:-.046
     }
   })
-  inFrame(crayons,-4.813,floor,1.611,.819)
+  inFrame(crayons,-4.813,floor,s.motorway?-2.029:1.611,.819)
 }
 function flare(s,p,w,i){
   if(w<=0)return
@@ -660,7 +668,7 @@ function splashArc(s,p,targets,age){
 }
 function rescue(s){
   const {t,at,until,beat,sc}=s
-  crayonVillage(s)
+  if(!s.motorway)crayonVillage(s)
   const arrive=glide(t,sc.tIn-.611,at(2)-1.223,-4.37,-2.208)
   const depart=glide(t,at(8)+.046,sc.tOut+.634,0,6.273)
   const police=drive(s,'c',arrive-1.92+depart,.534,.819,arrive+depart,-.193)
@@ -726,7 +734,7 @@ function plushVillage(s){
     disk(g,0,1.364,.166,.096,.091,'#b691d2')
     trim(g,.545,.476,.161,.132,.327,sun,-.547)
   })
-  inFrame(teddy,-4.926,floor,-1.044,.821,-.031)
+  inFrame(teddy,-4.926,floor,s.motorway?-2.208:-1.044,.821,-.031)
   for(let i=0;i<3;i++){
     const g=s.use('sewn little neighbour '+i,g=>{
       const c=[lilac,sun,'#8aaede'][i]
@@ -756,7 +764,7 @@ function plushVillage(s){
     const pace=u*8*pi
     const x=[-.318-1.126*u,.885-.933*u,5.466][i]
     const y=floor+(i<2?.042*Math.abs(sin(pace+i)):0)
-    inFrame(g,x,y,-1.153,i===0?.784:.912,.031*sin(3.24*t+i))
+    inFrame(g,x,y,s.motorway?-1.733:-1.153,i===0?.784:.912,.031*sin(3.24*t+i))
     g.userData.parts.forEach((foot,j)=>foot.rotation.z=i===2?0:sides[j]*.477*sin(pace+i))
   }
   const yarn=s.use('soft wool and buttons',g=>{
@@ -772,7 +780,7 @@ function plushVillage(s){
       for(const d of sides)for(const k of sides)disk(a,d*.046,.039*k,.03,.023,.023,wood)
     }
   })
-  inFrame(yarn,4.616,floor,1.736,.978)
+  inFrame(yarn,4.616,floor,s.motorway?-1.98:1.736,.978)
 }
 function clinicDoor(s,u){
   // Cut at the door's embroidered arch. Its stationary return hides
@@ -796,7 +804,7 @@ function clinicDoor(s,u){
 }
 function dolls(s){
   const {t,at,until,sc,beat}=s
-  plushVillage(s)
+  if(!s.motorway)plushVillage(s)
   const join=glide(t,at(7)+.207,sc.tOut+.23,0,4.873)
   const approach=glide(t,sc.tIn-.658,at(2)-.475,-4.436,-.528)
   const z=1.342
@@ -815,7 +823,7 @@ function dolls(s){
   ambulance.look=1-2*pulse(t,entry-.18,until(6),.651)
   pop(ambulance,t,at(6)+.14,.133)
   ambulance.joy=beat(7,.174,.659)
-  clinicDoor(s,pulse(t,entry+2.712,entry+5.901,.744))
+  if(!s.motorway)clinicDoor(s,pulse(t,entry+2.712,entry+5.901,.744))
   for(const [i,ch] of ['i','j'].entries()){
     const begin=entry+.464+i*1.396
     const a=ease(t,begin,begin+.885)
@@ -851,7 +859,7 @@ function littleTrain(s){
   // Register the engine and the loaded wagon separately on the curve.
   const {t,sc}=s
   const travel=glide(t,sc.tIn-.619,sc.tOut+1.81,.966,-.203)
-  const z=-3.021
+  const z=s.motorway?-3.16:-3.021
   const bogies=[]
   for(const [i,c] of [grass,'#e474aa'].entries()){
     const part=s.use('club train '+i,g=>{
@@ -870,9 +878,9 @@ function littleTrain(s){
       return wheels
     })
     const u=travel+.0791*i,fall=ease(u,.843,.925)
-    const point=s.sight(u,.585-.042*fall,z)
+    const point=s.motorway?V(s.train+1.173*i,floor+.146,z):s.sight(u,.585-.042*fall,z)
     const k=.869
-    place(part,point,k,.147*arc(fall))
+    place(part,point,k,s.motorway?0:.147*arc(fall))
     for(const w of part.userData.parts)w.rotation.z=-point.x/(.211*k)
     bogies.push(point)
   }
@@ -880,6 +888,7 @@ function littleTrain(s){
   cord(s,'rail coupling',...bogies,.058,'#623e28')
   const f=pulse(travel,.156,.814,.081)
   if(f)steam(s,'chimney of the toy train',bogies[0].clone().add(V(-.321,.69,.021)),f,.741,1.066,milk,4)
+  if(s.motorway)return
   foreground(s,'east wall of the tunnel',[[.918,.221],[.927,.216],[.937,.24],[.94,.342],[.965,.36],[.986,.437],[1,.437],[1,.578],[.963,.568],[.94,.531],[.918,.54]],-2.51)
   for(const d of sides)flags(s,'railway '+d,V(s.width*.281*d,s.width*.433,-1.667),s.width*.568)
 }
@@ -906,10 +915,10 @@ function ribbonRoad(s,d){
 }
 function tracks(s){
   const {page,t,at,until,beat,sc}=s
-  littleTrain(s)
+  if(!s.motorway)littleTrain(s)
   const pals=page===7
   const odometer=(t-sc.tIn)*1.131+glide(t,at(2),sc.tOut,0,14.086)
-  ribbonRoad(s,odometer)
+  if(!s.motorway)ribbonRoad(s,odometer)
   const lead=glide(t,sc.tIn-.371,until(1),-3.472,-.758)
   const fly=glide(t,at(2),until(4),0,1.034)
   const out=glide(t,at(5)+1.327,sc.tOut+.195,0,3.418)
@@ -941,7 +950,11 @@ function tracks(s){
     red.joy=beat(2,.191,.83)+beat(4,.234,.871)
     red.nod=-.151*beat(3,.116,.554)
     red.frontArc=0
-    link(s,truck,red,1,1)
+    if(!s.motorway)link(s,truck,red,1,1)
+    else{
+      const clear=ease(t,s.release,s.release+.884)
+      if(clear<1)link(s,truck,red,1-clear,1-clear)
+    }
     for(const [i,ch] of ['c','d','e'].entries()){
       const dx=[-4.971,-7.694,-10.503][i]*k
       const a=x+dx+.046*cos(2.109*t-i*1.354)
@@ -1047,7 +1060,7 @@ function ramp(s){
 }
 function garage(s){
   const {t,at,until,sc,beat,over}=s
-  ramp(s)
+  if(!s.motorway)ramp(s)
   const tilt=.0735,base=.752
   const k=.835,stop=at(2)+3.69
   const xStop=1.897
@@ -1072,7 +1085,7 @@ function garage(s){
   car.joy=beat(11,.086,.827)
   car.frontArc=x+jig
   const breath=beat(3,.011,.268)+beat(3,.534,.722)+beat(5,.107,.794)
-  if(breath)steam(s,'phew',V(x+.613,1.362,.873),breath,.794,.915,milk,4)
+  if(breath)steam(s,'phew',V(x+.613,s.motorway?floor+1.16:1.362,.873),breath,.794,.915,milk,4)
   for(const [i,ch] of ['c','d','e'].entries()){
     const q=t-.182*(i+1)
     const w=glide(q,sc.tIn-.438,stop,xStop-5.637,xStop)
@@ -1114,7 +1127,7 @@ function sandpit(s){
     m.rotation.z=.277
     for(let j=0;j<6;j++)disk(g,.086*j,.007,.393+.016*sin(j),.131,.071+.042*cos(j*2.811),'#ecc77f')
   })
-  inFrame(pail,-3.074,floor,1.273,.965)
+  inFrame(pail,-3.074,floor,s.motorway?-1.047:1.273,s.motorway?.704:.965)
   for(let j=0;j<3;j++){
     const c=[milk,sun,pink][j]
     flower(s,'slide posy '+j,V(3.081+.234*j,floor,1.269+.136*sin(j)),.464+.15*sin(j*2.6),'daisy',c,1,1)
@@ -1122,7 +1135,7 @@ function sandpit(s){
 }
 function meet(s){
   const {t,at,until,span,beat,over,sc}=s
-  sandpit(s)
+  if(!s.motorway)sandpit(s)
   const stack=at(4)+1.211,reach=stack-.87,hold=stack+1.299
   const latch=ease(t,stack,hold)
   const upright=ease(t,hold,hold+1.324)
@@ -1151,14 +1164,14 @@ function meet(s){
   for(const d of sides){
     const u=ease(t,reach-.441,stack+.064)
     const near=ease(t,stack,hold-.052)
-    arm(kid,d,mix(.424,.371,near)-.058*upright,.812+.162*upright,.384+.084*upright,u,'open')
+    arm(kid,d,s.motorway?mix(.496,.458,near):mix(.424,.371,near)-.058*upright,.812+.162*upright,.384+.084*upright,u,'open')
   }
   jump(kid,fraction(t,at(4)+4.008,at(4)+4.866),.31)
   jump(kid,fraction(t,at(4)+4.953,at(4)+5.956),.264)
   const approach=glide(t,sc.tIn-.54,until(1),-4.541,-1.143)
   const lineup=glide(t,until(2)-.171,reach+.321,0,1.313)
   kid.wrist=[1.707*latch,-1.707*latch]
-  const scale=.171
+  const scale=s.motorway?.267:.171
   const toys=[]
   const order=['e','d','c','b','f']
   const station=[-1.101,-.546,.014,.52,1.025]
@@ -1180,7 +1193,9 @@ function meet(s){
     const right=b.clone().sub(a).normalize()
     const front=V(-right.z,0,right.x).normalize()
     const yaw=Math.atan2(front.x,front.z)
-    const offsets=[[.229,.071,-.114],[-.219,.084,-.106],[-.353,-.103,-.109],[0,-.061,-.046],[.367,-.103,-.104]]
+    const offsets=s.motorway?
+      [[-.576,-.132,.064],[-.338,.158,.016],[.302,.158,.006],[0,-.116,.082],[.573,-.132,.059]]:
+      [[.229,.071,-.114],[-.219,.084,-.106],[-.353,-.103,-.109],[0,-.061,-.046],[.367,-.103,-.104]]
     for(const [i,o] of toys.entries()){
       const u=ease(t,stack-.092+.081*[0,1,3,2,4][i],hold-.242+.039*[0,1,3,2,4][i])
       const [x,y,z]=offsets[i]
@@ -1189,7 +1204,7 @@ function meet(s){
       const begin=V(o.x,o.y,o.z)
       begin.lerp(pos,u);begin.y+=arc(u)*(.119+(i<2?.119:0))
       o.slope=[-.134,.092,-.152,-.037,.126][i]*u
-      o.drive=mix(o.drive,[1.63,1.321,1.144,1.443,1.974][i],u)
+      if(!s.motorway)o.drive=mix(o.drive,[1.63,1.321,1.144,1.443,1.974][i],u)
       putCar(o,begin,mix(o.yaw,yaw+[.137,.137,-.072,-.021,-.197][i],u))
     }
     const jumpForJoy=at(4)+4.216
@@ -1279,6 +1294,10 @@ function bed(s){
 }
 
 
+
+// Reuse the working hinges, wrist constraints and prop animations on the open road.
+export {blackboard,playthings,held,putCar,drive,glide,pop,shines,yardSet,blockArch,
+  castle,crayonVillage,plushVillage,clinicDoor,littleTrain,link,sandpit,flags,goldWings}
 
 // This reading comes with its own calls. Keep those recordings in place.
 // A few generic effect cues in the old edition all fired on a line break.
