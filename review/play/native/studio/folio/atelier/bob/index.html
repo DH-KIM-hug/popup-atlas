@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../../app/room/ink/icon.webp">
+<title>꿀떡이 인형 비교 · 톡톡 종이극장</title>
+<script type="importmap">{"imports":{"three":"../../../../vendor/three.module.js","papercraft/":"../../../../kit/","../.././atelier/paper-faces.js?v=print6":"../.././atelier/paper-faces-print6.js","../.././film.js?v=stage1":"../.././film-farm1.js","../.././passages.js?v=stage1":"../.././passages-path1.js","../.././stage.js?v=tales29":"../.././stage-stage1.js","../.././people.js?v=tales29":"../.././people-stage1.js","../.././animals.js?v=tales29":"../.././animals-paws1.js","../.././roles.js?v=tales29":"../.././roles-stage1.js","../.././hood.js?v=tales29":"../.././hood-fold1.js","../.././masquerade.js?v=tales29":"../.././masquerade-stage1.js","../.././plays/ghost.js?v=tales29":"../.././plays/ghost-stage1.js","../.././plays/cinderella.js?v=tales29":"../.././plays/cinderella-stage1.js","../.././plays/wolf_goats.js?v=tales29":"../.././plays/wolf_goats-stage1.js","../.././repertory/index.js?v=stage1":"../.././repertory/index-path1.js","../.././plays/red_car.js?v=drive2":"../.././plays/red_car-leaf1.js","../.././repertory/leaf-score.js?v=leaf1":"../.././repertory/leaf-score-path1.js","../.././plays/turnip.js?v=tales29":"../.././plays/turnip-paws1.js","../.././plays/rabbit.js?v=tales29":"../.././plays/rabbit-farm1.js","../.././valley.js?v=tales29":"../.././valley-path1.js","../.././printshop.js?v=tales29":"../.././printshop-path1.js","../.././equine.js?v=tales29":"../.././equine-paws1.js","../.././fablefox.js?v=tales29":"../.././fablefox-paws1.js","../.././farm.js?v=tales29":"../.././farm-paws1.js","../.././furrow.js?v=tales29":"../.././furrow-paws1.js","../.././persimmon.js?v=tales29":"../.././persimmon-paws1.js","../.././prism.js?v=tales29":"../.././prism-paws1.js","../.././racers.js?v=tales29":"../.././racers-paws1.js","../.././savanna.js?v=tales29":"../.././savanna-paws1.js","../.././tide.js?v=tales29":"../.././tide-paws1.js","../.././wolf.js?v=tales29":"../.././wolf-paws1.js","../.././voices.js?v=tales29":"../.././voices-paws1.js","../.././plays/bremen.js?v=tales29":"../.././plays/bremen-path1.js","../.././plays/kkultteok.js?v=tales29":"../.././plays/kkultteok-path1.js","../.././plays/snow_white.js?v=tales29":"../.././plays/snow_white-paws1.js","../.././plays/rapunzel.js?v=tales29":"../.././plays/rapunzel-paws1.js","../.././plays/magic_jar.js?v=tales29":"../.././plays/magic_jar-path1.js","../.././repertory/farm.js?v=farm1":"../.././repertory/farm-paws1.js","../.././wolf.js?v=print6":"../.././wolf-paws1.js","../.././wolf-print6.js":"../.././wolf-paws1.js","../.././plays/frog.js?v=tales29":"../.././plays/frog-path1.js","../.././plays/gingerbread.js?v=tales29":"../.././plays/gingerbread-path1.js","../.././plays/goldilocks.js?v=tales29":"../.././plays/goldilocks-path1.js","../.././plays/magpie.js?v=tales29":"../.././plays/magpie-path1.js","../.././plays/red_hood.js?v=tales29":"../.././plays/red_hood-path1.js","../.././plays/ugly_duckling.js?v=tales29":"../.././plays/ugly_duckling-path1.js","../.././viewpoints.js?v=tales29":"../.././viewpoints-path1.js","../.././repertory/lens.js?v=stage1":"../.././repertory/lens-path1.js","../.././repertory/locations.js?v=farm1":"../.././repertory/locations-path1.js","../.././repertory/leaf.js?v=leaf1":"../.././repertory/leaf-path1.js","../.././plays/bremen-road.js?v=path1":"../.././plays/bremen-road-path1.js","../.././repertory/landmarks.js?v=path1":"../.././repertory/landmarks-path1.js","../.././companions.js?v=paws1":"../.././companions-fold1.js"}}</script>
+<style>
+@font-face{font-family:Story;src:url('../../../../../fonts/PretendardVariable.woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+:root{color:#243756;background:#fff8e9;font:700 16px/1.4 Story,sans-serif}
+body{margin:0 auto;width:min(96%,1460px);padding:14px 1.2% 30px}
+a,button{font:inherit;letter-spacing:-.025em;color:inherit;text-decoration:none;border:0;background:none;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 15px;border-radius:23px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0081a7;outline-offset:2px}
+header,nav,section,footer,.lights,.title{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header>a{padding:0}
+header img{height:clamp(36px,4vw,54px)}
+header img+img{height:clamp(31px,3.5vw,50px);margin-left:6px}
+nav,.lights{gap:3px;background:#efdfc4;padding:4px;border-radius:30px}
+button[aria-pressed=true],#next{background:#283e62;color:white}
+#next{background:#bb3d20;gap:9px;padding:0 18px}
+.title{margin:20px 0 14px}
+h1{margin:0;letter-spacing:-.045em;font-size:clamp(23px,2.45vw,32px)}
+#stage{height:min(60dvh,43vw);isolation:isolate;position:relative;background:#e1f2eb;border-radius:22px;box-shadow:0 3px 0 #b6c6ae;overflow:hidden;touch-action:pan-y;cursor:grab}
+#stage:active{cursor:grabbing}
+#stage:after{position:absolute;left:50%;top:15%;height:70%;border-right:2px dashed #89a8a6;content:''}
+canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:-1}
+#stage b{position:absolute;top:4%;left:25%;transform:translateX(-50%);font-size:clamp(13px,1.45vw,21px);z-index:2}
+#stage b+b{left:75%;color:#992f19}
+#stage em{font:inherit;font-size:.76em}
+#progress{position:absolute;inset:40% 0 0;text-align:center}
+section{margin:20px auto 0}
+section input{flex:1;min-width:62px;accent-color:#c03b20;height:26px;cursor:pointer}
+#stop,#speed{background:white;border:1px solid #cdbda2;min-width:74px}
+footer{padding:14px 0;align-items:baseline}
+footer p{color:#675540;font-size:15px;margin:0;max-width:58ch;word-break:keep-all;line-height:1.56}
+footer a{color:#973421;padding:0;min-height:40px;flex-shrink:0}
+@media(max-width:760px){
+ :root{font-size:14px}header img+img{height:28px}
+ header img{height:30px}header img+img{margin-left:2px}
+ button,a{padding:0 10px;min-height:39px}
+ #stage{height:min(58dvh,62vw);border-radius:16px}
+ .title{margin-top:15px}
+ section{flex-wrap:wrap;gap:6px}
+ .lights{width:100%;justify-content:center}.lights button{flex:1;white-space:nowrap}
+ #stop,#speed{min-width:60px}
+ footer{display:block}footer p{font-size:14px}
+}
+@media(max-width:550px) and (orientation:portrait){
+ #stage{height:clamp(330px,56dvh,133vw)}
+ #stage:after{left:10%;width:80%;top:50%;height:0;border:0;border-top:2px dashed #89a8a6}
+ #stage b,#stage b+b{top:2%;left:5%;transform:none}
+ #stage b+b{top:52%}
+ .title{margin:11px 0}h1{font-size:21px}#next{padding:0 11px}
+}
+@media(max-height:480px){body{padding-top:4px}.title{margin:5px 0}header img{height:30px}header img+img{height:26px}#stage{height:53dvh}section{margin-top:11px;flex-wrap:nowrap}.lights{width:auto}footer{padding-top:8px}}
+</style>
+<header>
+<a href="../../app/room/pages.html?v=ink1"><img src="../../app/room/ink/foxmark.webp" alt=""><img src="../../app/room/ink/wordmark.webp" alt="톡톡 종이극장"></a>
+<nav><button id="puppy">꿀떡이</button><button id="child">빨간 모자</button></nav>
+</header>
+<div class="title"><h1>꿀떡이의 걸음</h1><a id="next">▶ 본편에서 보기</a></div>
+<div id="stage"><b>기존 인형</b><b>새 인형 <em>Bob</em></b><div id="progress" role="status">인형을 불러오고 있어요</div></div>
+<section>
+ <button id="stop">멈춤</button><input type="range" min="0" max="1000" value="0" aria-label="동작 시점"><button id="speed">1×</button>
+ <div class="lights"><button data-yaw="0">정면</button><button data-yaw="46">비스듬히</button><button data-yaw="90">옆모습</button><button data-yaw="146">뒷모습</button></div>
+</section>
+<footer><p id="note"></p><a id="book">표지 보기</a></footer>
+<script type="module" src="test.js?v=fold1"></script>
+</html>
