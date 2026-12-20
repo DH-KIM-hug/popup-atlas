@@ -1,0 +1,7 @@
+body{background:#182139}
+html body:not(.capture) main #cap{bottom:auto;top:max(14px,env(safe-area-inset-top));width:max-content;height:fit-content;max-width:min(70%,72ch);color:#233656;background:#fffaf0f5;border-radius:1em;line-height:1.38;word-break:keep-all;pointer-events:none}
+body #controls{transition:opacity .16s ease}
+body.quiet #controls:not(:focus-within){opacity:0;pointer-events:none}
+main nav #back,#controls #pause,#controls #subs{border-radius:24px;background:#233656eb;color:#fff8e8}
+@media(max-aspect-ratio:1/1){html body:not(.capture) main #cap{top:auto;bottom:calc(50% + 28.125vw + 1.2em);max-width:90%}}
+@media(prefers-reduced-motion:reduce){body #controls{transition:none}}
