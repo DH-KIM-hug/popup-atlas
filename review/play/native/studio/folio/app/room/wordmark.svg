@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 247 50" fill="none" stroke="#233656" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round">
+ <title>톡톡 종이극장</title>
+ <defs><g id="tok">
+  <path d="M31 5H7v13h25M8 11.5h22M19 19v7M3 26h32M7 34h24v9"/>
+ </g></defs>
+ <g stroke="#c74826"><use href="#tok" transform="translate(3 2) rotate(-7 18 25)"/><use href="#tok" transform="translate(44 -1) rotate(5 18 25)"/></g>
+ <g transform="translate(93 2)">
+  <path d="M6 5h25M18 6Q15 14 4 17M18 8q6 7 14 9M18 18v7M2 25h33"/>
+  <ellipse cx="18.4" cy="37" rx="12.5" ry="6.6" stroke-width="5.9"/>
+ </g>
+ <g transform="translate(132 2)" stroke-width="6.9">
+  <ellipse cx="12" cy="22.7" rx="9.6" ry="13.8"/><path d="M32 4v37"/>
+ </g>
+ <path d="M176 8h24l-1 11M172 25h32M176 33h23v11"/>
+ <g transform="translate(207 2)">
+  <path d="M4 7h17M12 8q-2 10-10 14M12 11q1 6 10 10M30 4v20M31 14h5"/>
+  <ellipse cx="18.7" cy="36" rx="12" ry="7.1"/>
+ </g>
+</svg>

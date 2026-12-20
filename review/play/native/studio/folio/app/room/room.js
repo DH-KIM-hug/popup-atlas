@@ -1,3 +1,4 @@
+import {collections} from './groups.js?v=books7'
 import {catalog} from '../../catalog.js?v=tales29'
 import {programs} from '../tickets.js?v=box1'
 
@@ -17,54 +18,146 @@ const prefs={music:true,effects:true,captions:true,...saved.prefs}
 const likes=new Set(saved.likes),marks=saved.marks||{}
 const hash=location.hash.slice(1)
 let current=library.has(hash)?hash:library.has(saved.current)?saved.current:'red_car'
-let onlyLikes=false,slot,frame,control,timer
-function save(){
-  try{localStorage.setItem('paper-room-trial',JSON.stringify({prefs,current,marks,likes:[...likes]}))}catch{}
-}
-for(let i=0;i<17;i++){
-  const star=document.createElementNS('http://www.w3.org/2000/svg','path')
-  star.setAttribute('d','M0-7 2-2 7 0 2 2 0 7-2 2-7 0-2-2Z')
-  star.setAttribute('transform','translate('+(32+i*36)+',14) scale('+(i%4?.53:1)+')')
-  $('stars').append(star)
-}
+const volumes=$('volumes')
 const input=document.querySelector('#shelf input')
+const recent=(saved.recent||[]).filter(id=>library.has(id))
+let section='shelf',slot,frame,control,timer,returnTo=0
+function save(){
+  try{localStorage.setItem('paper-room-trial',JSON.stringify({prefs,current,marks,likes:[...likes],recent}))}catch{}
+}
+function groups(){
+  return recent.length?[['recent','최근 본 동화',recent],...collections]:collections
+}
+const compact=value=>value.normalize('NFC').replace(/\s/g,'')
+function create(tag,text){
+  const node=document.createElement(tag)
+  if(text!=null)node.textContent=text
+  return node
+}
+function icon(key){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  const shape=document.createElementNS(svg.namespaceURI,'use')
+  shape.setAttribute('href','#'+key)
+  svg.setAttribute('aria-hidden','true')
+  svg.append(shape)
+  return svg
+}
+function cover(id){
+  const {name,ink}=library.get(id)
+  const button=create('button'),img=new Image()
+  button.dataset.id=id
+  button.setAttribute('aria-current',id===current)
+  button.style.setProperty('--cover',ink)
+  img.alt='';img.loading='lazy';img.src=image(id)
+  button.append(img,create('span',name))
+  button.onclick=()=>{
+    current=id
+    input.blur()
+    choose()
+    save()
+    if(matchMedia('(max-width:789px),(max-aspect-ratio:1/1)').matches)
+      window.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'})
+  }
+  return button
+}
+function collection(key,title,ids){
+  const box=create('section'),head=create('h3'),button=create('button'),track=create('div')
+  box.dataset.group=key
+  track.className='bookList strip'
+  button.append(icon(key),create('span',title),create('small',ids.length+'권'),icon('forward'))
+  button.setAttribute('aria-label',title+' '+ids.length+'권 모두 보기')
+  button.onclick=()=>openSection(key)
+  head.append(button)
+  track.append(...ids.map(cover))
+  box.append(head,track)
+  return box
+}
 function showBooks(){
-  $('all').setAttribute('aria-pressed',!onlyLikes)
-  $('likes').setAttribute('aria-pressed',onlyLikes)
-  const query=input.value.replaceAll(' ','')
-  const entries=[...library.values()].filter(({id,name})=>(!onlyLikes||likes.has(id))&&name.replaceAll(' ','').includes(query))
-  const row=$('volumes')
-  row.replaceChildren()
-  if(!entries.length){
-    row.textContent=query?'제목을 다시 확인해 주세요.':'마음에 드는 동화에 하트를 눌러 보세요.'
-  }
-  let shelf
-  for(const [i,{name,id,ink}] of entries.entries()){
-    if(i%3===0){
-      shelf=document.createElement('div')
-      shelf.className='shelfRow'
-      row.append(shelf)
+  const query=compact(input.value)
+  const grouped=section==='shelf'&&!query
+  $('all').setAttribute('aria-pressed',grouped)
+  $('likes').setAttribute('aria-pressed',section==='likes'&&!query)
+  $('browse').setAttribute('aria-pressed',!grouped&&section!=='likes'&&!query)
+  volumes.replaceChildren()
+  if(grouped){
+    volumes.append(...groups().map(g=>collection(...g)))
+  }else{
+    // Search the library, not the repeated appearances on home.
+    let [key,title,ids]=groups().find(([id])=>id===section)||['books','모든 동화',[...library.keys()]]
+    if(section==='likes') [key,title,ids]=['heart','좋아요',[...likes].filter(id=>library.has(id))]
+    if(query) [key,title,ids]=['search','검색 결과',[...library.keys()].filter(id=>compact(library.get(id).name).includes(query))]
+    const bar=create('h3'),back=create('button')
+    bar.className='subTitle'
+    back.append(icon('forward'),create('span',title),create('small',ids.length+'권'))
+    back.setAttribute('aria-label',title+' '+ids.length+'권, 내 책장으로 돌아가기')
+    back.onclick=()=>openSection('shelf',true)
+    bar.append(back)
+    volumes.append(bar)
+    if(ids.length){
+      const grid=create('div')
+      grid.className='bookList grid'
+      grid.append(...ids.map(cover))
+      volumes.append(grid)
+    }else{
+      const msg=create('p',query?'찾는 동화가 없어요. 제목을 확인해 주세요.':'마음에 드는 동화에 하트를 눌러 보세요.')
+      msg.setAttribute('role','status')
+      volumes.append(msg)
     }
-    const button=document.createElement('button')
-    button.dataset.id=id
-    button.setAttribute('aria-current',id===current)
-    button.style.setProperty('--cover',ink)
-    const cover=new Image()
-    cover.alt='';cover.loading='lazy';cover.src=image(id)
-    const label=document.createElement('span')
-    label.textContent=name
-    button.append(cover,label)
-    button.onclick=()=>{
-      current=id
-      if(!input.hidden){input.blur()}
-      choose()
-      save()
-      if(matchMedia('(max-width:789px),(max-aspect-ratio:1/1)').matches)
-        window.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'})
-    }
-    shelf.append(button)
   }
-  row.scrollTop=0
+  volumes.scrollTop=0
+}
+function openSection(key,restore=false){
+  if(section==='shelf'&&!input.value)returnTo=volumes.scrollTop
+  section=key
+  input.hidden=true;input.value=''
+  $('find').setAttribute('aria-expanded','false')
+  showBooks()
+  if(restore)volumes.scrollTop=returnTo
+  if(key!=='shelf')volumes.querySelector('.subTitle button').focus({preventScroll:true})
+  else $('all').focus({preventScroll:true})
+}
+$('browse').onclick=()=>{
+  const all=['books','모든 동화',[...library.keys()]]
+  $('kinds').replaceChildren(...[all,...groups()].map(([id,name,ids])=>{
+    const item=create('button')
+    item.append(icon(id),create('span',name),create('small',ids.length+'권'))
+    item.dataset.kind=id
+    item.onclick=()=>{$('directory').close();openSection(id)}
+    return item
+  }))
+  $('directory').showModal()
+}
+$('find').onclick=()=>{
+  input.hidden=!input.hidden
+  $('find').setAttribute('aria-expanded',!input.hidden)
+  if(input.hidden){input.value='';showBooks()}else input.focus()
+}
+input.oninput=showBooks
+input.onkeydown=e=>{
+  if(e.key==='Escape'&&!e.isComposing){e.preventDefault();$('find').click();$('find').focus()}
+}
+$('likes').onclick=()=>openSection('likes')
+$('all').onclick=()=>openSection('shelf')
+$('like').onclick=()=>{
+  if(likes.has(current))likes.delete(current)
+  else likes.add(current)
+  save();choose()
+  if(section==='likes')showBooks()
+}
+function remember(){
+  // Only successful playback enters history. Changing the cover is not a read.
+  const i=recent.indexOf(current)
+  if(i===0)return
+  if(i>0)recent.splice(i,1)
+  recent.unshift(current)
+  recent.length=Math.min(recent.length,8)
+  save()
+  if(section==='shelf'&&!compact(input.value)){
+    const row=collection('recent','최근 본 동화',recent)
+    const before=volumes.querySelector('[data-group="recent"]')
+    if(before)before.replaceWith(row)
+    else volumes.prepend(row)
+  }else if(section==='recent'&&!compact(input.value))showBooks()
 }
 function choose(){
   const {id,name,count}=library.get(current),mark=marks[id]
@@ -84,20 +177,6 @@ function choose(){
     button.append(img,seq,label);button.onclick=()=>watch(s)
     return button
   }))
-}
-$('find').onclick=()=>{
-  input.hidden=!input.hidden
-  $('find').setAttribute('aria-expanded',!input.hidden)
-  if(input.hidden){input.value='';showBooks()}else input.focus()
-}
-input.oninput=showBooks
-$('likes').onclick=()=>{onlyLikes=true;showBooks()}
-$('all').onclick=()=>{onlyLikes=false;input.value='';showBooks()}
-$('like').onclick=()=>{
-  if(likes.has(current))likes.delete(current)
-  else likes.add(current)
-  save();choose()
-  if(onlyLikes)showBooks()
 }
 $('parentBtn').onclick=()=>$('options').showModal()
 for(const field of document.querySelectorAll('#options input')){
@@ -132,7 +211,7 @@ function watch(part=null,start=0){
   if(frame)return
   slot=part
   $('loading').hidden=false
-  $('loading').querySelector('p').textContent='종이 무대를 펼치고 있어요'
+  $('loading').querySelector('p').textContent='동화책을 펼치고 있어요'
   $('end').hidden=true
   $('show').showModal()
   try{
@@ -185,6 +264,7 @@ window.paperHouse={
   note(mark){if(!slot&&$('end').hidden){marks[current]=mark;save()}},
   loaded(api){
     clearTimeout(timer)
+    remember()
     control=api
     readingView(frame.contentDocument)
     $('loading').hidden=true

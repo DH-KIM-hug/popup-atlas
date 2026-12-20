@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fff8e8">
 <title>톡톡 종이극장</title>
-<link rel="icon" type="image/svg+xml" href="../mark.svg">
-<link rel="stylesheet" href="room.css">
+<link rel="icon" type="image/svg+xml" href="mark.svg?v=books7">
+<link rel="stylesheet" href="room.css?v=books7">
 </head>
 <body>
 <svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -16,26 +16,24 @@
  <symbol id="play" viewBox="0 0 32 32"><path d="M9 5q0-3 3-1l15 10q3 2 0 4L12 28q-3 2-3-1Z" fill="currentColor" stroke="none"/></symbol>
  <symbol id="close" viewBox="0 0 32 32"><path d="m8 8 16 16M8 24 24 8"/></symbol>
  <symbol id="search" viewBox="0 0 32 32"><circle cx="14" cy="14" r="9"/><path d="m21 21 7 7"/></symbol>
- <symbol id="back" viewBox="0 0 32 32"><path d="M5 16A11 11 0 1 0 9 7L5 11m0-7v7h7M16 10v6l4 3"/></symbol>
+ <symbol id="menu" viewBox="0 0 32 32"><path d="M4 5h9v9H4zM19 5h9v9h-9zM4 20h9v8H4zM19 20h9v8h-9z"/></symbol>
+ <symbol id="forward" viewBox="0 0 32 32"><path d="m12 7 9 9-9 9" stroke-width="3.8"/></symbol>
+ <symbol id="recent" viewBox="0 0 32 32"><path d="M6 12a11 11 0 1 1-.4 8M4 6v7h7M16 10v7l4 2"/></symbol>
+ <symbol id="original" viewBox="0 0 32 32"><g stroke="none"><path d="M3 29 5 19 21 3q2-2 4 0l4 4q2 2 0 4L13 27Z" fill="#fbb54b"/><path d="m20 4 9 9 2-3-8-9Z" fill="#e95a47"/><path d="m5 20 7 7-10 3Z" fill="#d38748"/><path d="M2 30 4 25 7 29Z" fill="#473435"/></g><path d="M10 20 20 10" stroke="#ab5832"/></symbol>
+ <symbol id="animal" viewBox="0 0 32 32"><g stroke="none"><path d="M3 18 2 2 11 8Q16 6 21 8L30 2 29 18Q27 26 16 30 5 26 3 18" fill="#d9602d"/><path d="M3 17Q13 17 16 26Q20 17 29 17Q27 25 16 30 6 26 3 17" fill="#f7b769"/><g fill="#312c32"><circle cx="10" cy="15" r="1.7"/><circle cx="22" cy="15" r="1.7"/><path d="M12 23Q16 22 20 23L16 28Z"/></g></g></symbol>
+ <symbol id="christmas" viewBox="0 0 32 32"><path d="M16 25v5" stroke="#934929" stroke-width="5"/><path d="M16 2 6 14h4L4 21h5L3 27h26l-6-6h5l-6-7h4Z" stroke="none" fill="#22785e"/><circle cx="16" cy="5" r="4" fill="#eeae2a" stroke="none"/><circle cx="13" cy="15" r="2.2" stroke="none" fill="#ed6740"/></symbol>
+ <symbol id="princess" viewBox="0 0 32 32"><path d="M2 8 10 15 16 4 22 15 30 8 26 26H6Z" fill="#de6091" stroke="none"/><path d="M7 24h18" stroke="#a63361"/><circle cx="16" cy="16" r="3" fill="#ffdc7b" stroke="none"/></symbol>
+ <symbol id="korean" viewBox="0 0 32 32"><path d="M6 13h20v14H6Z" fill="#e8a253" stroke="#a15935"/><path d="M2 14Q12 12 16 4Q20 12 30 14L28 17H4Z" fill="#316577" stroke="#316577"/><path d="M13 27v-6h6v6" stroke="#a15935" fill="#9c4b3b"/></symbol>
+ <symbol id="world" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#4387b0" stroke="none"/><path d="M4 10 12 6 16 8 11 13l4 4 5 3-6 9-3-9-7-5ZM21 4l-1 8 5 2 3 6 2-6-4-7Z" stroke="none" fill="#8ec576"/></symbol>
  <symbol id="tickets" viewBox="0 0 32 32"><path d="M3 6h26v7a3 3 0 0 0 0 6v7H3v-7a3 3 0 0 0 0-6ZM21 6v2m0 5v1m0 5v1m0 4v2"/></symbol>
 </svg>
 <header>
-  <h1><svg viewBox="0 0 56 48" role="presentation"><path d="M3 39V10Q28-7 53 10v29z" fill="#233e69"/><path d="M3 39V10l14-6Q15 20 9 23q5 8 4 16M53 39V10L39 4q2 16 8 19-5 8-4 16" fill="#c74826"/><path fill="#ffcf68" d="m28 7 3 8 9 .5-7 6 2 9-7-5-7 5 2-9-7-6 9-.5Z"/><path d="M2 35q13-6 26 2 13-8 26-2v9q-12-5-26 2-14-7-26-2z" stroke="#233e69" stroke-width="2.5" fill="#fff8e8"/></svg><span>톡톡</span> 종이극장</h1>
+  <h1><img class="mark" src="mark.svg?v=books7" alt=""><img class="name" src="wordmark.svg?v=books7" alt="톡톡 종이극장"></h1>
   <button id="parentBtn"><svg><use href="#parent"/></svg>보호자</button>
 </header>
 <main>
  <section id="feature" aria-labelledby="title">
-  <div id="theatre">
-   <button id="preview" aria-label="선택한 이야기 재생"><img id="hero" alt=""></button>
-   <svg class="drape" viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true">
-    <defs><g id="curtain"><path d="M0 0H69Q62 95 24 189L46 343 0 337Z" fill="#8d2e36"/><path d="M0 0h59Q51 100 17 192l20 147-37-8Z" fill="#c44037"/><path d="M9 0h19L12 188l6 147-12-5Z" fill="#e25642"/><path d="m0 178 31 5-4 12-27-5z" fill="#ffce61"/><circle cx="26" cy="190" r="6" fill="#e6a747"/><path d="M26 192l8 25" fill="none" stroke="#ffda6b" stroke-width="3"/><path d="m28 226 4-14 8 12Z" fill="#ffda6b"/></g></defs>
-    <use href="#curtain"/><use href="#curtain" transform="translate(640) scale(-1 1)"/>
-    <path d="M0 0h640v34q-68 25-118-12-65 42-128 1-74 40-148 0-63 41-128-1Q68 59 0 34Z" fill="#ffcf68"/>
-    <path d="M0 0h640v30q-68 25-118-12-65 42-128 1-74 40-148 0-63 41-128-1Q68 55 0 30Z" fill="#233e69"/>
-    <path d="M0 333H640v27H0Z" fill="#b57542"/><path fill="#f5bc67" d="M0 333l27-10h586l27 10Z"/><path d="M1 342h638" fill="none" stroke="#e79a4b" stroke-width="3"/>
-    <g id="stars" fill="#ffcf68"></g>
-   </svg>
-  </div>
+  <button id="preview" aria-label="선택한 이야기 재생"><img id="hero" alt="" fetchpriority="high"></button>
   <div class="billing"><div id="info"><h2 id="title" aria-live="polite"></h2><span id="duration"></span></div>
    <button id="like" aria-label="좋아요"><svg><use href="#heart"/></svg></button>
    <button id="watch" class="primary"><svg><use href="#play"/></svg><span>시작하기</span></button></div>
@@ -46,12 +44,17 @@
   <div class="filters">
    <button id="all"><svg><use href="#books"/></svg>내 책장</button>
    <button id="likes"><svg><use href="#heart"/></svg>좋아요</button>
+   <button id="browse" aria-haspopup="dialog"><svg><use href="#menu"/></svg>분류</button>
    <button id="find" aria-label="제목 찾기" aria-expanded="false"><svg><use href="#search"/></svg></button>
   </div>
   <input type="search" placeholder="어떤 이야기를 찾을까요?" aria-label="동화 제목" hidden>
-  <div id="volumes"></div>
+  <div id="volumes" aria-label="동화 목록"></div>
  </section>
 </main>
+<dialog id="directory" aria-labelledby="collectionTitle">
+ <form method="dialog"><div class="heading"><h2 id="collectionTitle">동화 고르기</h2><button aria-label="닫기"><svg><use href="#close"/></svg></button></div></form>
+ <div id="kinds"></div>
+</dialog>
 <dialog id="options" aria-labelledby="prefsTitle">
  <form method="dialog"><div class="heading"><h2 id="prefsTitle">보호자 설정</h2><button aria-label="닫기"><svg><use href="#close"/></svg></button></div>
   <label>자막<input type="checkbox" name="captions"></label>
@@ -63,5 +66,5 @@
  <section id="loading"><p role="status">종이 무대를 펼치고 있어요</p><button id="exit">책장으로</button></section>
  <section id="end" hidden><h2></h2><button id="again" class="primary">다시 보기</button><button id="home">책장으로</button></section>
 </dialog>
-<script type="module" src="room.js"></script>
+<script type="module" src="room.js?v=books7"></script>
 </body></html>
