@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>네 발로 걷는 친구들 · 톡톡 종이극장</title>
+<link rel="icon" type="image/svg+xml" href="book.svg">
+<style>
+:root{color-scheme:light;--paper:#faf5e9;--ink:#392922;--rust:#ad3d26;--pine:#21594a;--edge:#daceb8;--soft:#725f52}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;word-break:keep-all}
+main,header{width:min(1180px,93vw);margin:auto}
+header,.row,nav,.playback{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:18px 0 14px;border-bottom:1px solid var(--edge)}
+a{text-decoration:none;color:var(--pine);font-weight:700}
+button,select{font:inherit;color:inherit;background:none;cursor:pointer;border:1px solid var(--edge);padding:7px 13px;border-radius:12px}
+button:hover,select:hover{background:#f0e7d6}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #b57021;outline-offset:4px}
+header b{font-size:18px;display:flex;gap:9px;align-items:center}
+h1,h2,p{margin:0}
+h1{font-size:clamp(24px,3.4vw,38px);letter-spacing:-.045em;line-height:1.32}
+h2{font-size:24px;letter-spacing:-.04em}
+.title{margin:24px 0 19px}
+small,.note{font-size:15px;color:var(--soft)}
+#book{color:var(--rust);font-weight:750;margin-bottom:2px}
+nav{gap:7px}
+nav button{font:23px/1.1 system-ui;padding:8px 14px}
+#count{font:14px/1.1 system-ui;font-variant-numeric:tabular-nums}
+#stage{border:8px solid #fffdf6;border-radius:15px;background:#f5e7d4;overflow:hidden;box-shadow:0 2px 1px #5c401d17,0 7px 18px #57370f15;position:relative;isolation:isolate}
+#screen{display:flex;width:100%;aspect-ratio:32/9;align-items:stretch}
+#screen img{display:block;width:50%;aspect-ratio:16/9;object-fit:cover}
+video{width:100%;display:block;aspect-ratio:32/9;background:#efe2ce}
+.before,.after{position:absolute;top:10px;color:white;padding:4px 11px;font-size:14px;font-weight:700;border-radius:7px;box-shadow:0 1px 3px #0001}
+.before{left:10px;background:#523b30ed}
+.after{left:calc(50% + 10px);background:#225e4deb}
+#stage[data-mode="both"]::after{content:"";position:absolute;inset:0 auto 0 calc(50% - 2px);width:4px;background:#fffdf6;pointer-events:none}
+#stage:not([data-mode="both"]) #screen{width:200%}
+#stage[data-mode="after"] #screen{transform:translateX(-50%)}
+#stage[data-mode="after"] .before,#stage[data-mode="before"] .after{display:none}
+#stage[data-mode="after"] .after{left:10px}
+.playback{margin:14px 0 18px;font-size:15px;gap:10px}
+.controls,.modes{display:flex;align-items:center;gap:6px}
+.controls{flex:1}
+.controls input{width:4em;flex:1;accent-color:var(--pine);cursor:pointer;min-width:65px}
+.controls button{min-width:62px}
+.modes button[aria-pressed=true],a.watch{color:white;background:var(--pine);border-color:var(--pine)}
+a.watch{display:inline-block;white-space:nowrap;border-radius:11px;padding:10px 16px}
+a.watch:hover{background:#194235}
+#note{font-size:17px;font-weight:560;margin-bottom:4px}
+.detail{margin-bottom:32px}
+#list{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 17px;margin:19px 0 60px}
+#list button{display:block;text-align:left;border:0;padding:0;line-height:1.4;background:none}
+#list button[aria-current=true] img{outline:3px solid var(--rust);outline-offset:3px}
+#list button:hover b,#list button[aria-current=true] b{color:var(--rust)}
+#list img{width:100%;display:block;aspect-ratio:16/9;border-radius:10px;box-shadow:0 2px 6px #5e341217;margin-bottom:10px}
+#list small{display:block;color:var(--soft);font-size:14px}
+#list b{font-size:17px;letter-spacing:-.025em}
+.shelf{border-top:1px dashed #cabb9f;padding-top:24px}
+select{max-width:50vw;min-height:40px}
+@media(max-width:790px){
+ #list{grid-template-columns:repeat(3,1fr)}
+ .playback{flex-wrap:wrap}.controls{min-width:100%}
+ .detail{align-items:start;flex-direction:column}
+ .title{margin:19px 0 14px}
+}
+@media(max-width:600px){
+ body{font-size:15px}header{padding:12px 0}header b{font-size:16px}h2{font-size:19px}
+ nav{gap:4px}nav button{padding:7px 10px}#count{display:none}
+ .before,.after{top:6px;font-size:12px;padding:3px 7px}.before{left:6px}.after{left:calc(50% + 6px)}
+ #stage{border-width:4px;border-radius:10px}
+ #list{grid-template-columns:repeat(2,minmax(0,1fr));gap:21px 13px}
+ .modes{width:100%}.modes button{flex:1;padding-inline:6px}
+ #note{font-size:16px}.note{font-size:13px}
+ select{padding:6px}
+}
+</style>
+</head>
+<body>
+<header>
+ <b><svg width="39" height="32" viewBox="0 0 39 32" aria-hidden="true">
+  <path fill="#b34324" d="M1 2l14 7h9L37 1l-2 18-16 12L4 19Z"/>
+  <path fill="#eb783a" d="M2 4l17 13L36 4l-4 16-13 10L6 20Z"/>
+  <path fill="#ffdc99" d="M5 17l9 1 5 6 5-6 10-2-15 14Z"/>
+  <path fill="#452b2c" d="M16 23h6l-3 4Z"/><circle cx="12" cy="15" r="1.6"/><circle cx="26" cy="15" r="1.6"/>
+ </svg>톡톡 종이극장</b>
+ <a id="library" href="app/room/pages.html?v=paws1">책장으로 ↗</a>
+</header>
+<main>
+ <section id="viewer" aria-label="동물 연기 비교">
+  <div class="row title">
+   <div aria-live="polite"><div id="book"></div><h1 id="title"></h1></div>
+   <nav><button id="prev" aria-label="앞 장면">‹</button><span id="count"></span><button id="next" aria-label="다음 장면">›</button></nav>
+  </div>
+  <div id="stage" data-mode="both">
+   <div id="screen"><img id="old" alt="이전 공연"><img id="fresh" alt="새 공연"><video hidden muted playsinline loop preload="none" aria-label="같은 시간의 두 공연"></video></div>
+   <span class="before">이전</span><span class="after">수정 후</span>
+  </div>
+  <div class="playback">
+   <div class="controls"><button id="play">재생</button><input id="scrub" type="range" step="0.001" min="0" max="1" value="0" aria-label="재생 위치">
+    <button id="rate" aria-label="재생 속도">1×</button></div>
+   <div class="modes"><button data-mode="before">이전</button><button data-mode="both">나란히</button><button data-mode="after">수정 후</button></div>
+  </div>
+  <div class="row detail">
+    <div><p id="note"></p><p class="note" id="sound"></p></div>
+    <a id="watch" class="watch">본편에서 보기 ↗</a>
+  </div>
+ </section>
+ <div class="row shelf"><h2>네 발로 걷는 친구들</h2><select id="choose" aria-label="동화로 찾기"></select></div>
+ <div id="list"></div>
+</main>
+<script>
+const cards=[{"id": "bremen", "name": "브레멘 음악대", "key": "bremen-212", "title": "창문에 닿기까지", "note": "아래 친구가 등을 내주면 다음 친구가 뛰어올라요. 맨 위 수탉의 두 발이 어디에 닿는지 보세요.", "t": 201.65, "video": true}, {"id": "kkultteok", "name": "구름 공장", "key": "kkultteok-347", "title": "꿀떡이의 위로", "note": "두 걸음 다가간 뒤 뒷발을 딛고 일어나 아기 구름의 볼을 핥아요.", "t": 345.1, "video": true}, {"id": "kkultteok", "name": "구름 공장", "key": "kkultteok-8", "title": "길을 앞장서는 꿀떡이", "note": "파란 가슴줄을 맨 꿀떡이가 먼저 달려가요. 귀와 꼬리는 몸보다 조금 늦게 따라옵니다.", "t": 4.25, "video": true}, {"id": "bremen", "name": "브레멘 음악대", "key": "bremen-132", "title": "노랫소리 넷", "note": "당나귀의 긴 귀, 개의 접힌 귀, 줄무늬 고양이의 꼬리와 수탉의 날개가 저마다 다르게 움직여요.", "t": 130.67, "video": true}, {"id": "turnip", "name": "커다란 순무", "key": "turnip-34", "title": "물도 주고 햇볕도 줘요", "note": "물을 주고 나서 빛이 들어와요. 아래 본편에서 마지막 “줘요”까지 들어 보세요.", "t": 30.92, "video": true}, {"id": "byeoljubu", "name": "별주부전", "key": "byeoljubu-142", "title": "숲에서 만난 멧돼지", "note": "등딱지와 따로 움직이는 자라의 네 발과 엄니가 보이는 멧돼지의 옆모습을 보세요.", "t": 139, "video": true}, {"id": "bremen", "name": "브레멘 음악대", "key": "bremen-77", "title": "담장 위 고양이", "note": "앞발을 모아 돌 위에 앉은 고양이가 친구들을 내려다봐요.", "t": 76, "video": false}, {"id": "turnip", "name": "커다란 순무", "key": "turnip-245", "title": "꼬리에 꼬리를 물고", "note": "농장의 강아지와 고양이는 순무를 당길 때만 앞발을 들어요.", "t": 241, "video": false}, {"id": "magic_jar", "name": "요술 항아리", "key": "magic_jar-161", "title": "수레를 따라가는 강아지", "note": "한쪽 귀를 쫑긋 세우고 수레를 향해 짖어요.", "t": 159, "video": false}, {"id": "sleeping_beauty", "name": "잠자는 숲속의 공주", "key": "sleeping_beauty-265", "title": "침대 발치에서", "note": "갈색 얼룩이 있는 강아지가 앞발에 턱을 내리고 잠에 들어요.", "t": 260, "video": false}, {"id": "ugly_duckling", "name": "미운 아기 오리", "key": "ugly_duckling-302", "title": "난롯가의 고양이", "note": "불빛을 받으며 고양이가 오리 쪽으로 얼굴을 돌려요.", "t": 299, "video": false}, {"id": "frog", "name": "황소와 개구리", "key": "frog-81", "title": "그림자의 주인", "note": "커다란 그림자에 가려졌던 황소의 뿔과 발굽이 드러나요.", "t": 77, "video": false}, {"id": "kongjwi", "name": "콩쥐팥쥐", "key": "kongjwi-56", "title": "밭길의 검은 소", "note": "콩쥐와 걸음을 맞춰 밭을 일구는 소예요.", "t": 53, "video": false}, {"id": "gingerbread", "name": "진저브레드맨", "key": "gingerbread-212", "title": "울타리 너머", "note": "분홍 돼지가 짧은 다리로 과자 아이를 뒤쫓아요.", "t": 210, "video": false}, {"id": "fox_crane", "name": "여우와 두루미", "key": "fox_crane-13", "title": "여우가 다가와요", "note": "여우가 긴 주둥이를 들고 황새를 만나요.", "t": 11, "video": false}, {"id": "lion_mouse", "name": "사자와 생쥐", "key": "lion_mouse-42", "title": "커다란 앞발과 작은 발", "note": "사자가 누운 풀밭으로 생쥐가 다가와요.", "t": 40, "video": false}, {"id": "nutcracker", "name": "호두까기 인형", "key": "nutcracker-93", "title": "생쥐들의 행진", "note": "호두까기 인형 앞에 작은 생쥐들이 모였어요.", "t": 91, "video": false}, {"id": "patjuk", "name": "팥죽할멈과 호랑이", "key": "patjuk-30", "title": "산길의 호랑이", "note": "호랑이가 할머니에게 다가가며 줄무늬 꼬리를 세워요.", "t": 26, "video": false}, {"id": "red_hood", "name": "빨간 모자", "key": "red_hood-154", "title": "두 갈래 길", "note": "꽃길 아래에서 늑대가 앞발과 뒷발을 번갈아 뻗어요.", "t": 151, "video": false}, {"id": "wolf_goats", "name": "늑대와 일곱 마리 아기 염소", "key": "wolf_goats-307", "title": "잠든 늑대", "note": "문 앞에서 일어섰던 늑대가 무거운 배를 옆으로 돌려 누웠어요.", "t": 303, "video": false}, {"id": "three_pigs", "name": "아기 돼지 삼형제", "key": "three_pigs-272", "title": "벽돌집 앞의 늑대", "note": "조끼를 입은 늑대가 창가로 와요. 이야기 속 두 발 연기를 유지했어요.", "t": 269, "video": false}, {"id": "rabbit", "name": "토끼와 거북이", "key": "rabbit-264", "title": "물 위의 등딱지", "note": "땅에서 짚던 거북이의 네 발이 물에서는 물살을 밀어요.", "t": 262, "video": false}, {"id": "rapunzel", "name": "라푼젤", "key": "rapunzel-211", "title": "탑 앞에서 귀를 기울여요", "note": "왕자를 태운 갈색 말이 소나무 옆에서 멈춰요.", "t": 206, "video": false}, {"id": "beauty_beast", "name": "미녀와 야수", "key": "beauty_beast-87", "title": "눈 내리는 길", "note": "아버지를 태운 말이 숲길로 들어가요.", "t": 84, "video": false}, {"id": "cinderella", "name": "신데렐라", "key": "cinderella-185", "title": "마차를 끄는 백마들", "note": "여섯 마리의 말이 마차 앞에서 나란히 발을 디뎌요.", "t": 182, "video": false}, {"id": "snow_white", "name": "백설공주", "key": "snow_white-493", "title": "꽃밭을 지키는 친구들", "note": "유리관 오른쪽에 사슴과 토끼가 머물러요.", "t": 490, "video": false}, {"id": "unicorn", "name": "유니콘을 찾아서", "key": "unicorn-218", "title": "무지개 아래", "note": "파란 리본을 맨 말이 물가에서 고개를 들어요.", "t": 215, "video": false}, {"id": "night_before", "name": "크리스마스 전날 밤", "key": "night_before-86", "title": "썰매를 끄는 순록들", "note": "순록이 둘씩 짝을 지어 썰매를 이끌어요.", "t": 83, "video": false}]
+const $=id=>document.getElementById(id)
+const film=document.querySelector('video'),buttons=[...document.querySelectorAll('.modes button')]
+let index=0,half=false
+const setMode=mode=>{
+ $('stage').dataset.mode=mode
+ for(const btn of buttons)btn.setAttribute('aria-pressed',btn.dataset.mode===mode)
+}
+buttons.forEach(b=>b.onclick=()=>setMode(b.dataset.mode))
+setMode(matchMedia('(max-width:600px)').matches?'after':'both')
+const update=()=>{
+ $('play').textContent=film.paused?'재생':'멈춤'
+ if(!film.paused){
+  if(film.duration)$('scrub').value=film.currentTime/film.duration
+  requestAnimationFrame(update)
+ }
+}
+film.onplaying=update
+film.onpause=()=>$('play').textContent='재생'
+film.onloadedmetadata=()=>{film.playbackRate=half?.5:1}
+film.onloadeddata=()=>{
+ if(!cards[index].video)return
+ $('old').hidden=$('fresh').hidden=true
+ film.hidden=false
+}
+film.onerror=()=>{
+ if(!film.getAttribute('src'))return
+ film.hidden=true
+ $('old').hidden=$('fresh').hidden=false
+ $('sound').textContent='비교 영상을 읽지 못해 같은 장면의 사진을 보여 드려요.'
+}
+function play(){
+ if(!film.getAttribute('src')){
+  film.src='tracks/'+cards[index].key+'.mp4'
+  film.load()
+ }
+ if(film.paused)film.play().catch(()=>{})
+ else film.pause()
+}
+$('play').onclick=play
+$('rate').onclick=()=>{
+ half=!half
+ film.playbackRate=half?.5:1
+ $('rate').textContent=half?'0.5×':'1×'
+}
+$('scrub').oninput=()=>{
+ if(!film.getAttribute('src')){film.src='tracks/'+cards[index].key+'.mp4';film.load()}
+ const seek=()=>{film.currentTime=film.duration*Number($('scrub').value)}
+ if(film.duration)seek()
+ else film.addEventListener('loadedmetadata',seek,{once:true})
+}
+function select(n,focus=true){
+ index=(n+cards.length)%cards.length
+ const c=cards[index]
+ film.pause();film.removeAttribute('src');film.load()
+ $('scrub').value=0
+ $('old').src='tracks/'+c.key+'-0.webp'
+ $('fresh').src='tracks/'+c.key+'-1.webp'
+ $('old').hidden=$('fresh').hidden=false
+ film.hidden=true
+ document.querySelector('.controls').hidden=!c.video
+ $('book').textContent=c.name
+ $('title').textContent=c.title
+ $('count').textContent=(index+1)+' / '+cards.length
+ $('note').textContent=c.note
+ $('sound').textContent=c.video?'비교 영상은 무음이에요. 본편을 열면 대사와 함께 볼 수 있어요.':'같은 시각에 촬영한 장면이에요. 본편에서 움직임을 확인하세요.'
+ $('watch').href='pages.html?v=paws1&book='+c.id+'&t='+c.t
+ $('library').href='app/room/pages.html?v=paws1#'+c.id
+ $('choose').value=c.id
+ ;[...$('list').children].forEach((b,i)=>b.setAttribute('aria-current',i===index))
+ history.replaceState(null,'','#'+c.key)
+ if(focus)window.scrollTo({top:0,behavior:'instant'})
+}
+const stories=new Set()
+cards.forEach((c,i)=>{
+ if(!stories.has(c.id)){
+  stories.add(c.id)
+  $('choose').add(new Option(c.name,c.id))
+ }
+ const b=document.createElement('button')
+ b.innerHTML='<img loading="lazy" alt="" src="tracks/'+c.key+'-1.webp"><small>'+c.name+'</small><b>'+(c.video?'▶ ':'')+c.title+'</b>'
+ b.onclick=()=>select(i)
+ $('list').append(b)
+})
+$('choose').onchange=e=>select(cards.findIndex(c=>c.id===e.target.value))
+$('prev').onclick=()=>select(index-1)
+$('next').onclick=()=>select(index+1)
+function fromLink(){select(Math.max(0,cards.findIndex(c=>c.key===location.hash.slice(1))),false)}
+window.onhashchange=fromLink
+fromLink()
+</script>
+</body>
+</html>
