@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>장면 전환 골라 보기 · 톡톡 종이극장</title>
-<link rel="icon" href="app/room/mark.svg">
+<link rel="icon" href="app/room/ink/foxmark.webp">
 <style>
 @font-face{font-family:Story;src:url('../../../fonts/PretendardVariable.woff2');font-weight:100 900;font-display:swap}
 :root{--ink:#233656;--red:#b43e27;--green:#216553;--sky:#e5f1f2;--page:#fffaf0;font:600 16px/1.45 Story,'Apple SD Gothic Neo',sans-serif;color:var(--ink);background:var(--sky)}
@@ -97,7 +97,7 @@ input{flex:1;min-width:0;background:white;border:1px solid #cbbfa4;padding:12px 
 }
 </style>
 <header>
- <a class="logo" href="app/room/pages.html?v=path1"><img src="app/room/mark.svg" alt=""><img src="app/room/wordmark.svg" alt="톡톡 종이극장"></a>
+ <a class="logo" href="app/room/pages.html?v=ink1"><img src="app/room/ink/foxmark.webp" alt=""><img src="app/room/ink/wordmark.webp" alt="톡톡 종이극장"></a>
  <div class="actions">
   <button id="choose" aria-haspopup="dialog"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="11" y="1" width="6" height="6" rx="1"/><rect x="1" y="11" width="6" height="6" rx="1"/><rect x="11" y="11" width="6" height="6" rx="1"/></svg>동화 고르기</button>
   <a id="shelf">책장으로</a>
@@ -140,8 +140,8 @@ function show(){
   const {key,title,cuts}=books[index],link='pages.html?v=path1&book='+key
   document.title=title+' 장면 전환 · 톡톡 종이극장'
   el('title').textContent=title
-  el('shelf').href='app/room/pages.html?v=path1#'+key
-  el('cover').src='app/room/jackets/'+key+'.webp'
+  el('shelf').href='app/room/pages.html?v=ink1#'+key
+  el('cover').src='app/room/ink/jackets/'+key+'.webp'
   el('start').href=el('picture').href=link
   el('compare').hidden=!examples[key]
   if(examples[key])el('compare').href='animals.html?v=path1#'+examples[key]
@@ -166,7 +166,7 @@ for(const b of books){
   const a=document.createElement('a')
   a.href='#'+b.key
   const img=document.createElement('img')
-  img.src='app/room/jackets/'+b.key+'-small.webp'
+  img.src='app/room/ink/jackets/'+b.key+'-small.webp'
   img.alt='';img.width=384;img.height=216
   a.append(img,b.title)
   a.onclick=()=>choose.close()

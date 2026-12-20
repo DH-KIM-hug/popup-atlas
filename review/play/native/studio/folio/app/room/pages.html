@@ -5,10 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fff8e8">
 <title>톡톡 종이극장</title>
-<link rel="icon" type="image/svg+xml" href="mark.svg?v=books7">
-<link rel="stylesheet" href="room.css?v=books7">
+<link rel="icon" type="image/webp" href="ink/icon.webp">
+<link rel="stylesheet" href="room-ink1.css">
+<link rel="stylesheet" href="opening.css?v=ink1">
 </head>
 <body>
+<dialog id="overture" aria-label="톡톡 종이극장 시작 화면">
+  <picture>
+    <source media="(max-aspect-ratio:1/1)" srcset="ink/dawn-tall.webp">
+    <img class="fields" src="ink/dawn.webp" alt="" fetchpriority="high">
+  </picture>
+  <div class="sign" tabindex="-1" autofocus>
+    <img class="reader" src="ink/foxmark.webp" alt="">
+    <img class="letter" src="ink/wordmark.webp" alt="톡톡 종이극장">
+    <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i>
+  </div>
+  <button class="sr">책장으로 건너뛰기</button>
+</dialog>
 <svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
  <symbol id="heart" viewBox="0 0 32 32"><path d="M16 27C11 23 3 18 3 11.5A7.1 7.1 0 0 1 16 7a7.1 7.1 0 0 1 13 4.5C29 18 21 23 16 27Z"/></symbol>
  <symbol id="books" viewBox="0 0 32 32"><path d="M3 27h26M5 22V6h5v16Zm10 0V4h4v18Zm6-13 4-1 4 13-4 1ZM5 10h5m5 8h4"/></symbol>
@@ -28,7 +41,7 @@
  <symbol id="tickets" viewBox="0 0 32 32"><path d="M3 6h26v7a3 3 0 0 0 0 6v7H3v-7a3 3 0 0 0 0-6ZM21 6v2m0 5v1m0 5v1m0 4v2"/></symbol>
 </svg>
 <header>
-  <h1><img class="mark" src="mark.svg?v=books7" alt=""><img class="name" src="wordmark.svg?v=books7" alt="톡톡 종이극장"></h1>
+  <h1><button id="welcome" aria-label="톡톡 종이극장 시작 화면 다시 보기"><img class="mark" src="ink/foxmark.webp" alt=""><img class="name" src="ink/wordmark.webp" alt="톡톡 종이극장"></button></h1>
   <button id="parentBtn"><svg><use href="#parent"/></svg>보호자</button>
 </header>
 <main>
@@ -66,5 +79,6 @@
  <section id="loading"><p role="status">종이 무대를 펼치고 있어요</p><button id="exit">책장으로</button></section>
  <section id="end" hidden><h2></h2><button id="again" class="primary">다시 보기</button><button id="home">책장으로</button></section>
 </dialog>
-<script type="module" src="room-path1.js"></script>
+<script type="module" src="opening.js?v=ink1"></script>
+<script type="module" src="room-ink1.js"></script>
 </body></html>

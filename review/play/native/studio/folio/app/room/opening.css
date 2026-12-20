@@ -1,0 +1,55 @@
+/* Two paper sounds around the ears, a single held title, then the shelf. */
+#overture {
+  width:100%;height:100%;max-width:none;max-height:none;
+  position:fixed;inset:0;isolation:isolate;margin:0;padding:0;overflow:hidden;
+  border-radius:0;background:#c1edff;cursor:pointer
+}
+#overture[open]{display:grid;place-items:center}
+#overture::backdrop{background:#cff1fc}
+html:has(#overture[open]){overflow:hidden}
+#overture img{display:block;pointer-events:none}
+#overture picture{display:block;position:absolute;inset:0;z-index:-1}
+#overture .fields{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#overture .sign{grid-area:1/1;width:min(52vw,91dvh,760px);position:relative;display:grid;justify-items:center;margin-top:-4dvh;isolation:isolate;outline:none}
+#overture .sign>img{position:relative;filter:drop-shadow(0 .65dvh .35dvh #49311e25)}
+#overture .reader{width:42%;margin-bottom:1%;z-index:1}
+#overture .letter{width:100%;z-index:2}
+#overture .spark{
+  position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1;
+  transform:rotate(var(--a));filter:drop-shadow(0 3px 0 #bd6c16) drop-shadow(0 4px 3px #55351b41);
+}
+.spark::before{content:'';position:absolute;inset:0;clip-path:polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%);background:linear-gradient(101deg,#ffe869 47%,#ffbd21 48%)}
+#overture .s1{--x:14%;--y:30%;--w:10%;--a:-12deg;--t:.45s}
+#overture .s2{--x:21%;--y:14%;--w:5.2%;--a:12deg;--t:.54s}
+#overture .s3{--x:74%;--y:10%;--w:12%;--a:9deg;--t:.70s}
+#overture .s4{--x:81%;--y:31%;--w:6%;--a:-6deg;--t:.8s}
+@media (max-aspect-ratio:1/1){
+  #overture .sign{width:min(81vw,74dvh)}
+  #overture .fields{object-fit:fill}
+  #overture .reader{width:54%}
+  #overture .s1{--x:7%}#overture .s2{--x:12%}#overture .s3{--x:80%}#overture .s4{--x:89%}
+}
+@media (min-aspect-ratio:2/1){#overture .fields{object-fit:cover;object-position:50% 100%}}
+@media(prefers-reduced-motion:no-preference){
+  #overture:not(.playing) .sign{visibility:hidden}
+  #overture.playing .reader{animation:foldOut .63s cubic-bezier(.18,.73,.24,1) both}
+  #overture.playing .letter{animation:printName .57s .23s cubic-bezier(.16,1,.3,1) both}
+  #overture.playing .spark{animation:spark .38s var(--t) cubic-bezier(.15,.65,.32,1) both}
+  #overture.playing{animation:openShelf .38s 2.08s ease-in-out both}
+  #overture.playing::backdrop{animation:openShelf .35s 2.05s ease-in-out both}
+}
+@keyframes foldOut{
+  0%{transform:translateY(40%);opacity:0}
+  22%{opacity:1}
+  72%{transform:translateY(-3%)}
+  100%{transform:translateY(0)}
+}
+@keyframes printName{
+  0%{opacity:0;transform:translateY(16%)}
+  100%{opacity:1;transform:translateY(0)}
+}
+@keyframes spark{
+  0%{opacity:0;transform:rotate(-30deg) scale(.05)}
+  69%{opacity:1;transform:rotate(var(--a)) scale(1.11)}
+}
+@keyframes openShelf{from{opacity:1}to{opacity:0}}
