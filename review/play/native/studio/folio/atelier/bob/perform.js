@@ -1,11 +1,11 @@
-// Only the two fixed, offline Bob exports are accepted, never arbitrary URLs.
+// Only the fixed, offline Bob exports are accepted, never arbitrary URLs.
 // Bob 1.0 emits indexed triangles and named, translated joint nodes.
 import * as T from 'three'
 import {V,group,disk,pi,sin,cos} from '../../paper.js?v=tales29'
 import {bentStrip} from '../../marionette.js?v=tales29'
 
 async function puppet(H,file){
-  const response=await fetch(new URL(file+'.glb',import.meta.url))
+  const response=await fetch(new URL(file+'.glb?v=fold2',import.meta.url))
   if(!response.ok)throw Error(file+' '+response.status)
   const buffer=await response.arrayBuffer(),bytes=new DataView(buffer)
   const word=i=>bytes.getUint32(i,true)
@@ -19,6 +19,7 @@ async function puppet(H,file){
     return new type(buffer,offset+(v.byteOffset||0)+(a.byteOffset||0),a.count*(a.type==='SCALAR'?1:3))
   }
   const inks=new Map()
+  const grain=file.startsWith('company/')?1.12:2
   function surface(p){
     const c=doc.materials[p.material].pbrMetallicRoughness.baseColorFactor
     const color=new T.Color(...c.slice(0,3))
@@ -46,7 +47,7 @@ async function puppet(H,file){
       const x=Math.abs(p1.x),y=Math.abs(p1.y),z=Math.abs(p1.z)
       for(let i=j;i<j+3;i++){
         v.fromBufferAttribute(a,i)
-        uv.setXY(i,.67+2*(x>y&&x>z?v.z:v.x),.58+2*(y>x&&y>z?v.z:v.y))
+        uv.setXY(i,.67+grain*(x>y&&x>z?v.z:v.x),.58+grain*(y>x&&y>z?v.z:v.y))
       }
     }
     geometry.setAttribute('uv',uv)
@@ -146,4 +147,6 @@ export async function fit(H,id){
     const {Clasp,WingL,WingR}=await puppet(H,'riding-hood')
     return {mantle(coat){coat.add(Clasp);return [WingL,WingR]}}
   }
+  const {company}=await import('./company.js?v=fold2')
+  return company(id,file=>puppet(H,file))
 }
