@@ -1,0 +1,58 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ivory:#ffefd0;--gold:#efbd74;--red:#863624}
+body{margin:0;color:var(--ivory);background-color:#331a17;background-image:radial-gradient(ellipse at center top,#aa432448,transparent 68%),repeating-linear-gradient(90deg,#12060610 0 2px,transparent 6px 29px);font:600 16px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:-.023em;word-break:keep-all}
+body:before{content:"";display:block;height:15px;border-bottom:3px solid #d18e43;background:repeating-linear-gradient(95deg,#791e22,#c93c2f 15px,#a22b26 16px,#852426 24px);box-shadow:0 4px 16px #17080770}
+main{width:min(1340px,92vw);margin:0 auto}
+header{padding:clamp(20px,3.3vw,50px) 0 1.65rem}
+.brand,.bar,.heading,.title,.moment,label{display:flex;gap:12px;align-items:center}
+.brand{margin-bottom:1.05rem}
+.brand img{width:clamp(128px,12vw,175px);height:auto;filter:drop-shadow(0 3px 1px #1e0e0c42)}
+.brand span{font-size:.83rem;color:var(--gold);border-left:1px solid #fcbe7b4a;padding-left:13px}
+.bar,.title,.moment{justify-content:space-between}
+h1,h2{margin:0;font-weight:850;letter-spacing:-.05em}
+h1{font-size:clamp(1.94rem,3.3vw,3.08rem);line-height:1.15;text-shadow:0 .08em #19070650}
+#total{color:var(--gold);align-self:end;margin-bottom:.24em}
+label{height:45px;width:min(274px,35vw);border-radius:25px;padding:0 1em;background:#27100f99;border:1px solid #eca6506b;color:var(--gold)}
+input,button{color:inherit;font:inherit}
+input{min-width:0;width:100%;border:0;outline:none;padding:0;background:none;color:var(--ivory)}
+input::placeholder{color:#cfad98}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:clamp(16px,1.7vw,26px)}
+article{position:relative;isolation:isolate;display:flex;flex-direction:column;color:#43211d;background:linear-gradient(100deg,#fff1d8,#ffedc7);border-radius:12px;box-shadow:0 3px #c79561,0 10px 17px #19060054}
+article:target{outline:3px solid var(--gold);outline-offset:6px}
+a{display:block;color:inherit;text-decoration:none;outline-offset:3px;border-radius:10px;touch-action:manipulation}
+a:focus-visible,label:focus-within{outline:3px solid var(--gold)}
+.whole{padding:6px 6px 0;flex:1;display:flex;flex-direction:column}
+.photo{position:relative;overflow:hidden;border-radius:8px;aspect-ratio:16/9;background:#6b211e;isolation:isolate}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.time,.photo i{position:absolute;bottom:7%;background:#220f0dd9;font-size:.8rem;color:#fff6df}
+.time{right:4%;padding:2px 7px;border-radius:5px;font-variant-numeric:tabular-nums}
+.photo i{left:4%;display:grid;place-content:center;width:29px;height:29px;border-radius:50%;font-style:normal;padding-left:.15em;border:1px solid #ffe9c078}
+.whole:hover .photo i,.whole:focus-visible .photo i{background:#ffd47a;color:#58251a}
+.title{padding:13px 10px;gap:5px;flex:1}
+h2{font-size:clamp(1.15rem,1.5vw,1.36rem);line-height:1.28}
+.chapters{color:#8d5536;font-size:.84rem;flex:none}
+.moment{margin:0 15px;border-radius:0;border-top:1px dashed #9a663c70;padding:12px 1px 13px;color:#704634;font-size:.9rem}
+.moment b{color:#9e361f;flex:none}
+.moment:hover span{text-decoration:underline;text-underline-offset:3px}
+[hidden]{display:none!important}
+#empty{text-align:center;margin:6rem 0}
+button{margin-left:8px;padding:7px 16px;border:1px solid #d88a60;border-radius:22px;background:none;cursor:pointer}
+footer{text-align:center;font-size:.84em;color:#cfad98;padding:3.4rem 0}
+@media(max-width:655px){
+main{width:min(94vw,524px)}
+header{padding:20px 2px 15px}
+.brand{margin-bottom:15px}
+#list{grid-template-columns:1fr 1fr;gap:17px 10px}
+.bar{align-items:start;flex-direction:column}
+label{width:100%;height:41px}
+h2{font-size:1.03rem}
+.title{align-items:start;flex-direction:column;gap:2px;padding:8px 5px 7px}
+.chapters{font-size:.74rem}
+.moment{margin:0 9px;display:block;padding:8px 0 10px;font-size:.78rem}
+.moment span{display:block;margin-bottom:3px}
+.moment b{display:block}
+.whole{padding:4px 4px 0}
+.photo i{width:22px;height:22px;font-size:.62rem}
+.time{font-size:.72rem}
+}
+@media(max-width:335px){#list{grid-template-columns:1fr}.moment{display:flex}}

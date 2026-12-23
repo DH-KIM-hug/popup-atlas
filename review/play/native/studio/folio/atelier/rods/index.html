@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#321817">
+<meta name="robots" content="noindex,nofollow">
+<title>막대 인형극 · 톡톡 종이극장</title>
+<link rel="icon" href="../../app/room/ink/icon.webp">
+<link rel="stylesheet" href="shelf.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><img src="../../app/room/ink/wordmark.webp" alt="톡톡 종이극장" width="190" height="71">
+      <span>검토판</span></div>
+    <div class="bar">
+      <div class="heading"><h1>막대 인형극</h1><output id="total" aria-live="polite"></output></div>
+      <label><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input type="search" id="filter" placeholder="동화 제목 찾기" aria-label="동화 제목 찾기" autocomplete="off"></label>
+    </div>
+  </header>
+  <section id="list" aria-label="공연 목록"></section>
+  <p id="empty" hidden>제목을 다시 확인해 주세요. <button>모두 보기</button></p>
+  <footer>톡톡 그림동화의 원화와 녹음으로 만든 종이 인형극</footer>
+</main>
+<template>
+  <article>
+    <a class="whole">
+      <div class="photo"><img alt="" width="512" height="288"><span class="time"></span><i aria-hidden="true">▶</i></div>
+      <div class="title"><h2></h2><span class="chapters"></span></div>
+    </a>
+    <a class="moment"><span></span><b>여기부터 ›</b></a>
+  </article>
+</template>
+<script type="module" src="shelf.js"></script>
+</body>
+</html>
