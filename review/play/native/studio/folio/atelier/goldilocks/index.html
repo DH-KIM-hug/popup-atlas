@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>골디락스와 곰 세 마리 · 톡톡 종이극장</title>
+<meta name="description" content="작은 막이 열리면 곰 세 식구와 골디락스가 인사해요. 우리말로 듣는 종이 인형극 한 편, 6분 17초.">
+<meta name="theme-color" content="#321a18">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="fox.webp">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--cream:#fff2cf;--brass:#e5ae65;--w: min(100vw - 48px, (100svh - 158px) * 16 / 9, 1460px)}
+body{margin:0;background:radial-gradient(ellipse at top,#74362266,transparent 78%),repeating-linear-gradient(90deg,#2d181700,#1107070a 18px,#13080712 33px,#f4752311 61px,#662f2111 103px),#301917;color:var(--cream);font:500 16px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;letter-spacing:-.025em}
+button,a{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{border:0;background:transparent;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid #ffc674;outline-offset:3px}
+button:hover{color:#ffd58c}
+button:disabled{opacity:.35;cursor:default}
+svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;width:22px;height:22px}
+main{min-height:100svh;display:flex;flex-flow:column;align-items:center;justify-content:center}
+header,footer,.screen{width:var(--w)}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:78px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;color:#f0c582}
+.brand img{width:38px;height:38px}
+h1{margin:0;font:800 clamp(18px,2.1vw,29px)/1.2 "Apple SD Gothic Neo",sans-serif;letter-spacing:-.055em;text-shadow:0 2px 2px #180b05}
+#cc{font-size:15px;gap:6px;min-width:104px;justify-content:flex-end;color:#ffdfae}
+#cc[aria-pressed=true]{color:#ffc15c}
+.screen{aspect-ratio:16/9;position:relative;background:#1a0e0c;box-shadow:0 0 0 2px #9e6039,0 0 0 5px #381a14,0 18px 50px #14080770;border-radius:5px;isolation:isolate;overflow:hidden}
+video{width:100%;height:100%;display:block;object-fit:contain}
+video::cue{font:600 1em "Apple SD Gothic Neo",sans-serif;background:#1a100edb;color:#fff8e4}
+#play{position:absolute;inset:0;z-index:2;width:100%;height:100%;display:flex;align-items:flex-end;padding-bottom:5%;background:linear-gradient(transparent 62%,#15070382 100%);border-radius:0}
+#play span{display:inline-flex;align-items:center;justify-content:center;gap:11px;background:#ffdf9d;color:#522819;letter-spacing:-.035em;box-shadow:0 3px 0 #c28a52,0 7px 20px #3e120951;border-radius:32px;font-weight:800;font-size:clamp(16px,1.7vw,21px);padding:13px 26px}
+#play svg{width:19px;fill:currentColor}
+#play:hover span{background:#ffedbf}
+#play:focus-visible{outline-offset:-5px}
+#play[hidden],[hidden]{display:none!important}
+#error{position:absolute;bottom:25%;width:100%;text-align:center;padding:14px;background:#271210df;z-index:4}
+footer{height:80px;position:relative;font-size:15px}
+#menu{font-weight:700;padding:0 14px;color:#fff0d1;background:#ffd9950c;border:1px solid #c58a525e;gap:11px}
+#menu .mark,footer svg{color:var(--brass)}
+#menu:hover{background:#ffd99520}
+dialog{border:1px solid #bc8355;border-radius:18px;box-shadow:0 22px 90px #17060088;padding:0 26px 27px;color:#ffefc8;width:min(980px,94vw);max-height:90svh;background:#3d211e}
+dialog::backdrop{background:#160807c9}
+dialog header{width:100%;height:68px;position:sticky;top:0;z-index:2;background:#3d211e}
+h2{margin:0;font-size:21px}
+#close{width:44px}
+#list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px}
+#list button{display:block;text-align:left;overflow:hidden;padding-bottom:6px}
+#list img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:8px}
+#list b{color:#efbb73;font-weight:500;font-size:13px;margin:0 7px 0 3px}
+#list button[aria-current=true]{background:#f9d2931f;color:#ffdc84}
+@media(max-width:840px){.brand{font-size:0;gap:0}.brand img{width:32px;height:32px}#cc{font-size:0;min-width:32px;justify-content:center}#list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-aspect-ratio:1/1){
+  :root{--w:100vw}main{min-height:88svh}header,footer{padding:0 14px}.screen{border-radius:0}
+  footer{font-size:14px;gap:4px;height:72px}footer button{gap:3px;min-width:38px}
+  footer button span.edge{display:none}#menu{gap:7px;padding:0 10px}
+  dialog{padding:0 15px 16px}#list{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 10px;font-size:14px}
+  #play span{padding:9px 18px;gap:6px}#play svg{height:15px}
+}
+@media(max-height:510px) and (orientation:landscape){
+  :root{--w:min(100vw,(100svh - 46px) * 16 / 9)}header.top{display:none}footer{height:46px}#menu{min-height:36px}
+  .screen{border-radius:0}#play span{padding:8px 16px;font-size:16px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+<div class="brand"><img src="fox.webp" alt="">톡톡 종이극장</div>
+<h1>골디락스와 곰 세 마리</h1>
+<button id="cc" aria-label="한글 자막" aria-pressed="false" title="한글 자막">
+<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 11h4m4 0h4M6 15h2m4 0h6"/></svg><span>자막 켜기</span></button>
+</header>
+<section class="screen" aria-label="종이 인형극">
+<video controls playsinline preload="metadata" poster="stage.jpg" src="goldilocks.mp4" aria-label="골디락스와 곰 세 마리">
+<track kind="subtitles" label="한국어" srclang="ko" src="ko.vtt">
+</video>
+<button id="play" hidden><span><svg viewBox="0 0 24 24"><path d="M5 3v18L21 12Z"/></svg><strong>동화 시작</strong></span></button>
+<div id="error" hidden>재생이 어려우면 <a href="goldilocks.mp4">영상 파일로 열어 주세요.</a></div>
+</section>
+<footer>
+<button id="prev" aria-label="이전 장"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg><span class="edge">이전 장</span></button>
+<button id="menu" aria-haspopup="dialog" title="장면 고르기"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="mark">1장</span><span id="label">곰 세 식구</span></button>
+<button id="next" aria-label="다음 장"><span class="edge">다음 장</span><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+</footer>
+</main>
+<dialog aria-labelledby="pick">
+<header><h2 id="pick">장면 고르기</h2><button id="close" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></header>
+<div id="list"></div>
+</dialog>
+<script>
+const acts=[
+ [
+  0,
+  "곰 세 식구"
+ ],
+ [
+  24.35,
+  "앗 뜨거!"
+ ],
+ [
+  55.44,
+  "숲길"
+ ],
+ [
+  79.65,
+  "똑똑똑"
+ ],
+ [
+  105.46,
+  "죽 세 그릇"
+ ],
+ [
+  143.19,
+  "의자 세 개"
+ ],
+ [
+  186.06,
+  "침대 세 개"
+ ],
+ [
+  223.85,
+  "곰 가족이 왔어요"
+ ],
+ [
+  268.76,
+  "누가 내 침대에?"
+ ],
+ [
+  307.37,
+  "미안해요"
+ ],
+ [
+  342.031,
+  "다 함께 냠냠"
+ ]
+]
+
+const get=id=>document.querySelector(id)
+const video=get('video'),play=get('#play'),sheet=get('dialog'),list=get('#list'),cc=get('#cc')
+let index=-1,wasPlaying=false
+function active(t){
+  const n=Math.max(0,acts.findLastIndex(row=>row[0]<=t+.005))
+  if(n===index)return
+  index=n
+  get('.mark').textContent=(n+1)+'장'
+  get('#label').textContent=acts[n][1]
+  get('#menu').setAttribute('aria-label','장면 고르기, 현재 '+(n+1)+'장 '+acts[n][1])
+  get('#prev').disabled=n===0
+  get('#next').disabled=n===acts.length-1
+  Array.from(list.children).forEach((b,i)=>b.setAttribute('aria-current',String(n===i)))
+}
+function start(){
+  if(video.ended)video.currentTime=0
+  video.play().catch(e=>{if(e.name!=='AbortError')play.hidden=false})
+}
+function jump(i){
+  if(!acts[i])return
+  wasPlaying=false
+  if(sheet.open)sheet.close()
+  video.currentTime=acts[i][0]
+  active(acts[i][0])
+  start()
+}
+acts.forEach(([a,name],i)=>{
+  const item=document.createElement('button')
+  const img=new Image(),n=document.createElement('b')
+  img.alt=''
+  img.loading='lazy'
+  img.src='stills/'+(i+1)+'.jpg'
+  n.textContent=(i+1)+'장'
+  item.append(img,n,name)
+  item.onclick=()=>jump(i)
+  list.append(item)
+})
+const from=Math.max(0,Math.min(375,Number(new URLSearchParams(location.search).get('t'))||0))
+active(from)
+video.controls=false
+play.hidden=false
+if(from){
+  get('#play strong').textContent='여기서 보기'
+  video.poster='stills/'+(index+1)+'.jpg'
+  video.currentTime=from
+}
+play.onclick=start
+video.addEventListener('timeupdate',()=>active(video.currentTime))
+video.addEventListener('play',()=>{play.hidden=true;video.controls=true})
+video.addEventListener('ended',()=>{
+  get('#play strong').textContent='다시 보기'
+  play.hidden=false
+  video.controls=false
+})
+video.addEventListener('error',()=>{get('#error').hidden=false})
+get('#prev').onclick=()=>jump(index-1)
+get('#next').onclick=()=>jump(index+1)
+get('#menu').onclick=()=>{
+  wasPlaying=!video.paused
+  video.pause()
+  sheet.showModal()
+  list.children[index].focus()
+}
+get('#close').onclick=()=>sheet.close()
+sheet.addEventListener('close',()=>{if(wasPlaying)start();wasPlaying=false})
+sheet.addEventListener('click',e=>{
+  if(e.target!==sheet)return
+  const r=sheet.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()
+})
+cc.onclick=()=>{
+  const tr=video.textTracks[0]
+  tr.mode=tr.mode==='showing'?'disabled':'showing'
+}
+function sync(){
+  const on=video.textTracks[0].mode==='showing'
+  cc.setAttribute('aria-pressed',String(on))
+  get('#cc span').textContent=on?'자막 끄기':'자막 켜기'
+}
+video.textTracks.addEventListener('change',sync)
+sync()
+</script>
+</body>
+</html>
