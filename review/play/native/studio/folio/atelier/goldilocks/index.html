@@ -74,11 +74,11 @@ h2{margin:0;font-size:21px}
 <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 11h4m4 0h4M6 15h2m4 0h6"/></svg><span>자막 켜기</span></button>
 </header>
 <section class="screen" aria-label="종이 인형극">
-<video controls playsinline preload="metadata" poster="stage.jpg" src="goldilocks.mp4" aria-label="골디락스와 곰 세 마리">
+<video controls playsinline preload="metadata" poster="stage.jpg?v=rods2" src="goldilocks.mp4?v=rods2" aria-label="골디락스와 곰 세 마리">
 <track kind="subtitles" label="한국어" srclang="ko" src="ko.vtt">
 </video>
 <button id="play" hidden><span><svg viewBox="0 0 24 24"><path d="M5 3v18L21 12Z"/></svg><strong>동화 시작</strong></span></button>
-<div id="error" hidden>재생이 어려우면 <a href="goldilocks.mp4">영상 파일로 열어 주세요.</a></div>
+<div id="error" hidden>재생이 어려우면 <a href="goldilocks.mp4?v=rods2">영상 파일로 열어 주세요.</a></div>
 </section>
 <footer>
 <button id="prev" aria-label="이전 장"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg><span class="edge">이전 장</span></button>
@@ -169,7 +169,7 @@ acts.forEach(([a,name],i)=>{
   const img=new Image(),n=document.createElement('b')
   img.alt=''
   img.loading='lazy'
-  img.src='stills/'+(i+1)+'.jpg'
+  img.src='stills/'+(i+1)+'.jpg?v=rods2'
   n.textContent=(i+1)+'장'
   item.append(img,n,name)
   item.onclick=()=>jump(i)
@@ -181,7 +181,7 @@ video.controls=false
 play.hidden=false
 if(from){
   get('#play strong').textContent='여기서 보기'
-  video.poster='stills/'+(index+1)+'.jpg'
+  video.poster='stills/'+(index+1)+'.jpg?v=rods2'
   video.currentTime=from
 }
 play.onclick=start
