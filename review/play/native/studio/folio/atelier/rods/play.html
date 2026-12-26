@@ -4,9 +4,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#351c17">
-<link rel="icon" href="../../app/room/ink/icon.webp">
+<link rel="icon" type="image/webp" href="../../app/room/ink/icon.webp?v=peek1">
+<link rel="apple-touch-icon" sizes="180x180" href="../../app/room/ink/apple-touch-icon.png?v=peek1">
 <link rel="stylesheet" href="play.css">
-<title>톡톡 종이극장 · 막대 인형극</title>
+<title>톡톡종이극장 · 막대 인형극</title>
 <script type="importmap">{"imports":{"three":"../../../../vendor/three.module.js","papercraft/":"../../../../kit/","../.././atelier/paper-faces.js?v=print6":"../.././atelier/paper-faces-print6.js","../.././film.js?v=stage1":"../.././film-farm1.js","../.././passages.js?v=stage1":"../.././passages-path1.js","../.././stage.js?v=tales29":"../.././stage-fold2.js","../.././people.js?v=tales29":"../.././people-stage1.js","../.././animals.js?v=tales29":"../.././animals-paws1.js","../.././roles.js?v=tales29":"../.././roles-stage1.js","../.././hood.js?v=tales29":"../.././hood-fold1.js","../.././masquerade.js?v=tales29":"../.././masquerade-stage1.js","../.././plays/ghost.js?v=tales29":"../.././plays/ghost-stage1.js","../.././plays/cinderella.js?v=tales29":"../.././plays/cinderella-stage1.js","../.././plays/wolf_goats.js?v=tales29":"../.././plays/wolf_goats-stage1.js","../.././repertory/index.js?v=stage1":"../.././repertory/index-path1.js","../.././plays/red_car.js?v=drive2":"../.././plays/red_car-leaf1.js","../.././repertory/leaf-score.js?v=leaf1":"../.././repertory/leaf-score-path1.js","../.././plays/turnip.js?v=tales29":"../.././plays/turnip-paws1.js","../.././plays/rabbit.js?v=tales29":"../.././plays/rabbit-farm1.js","../.././valley.js?v=tales29":"../.././valley-path1.js","../.././printshop.js?v=tales29":"../.././printshop-path1.js","../.././equine.js?v=tales29":"../.././equine-paws1.js","../.././fablefox.js?v=tales29":"../.././fablefox-paws1.js","../.././farm.js?v=tales29":"../.././farm-paws1.js","../.././furrow.js?v=tales29":"../.././furrow-paws1.js","../.././persimmon.js?v=tales29":"../.././persimmon-paws1.js","../.././prism.js?v=tales29":"../.././prism-paws1.js","../.././racers.js?v=tales29":"../.././racers-paws1.js","../.././savanna.js?v=tales29":"../.././savanna-paws1.js","../.././tide.js?v=tales29":"../.././tide-paws1.js","../.././wolf.js?v=tales29":"../.././wolf-paws1.js","../.././voices.js?v=tales29":"../.././voices-paws1.js","../.././plays/bremen.js?v=tales29":"../.././plays/bremen-path1.js","../.././plays/kkultteok.js?v=tales29":"../.././plays/kkultteok-path1.js","../.././plays/snow_white.js?v=tales29":"../.././plays/snow_white-paws1.js","../.././plays/rapunzel.js?v=tales29":"../.././plays/rapunzel-paws1.js","../.././plays/magic_jar.js?v=tales29":"../.././plays/magic_jar-path1.js","../.././repertory/farm.js?v=farm1":"../.././repertory/farm-paws1.js","../.././wolf.js?v=print6":"../.././wolf-paws1.js","../.././wolf-print6.js":"../.././wolf-paws1.js","../.././plays/frog.js?v=tales29":"../.././plays/frog-path1.js","../.././plays/gingerbread.js?v=tales29":"../.././plays/gingerbread-path1.js","../.././plays/goldilocks.js?v=tales29":"../.././plays/goldilocks-path1.js","../.././plays/magpie.js?v=tales29":"../.././plays/magpie-path1.js","../.././plays/red_hood.js?v=tales29":"../.././plays/red_hood-path1.js","../.././plays/ugly_duckling.js?v=tales29":"../.././plays/ugly_duckling-path1.js","../.././viewpoints.js?v=tales29":"../.././viewpoints-path1.js","../.././repertory/lens.js?v=stage1":"../.././repertory/lens-path1.js","../.././repertory/locations.js?v=farm1":"../.././repertory/locations-path1.js","../.././repertory/leaf.js?v=leaf1":"../.././repertory/leaf-path1.js","../.././plays/bremen-road.js?v=path1":"../.././plays/bremen-road-path1.js","../.././repertory/landmarks.js?v=path1":"../.././repertory/landmarks-path1.js","../.././companions.js?v=paws1":"../.././companions-fold1.js","../.././pondlife.js?v=tales29":"../.././pondlife-fold2.js","../.././drive/index.js?v=kay4":"../.././drive/index-leaf1.js","../.././plays/red_car.js?v=kay5":"../.././plays/red_car-leaf1.js"}}</script>
 <body class="idle">
 <header>
@@ -32,6 +33,11 @@
 <output id="clock"></output>
 </div>
 </footer>
-<script type="module" src="./play.js"></script>
+<script type="module">
+import {catalog} from '../../catalog-peek1.js'
+const id=new URLSearchParams(location.search).get('book')
+if (catalog.some(([key])=>key===id) && id!=='goldilocks') await import('./play.js')
+else location.replace('./?v=peek1')
+</script>
 </body>
 </html>

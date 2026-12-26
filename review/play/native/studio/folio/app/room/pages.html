@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fff8e8">
-<title>톡톡 종이극장</title>
-<link rel="icon" type="image/webp" href="ink/icon.webp">
-<link rel="stylesheet" href="room-ink1.css">
-<link rel="stylesheet" href="opening.css?v=ink1">
+<meta name="application-name" content="톡톡종이극장">
+<meta name="apple-mobile-web-app-title" content="톡톡종이극장">
+<meta name="robots" content="noindex,nofollow">
+<title>톡톡종이극장</title>
+<link rel="icon" type="image/webp" href="ink/icon.webp?v=peek1">
+<link rel="apple-touch-icon" sizes="180x180" href="ink/apple-touch-icon.png?v=peek1">
+<link rel="manifest" href="manifest.webmanifest?v=peek1">
+<link rel="stylesheet" href="room-peek1.css">
+<link rel="stylesheet" href="opening-peek1.css">
 </head>
 <body>
-<dialog id="overture" aria-label="톡톡 종이극장 시작 화면">
-  <picture>
-    <source media="(max-aspect-ratio:1/1)" srcset="ink/dawn-tall.webp">
-    <img class="fields" src="ink/dawn.webp" alt="" fetchpriority="high">
-  </picture>
+<dialog id="overture" aria-label="톡톡종이극장 시작 화면">
   <div class="sign" tabindex="-1" autofocus>
-    <img class="reader" src="ink/foxmark.webp" alt="">
-    <img class="letter" src="ink/wordmark.webp" alt="톡톡 종이극장">
-    <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i>
+    <img class="wolf" src="ink/peek.webp" alt="">
+    <img class="letter" src="ink/title.svg" alt="톡톡종이극장">
   </div>
   <button class="sr">책장으로 건너뛰기</button>
 </dialog>
@@ -41,7 +41,7 @@
  <symbol id="tickets" viewBox="0 0 32 32"><path d="M3 6h26v7a3 3 0 0 0 0 6v7H3v-7a3 3 0 0 0 0-6ZM21 6v2m0 5v1m0 5v1m0 4v2"/></symbol>
 </svg>
 <header>
-  <h1><button id="welcome" aria-label="톡톡 종이극장 시작 화면 다시 보기"><img class="mark" src="ink/foxmark.webp" alt=""><img class="name" src="ink/wordmark.webp" alt="톡톡 종이극장"></button></h1>
+  <h1><button id="welcome" aria-label="톡톡종이극장 시작 화면 다시 보기"><img class="name" src="ink/title.svg" alt="톡톡종이극장"></button></h1>
   <button id="parentBtn"><svg><use href="#parent"/></svg>보호자</button>
 </header>
 <main>
@@ -80,5 +80,5 @@
  <section id="end" hidden><h2></h2><button id="again" class="primary">다시 보기</button><button id="home">책장으로</button></section>
 </dialog>
 <script type="module" src="opening.js?v=ink1"></script>
-<script type="module" src="room-ink1.js"></script>
+<script type="module" src="room-peek1.js"></script>
 </body></html>

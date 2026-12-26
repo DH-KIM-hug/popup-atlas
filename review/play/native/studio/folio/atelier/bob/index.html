@@ -2,8 +2,8 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../../app/room/ink/icon.webp">
-<title>종이 인형 공방 · 톡톡 종이극장</title>
+<link rel="icon" href="../../app/room/ink/icon.webp?v=peek1">
+<title>종이 인형 공방 · 톡톡종이극장</title>
 <script type="importmap">{"imports":{"three":"../../../../vendor/three.module.js","papercraft/":"../../../../kit/","../.././atelier/paper-faces.js?v=print6":"../.././atelier/paper-faces-print6.js","../.././film.js?v=stage1":"../.././film-farm1.js","../.././passages.js?v=stage1":"../.././passages-path1.js","../.././stage.js?v=tales29":"../.././stage-fold2.js","../.././people.js?v=tales29":"../.././people-stage1.js","../.././animals.js?v=tales29":"../.././animals-paws1.js","../.././roles.js?v=tales29":"../.././roles-stage1.js","../.././hood.js?v=tales29":"../.././hood-fold1.js","../.././masquerade.js?v=tales29":"../.././masquerade-stage1.js","../.././plays/ghost.js?v=tales29":"../.././plays/ghost-stage1.js","../.././plays/cinderella.js?v=tales29":"../.././plays/cinderella-stage1.js","../.././plays/wolf_goats.js?v=tales29":"../.././plays/wolf_goats-stage1.js","../.././repertory/index.js?v=stage1":"../.././repertory/index-path1.js","../.././plays/red_car.js?v=drive2":"../.././plays/red_car-leaf1.js","../.././repertory/leaf-score.js?v=leaf1":"../.././repertory/leaf-score-path1.js","../.././plays/turnip.js?v=tales29":"../.././plays/turnip-paws1.js","../.././plays/rabbit.js?v=tales29":"../.././plays/rabbit-farm1.js","../.././valley.js?v=tales29":"../.././valley-path1.js","../.././printshop.js?v=tales29":"../.././printshop-path1.js","../.././equine.js?v=tales29":"../.././equine-paws1.js","../.././fablefox.js?v=tales29":"../.././fablefox-paws1.js","../.././farm.js?v=tales29":"../.././farm-paws1.js","../.././furrow.js?v=tales29":"../.././furrow-paws1.js","../.././persimmon.js?v=tales29":"../.././persimmon-paws1.js","../.././prism.js?v=tales29":"../.././prism-paws1.js","../.././racers.js?v=tales29":"../.././racers-paws1.js","../.././savanna.js?v=tales29":"../.././savanna-paws1.js","../.././tide.js?v=tales29":"../.././tide-paws1.js","../.././wolf.js?v=tales29":"../.././wolf-paws1.js","../.././voices.js?v=tales29":"../.././voices-paws1.js","../.././plays/bremen.js?v=tales29":"../.././plays/bremen-path1.js","../.././plays/kkultteok.js?v=tales29":"../.././plays/kkultteok-path1.js","../.././plays/snow_white.js?v=tales29":"../.././plays/snow_white-paws1.js","../.././plays/rapunzel.js?v=tales29":"../.././plays/rapunzel-paws1.js","../.././plays/magic_jar.js?v=tales29":"../.././plays/magic_jar-path1.js","../.././repertory/farm.js?v=farm1":"../.././repertory/farm-paws1.js","../.././wolf.js?v=print6":"../.././wolf-paws1.js","../.././wolf-print6.js":"../.././wolf-paws1.js","../.././plays/frog.js?v=tales29":"../.././plays/frog-path1.js","../.././plays/gingerbread.js?v=tales29":"../.././plays/gingerbread-path1.js","../.././plays/goldilocks.js?v=tales29":"../.././plays/goldilocks-path1.js","../.././plays/magpie.js?v=tales29":"../.././plays/magpie-path1.js","../.././plays/red_hood.js?v=tales29":"../.././plays/red_hood-path1.js","../.././plays/ugly_duckling.js?v=tales29":"../.././plays/ugly_duckling-path1.js","../.././viewpoints.js?v=tales29":"../.././viewpoints-path1.js","../.././repertory/lens.js?v=stage1":"../.././repertory/lens-path1.js","../.././repertory/locations.js?v=farm1":"../.././repertory/locations-path1.js","../.././repertory/leaf.js?v=leaf1":"../.././repertory/leaf-path1.js","../.././plays/bremen-road.js?v=path1":"../.././plays/bremen-road-path1.js","../.././repertory/landmarks.js?v=path1":"../.././repertory/landmarks-path1.js","../.././companions.js?v=paws1":"../.././companions-fold1.js","../.././pondlife.js?v=tales29":"../.././pondlife-fold2.js","../.././drive/index.js?v=kay4":"../.././drive/index-leaf1.js","../.././drive/turns.js?v=print6":"../.././drive/turns-leaf1.js","../.././plays/red_car.js?v=kay5":"../.././plays/red_car-leaf1.js","../.././atelier/kay.js?v=print6":"../.././atelier/kay-print6.js","../.././atelier/family.js?v=print6":"../.././atelier/family-print6.js"}}</script>
 <style>
 @font-face{font-family:Story;src:url('../../../../../fonts/PretendardVariable.woff2');font-weight:100 900;font-display:swap}
@@ -14,8 +14,7 @@ a,button{font:inherit;letter-spacing:-.025em;color:inherit;text-decoration:none;
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0081a7;outline-offset:2px}
 header,nav,section,footer,.lights,.title{display:flex;justify-content:space-between;align-items:center;gap:12px}
 header>a{padding:0}
-header img{height:clamp(36px,4vw,54px)}
-header img+img{height:clamp(31px,3.5vw,50px);margin-left:6px}
+header img{display:block;height:clamp(28px,3vw,42px)}
 nav,.lights{gap:3px;background:#efdfc4;padding:4px;border-radius:30px}
 button[aria-pressed=true],#next{background:#283e62;color:white}
 #next{background:#bb3d20;gap:9px;padding:0 18px}
@@ -36,8 +35,8 @@ footer{padding:14px 0;align-items:baseline}
 footer p{color:#675540;font-size:15px;margin:0;max-width:58ch;word-break:keep-all;line-height:1.56}
 footer a{color:#973421;padding:0;min-height:40px;flex-shrink:0}
 @media(max-width:760px){
- :root{font-size:14px}header img+img{height:28px}
- header img{height:30px}header img+img{margin-left:2px}
+ :root{font-size:14px}
+ header img{height:30px}
  button,a{padding:0 10px;min-height:39px}
  #stage{height:min(58dvh,62vw);border-radius:16px}
  .title{margin-top:15px}
@@ -53,7 +52,7 @@ footer a{color:#973421;padding:0;min-height:40px;flex-shrink:0}
  #stage b+b{top:52%}
  .title{margin:11px 0}h1{font-size:21px}#next{padding:0 11px}
 }
-@media(max-height:480px){body{padding-top:4px}.title{margin:5px 0}header img{height:30px}header img+img{height:26px}#stage{height:53dvh}section{margin-top:11px;flex-wrap:nowrap}.lights{width:auto}footer{padding-top:8px}}
+@media(max-height:480px){body{padding-top:4px}.title{margin:5px 0}header img{height:30px}#stage{height:53dvh}section{margin-top:11px;flex-wrap:nowrap}.lights{width:auto}footer{padding-top:8px}}
 select{font:inherit;color:inherit;border:0;max-width:36vw;background:transparent;text-align:center;cursor:pointer}
 nav button{font-size:26px;min-width:44px;padding:0 9px}
 select:focus-visible{outline:2px solid #00729a}
@@ -64,7 +63,7 @@ select:focus-visible{outline:2px solid #00729a}
 #roles button[aria-pressed=false]{background:#f1e2c9}
 #stage{height:min(54dvh,40vw)}section{margin:15px 0 0}
 @media(max-width:740px){
- header{gap:4px}header img+img{display:none}
+ header{gap:4px}
  select{max-width:54vw;font-size:14px}nav{padding:1px}nav button{min-width:37px}
  #roles button{min-height:34px;padding:0 10px}
  #stage{height:min(53dvh,66vw)}
@@ -73,10 +72,13 @@ select:focus-visible{outline:2px solid #00729a}
  #stage{height:clamp(324px,52dvh,129vw)}
  .heading{gap:6px}#count{font-size:11px}
 }
-@media(max-height:480px){header{min-height:32px}header img+img{display:none}header nav{height:32px}.title{margin:3px 0}h1{font-size:20px}#stage{height:49dvh}#roles{margin-bottom:6px}#roles button{min-height:30px;font-size:13px}section{margin-top:8px}}
+@media(max-height:480px){header{min-height:32px}header nav{height:32px}.title{margin:3px 0}h1{font-size:20px}#stage{height:49dvh}#roles{margin-bottom:6px}#roles button{min-height:30px;font-size:13px}section{margin-top:8px}}
 </style>
 <header>
-<a href="../../app/room/pages.html?v=ink1"><img src="../../app/room/ink/foxmark.webp" alt=""><img src="../../app/room/ink/wordmark.webp" alt="톡톡 종이극장"></a>
+<a href="../../app/room/pages.html?v=peek1"><picture>
+  <source media="(max-width:740px), (max-height:480px)" srcset="../../app/room/ink/icon.webp?v=peek1">
+  <img src="../../app/room/ink/title.svg" alt="톡톡종이극장">
+</picture></a>
 <nav aria-label="동화 선택">
   <button id="prev" aria-label="이전 동화">‹</button>
   <select id="stories" aria-label="동화 고르기"></select>
@@ -91,5 +93,5 @@ select:focus-visible{outline:2px solid #00729a}
  <div class="lights"><button data-yaw="0">정면</button><button data-yaw="46">비스듬히</button><button data-yaw="90">옆모습</button><button data-yaw="146">뒷모습</button></div>
 </section>
 <footer><p id="note"></p><a id="book">표지 보기</a></footer>
-<script type="module" src="test-cut1.js"></script>
+<script type="module" src="test-peek1.js"></script>
 </html>

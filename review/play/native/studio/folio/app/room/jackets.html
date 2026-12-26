@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>새 표지 38권 · 톡톡 종이극장</title>
-<link rel="icon" href="ink/icon.webp">
+<title>새 표지 · 톡톡종이극장</title>
+<link rel="icon" href="ink/icon.webp?v=peek1">
 <style>
 @font-face{font-family:Story;src:url('../../../../../fonts/PretendardVariable.woff2');font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
@@ -14,8 +14,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #156fc1;outline-offset:3p
 header,header>a,nav,.tools{display:flex;align-items:center;gap:1rem}
 header,.tools{justify-content:space-between}
 header{padding:18px 0}
-header>a{gap:5px}
-header img{height:clamp(35px,4vw,62px)}
+header img{height:clamp(27px,3vw,44px)}
 nav a:last-child{color:#973121}
 .tools{margin:4px 0 22px;position:sticky;top:0;z-index:2;background:#fff9ed;padding-block:10px}
 h1{font-size:clamp(20px,2vw,30px);letter-spacing:-.05em;margin:0}
@@ -28,22 +27,23 @@ main a{min-width:0;position:relative;border-radius:5px 12px 12px 5px;box-shadow:
 main img{display:block;width:100%;aspect-ratio:16/9;height:auto;border-radius:inherit}
 main a:hover{outline:3px solid #c74826;outline-offset:2px}
 @media(max-width:1100px){main{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:760px){main{grid-template-columns:repeat(2,1fr)}body{font-size:14px}.tools{margin:0 0 8px;gap:6px}.tools button{padding:0 9px}nav{gap:10px}header{padding-block:10px}header img{height:32px}}
+@media(max-width:760px){main{grid-template-columns:repeat(2,1fr)}body{font-size:14px}.tools{margin:0 0 8px;gap:6px}.tools button{padding:0 9px}nav{gap:10px}header{padding-block:10px}header img{height:min(7vw,28px)}}
 @media(max-width:440px){main{grid-template-columns:1fr;gap:24px}header{gap:6px}nav{font-size:13px}h1{font-size:18px}}
 </style>
 </head>
 <body>
 <header>
- <a href="pages.html?v=ink1"><img src="ink/foxmark.webp" alt=""><img src="ink/wordmark.webp" alt="톡톡 종이극장"></a>
- <nav><a href="pages.html?v=ink1&splash=1">시작 화면</a><a href="pages.html?v=ink1&splash=0">책장으로</a></nav>
+ <a href="pages.html?v=peek1"><img src="ink/title.svg" alt="톡톡종이극장"></a>
+ <nav><a href="pages.html?v=peek1&splash=1">시작 화면</a><a href="pages.html?v=peek1&splash=0">책장으로</a></nav>
 </header>
-<div class="tools"><h1>표지 그림<b>38권</b></h1><span><button aria-pressed="false" id="older">이전 표지</button><button aria-pressed="true" id="newer">새 표지</button></span></div>
+<div class="tools"><h1>표지 그림<b></b></h1><span><button aria-pressed="false" id="older">이전 표지</button><button aria-pressed="true" id="newer">새 표지</button></span></div>
 <main></main>
 <script type="module">
-import {catalog} from '../../catalog.js?v=tales29'
+import {catalog} from '../../catalog-peek1.js'
+document.querySelector('h1 b').textContent=catalog.length+'권'
 const items=catalog.map(([id,title,color])=>{
  const a=document.createElement('a'),img=new Image(512,288)
- a.href='pages.html?v=ink1&splash=0#'+id
+ a.href='pages.html?v=peek1&splash=0#'+id
  a.style.setProperty('--ink',color)
  img.alt=id==='red_car'?'이현이의 빨간 자동차':title
  a.append(img)

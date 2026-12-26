@@ -1,0 +1,47 @@
+/* Red Riding Hood peeks between the wolf’s ears above the title on a 640 × 520 sheet. */
+#overture {
+  width:100%;height:100%;max-width:none;max-height:none;
+  position:fixed;inset:0;isolation:isolate;margin:0;padding:0;overflow:hidden;
+  border-radius:0;background:linear-gradient(155deg,#ffffff28,transparent 65%,#f4b47914) #fff2d8;cursor:pointer
+}
+#overture[open]{display:grid;place-items:center}
+#overture::backdrop{background:#fff2d8}
+#overture::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:url("ink/pulp.svg") repeat;mix-blend-mode:multiply;opacity:.18
+}
+html:has(#overture[open]){overflow:hidden}
+#overture img{display:block;pointer-events:none}
+#overture .sign{
+  grid-area:1/1;position:relative;outline:none;aspect-ratio:640/520;
+  width:min(70vw,82vh,760px);width:min(70vw,82dvh,760px);
+  filter:drop-shadow(.1vmin .35vmin .19vmin #4b13251c)
+}
+#overture .sign>img{position:absolute;height:auto}
+#overture .wolf{width:calc(100% * 424 / 640);left:calc(100% * 108 / 640);top:calc(-100% * 20 / 520)}
+#overture .letter{
+  width:calc(100% * 636 / 640);left:calc(100% * 2 / 640);top:calc(100% * 407 / 520);
+  transform-origin:top;transform:scaleY(.846)
+}
+@media (max-aspect-ratio:1/1){
+  #overture .sign{width:min(76vw,760px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  /* Keep the initial focus on the artwork while it decodes. Tab reveals Skip. */
+  #overture:not(.playing) .sign{opacity:0}
+  #overture.playing .wolf{animation:foldOut .63s cubic-bezier(.18,.73,.24,1) both}
+  #overture.playing .letter{animation:printName .57s .23s cubic-bezier(.16,1,.3,1) both}
+  #overture.playing{animation:openShelf .38s 2.08s ease-in-out both}
+  #overture.playing::backdrop{animation:openShelf .35s 2.05s ease-in-out both}
+}
+@keyframes foldOut{
+  0%{transform:translateY(40%);opacity:0}
+  22%{opacity:1}
+  72%{transform:translateY(-3%)}
+  100%{transform:translateY(0)}
+}
+@keyframes printName{
+  0%{opacity:0;translate:0 16%}
+  100%{opacity:1;translate:0 0}
+}
+@keyframes openShelf{from{opacity:1}to{opacity:0}}
