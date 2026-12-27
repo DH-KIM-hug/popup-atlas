@@ -25,7 +25,7 @@ export function performanceView($,prefs,read,save,returned){
   dialog.oncancel=e=>{e.preventDefault();leave()}
   addEventListener('pagehide',leave)
 
-  return function perform({id,name},start=0,end=null){
+  return function perform({id,name},start=0){
     if(dialog.open)return
     const film=id==='goldilocks'
     if(window.matineeImages){
@@ -36,10 +36,6 @@ export function performanceView($,prefs,read,save,returned){
     }
     let started=false,last=-1
     function note(time,done,timeline){
-      if(end!=null){
-        if(done||time>=end)leave()
-        return
-      }
       if(!started){
         started=true
         save({current:id,recent:[id,...(read().recent||[]).filter(k=>k!==id)]})

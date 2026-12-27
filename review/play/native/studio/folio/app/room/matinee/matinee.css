@@ -72,13 +72,12 @@ h1 img{width:100%;height:auto;max-height:41cqh;object-fit:contain;filter:drop-sh
 #prev svg{transform:scaleX(-1)}
 #nextShow{right:max(env(safe-area-inset-right),.75vw)}
 #rail{
-  position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  min-height:clamp(34px,4.6dvh,46px);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;
   padding:0 var(--gutter);gap:clamp(18px,2.5vw,42px);font-size:clamp(14px,1.38vw,18px);
   background:#703036;color:#ffebc9;box-shadow:inset 0 .2em #f5b653,inset 0 .38em #542434,0 4px #4e2230,0 7px 10px #79382136;
 }
 #length{font-weight:650;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
-#scenes{height:clamp(46px,6.5dvh,59px)}
-#scenes svg:last-child{width:1em}
+
 .lamps{flex:1;max-width:510px;height:22px;background:radial-gradient(circle,#ffec9b 0 3.7px,#fbac44 4px,#de7c3f80 5px,transparent 9px) center / clamp(27px,3.4vw,54px) 100% repeat-x;mask:linear-gradient(90deg,transparent,#231221 6%,#231221 94%,transparent)}
 #house{margin:auto;width:var(--width);padding-bottom:max(40px,env(safe-area-inset-bottom))}
 #genres,.result,.searchline{display:flex;align-items:center;gap:clamp(14px,2.5vw,50px);padding:clamp(12px,2.25vh,26px) 0 clamp(14px,2.2vh,26px);font-size:clamp(16px,1.6vw,23px)}
@@ -118,10 +117,6 @@ html:has(dialog[open]){overflow:hidden}
 #options p{font-size:.91em;font-weight:580;line-height:1.5;margin:10px 0;word-break:keep-all}
 .primary,#exit,#return{background:var(--red);color:var(--paper);padding:.75em 1.2em;border-radius:12px}
 .primary{margin-top:18px;width:100%}
-#moments{display:grid;gap:12px}
-#moments button{justify-content:flex-start;gap:14px;text-align:left;word-break:keep-all}
-#moments img{width:35%;border-radius:8px;aspect-ratio:16/9}
-#moments small{display:block;font-size:.85em;color:var(--red)}
 #show{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;background:#371b24;color:var(--paper);padding:0;border-radius:0;overflow:hidden}
 #screen,#screen iframe,#screen video,#loading{width:100%;height:100%;border:none;display:block}
 #loading{position:absolute;inset:0;background:#371b24;text-align:center;padding-top:36dvh}
@@ -177,9 +172,9 @@ header button:hover,#genres button:hover{color:var(--red)}}
   #stage{height:31.25vw}
   .bill{left:32%;width:86cqh}
   .drape{width:16%}
-  #rail{font-size:14px}
+  #rail{font-size:14px;min-height:30px}
   #genres{padding-block:6px 12px}
-  #scenes{height:44px}
+
 }
 @media(prefers-reduced-motion:reduce){
   .traveller{transition:none}

@@ -1,7 +1,7 @@
 import {catalog} from '../../../catalog-peek1.js'
 import {collections} from '../groups-peek1.js'
-import {programs} from './tickets.js'
-import {performanceView} from './performance.js'
+import {programs} from './tickets.js?v=matinee2'
+import {performanceView} from './performance.js?v=matinee2'
 
 const $=id=>document.getElementById(id)
 const order=['bremen','red_hood','three_pigs','lion_mouse','red_car','witch_candy','unicorn','rabbit','cinderella','turnip','kkultteok','goldilocks']
@@ -198,34 +198,11 @@ for(const field of document.querySelectorAll('#options input')){
   field.checked=prefs[field.name]
   field.onchange=()=>{prefs[field.name]=field.checked;save({prefs})}
 }
-$('scenes').onclick=()=>{
-  if(!current||current!==requested)return
-  $('actTitle').textContent=books.get(current).name
-  const photo=(id,i)=>{
-    if(id==='red_car')return '../'+['meal','garden','dream'][i]+'.webp'
-    if(id==='three_pigs')return '../pig'+i+'.webp'
-    const lane='bremen goldilocks frog gingerbread kkultteok red_hood magpie lion_mouse magic_jar sleeping_beauty ugly_duckling fox_crane hansel'.split(' ')
-    const paws='bremen kkultteok turnip byeoljubu magic_jar rapunzel ugly_duckling sleeping_beauty snow_white'.split(' ')
-    const version=lane.includes(id)?'-path1':paws.includes(id)?'-paws1':['rabbit','red_hen','ant_grasshopper'].includes(id)?'-farm1':''
-    return '../repertory/'+id+'-'+i+version+'.webp'
-  }
-  const moments=current==='red_car'?[{label:'냠냠, 쌔근',ch:1,start:25.44,end:34.13},{label:'나비를 따라',ch:2,start:40.08,end:58.42},{label:'잘 자, 친구들',ch:11,start:410.4,end:436}]:programs[current].tickets
-  $('moments').replaceChildren(...moments.map(({label,start,end,ch},i)=>{
-    const item=document.createElement('button'),text=document.createElement('span'),chapter=document.createElement('small')
-    chapter.textContent=ch+'장'
-    text.append(chapter,label);item.append(image(photo(current,i)),text)
-    item.onclick=()=>{ $('acts').close();watch(start,end) }
-    return item
-  }))
-  $('acts').showModal()
-}
 const perform=performanceView($,prefs,read,save,()=>{filter();$('watch').focus({preventScroll:true})})
-function watch(start,end){
+$('picture').onclick=$('watch').onclick=()=>{
   if(!current||current!==requested)return
-  perform(books.get(current),start??read().marks?.[current]?.start??0,end)
+  perform(books.get(current),read().marks?.[current]?.start??0)
 }
-$('first').onclick=()=>{$('acts').close();watch(0)}
-$('picture').onclick=$('watch').onclick=()=>watch()
 addEventListener('hashchange',()=>select(initial()))
 await select(initial(),{saveChoice:false})
 filter()
