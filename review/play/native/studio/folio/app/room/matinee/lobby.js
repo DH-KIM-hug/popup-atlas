@@ -1,6 +1,5 @@
 import {catalog} from '../../../catalog-peek1.js'
 import {collections} from '../groups-peek1.js'
-import {programs} from './tickets.js?v=matinee2'
 import {performanceView} from './performance.js?v=matinee3'
 
 const $=id=>document.getElementById(id)
@@ -61,8 +60,6 @@ function refresh(){
   $('like').setAttribute('aria-pressed',String(likes.has(current)))
   const mark=read().marks?.[current]
   $('watch').querySelector('span').textContent=mark?'이어 보기':'공연 보기'
-  const length=programs[current].seconds
-  $('length').textContent='약 '+Math.round(length/60)+'분'
 }
 function filter(next=mode){
   mode=next
@@ -114,6 +111,9 @@ async function select(id,{saveChoice=true}={}){
     stage.querySelector('h1').replaceChildren(title)
     if(saveChoice){
       history.replaceState(null,'','#'+id)
+      if(window.name==='matinee-stage'&&parent!==window){
+        try{parent.history.replaceState(null,'','#'+id)}catch{}
+      }
       save({current})
     }
     refresh()

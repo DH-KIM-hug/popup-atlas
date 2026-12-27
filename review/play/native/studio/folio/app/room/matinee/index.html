@@ -8,7 +8,7 @@
 <title>톡톡종이극장</title>
 <link rel="icon" href="../ink/icon.webp?v=peek1">
 <link rel="apple-touch-icon" href="../ink/apple-touch-icon.png?v=peek1">
-<link rel="stylesheet" href="matinee.css?v=matinee2">
+<link rel="stylesheet" href="matinee.css?v=matinee4">
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -44,11 +44,7 @@
     <button id="prev" class="step" aria-label="이전 공연"><svg><use href="#next"/></svg></button>
     <button id="nextShow" class="step" aria-label="다음 공연"><svg><use href="#next"/></svg></button>
   </section>
-  <div id="rail">
-    <div class="lamps"></div>
-    <span id="length"></span>
-    <div class="lamps"></div>
-  </div>
+  <div id="rail" aria-hidden="true"><div class="lamps"></div></div>
   <section id="house" aria-label="공연 목록">
     <div class="searchline" hidden>
       <svg><use href="#search"/></svg>
@@ -77,6 +73,34 @@
   <div id="screen"></div>
   <button id="return">‹ 공연 목록</button>
 </dialog>
-<script type="module" src="lobby.js?v=matinee3"></script>
+<script type="module">
+const handset=navigator.userAgentData?.mobile===true||
+  /iPhone|iPod|Android.+Mobile/i.test(navigator.userAgent)||
+  ((navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches)&&Math.min(screen.width,screen.height)<600)
+if(handset&&window===window.top){
+  // A single landscape viewport keeps dialogs and playback upright together.
+  // A physical turn resizes the same frame, preserving the live audio clock.
+  document.documentElement.classList.add('handset')
+  const frame=document.createElement('iframe')
+  frame.name='matinee-stage'
+  frame.title='톡톡종이극장'
+  frame.allow='autoplay; fullscreen'
+  const inner=new URL(location.href)
+  inner.searchParams.set('stage','1')
+  frame.src=inner.href
+  document.body.replaceChildren(frame)
+  addEventListener('hashchange',()=>{
+    try{frame.contentWindow.location.replace(location.hash||'#')}catch{}
+  })
+  const landscape=async()=>{
+    try{await screen.orientation?.lock?.('landscape')}catch{}
+  }
+  landscape()
+  document.addEventListener('fullscreenchange',landscape)
+}else{
+  if(window.name==='matinee-stage')document.documentElement.classList.add('phoneStage')
+  await import('./lobby.js?v=matinee4')
+}
+</script>
 </body>
 </html>
