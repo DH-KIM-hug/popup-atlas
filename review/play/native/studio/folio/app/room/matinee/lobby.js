@@ -1,12 +1,12 @@
 import {catalog} from '../../../catalog-peek1.js'
 import {collections} from '../groups-peek1.js'
 import {programs} from './tickets.js?v=matinee2'
-import {performanceView} from './performance.js?v=matinee2'
+import {performanceView} from './performance.js?v=matinee3'
 
 const $=id=>document.getElementById(id)
 const order=['bremen','red_hood','three_pigs','lion_mouse','red_car','witch_candy','unicorn','rabbit','cinderella','turnip','kkultteok','goldilocks']
 const rank=id=>order.includes(id)?order.indexOf(id):order.length
-const books=new Map([...catalog].sort(([a],[b])=>rank(a)-rank(b)).map(([id,name,,count])=>[id,{id,name,count}]))
+const books=new Map([...catalog].sort(([a],[b])=>rank(a)-rank(b)).map(([id,name])=>[id,{id,name}]))
 const ids=[...books.keys()]
 const labels=id=>'letters/'+id+(['rabbit','princess_pea'].includes(id)?'.svg':'.webp')
 const art=(id,small=false)=>'scenery/'+id+(small?'-small':'')+'.webp'
@@ -62,7 +62,7 @@ function refresh(){
   const mark=read().marks?.[current]
   $('watch').querySelector('span').textContent=mark?'이어 보기':'공연 보기'
   const length=programs[current].seconds
-  $('length').textContent=(mark?mark.chapter+'장까지 봤어요':books.get(current).count+'장')+' · '+Math.round(length/60)+'분'
+  $('length').textContent='약 '+Math.round(length/60)+'분'
 }
 function filter(next=mode){
   mode=next

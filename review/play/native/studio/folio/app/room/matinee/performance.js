@@ -124,6 +124,7 @@ export function performanceView($,prefs,read,save,returned){
       if(!attached){
         attached=true
         const doc=frame.contentDocument
+        doc.title=name
         doc.getElementById('title').textContent=name
         doc.querySelector('canvas').setAttribute('aria-label',name)
         // Let the director's embed handler return here instead of navigating
