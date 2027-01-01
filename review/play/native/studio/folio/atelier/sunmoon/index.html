@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#351c17">
+<link rel="icon" type="image/webp" href="../../app/room/ink/icon.webp?v=peek1">
+<title>해와 달이 된 오누이 | 톡톡종이극장</title>
+<style>
+html,body{margin:0;overflow:hidden;background:#311811}
+iframe{position:absolute;inset:0;width:100vw;height:100dvh;border:0}
+@media (orientation:portrait){
+  .phone iframe{width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:0 0;left:100vw}
+}
+</style>
+<body>
+<iframe title="해와 달이 된 오누이" allow="autoplay; fullscreen"></iframe>
+<script>
+const phone=navigator.userAgentData?.mobile===true||/iPhone|iPod|Android.+Mobile/i.test(navigator.userAgent)||
+  ((navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches)&&Math.min(screen.width,screen.height)<600)
+if(phone){
+  document.body.classList.add('phone')
+  const turn=async()=>{try{await screen.orientation?.lock?.('landscape')}catch{}}
+  turn()
+  document.addEventListener('fullscreenchange',turn)
+}
+const query=new URLSearchParams(location.search)
+const opts=new URLSearchParams({book:'sunmoon',puppets:'print',aspect:'16:9',cap:query.get('cap')==='1'?'1':'0'})
+for(const k of ['t','capture','v'])if(query.has(k))opts.set(k,query.get(k))
+document.querySelector('iframe').src='play.html?'+opts
+</script>
+</body>
+</html>
