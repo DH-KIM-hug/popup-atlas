@@ -305,7 +305,7 @@ export function ensemble(H,id,print=null){
     const g=at(H.scene)
     g.name='rod '+spec.name
     g.visible=false
-    const trial=print?.(g,v)
+    const trial=print?.(g,v,H.paper)
     const original=trial?at(g):g
     const draw=cut?.(original,v)
     const upper=handle(g,.086,1.51,0,.79,-.183,{card})
@@ -347,13 +347,14 @@ export function ensemble(H,id,print=null){
       g.position.copy(anchor)
       g.quaternion.copy(camera.quaternion)
       g.scale.setScalar(s)
+      let socket
       if(draw){
         root.visible=false
         if(trial){
           trial.group.visible=!!o.rope
           original.visible=!o.rope
         }
-        if(trial&&o.rope)trial.pose(o,t,dir,onPlane)
+        if(trial&&o.rope)socket=trial.pose(o,t,dir,onPlane)
         else draw(o,t,dir,point,head,onPlane)
       }
       const size=s/(-base.z*Math.tan(camera.fov*pi/360)*2)
@@ -365,12 +366,14 @@ export function ensemble(H,id,print=null){
         id==='bremen'&&v.name==='miller'&&t>26
       upper.visible=o.rope?!o.rope.behind&&eligible&&size>.048:
         !!(eligible&&!high&&!hidden&&!o.portrait&&!o.swim&&o.y>-.31&&size>.048)
-      upper.position.y=cut===standing?.79:Math.min(.888,Math.max(.365,head.y*.78))
-      upper.position.x=cut===standing?head.x*.302:0
+      upper.position.y=socket?.y??(cut===standing?.79:Math.min(.888,Math.max(.365,head.y*.78)))
+      upper.position.x=socket?.x??(cut===standing?head.x*.302:0)
       const angle=.023*sin(1.71*t+o.phase)+.085*o.rodSwing
       upper.rotation.z=angle
       if(upper.visible){
-        const rod=upper.localToWorld(V(0,-upper.position.y+.106,0)).project(camera)
+        // Start at the hem. The pit is drawn in front of the stage floor.
+        const join=socket?(o.rope.card.grip?-.775:-.704):.106-upper.position.y
+        const rod=upper.localToWorld(V(0,join,0)).project(camera)
         const scale=camera.view?.enabled?16/camera.view.width:1
         sticks.push({x:rod.x,y:rod.y,w:size*.086*scale,angle})
       }

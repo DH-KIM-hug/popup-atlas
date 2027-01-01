@@ -26,7 +26,8 @@ if(phone){
 }
 const query=new URLSearchParams(location.search)
 const opts=new URLSearchParams({book:'sunmoon',puppets:'print',aspect:'16:9',cap:query.get('cap')==='1'?'1':'0'})
-for(const k of ['t','capture','v'])if(query.has(k))opts.set(k,query.get(k))
+for(const k of ['t','capture'])if(query.has(k))opts.set(k,query.get(k))
+opts.set('v','whole2')
 document.querySelector('iframe').src='play.html?'+opts
 </script>
 </body>

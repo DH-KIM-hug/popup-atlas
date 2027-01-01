@@ -16,7 +16,7 @@ import {makeFilm} from '../../film.js?v=stage1'
 import {prepareReader} from '../../sound_load.js?v=box1'
 import {curtains} from '../rods/booth.js'
 import {V,ease} from '../../paper.js?v=tales29'
-import {ensemble} from './players.js'
+import {ensemble} from './players.js?v=whole2'
 import {directions} from '../rods/score.js'
 const appName=document.title
 const el=id=>document.getElementById(id)
@@ -66,10 +66,10 @@ async function start(){
   const road=id==='three_pigs'?await import('../../road/index.js?v=journey1'):null
   const playVersion=id==='red_car'?'drive2':id==='three_pigs'?'reeds1':'tales29'
   const {default:original}=small?await import('../../plays/red_car.js?v=kay5'):await import('../../plays/'+id+'.js?v='+playVersion)
-  const rope=id==='sunmoon'?await import('./sunmoon.js'):null
-  const play=rope?rope.stage(original):original
+  const rope=id==='sunmoon'?await import('./sunmoon.js?v=whole2'):null
   const printsForRope=rope
-    ?await (await import('./print/sunmoon.js')).load():null
+    ?await (await import('./print/sunmoon.js?v=whole2')).load():null
+  const play=rope?rope.stage(original,!!printsForRope):original
   play.prepare?.(staging,source)
   const director=createDirector({base,staging,script:source})
   const H=boot()
